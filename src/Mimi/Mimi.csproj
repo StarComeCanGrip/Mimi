@@ -1,0 +1,101 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mimi</AssemblyName>
+    <Version>78.91</Version>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <StartupObject>MxClient.Startup.ApplicationStartup</StartupObject>
+    <DebugType>portable</DebugType>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../docs/使用说明.txt" LogicalName="Mimi.HelpText" />
+    <EmbeddedResource Include="../../docs/致谢乘物游心.txt" LogicalName="Mimi.Acknowledgments" />
+    <EmbeddedResource Include="../../docs/LICENSE.MIT.txt" LogicalName="Mimi.MitLicense" />
+    <EmbeddedResource Include="../../docs/许可与来源说明.md" LogicalName="Mimi.LicenseNotice" />
+    <EmbeddedResource Include="../../content/protocol/combat/data/*.json" LogicalName="Mimi.DefaultData.%(Filename)%(Extension)" />
+    <None Remove="Resources/Runtime/EncryptedIntegrityVerificationKey.bin" />
+    <None Remove="Resources/Runtime/EncryptedResourceAssembly.bin" />
+    <None Remove="Resources/Runtime/EncryptedStringTable.bin" />
+    <EmbeddedResource Include="Resources/Runtime/EncryptedIntegrityVerificationKey.bin" LogicalName="M4PnmVEufnshPaFGtE.YroXGKuoYUv5BpV1bR" />
+    <EmbeddedResource Include="Resources/Runtime/EncryptedResourceAssembly.bin" LogicalName="6K64DVH7pncVIA2exW.0FaW1W0Ja3k8J3XAu9" />
+    <EmbeddedResource Include="Resources/Runtime/EncryptedStringTable.bin" LogicalName="8Hdf4NyeVgtdCSg1t0.0uMMlJgZSctJcA7som" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <ProjectReference Include="../ReplayVideoWorker/ReplayVideoWorker.csproj" ReferenceOutputAssembly="false" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSingleFile;PublishTrimmed" />
+    <Reference Include="Microsoft.Web.WebView2.WinForms">
+      <HintPath>../../dependencies/Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>../../dependencies/Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="../Mimi.Security/Mimi.Security.csproj" />
+    <Reference Include="SharpPcap">
+      <HintPath>../../dependencies/SharpPcap.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.CodePages">
+      <HintPath>../../dependencies/System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
+    <Reference Include="PacketDotNet">
+      <HintPath>../../dependencies/PacketDotNet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Partial Form files share a class name; their designer resources need distinct output names. -->
+    <EmbeddedResource Update="MxClient/UI/GameForm.*.resx">
+      <ManifestResourceName>MxClient.UI.%(Filename)</ManifestResourceName>
+      <LogicalName>MxClient.UI.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="MxClient/UI/Recovered/BattleRecordingPanel.resx">
+      <DependentUpon>BattleRecordingPanel.cs</DependentUpon>
+      <LogicalName>MxClient.UI.Recovered.BattleRecordingPanel.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../content/assets/**/*" Link="assets/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/data/**/*" Link="data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/game_swf/**/*" Link="game_swf/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/protocol/**/*" Exclude="../../content/protocol/combat/data/**/*" Link="protocol/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/protocol/combat/data/*.json" Link="data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../content/runtimes/**/*" Link="runtimes/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../dependencies/WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Branding/frog_settings.png" LogicalName="Mimi.Branding.SettingsAvatar.png" />
+    <EmbeddedResource Include="app.ico" LogicalName="Mimi.Branding.MilkDragon.ico" />
+    <EmbeddedResource Include="Branding/hatsune-miku.ico" LogicalName="Mimi.Branding.HatsuneMiku.ico" />
+    <EmbeddedResource Include="Branding/kobe.ico" LogicalName="Mimi.Branding.Kobe.ico" />
+    <EmbeddedResource Include="Branding/dream-galaxy.ico" LogicalName="Mimi.Branding.DreamGalaxy.ico" />
+    <Content Include="Branding/**/*" Exclude="Branding/frog_settings.png;Branding/hatsune-miku.*;Branding/kobe.*;Branding/dream-galaxy.*" Link="assets/mimi/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyMimiLauncher" AfterTargets="Build" Condition="Exists('$(TargetDir)$(AssemblyName).exe')">
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).exe" DestinationFiles="$(TargetDir)奶龙微端$(Version).exe" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Content Include="../../content/replay-video/**/*" Exclude="../../content/replay-video/**/__pycache__/**/*" Link="replay-video/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../docs/快速视频导出组件来源-2026-12-08.txt" Link="replay-video/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.exe;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.dll;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.deps.json;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.runtimeconfig.json" Link="replay-video/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <Target Name="CopyMimiPublishedLauncher" AfterTargets="Publish" Condition="Exists('$(PublishDir)$(AssemblyName).exe')">
+    <Copy SourceFiles="$(PublishDir)$(AssemblyName).exe" DestinationFiles="$(PublishDir)奶龙微端$(Version).exe" SkipUnchangedFiles="true" />
+  </Target>
+  <!-- The single-file publish pipeline filters dependency manifests; the separate worker needs its own. -->
+  <Target Name="CopyReplayWorkerManifests" AfterTargets="Publish">
+    <Copy SourceFiles="../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.deps.json;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.runtimeconfig.json" DestinationFolder="$(PublishDir)replay-video" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

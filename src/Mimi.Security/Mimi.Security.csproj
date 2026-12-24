@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mimi.Security</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="AtwiqPXrmpXXeNGIMs.1AtWFd0Ny0RQ5gwUXL" />
+    <None Remove="Obue2v8DJiie2GjpHW.Vs6Xchx55W3yWLagGs" />
+    <EmbeddedResource Include="AtwiqPXrmpXXeNGIMs.1AtWFd0Ny0RQ5gwUXL" LogicalName="AtwiqPXrmpXXeNGIMs.1AtWFd0Ny0RQ5gwUXL" />
+    <EmbeddedResource Include="Obue2v8DJiie2GjpHW.Vs6Xchx55W3yWLagGs" LogicalName="Obue2v8DJiie2GjpHW.Vs6Xchx55W3yWLagGs" />
+  </ItemGroup>
+  <ItemGroup />
+</Project>

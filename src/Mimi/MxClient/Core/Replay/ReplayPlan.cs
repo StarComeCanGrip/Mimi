@@ -1,0 +1,116 @@
+using System;
+using System.Buffers.Binary;
+using System.Collections.Generic;
+using Mimi.Deobfuscation;
+using MxClient.Core.Combat;
+
+namespace MxClient.Core.Replay;
+
+public sealed class ReplayPlan
+{
+	public record struct Step
+	{
+		public int Ts { get; init; }
+		public uint Cmd { get; init; }
+		public byte[] Body { get; set; }
+		public uint Uin { get; init; }
+
+		public Step(int Ts, uint Cmd, byte[] Body, uint Uin = 0u)
+		{
+			this.Ts = Ts;
+			this.Cmd = Cmd;
+			this.Body = Body;
+			this.Uin = Uin;
+		}
+
+		public void Deconstruct(out int Ts, out uint Cmd, out byte[] Body, out uint Uin)
+		{
+			Ts = this.Ts;
+			Cmd = this.Cmd;
+			Body = this.Body;
+			Uin = this.Uin;
+		}
+
+		static Step() => MainObfuscationRuntime.y9vKDXS2hFZ();
+	}
+
+	public const uint CmdStart = 720897u;
+	public const uint CmdRound = 720900u;
+
+	public IReadOnlyList<Step> Steps { get; }
+
+	public ReplayPlan(IReadOnlyList<Step> steps) => Steps = steps;
+
+	public static ReplayPlan Load(string file)
+	{
+		var feed = ReplayFeed.Load(file);
+		var steps = new List<Step>(feed.Count);
+		foreach (var item in feed.ItemsForDump())
+		{
+			byte[] body = item.Bytes.Length <= 20 ? Array.Empty<byte>() : item.Bytes[20..];
+			if (item.Cmd == CmdStart && (body.Length < 4 || BinaryPrimitives.ReadInt32BigEndian(body) != 0))
+				continue;
+			uint uin = item.Bytes.Length >= 12 ? BinaryPrimitives.ReadUInt32BigEndian(item.Bytes.AsSpan(8)) : 0u;
+			steps.Add(new Step(item.Ts, item.Cmd, body, uin));
+		}
+		return new ReplayPlan(steps);
+	}
+
+	public int FirstStart() => FindCommand(CmdStart, 0);
+
+	public int NextRound(int from) => FindCommand(CmdRound, Math.Max(0, from));
+
+	public static bool IsFinish(Step step, Func<byte[], bool> finished) => step.Cmd == CmdRound && finished(step.Body);
+
+	internal ReplayPlan SliceBattle(int startIndex)
+	{
+		var frames = new List<Step>();
+		if ((uint)startIndex >= (uint)Steps.Count || Steps[startIndex].Cmd != CmdStart)
+			return new ReplayPlan(frames);
+
+		for (int index = startIndex; index < Steps.Count; index++)
+		{
+			var step = Steps[index];
+			if (index > startIndex && step.Cmd == CmdStart)
+				break;
+			if (step.Cmd is >= 720897u and <= 720900u or >= 720903u and <= 720904u)
+				frames.Add(step);
+			if (step.Cmd != CmdRound)
+				continue;
+			try
+			{
+				var result = CombatCodec.DecodeFightResult(step.Body).CombatResInfo;
+				if (result != null && result.Finished != 0)
+					break;
+			}
+			catch (CombatDecodeException)
+			{
+				// Keep later frames available when a recorded round is incomplete.
+			}
+		}
+		return new ReplayPlan(frames);
+	}
+
+	internal int ResumeAfter(Step? lastResult)
+	{
+		if (!lastResult.HasValue)
+			return 0;
+		for (int index = 0; index < Steps.Count; index++)
+			if (Steps[index].Cmd == CmdRound && Steps[index] == lastResult.Value)
+				return index + 1;
+		return -1;
+	}
+
+	private int FindCommand(uint command, int from)
+	{
+		for (int index = from; index < Steps.Count; index++)
+			if (Steps[index].Cmd == command)
+				return index;
+		return -1;
+	}
+
+	public int DelayBefore(int index) => index <= 0 || index >= Steps.Count
+		? 0 : Math.Clamp(Steps[index].Ts - Steps[index - 1].Ts, 0, 3000);
+
+	static ReplayPlan() => MainObfuscationRuntime.y9vKDXS2hFZ();
+}

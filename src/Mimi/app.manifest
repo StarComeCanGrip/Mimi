@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="7891.0.0.0" name="Mimi.app"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security><requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+      <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+    </requestedPrivileges></security>
+  </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+    </application>
+  </compatibility>
+  <!-- DPI 模式不写在清单里：清单一旦写了 dpiAware，运行时就改不了（也是 WFAC010 警告的来源）。
+       改由 Program.InitWinForms 按「缩放兼容」开关选：勾上 = 不感知 + GDI 缩放（布局不变、字清楚），不勾 = 纯不感知（旧行为，字糊）。
+       之前这里写死 dpiAware=false 并注明"和明曦同款"——不对：明曦 4.6.6 是 Qt6 程序，默认高 DPI 感知。见 Core/Behavior/DpiPolicy.cs。 -->
+</assembly>

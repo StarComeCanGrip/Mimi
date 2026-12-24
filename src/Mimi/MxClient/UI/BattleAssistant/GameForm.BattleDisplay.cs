@@ -1,0 +1,215 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using Mimi.Deobfuscation;
+using MxClient.Core;
+using MxClient.Core.Combat;
+using MxClient.Core.Combat.Recovered;
+using MxClient.Core.Data;
+using MxClient.Core.Diagnostics;
+using MxClient.Core.Pet;
+using MxClient.Core.Pet.Recovered;
+using MxClient.Core.Resources;
+using MxClient.Core.Sniff;
+using MxClient.Startup;
+using MxClient.UI.BattleAssistant;
+using MxClient.UI.Recovered;
+using MxClient.UI.Rendering;
+using MxClient.Core.Net;
+using MxClient.Core.Diag;
+using MxClient.Core.Server;
+using MxClient.Core.Media;
+using MxClient.Core.Behavior;
+
+namespace MxClient.UI;
+
+public sealed partial class GameForm
+{
+	private void ApplyBattleSnapshot(BattleSnapshot snapshot)
+	{
+		using (_uiWorkMeter?.Measure(UiWorkKind.SnapshotApply) ?? default)
+		{
+			if (SnapshotMode || IsDisposed) return;
+			_lastBattleSnapshot = snapshot;
+			if (_battleWatcher != null)
+			{
+				_battleWatcher.CardProbeEnabled = ApplicationStartup.GetConfig().IsCardModelProbe;
+				_battleWatcher.SwapFixEnabled = ApplicationStartup.GetConfig().IsSwapFix;
+				_battleWatcher.SetResistSwapRefresh(ApplicationStartup.GetConfig().ResistSwapRefresh);
+				_battleWatcher.SetDeathDedup(ApplicationStartup.GetConfig().IsDedupDeath);
+			}
+			bool flag = EA7XGGDGjV.UWWHWIVeVbn((!snapshot.InBattle) ? 0 : (_battleWatcher?.BattleStartedAt ?? 0));
+			if (snapshot.InBattle != REBw4ghyvM)
+			{
+				REBw4ghyvM = snapshot.InBattle;
+				QVS7N7YVyg();
+				if (TU0mqVXT13 > 1m)
+				{
+					FlashPlaybackResourceSession playback = _playbackResources;
+					if (playback != null && playback.ROGgHmRlpN6())
+					{
+						decimal? savedSpeed = Fkhmjdk7Wg;
+						decimal currentSpeed = W0mZMK27f6();
+						if (savedSpeed != currentSpeed)
+						{
+							SetSpeed(TU0mqVXT13);
+							QVS7N7YVyg();
+						}
+					}
+				}
+				MimiPresence.BeatNow();
+				kxH7ssoiLG();
+			}
+			else if (flag)
+			{
+				kxH7ssoiLG();
+			}
+			UpdateFrostSwordSkillOverlay(snapshot);
+			try
+			{
+				UpdateBattleDisplay(snapshot);
+				BhVqZpnFh5(snapshot);
+				ju8V1DfFHE(snapshot);
+			}
+			catch (Exception ex)
+			{
+				qtOILAAUid("battle-apply failed v=" + snapshot.Version + ": " + ex.Message);
+			}
+		}
+	}
+
+	private void OnBattlePresentationVisibilityChanged(object? sender, EventArgs args)
+	{
+		if (sender == BtFXmYRTvm && _lastBattleSnapshot != null) UpdateFrostSwordSkillOverlay(_lastBattleSnapshot);
+	}
+
+	private void UpdateFrostSwordSkillOverlay(BattleSnapshot snapshot)
+	{
+		if (IsDisposed || Disposing || SnapshotMode) return;
+		try
+		{
+			var state = snapshot.State;
+			var config = ApplicationStartup.GetConfig();
+			System.Windows.Forms.Control? host = BtFXmYRTvm is { Visible: true, IsDisposed: false, Disposing: false }
+				? BtFXmYRTvm : _gameFlashHost;
+			bool showXiaoyu = BattleDisplayOptionCatalog.IsMarkEnabled(config, "xiaoyu");
+			bool showEnergy = BattleDisplayOptionCatalog.IsMarkEnabled(config, "lingya");
+			bool showDew = BattleDisplayOptionCatalog.IsMarkEnabled(config, "linglu");
+			bool longjingVisible = LongjingSkillDisplay.ShowMarks(state, showEnergy, showDew);
+			if (!snapshot.InBattle || host is not { IsDisposed: false, Disposing: false } ||
+				(!longjingVisible && !FrostSwordSkillDisplay.ShowMarks(state.MyActive) && !FrostSwordSkillDisplay.ShowMarks(state.RivalActive) &&
+				 !FrostDragonSkillDisplay.ShowMarks(state.MyActive) && !FrostDragonSkillDisplay.ShowMarks(state.RivalActive) &&
+				 !(showXiaoyu && XiaoyuSkillDisplay.ShowMarks(state.MyActive)) &&
+				 !(showXiaoyu && XiaoyuSkillDisplay.ShowMarks(state.RivalActive))) ||
+				(!longjingVisible && !BattleDisplayOptionCatalog.IsMarkEnabled(config, "frost_sword") &&
+				 !BattleDisplayOptionCatalog.IsMarkEnabled(config, "frost_dragon") && !showXiaoyu))
+			{
+				_frostSwordSkillOverlay?.Dispose();
+				_frostSwordSkillOverlay = null;
+				return;
+			}
+			if (_frostSwordSkillOverlay is not { IsDisposed: false } || _frostSwordSkillOverlay.Host != host)
+			{
+				_frostSwordSkillOverlay?.Dispose();
+				_frostSwordSkillOverlay = new MxClient.UI.Controls.BattleSkillEffectOverlay(host);
+			}
+			_frostSwordSkillOverlay.UpdateSkills(state, showXiaoyu, showEnergy, showDew);
+		}
+		catch (Exception ex)
+		{
+			_frostSwordSkillOverlay?.Dispose();
+			_frostSwordSkillOverlay = null;
+			qtOILAAUid("frost overlay failed: " + ex.Message);
+		}
+	}
+
+	private void UpdateBattleDisplay(BattleSnapshot snapshot)
+	{
+		if (SnapshotMode || base.IsDisposed)
+		{
+			return;
+		}
+		var state = snapshot.State;
+		var catalog = _battleWatcher?.Catalog;
+		_rivalTurnDescription = RivalTurnDisplay.Format(state, catalog, snapshot.InBattle);
+		_fieldDescription = CombatWeather.DescribeField(snapshot, catalog);
+		foreach (SpiritState mySpirit in state.MySpirits)
+		{
+			PetSkillCacheLoader.y0uyoXIgdBn(mySpirit.Id, mySpirit.SkillIds);
+		}
+		List<SpiritState> displayedTeam = (_showOwnTeam ? state.MySpirits : state.RivalSpirits);
+		if (TraceBattleUpdates)
+		{
+			long lagMs = Environment.TickCount64 - snapshot.CapturedAtMs;
+			qtOILAAUid($"battle v={snapshot.Version} apply showMine={_showOwnTeam} spirits={displayedTeam.Count} round={state.Round} " +
+				$"inBattle={snapshot.InBattle} lag={lagMs}ms pending={_battleRefreshPump?.Pending?.Version.ToString() ?? "-"} coalesced={_battleRefreshPump?.Coalesced ?? 0}");
+			try
+			{
+				ClientTraceLogs.x4GgxA4HCIs(DateTime.Now.ToString("HH:mm:ss.fff") + $" apply v={snapshot.Version} round={state.Round} " + $"mine={snapshot.PpLine(mine: true)} rival={snapshot.PpLine(mine: false)} lag={lagMs}ms" + Environment.NewLine);
+			}
+			catch
+			{
+			}
+		}
+		iRGtaNYtB1 = !snapshot.InBattle;
+		if (displayedTeam.Count == 0)
+		{
+			_petCardRenderer.Cards = null;
+			_ownPetCards = null;
+			atcURbyy7I = null;
+			_myBattleReportSummary = (_rivalBattleReportSummary = "");
+			_ownTimeWheel = (_rivalTimeWheel = null);
+			_battleAssistantPanel.SetBattleInsight(BattleInsight.Empty);
+		}
+		else
+		{
+			var builder = new BattlePetCardBuilder(this, snapshot, catalog);
+			_ownPetCards = builder.BuildCards(state.MySpirits, true, false);
+			BattlePetCardViewModel[] rivalCards = null;
+			if (!_showOwnTeam)
+			{
+				rivalCards = builder.BuildCards(state.RivalSpirits, false, false);
+			}
+			BattlePetCardViewModel myCard = _ownPetCards.FirstOrDefault((BattlePetCardViewModel c) => c.TeamIndex == state.MyActiveIndex);
+			BattlePetCardViewModel rivalCard = (rivalCards ?? builder.BuildCards(state.RivalSpirits, false, true)).FirstOrDefault((BattlePetCardViewModel c) => c.TeamIndex == state.RivalActiveIndex);
+
+			bool inBattle = snapshot.InBattle;
+			var speeds = inBattle ? BattlePetSpeeds.FromBattle(state, catalog) : default;
+			string mySpeed = inBattle ? "面板速度 " + (speeds.OwnPanel?.ToString() ?? "未读取") : "";
+			string rivalSpeed = inBattle ? $"平速满速 {speeds.RivalNeutral?.ToString() ?? "—"} / 极限速度 {speeds.RivalMaximum?.ToString() ?? "—"}" : "";
+			_myBattleReportSummary = FormatBattlePetSummary("我方", myCard, mySpeed);
+			_rivalBattleReportSummary = FormatBattlePetSummary("对方", rivalCard, rivalSpeed);
+			_ownTimeWheel = myCard?.TimeWheel;
+			_rivalTimeWheel = rivalCard?.TimeWheel;
+			_petCardRenderer.Cards = (_showOwnTeam ? _ownPetCards : rivalCards);
+			esRVe0JQYt(snapshot, _ownPetCards, rivalCards);
+			_battleAssistantPanel.SetBattleInsight(snapshot.Insight);
+			int guardian = (_showOwnTeam ? state.MyGuardian : state.RivalGuardian);
+			if (state.StartedAt != default(DateTime) && state.StartedAt != _lastDisplayedBattleStart)
+			{
+				_lastDisplayedBattleStart = state.StartedAt;
+				SetStatus("开战[" + state.StartedAt.ToString("HH:mm:ss") + "]");
+			}
+			atcURbyy7I = new BattleWatcherDisplayState
+			{
+				E4pyn9Z5yli = FormatBattlePlayerName(snapshot),
+				eZmyn2uNOJW = "暴击比=" + state.MyCrits + ":" + state.RivalCrits,
+				JElynNJtvAa = ((guardian > 0) ? ("守护兽:+" + guardian) : "")
+			};
+		}
+		uMvneftCi7();
+		TfvVhiF32g(snapshot);
+		BattleReportForm report = _embeddedReport ?? _battleReportWindow;
+		if (report != null && !report.IsDisposed && report.Visible)
+		{
+			report.AIMLj5Y8HI(_myBattleReportSummary, _rivalBattleReportSummary, _ownTimeWheel, _rivalTimeWheel);
+			report.mBLLTaYEck(snapshot);
+		}
+		CriIpDarV9(snapshot);
+		UFH380QoSw(snapshot);
+		t4paudd93E();
+		_displayedSnapshotVersion = snapshot.Version;
+	}
+}

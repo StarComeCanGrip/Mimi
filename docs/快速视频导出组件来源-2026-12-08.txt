@@ -1,0 +1,23 @@
+快速视频导出组件来源
+
+Python 3.13.3 Windows embeddable amd64：
+https://www.python.org/ftp/python/3.13.3/python-3.13.3-embed-amd64.zip
+许可位于 python/LICENSE.txt。
+
+Playwright 1.65.3、greenlet 3.5.6：
+https://pypi.org/project/playwright/1.65.3/
+https://pypi.org/project/greenlet/3.5.6/
+随包保留 python-lib 中的 dist-info 许可、Node 与 Playwright 告知。
+
+Ruffle 0.8.0：
+https://www.npmjs.com/package/@ruffle-rs/ruffle/v/0.8.0
+https://github.com/ruffle-rs/ruffle
+许可位于 ruffle-web/package/LICENSE_MIT 和 LICENSE_APACHE。
+
+FFmpeg 9.0.2 Gyan full build：
+https://www.gyan.dev/ffmpeg/builds/
+https://ffmpeg.org/download.html
+随包保留 LICENSE.FFmpeg.txt、FFmpeg-README.txt；FFmpeg 为独立进程，未修改其二进制。
+
+游戏 SWF、图像与素材来自游戏资源，归原权利人所有；本项目的 MIT 许可不覆盖这些素材。
+原版静态控制面板由 JPEXS 从 CombatPluginLib.swf 导出；背景按原 VideoStage 公式预处理。

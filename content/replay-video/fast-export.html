@@ -1,0 +1,126 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;width:960px;height:560px;overflow:hidden}ruffle-player{width:960px;height:560px}</style>
+<script>
+// Device glyphs are read back immediately; a CPU canvas avoids a GPU round trip per glyph.
+const getOffscreenContext = OffscreenCanvas.prototype.getContext;
+OffscreenCanvas.prototype.getContext = function(kind, options) {
+    return getOffscreenContext.call(this, kind, kind === "2d" ? {...options, willReadFrequently:true} : options);
+};
+const offscreenTargets = new WeakMap();
+const getCanvasContext = HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext = function(kind, options) {
+    if (kind !== "webgl" && kind !== "webgl2" && kind !== "experimental-webgl")
+        return getCanvasContext.call(this, kind, options);
+    let target = offscreenTargets.get(this);
+    if (!target) {
+        target = new OffscreenCanvas(this.width, this.height);
+        offscreenTargets.set(this, target);
+    }
+    window.renderCanvas = target;
+    return target.getContext(kind, options);
+};
+for (const dimension of ["width", "height"]) {
+    const property = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, dimension);
+    Object.defineProperty(HTMLCanvasElement.prototype, dimension, {
+        get: property.get,
+        set(value) {property.set.call(this, value);const target=offscreenTargets.get(this);if(target)target[dimension]=value;}
+    });
+}
+// Drive the emulator clock one output frame at a time, independent of wall time.
+const realRaf = requestAnimationFrame.bind(window);
+const realNow = performance.now.bind(performance);
+let fast = false, virtualTime = 0, nextId = 1;
+let nativeStatus = "playing";
+window.nativeReplayStatus = status => { nativeStatus = status; };
+const pendingFrames = new Map();
+const tasks = [], channel = new MessageChannel();
+channel.port1.onmessage = () => tasks.shift()();
+const yieldTask = () => new Promise(resolve => { tasks.push(resolve); channel.port2.postMessage(0); });
+window.requestAnimationFrame = callback => {
+    if (!fast) return realRaf(callback);
+    const id = nextId++;
+    pendingFrames.set(id, callback);
+    return id;
+};
+Object.defineProperty(performance, "now", {value: () => fast ? virtualTime : realNow()});
+
+window.exportVideo = async () => {
+    const socket = new WebSocket(`ws://127.0.0.1:${new URLSearchParams(location.search).get("muxPort")}/`);
+    await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+    const completed = new Promise((resolve, reject) => {
+        socket.onmessage = event => resolve(JSON.parse(event.data));
+        socket.onerror = reject;
+        socket.onclose = () => reject(new Error("Encoder disconnected before completing MP4"));
+    });
+    let encodeError;
+    const encoder = new VideoEncoder({
+        output: chunk => {
+            const bytes = new Uint8Array(chunk.byteLength);
+            chunk.copyTo(bytes);
+            socket.send(bytes);
+        },
+        error: error => { encodeError = error; }
+    });
+    encoder.configure({codec:"avc1.420028", width:960, height:560, bitrate:6000000, framerate:24,
+        hardwareAcceleration:"prefer-hardware", latencyMode:"realtime", avc:{format:"annexb"}});
+    const canvas = window.renderCanvas;
+    const start = realNow();
+    let renderMs = 0, submitMs = 0, waitMs = 0;
+    try {
+        virtualTime = realNow(); fast = true;
+        await new Promise(realRaf);
+        virtualTime = realNow();
+        player.ruffle().callExternalInterface("probeStart");
+        for (let frame = 0; frame < 86400; frame++) {
+            virtualTime += 1000 / 24;
+            const callbacks = [...pendingFrames.values()];
+            pendingFrames.clear();
+            const renderStart = realNow();
+            for (const callback of callbacks) callback(virtualTime);
+            renderMs += realNow() - renderStart;
+            const status = frame % 48 === 0 ? player.ruffle().callExternalInterface("probeStatus") : nativeStatus;
+            if (status.startsWith("Error")) throw new Error(status);
+            if (encodeError) throw encodeError;
+            if (frame % 120 === 0) {
+                const report = JSON.parse(player.ruffle().callExternalInterface("probeReport"));
+                window.exportProgress(Math.min(99, Math.floor(report.events * 100 / report.total)));
+            }
+            const submitStart = realNow();
+            const videoFrame = new VideoFrame(canvas, {timestamp:Math.round(frame * 1000000 / 24), alpha:"discard"});
+            encoder.encode(videoFrame, {keyFrame:frame % 48 === 0});
+            videoFrame.close();
+            submitMs += realNow() - submitStart;
+            const waitStart = realNow();
+            while (encoder.encodeQueueSize > 64) {
+                await new Promise(resolve => encoder.addEventListener("dequeue", resolve, {once:true}));
+                if (encodeError) throw encodeError;
+            }
+            waitMs += realNow() - waitStart;
+            if (status.startsWith("complete")) {
+                await encoder.flush();
+                const report = JSON.parse(player.ruffle().callExternalInterface("probeReport"));
+                socket.send(JSON.stringify(report));
+                const encoded = await completed;
+                if (encoded.frames !== frame + 1) throw new Error("Encoded frame count mismatch");
+                return {frames:frame + 1, exportSeconds:(realNow() - start) / 1000, renderMs, submitMs, waitMs, encoded, report};
+            }
+            await yieldTask();
+        }
+        throw new Error("Playback exceeded 60 minutes of video time");
+    } finally {
+        encoder.close(); socket.close();
+    }
+};
+window.RufflePlayer = {config:{autoplay:"on", unmuteOverlay:"hidden", allowScriptAccess:true,
+    warnOnUnsupportedContent:false, preferredRenderer:"webgl", deviceFontRenderer:"canvas",
+    quality:"high", logLevel:"error"}};
+</script>
+<script src="ruffle-web/package/ruffle.js"></script>
+<script>
+window.addEventListener("load", async () => {
+    window.player = window.RufflePlayer.newest().createPlayer();
+    document.body.appendChild(player);
+    await player.ruffle().load({url:"native-battle-layout-v3.swf?fastRender=1"});
+});
+</script>
