@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Diagnostics;
 
@@ -11,11 +10,6 @@ internal static class ClientTraceLogs
 	private sealed class CallbackScope5_0
 	{
 		public string GAY0TYy8mMj;
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Lazy<BufferedTraceWriter> y5igx1D8XpL;
@@ -28,7 +22,6 @@ internal static class ClientTraceLogs
 
 	static ClientTraceLogs()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		y5igx1D8XpL = oOYgxp53BON("mx_tick.log");
 		sxMgxfKPC3o = oOYgxp53BON("mx_marks.log");
 		anPgxzBM1n0 = oOYgxp53BON("tianji_pp.log");

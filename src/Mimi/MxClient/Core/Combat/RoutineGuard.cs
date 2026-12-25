@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -11,55 +10,30 @@ public static class RoutineGuard
 	private sealed class CallbackScope2_0
 	{
 		public int F2Su8EJArFG;
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope4_0
 	{
 		public TeamPet NFau8K6UAov;
-
-		static CallbackScope4_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope4_1
 	{
 		public ushort p8uu8GorP2w;
-
-		static CallbackScope4_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope4_2
 	{
 		public uint Rlmu8olyDy4;
-
-		static CallbackScope4_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope5_0
 	{
 		public CombatCatalog YT8u8SsqlXR;
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const int MinLevel = 20;
@@ -207,10 +181,5 @@ public static class RoutineGuard
 			return RoutineGate.Pass;
 		}
 		return RoutineGate.Block("首发的技能都不在本地技能表：先更新战斗数据，否则发不出动作（服务端不理）");
-	}
-
-	static RoutineGuard()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

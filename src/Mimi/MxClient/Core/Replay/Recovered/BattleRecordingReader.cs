@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading;
-using Mimi.Deobfuscation;
 using Mimi.Huiying;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
@@ -28,8 +27,6 @@ internal static class BattleRecordingReader
 
 		public void Deconstruct(out string path, out int openingLine, out DateTimeOffset? openedAt, out uint account, out uint opponent, out string opponentName, out byte mode)
 			=> (path, openingLine, openedAt, account, opponent, opponentName, mode) = (Path, OpeningLine, OpenedAt, Account, Opponent, OpponentName, Mode);
-
-		static Match() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	internal sealed record Detail
@@ -46,8 +43,6 @@ internal static class BattleRecordingReader
 
 		public void Deconstruct(out StartResponse opening, out byte? result, out uint? lastRound, out IReadOnlyList<Move> moves, out BattleTimelineRecorder? timeline, out ArchiveFlashReplay? flashReplay)
 			=> (opening, result, lastRound, moves, timeline, flashReplay) = (Opening, Result, LastRound, Moves, Timeline, FlashReplay);
-
-		static Detail() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	internal sealed record Move
@@ -66,8 +61,6 @@ internal static class BattleRecordingReader
 
 		public void Deconstruct(out uint round, out uint player, out byte slot, out byte kind, out uint value, out bool miss, out bool critical, out int? stateSequence)
 			=> (round, player, slot, kind, value, miss, critical, stateSequence) = (Round, Player, Slot, Kind, Value, Miss, Critical, StateSequence);
-
-		static Move() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	private record struct Frame
@@ -81,8 +74,6 @@ internal static class BattleRecordingReader
 
 		public void Deconstruct(out uint account, out int? offsetMs, out string hex)
 			=> (account, offsetMs, hex) = (Account, OffsetMs, Hex);
-
-		static Frame() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	internal sealed record FileIndex
@@ -98,8 +89,6 @@ internal static class BattleRecordingReader
 
 		public void Deconstruct(out uint account, out long length, out DateTime written, out IReadOnlyList<Match> matches, out bool allModes)
 			=> (account, length, written, matches, allModes) = (Account, Length, Written, Matches, AllModes);
-
-		static FileIndex() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	internal static IReadOnlyList<Match> ReadMatches(string root, string? activePath, uint account, CancellationToken token, Dictionary<string, FileIndex>? cache = null, bool allModes = false)
@@ -373,6 +362,4 @@ internal static class BattleRecordingReader
 	private static bool HasStringValue(JsonElement root, string property, string expected)
 		=> root.TryGetProperty(property, out JsonElement value) && value.ValueKind == JsonValueKind.String
 			&& string.Equals(value.GetString(), expected, StringComparison.OrdinalIgnoreCase);
-
-	static BattleRecordingReader() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Motorcade;
@@ -23,11 +22,6 @@ public sealed class MagicLedger
 
 		public CallbackScope8_0()
 		{
-		}
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -155,11 +149,6 @@ public sealed class MagicLedger
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static ClaimAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const string CgiPath = "hurdle_game_award?id=2121&score=10000&type=2";
@@ -247,10 +236,5 @@ public sealed class MagicLedger
 			return "";
 		}
 		return "";
-	}
-
-	static MagicLedger()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

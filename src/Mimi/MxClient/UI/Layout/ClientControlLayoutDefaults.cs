@@ -1,5 +1,4 @@
 using System.Drawing;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI.Layout;
 
@@ -29,7 +28,6 @@ internal static class ClientControlLayoutDefaults
 
 	static ClientControlLayoutDefaults()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		pVdyHd04ooa = new MxRect(0, 0, 959, 30).R;
 		khLyHYsv89Z = new MxRect(0, 30, 959, 559).R;
 		j3NyH470GU9 = new MxRect(0, 589, 936, 23).R;

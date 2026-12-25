@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -81,10 +80,5 @@ internal sealed record PerformanceEntry
 		ProcessSampleDelayMs = this.ProcessSampleDelayMs;
 		Sample = this.Sample;
 		Process = this.Process;
-	}
-
-	static PerformanceEntry()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

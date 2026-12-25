@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior;
@@ -106,7 +105,6 @@ public static class CleanPolicy
 
 	static CleanPolicy()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		hJbHIBtXviN = new string[5] { ".config", ".key", ".cer", ".pfx", ".pem" };
 		cayHIj2KYd3 = new string[3] { "mxmicroclient.config", "tianji.config", "license.key" };
 	}

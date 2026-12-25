@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -22,10 +21,5 @@ public sealed class FightAck
 	public FightAck()
 	{
 		this.Code = new ReturnCode(0, "");
-	}
-
-	static FightAck()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

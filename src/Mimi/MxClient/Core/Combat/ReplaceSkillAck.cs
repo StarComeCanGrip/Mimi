@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -18,10 +17,5 @@ public sealed class ReplaceSkillAck
 	public ReplaceSkillAck()
 	{
 		this.Code = new ReturnCode(0, "");
-	}
-
-	static ReplaceSkillAck()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -44,10 +43,5 @@ public sealed class AttackAffect
 		this.AllSpiritsHp = new List<ushort>();
 		this.ImmunityVars = new List<ImmunityInfo>();
 		this.BuffVars = new List<BuffInfo>();
-	}
-
-	static AttackAffect()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

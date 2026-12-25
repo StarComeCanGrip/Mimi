@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 using MxClient.Core.Data;
 
 namespace MxClient.Core.Combat;
@@ -28,10 +27,5 @@ public sealed class CombatSpirit
         IconSrc = "";
         Stats = CombatStats.Zero;
         Features = Array.Empty<int>();
-    }
-
-    static CombatSpirit()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

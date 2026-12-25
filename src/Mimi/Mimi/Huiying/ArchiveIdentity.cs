@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -69,10 +68,5 @@ public sealed record ArchiveIdentity
 		GuardianPetLevel = this.GuardianPetLevel;
 		ObservedAt = this.ObservedAt;
 		Source = this.Source;
-	}
-
-	static ArchiveIdentity()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

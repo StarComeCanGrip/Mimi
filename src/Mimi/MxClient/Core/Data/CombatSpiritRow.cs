@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -55,10 +54,5 @@ public sealed class CombatSpiritRow
 		this.PreviewSrc = "";
 		this.Description = "";
 		this.GetForm = "";
-	}
-
-	static CombatSpiritRow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

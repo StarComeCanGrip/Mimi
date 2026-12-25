@@ -84,11 +84,6 @@ internal sealed class DelayReportForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public DelayReportForm A7s0FdJN8Aa;
@@ -96,11 +91,6 @@ internal sealed class DelayReportForm : ClientSurfaceForm
 		public DelayReport[] EbL0FYp42nC;
 
 		public Func<DelayReport, Task<SharedNumericEnum>> qmw0F4419a1;
-
-		static CallbackScope0_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -201,11 +191,6 @@ internal sealed class DelayReportForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public TextBox wIX0F7ZmhQv;
@@ -223,11 +208,6 @@ internal sealed class DelayReportForm : ClientSurfaceForm
 		public string[] BFL0FInEmrm;
 
 		public CallbackScope0_0 gGj0FWhYUpo;
-
-		static CallbackScope0_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public DelayReportForm(DelayReport[] P_0, Func<DelayReport, Task<SharedNumericEnum>> P_1)
@@ -437,10 +417,5 @@ internal sealed class DelayReportForm : ClientSurfaceForm
 			return fileNameWithoutExtension;
 		}
 		return $"{result:yyyy-MM-dd HH:mm:ss}   对手 {array[1]}";
-	}
-
-	static DelayReportForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

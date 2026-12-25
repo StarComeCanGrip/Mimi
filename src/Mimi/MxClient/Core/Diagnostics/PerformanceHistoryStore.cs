@@ -7,7 +7,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Diag;
 
@@ -175,33 +174,18 @@ internal sealed class PerformanceHistoryStore : IDisposable
 			P_1 = WAm0T1g2FZv();
 			P_2 = IwN0Ab404Ue();
 		}
-
-		static Pending()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope36_0
 	{
 		public PerformanceBattleContext FrV01koAVTl;
-
-		static CallbackScope36_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope46_0
 	{
 		public UiWorkKind HJO01smRtNf;
-
-		static CallbackScope46_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal static readonly string[] PoLgcRAKjWF;
@@ -877,7 +861,6 @@ internal sealed class PerformanceHistoryStore : IDisposable
 
 	static PerformanceHistoryStore()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		PoLgcRAKjWF = new string[2] { "performance-current.jsonl", "performance-previous.jsonl" };
 		foMgcQKTkph = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 	}

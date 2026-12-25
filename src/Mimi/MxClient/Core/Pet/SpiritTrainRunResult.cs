@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -184,11 +183,6 @@ public sealed class SpiritTrainRunResult : IEquatable<SpiritTrainRunResult>
 		Rounds = this.Rounds;
 		RelationMatched = this.RelationMatched;
 		TargetType = this.TargetType;
-	}
-
-	static SpiritTrainRunResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public SpiritTrainRunResult Clone() => new SpiritTrainRunResult(this);

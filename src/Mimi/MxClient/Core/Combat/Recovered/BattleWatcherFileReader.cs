@@ -4,7 +4,6 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 using MxClient.UI.Recovered;
 
@@ -256,10 +255,5 @@ internal sealed class BattleWatcherFileReader : IDisposable
 	private void dIByaKDOxHF(object P_0, FileSystemEventArgs P_1)
 	{
 		GHNyaSMGeuQ?.Invoke(null);
-	}
-
-	static BattleWatcherFileReader()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 
@@ -227,11 +226,6 @@ public static class BlacklistLedger
 			P_4 = rLN0v1DVatc();
 			P_5 = tOi0BbuegnI();
 		}
-
-		static Row()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -241,11 +235,6 @@ public static class BlacklistLedger
 
 		public CallbackScope5_0()
 		{
-		}
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -261,11 +250,6 @@ public static class BlacklistLedger
 		public CallbackScope6_0()
 		{
 		}
-
-		static CallbackScope6_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -275,11 +259,6 @@ public static class BlacklistLedger
 
 		public CallbackScope7_0()
 		{
-		}
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -376,7 +355,6 @@ public static class BlacklistLedger
 
 	static BlacklistLedger()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		B9NyQ8rGDr6 = new object();
 	}
 }

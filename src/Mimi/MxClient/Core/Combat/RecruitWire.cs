@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -261,10 +260,5 @@ public static class RecruitWire
 		{
 			return Encoding.UTF8.GetString(P_0);
 		}
-	}
-
-	static RecruitWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

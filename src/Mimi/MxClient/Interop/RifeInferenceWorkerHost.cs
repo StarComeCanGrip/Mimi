@@ -5,7 +5,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using Mimi.Deobfuscation;
 
 using MxClient.Interop;
 
@@ -21,11 +20,6 @@ internal static class RifeInferenceWorkerHost
 
 		public CallbackScope19_0()
 		{
-		}
-
-		static CallbackScope19_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -249,7 +243,6 @@ internal static class RifeInferenceWorkerHost
 
 	static RifeInferenceWorkerHost()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Yc7gMaC3NNn = new Lazy<bool>(delegate
 		{
 			int num = 1;

@@ -26,11 +26,6 @@ internal static class LocalHuiyingArchiveStore
 		public CallbackScope2_0()
 		{
 		}
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly JsonSerializerOptions pMUypFPZyAa;
@@ -199,7 +194,6 @@ internal static class LocalHuiyingArchiveStore
 
 	static LocalHuiyingArchiveStore()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		pMUypFPZyAa = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 		qS9yp7pPTKj = new string[4] { "bag", "warehouse", "pokedex", "profile" };
 	}

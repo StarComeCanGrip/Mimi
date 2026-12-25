@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -191,11 +190,6 @@ public sealed class TeamPet : IEquatable<TeamPet>
 		Level = this.Level;
 		Skills = this.Skills;
 		CatchTime = this.CatchTime;
-	}
-
-	static TeamPet()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public TeamPet Clone() => new TeamPet(this);

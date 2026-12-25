@@ -4,7 +4,6 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 
 namespace MxClient.UI.Recovered;
@@ -498,10 +497,5 @@ internal sealed class BattleSimulationPanel : ScalableFeaturePanel
 		{
 			BurFtlmHej?.Invoke(P_0);
 		}
-	}
-
-	static BattleSimulationPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

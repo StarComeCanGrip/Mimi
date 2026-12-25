@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -162,10 +161,5 @@ public sealed class ServerNotice : IEquatable<ServerNotice>
 		Mandatory = this.Mandatory;
 		CreatedAt = this.CreatedAt;
 		EndsAt = this.EndsAt;
-	}
-
-	static ServerNotice()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

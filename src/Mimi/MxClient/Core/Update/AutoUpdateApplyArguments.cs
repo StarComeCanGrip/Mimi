@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Update;
 
@@ -205,10 +204,5 @@ public sealed class AutoUpdateApplyArguments : IEquatable<AutoUpdateApplyArgumen
 		Legacy = this.Legacy;
 		Quiet = this.Quiet;
 		NoLaunch = this.NoLaunch;
-	}
-
-	static AutoUpdateApplyArguments()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

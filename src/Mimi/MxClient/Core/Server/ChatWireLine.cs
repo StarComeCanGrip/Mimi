@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -67,10 +66,5 @@ internal sealed record ChatWireLine
 		Mine = this.Mine;
 		Body = this.Body;
 		At = this.At;
-	}
-
-	static ChatWireLine()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

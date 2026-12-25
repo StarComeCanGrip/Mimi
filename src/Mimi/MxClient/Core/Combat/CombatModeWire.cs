@@ -2,7 +2,6 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -908,7 +907,6 @@ public static class CombatModeWire
 
 	static CombatModeWire()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		EmptyActivity = Convert.FromHexString("0a3d08ffffffffffffffffff011230c4e3b2bbd4dac5c5d0d0b0f1d6d0a3acb8cfbdf4c8a5b2cebcd3c5c5cebbd5bdb6b7bdf8c8ebc5c5d0d0b0f1b0c9a1a3");
 	}
 }

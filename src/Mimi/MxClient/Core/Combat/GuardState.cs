@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -143,10 +142,5 @@ public sealed class GuardState
 	{
 		this.Skill = "";
 		this.Scope = "AllAbnormal";
-	}
-
-	static GuardState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

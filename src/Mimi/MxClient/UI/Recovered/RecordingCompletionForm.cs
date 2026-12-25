@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 
 using MxClient.UI.Layout;
@@ -266,10 +265,5 @@ internal sealed class RecordingCompletionForm : ClientSurfaceForm
 	{
 		cDDyntNnRJU.Stop();
 		Hide();
-	}
-
-	static RecordingCompletionForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

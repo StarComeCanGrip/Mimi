@@ -4,7 +4,6 @@ using System.Drawing.Drawing2D;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Layout;
 using MxClient.UI.Recovered;
 using MxClient.UI.Rendering;
@@ -20,11 +19,6 @@ internal sealed class SegmentedChoiceControl : Control, IUiScalable
 		public int gDsHhFtMcPA;
 
 		public SegmentedChoiceControl PHuHh7cRI0c;
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private int ddxx6pNrNm;
@@ -168,10 +162,5 @@ internal sealed class SegmentedChoiceControl : Control, IUiScalable
 		}
 		animatedContextMenu.Show(this, new Point(0, base.Height));
 		base.OnMouseDown(P_0);
-	}
-
-	static SegmentedChoiceControl()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -67,11 +66,6 @@ public readonly record struct FlashPerformanceSample(
 			return false;
 		}
 		return false;
-	}
-
-	static FlashPerformanceSample()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

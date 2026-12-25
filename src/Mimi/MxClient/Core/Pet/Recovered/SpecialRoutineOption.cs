@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet.Recovered;
 
@@ -228,7 +227,6 @@ internal sealed class SpecialRoutineOption : IEquatable<SpecialRoutineOption>
 
 	static SpecialRoutineOption()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		XRwyJMmivqw = new SpecialRoutineOption[4]
 		{
 			new SpecialRoutineOption(SpecialRoutineKind.NogeOne, "诺格佩勒 · 压 1 PP", 2962, 2682, "暂换萤光业焰，执行后还原技能，并核对乾明四至为 1 PP。需要时自动调整首位，结束后还原队伍。"),

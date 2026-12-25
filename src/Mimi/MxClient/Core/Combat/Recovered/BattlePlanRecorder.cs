@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Net;
 using MxClient.Core.Pet;
 using MxClient.Core.Sniff;
@@ -195,66 +194,36 @@ internal sealed class BattlePlanRecorder : IDisposable
 			P_2 = KSp05qO7rDp();
 			P_3 = SOr05jFPIKQ();
 		}
-
-		static PendingBag()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope29_0
 	{
 		public long Mq20LgXfyl2;
-
-		static CallbackScope29_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope31_0
 	{
 		public long YsG0L0Q2o2e;
-
-		static CallbackScope31_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope32_0
 	{
 		public PlanOp pk50LuFVjXR;
-
-		static CallbackScope32_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope33_0
 	{
 		public byte[] J9Z0LGqxpbQ;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope36_0
 	{
 		public BloodGiftChange qCx0Lo9ssIH;
-
-		static CallbackScope36_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly BattleWatcher oiwfhXSQ8c;
@@ -826,10 +795,5 @@ internal sealed class BattlePlanRecorder : IDisposable
 	private void nDffUXOgwc(PlanOp P_0, string P_1, long? P_2 = null)
 	{
 		nrIfNGTIfE.Add((P_2 ?? (++B9Kzg7onW9), P_0.ToStep(P_1)));
-	}
-
-	static BattlePlanRecorder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

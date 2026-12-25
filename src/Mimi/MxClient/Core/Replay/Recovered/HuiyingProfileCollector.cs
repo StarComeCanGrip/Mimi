@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 using MxClient.Core;
 using MxClient.Core.Combat;
@@ -24,11 +23,6 @@ internal sealed class HuiyingProfileCollector
 		public CallbackScope20_0()
 		{
 		}
-
-		static CallbackScope20_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -39,11 +33,6 @@ internal sealed class HuiyingProfileCollector
 		public CallbackScope21_0()
 		{
 		}
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -53,11 +42,6 @@ internal sealed class HuiyingProfileCollector
 
 		public CallbackScope26_0()
 		{
-		}
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1374,10 +1358,5 @@ internal sealed class HuiyingProfileCollector
 		IVXyp2K3ZNk = new HashSet<uint>();
 		u6pypz8reZf = new List<ArchivePet>();
 		rmfysbHSQMg = new Dictionary<string, ArchiveSnapshot>();
-	}
-
-	static HuiyingProfileCollector()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

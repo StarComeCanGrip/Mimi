@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -21,10 +20,5 @@ public static class LayerPolicy
 			return "层岚" + layers + "/" + 3;
 		}
 		return "";
-	}
-
-	static LayerPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

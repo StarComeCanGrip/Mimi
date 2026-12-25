@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Replay.Recovered;
@@ -109,11 +108,6 @@ internal sealed class BattleRecordingWriter<TMNUFlHjuW0Nv5Fh5gnI>
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static CompleteWithinAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 
 		internal static bool bwnNF0GX3gug8q8VrGHj()
@@ -303,10 +297,5 @@ internal sealed class BattleRecordingWriter<TMNUFlHjuW0Nv5Fh5gnI>
 		catch
 		{
 		}
-	}
-
-	static BattleRecordingWriter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

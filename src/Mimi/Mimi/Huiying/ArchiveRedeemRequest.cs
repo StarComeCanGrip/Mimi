@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -60,10 +59,5 @@ public sealed record ArchiveRedeemRequest
 	public void Deconstruct(out string Code)
 	{
 		Code = this.Code;
-	}
-
-	static ArchiveRedeemRequest()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

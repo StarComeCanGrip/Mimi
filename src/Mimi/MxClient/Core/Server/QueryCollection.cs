@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -54,10 +53,5 @@ internal sealed record QueryCollection
 		Ranks = this.Ranks;
 		Battle = this.Battle;
 		ObservedAt = this.ObservedAt;
-	}
-
-	static QueryCollection()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -42,10 +41,5 @@ internal static class PetSlotListFormatter
 	{
 		string text = gKtgCpeKWUS(P_0);
 		return (text.Contains('或') ? ("(" + text + ")") : text) + "/" + P_1;
-	}
-
-	static PetSlotListFormatter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

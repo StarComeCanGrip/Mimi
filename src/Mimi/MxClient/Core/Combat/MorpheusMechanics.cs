@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class MorpheusMechanics
 		{
 			P_0 = VoluygJnKqN();
 			P_1 = In2uyEHXB7m();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -260,11 +254,6 @@ public sealed class MorpheusMechanics
 		{
 			P_0 = A3Cuyrwi9D6();
 			P_1 = tmUuy8xW1rk();
-		}
-
-		static Color()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -441,11 +430,6 @@ public sealed class MorpheusMechanics
 			P_3 = Slot;
 			P_4 = Xqbuyq1jlSV();
 		}
-
-		static EnergyRequest()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -456,22 +440,12 @@ public sealed class MorpheusMechanics
 		public byte OnqugFtA5SH;
 
 		public MorpheusMechanics ytWug7vQTS8;
-
-		static CallbackScope41_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope48_0
 	{
 		public FightResult amUugah4TZe;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -498,11 +472,6 @@ public sealed class MorpheusMechanics
 			}
 			g9qugvm27se.Add(dictionary);
 		}
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -521,33 +490,18 @@ public sealed class MorpheusMechanics
 			}
 			value[key] = mark;
 		}
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope56_1
 	{
 		public Pet apGughHAOcg;
-
-		static CallbackScope56_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope56_2
 	{
 		public Dictionary<string, TalentDisplayMark> y5ougR8RsZd;
-
-		static CallbackScope56_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -730,11 +684,6 @@ public sealed class MorpheusMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-
-		static PetsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1751,10 +1700,5 @@ public sealed class MorpheusMechanics
 			}
 		}
 		return flag2;
-	}
-
-	static MorpheusMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

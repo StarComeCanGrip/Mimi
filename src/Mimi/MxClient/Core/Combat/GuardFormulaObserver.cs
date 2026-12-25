@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 
@@ -127,11 +126,6 @@ public sealed class GuardFormulaObserver
 		{
 			P_0 = SKCEwRcYFrg();
 			P_1 = pvFEw23HRKM();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -266,11 +260,6 @@ public sealed class GuardFormulaObserver
 			P_1 = Type;
 			P_2 = OmuECg7QdLo();
 		}
-
-		static ActionKey()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class FormulaObservationState
@@ -345,11 +334,6 @@ public sealed class GuardFormulaObserver
 			twUECnACo2G = new HashSet<byte>();
 			uGwECjxTOXC = new HashSet<byte>();
 		}
-
-		static FormulaObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -363,11 +347,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope51_0()
 		{
-		}
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -383,11 +362,6 @@ public sealed class GuardFormulaObserver
 		public CallbackScope62_0()
 		{
 		}
-
-		static CallbackScope62_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -397,11 +371,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope64_0()
 		{
-		}
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -413,11 +382,6 @@ public sealed class GuardFormulaObserver
 		public CallbackScope65_0()
 		{
 		}
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -427,11 +391,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope66_0()
 		{
-		}
-
-		static CallbackScope66_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -443,11 +402,6 @@ public sealed class GuardFormulaObserver
 		public CallbackScope68_0()
 		{
 		}
-
-		static CallbackScope68_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -457,11 +411,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope68_1()
 		{
-		}
-
-		static CallbackScope68_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -473,11 +422,6 @@ public sealed class GuardFormulaObserver
 		public CallbackScope68_2()
 		{
 		}
-
-		static CallbackScope68_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -487,11 +431,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope68_3()
 		{
-		}
-
-		static CallbackScope68_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -505,11 +444,6 @@ public sealed class GuardFormulaObserver
 		public CallbackScope69_0()
 		{
 		}
-
-		static CallbackScope69_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -521,11 +455,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope72_0()
 		{
-		}
-
-		static CallbackScope72_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -539,11 +468,6 @@ public sealed class GuardFormulaObserver
 		public CallbackScope73_0()
 		{
 		}
-
-		static CallbackScope73_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -555,11 +479,6 @@ public sealed class GuardFormulaObserver
 
 		public CallbackScope85_0()
 		{
-		}
-
-		static CallbackScope85_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -820,11 +739,6 @@ public sealed class GuardFormulaObserver
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-
-		static PetsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3512,10 +3426,5 @@ public sealed class GuardFormulaObserver
 		{
 			flag10 = true;
 		}
-	}
-
-	static GuardFormulaObserver()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

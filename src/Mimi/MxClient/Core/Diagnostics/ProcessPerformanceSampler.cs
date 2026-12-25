@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diag;
 
 
@@ -44,11 +43,6 @@ internal sealed class ProcessPerformanceSampler
 		public ulong o400fPVMEDA()
 		{
 			return ((ulong)fkD0foDf2Cj << 32) | J5G0f6S7vpN;
-		}
-
-		static NativeFileTime()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -143,10 +137,5 @@ internal sealed class ProcessPerformanceSampler
 
 	public ProcessPerformanceSampler()
 	{
-	}
-
-	static ProcessPerformanceSampler()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

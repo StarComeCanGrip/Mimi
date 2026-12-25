@@ -117,11 +117,6 @@ public sealed class ContinuationMechanics
 			P_0 = mwPErNYnf7U();
 			P_1 = VBQErkZ1GMD();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Cycle : IEquatable<Cycle>
@@ -504,11 +499,6 @@ public sealed class ContinuationMechanics
 			P_11 = MfkE5WpIqXi();
 			P_12 = VxdE5BPuYoK();
 		}
-
-		static Cycle()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Readout(int P_0, bool P_1, bool P_2, bool P_3 = false, bool P_4 = false, bool P_5 = false, int? P_6 = null) : IEquatable<Readout>
@@ -715,11 +705,6 @@ public sealed class ContinuationMechanics
 			P_5 = Ky3ELo3V58u();
 			P_6 = fe3ELxGJUMS();
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PartialCast : IEquatable<PartialCast>
@@ -867,11 +852,6 @@ public sealed class ContinuationMechanics
 			Receipt = this.Receipt;
 			P_2 = Head;
 		}
-
-		static PartialCast()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -882,11 +862,6 @@ public sealed class ContinuationMechanics
 		public AttackResInfo RKDE8qGZoAf;
 
 		public ContinuationMechanics Tm8E8vAmTiB;
-
-		static CallbackScope100_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -899,11 +874,6 @@ public sealed class ContinuationMechanics
 		public int Pu3E8mVxoC0;
 
 		public byte[] Iu9E8tkxUKn;
-
-		static CallbackScope101_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -916,11 +886,6 @@ public sealed class ContinuationMechanics
 		public int QHWE8RwbpHO;
 
 		public SpiritState Ss4E8QY5qLh;
-
-		static CallbackScope102_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -929,77 +894,42 @@ public sealed class ContinuationMechanics
 		public ContinuationMechanics b2UE8ku6SlA;
 
 		public SpiritState KodE8p5rOHo;
-
-		static CallbackScope104_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope106_0
 	{
 		public AttackResInfo ofFE8TJ7Mgg;
-
-		static CallbackScope106_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope106_1
 	{
 		public AttackResInfo NmoE8fns0OG;
-
-		static CallbackScope106_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope107_0
 	{
 		public Pet JYOEObQ72O7;
-
-		static CallbackScope107_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope108_0
 	{
 		public AttackResInfo lOeEOgEYkYf;
-
-		static CallbackScope108_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope109_0
 	{
 		public AttackResInfo jAeEOEB3juF;
-
-		static CallbackScope109_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope110_0
 	{
 		public AttackResInfo CJtEOKA0lJj;
-
-		static CallbackScope110_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1010,11 +940,6 @@ public sealed class ContinuationMechanics
 		public (uint, int, byte[]) jJrEO63CKro;
 
 		public int ECSEOo57DIb;
-
-		static CallbackScope110_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1023,22 +948,12 @@ public sealed class ContinuationMechanics
 		public AttackAffect byHEOSERpJX;
 
 		public CallbackScope110_1 elcEOxr0PSR;
-
-		static CallbackScope110_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope111_0
 	{
 		public AttackResInfo a4PEOLq63qD;
-
-		static CallbackScope111_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1047,33 +962,18 @@ public sealed class ContinuationMechanics
 		public Pet zlFEOYGpurq;
 
 		public bool QMsEO4s0J2e;
-
-		static CallbackScope114_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope119_0
 	{
 		public AttackResInfo WCCEO3E2DlV;
-
-		static CallbackScope119_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope122_0
 	{
 		public AttackResInfo z4xEOl9Vn0b;
-
-		static CallbackScope122_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1084,44 +984,24 @@ public sealed class ContinuationMechanics
 		public AttackResInfo mmBEOCO4Mi3;
 
 		public ContinuationMechanics uyTEOhHdT6M;
-
-		static CallbackScope122_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope122_2
 	{
 		public AttackResInfo KpFEORLowfC;
-
-		static CallbackScope122_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope130_0
 	{
 		public uint a1eEONnZK4J;
-
-		static CallbackScope130_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope136_0
 	{
 		public AttackResInfo bH0EOkaH3cX;
-
-		static CallbackScope136_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1130,11 +1010,6 @@ public sealed class ContinuationMechanics
 		public AttackResInfo KnlEO107KMn;
 
 		public ContinuationMechanics tYuEOfdvvcB;
-
-		static CallbackScope138_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1143,44 +1018,24 @@ public sealed class ContinuationMechanics
 		public AttackResInfo N9kEDbQg22s;
 
 		public ContinuationMechanics j0qEDyJYNiG;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope64_0
 	{
 		public AttackResInfo VFnED0W9kBw;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope65_0
 	{
 		public AttackResInfo JF6EDK3vjNa;
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope70_0
 	{
 		public AttackResInfo vVAEDGL8tm8;
-
-		static CallbackScope70_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1189,143 +1044,78 @@ public sealed class ContinuationMechanics
 		public ContinuationMechanics WXwEDMgIq3g;
 
 		public Pet yhcEDSIZhSd;
-
-		static CallbackScope75_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope76_0
 	{
 		public AttackResInfo Q4cEDcFL5hl;
-
-		static CallbackScope76_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope78_0
 	{
 		public AttackResInfo rOcEDOXfvly;
-
-		static CallbackScope78_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope79_0
 	{
 		public AttackResInfo gnbEDdJEJZr;
-
-		static CallbackScope79_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope82_0
 	{
 		public AttackResInfo WsCEDepoWVY;
-
-		static CallbackScope82_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope83_0
 	{
 		public AttackResInfo svDEDFZxPcD;
-
-		static CallbackScope83_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope85_0
 	{
 		public AttackResInfo tTiEDnEG2YQ;
-
-		static CallbackScope85_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope87_0
 	{
 		public AttackResInfo I8GED3mtARv;
-
-		static CallbackScope87_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope88_0
 	{
 		public AttackResInfo kvIEDl8V3cs;
-
-		static CallbackScope88_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope89_0
 	{
 		public AttackResInfo OwSEDW9ZeJt;
-
-		static CallbackScope89_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope91_0
 	{
 		public AttackResInfo xJJEDBMrgha;
-
-		static CallbackScope91_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope93_0
 	{
 		public AttackResInfo oQZEDtpjCAf;
-
-		static CallbackScope93_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope93_1
 	{
 		public AttackResInfo F91EDhy2gKS;
-
-		static CallbackScope93_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1334,11 +1124,6 @@ public sealed class ContinuationMechanics
 		public AttackResInfo Pa0EDQCadI0;
 
 		public SpiritState VQdEDNUquJu;
-
-		static CallbackScope95_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1349,11 +1134,6 @@ public sealed class ContinuationMechanics
 		public int l7HEDTwkMNF;
 
 		public byte[] Mp1EDApHJT0;
-
-		static CallbackScope96_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1366,33 +1146,18 @@ public sealed class ContinuationMechanics
 		public AttackAffect KLuEJ068pF0;
 
 		public byte[] K0bEJEVxpta;
-
-		static CallbackScope97_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope98_0
 	{
 		public AttackResInfo zjlEJr8elAE;
-
-		static CallbackScope98_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope99_0
 	{
 		public AttackResInfo GBOEJO3U24o;
-
-		static CallbackScope99_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1551,11 +1316,6 @@ public sealed class ContinuationMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<ContinuationEffectNotice>)this).GetEnumerator();
-		}
-
-		static FarCloudEndingsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -4960,10 +4720,5 @@ public sealed class ContinuationMechanics
 	private bool ptigw98QZh7(KeyValuePair<(Pet, uint), uint> P_0)
 	{
 		return Qk1gC4l4I8c - P_0.Value > 1;
-	}
-
-	static ContinuationMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

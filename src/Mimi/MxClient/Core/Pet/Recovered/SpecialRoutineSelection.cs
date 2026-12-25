@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Pet.Recovered;
 
 
@@ -132,10 +131,5 @@ internal sealed class SpecialRoutineSelection : IEquatable<SpecialRoutineSelecti
 	{
 		P_0 = w4RyDB39V10();
 		P_1 = Pet;
-	}
-
-	static SpecialRoutineSelection()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

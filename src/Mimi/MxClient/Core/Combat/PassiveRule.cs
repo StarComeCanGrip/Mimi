@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -51,10 +50,5 @@ public sealed class PassiveRule
 			return Talents.Contains(sp.TalentId);
 		}
 		return false;
-	}
-
-	static PassiveRule()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

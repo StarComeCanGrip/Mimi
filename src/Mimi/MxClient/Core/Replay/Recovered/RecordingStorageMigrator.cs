@@ -9,7 +9,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 
 namespace MxClient.Core.Replay.Recovered;
@@ -35,8 +34,6 @@ internal static class RecordingStorageMigrator
 		internal string Summary()
 			=> $"{(Canceled ? "已停止迁移" : "迁移结束")}。搬好 {Moved} 份，核对并去重 {Deduplicated} 份，旧位置共腾出 {(double)BytesFreed / 1048576.0:0.##} MB。"
 				+ (Skipped == 0 ? "" : $"\n有 {Skipped} 项留在原处，可再次迁移。\n" + string.Join("\n", _failures));
-
-		static MigrationResult() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	private sealed record Entry
@@ -50,8 +47,6 @@ internal static class RecordingStorageMigrator
 
 		public void Deconstruct(out FileInfo source, out string? folder, out bool legacyDate)
 			=> (source, folder, legacyDate) = (Source, Folder, LegacyDate);
-
-		static Entry() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	private static readonly EnumerationOptions _enumeration;
@@ -367,7 +362,6 @@ internal static class RecordingStorageMigrator
 
 	static RecordingStorageMigrator()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		_enumeration = new EnumerationOptions { AttributesToSkip = FileAttributes.ReparsePoint, IgnoreInaccessible = false };
 	}
 }

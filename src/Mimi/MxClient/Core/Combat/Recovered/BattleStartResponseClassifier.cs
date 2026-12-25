@@ -1,6 +1,5 @@
 using System;
 using System.Buffers.Binary;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -14,10 +13,5 @@ internal static class BattleStartResponseClassifier
 			return BinaryPrimitives.ReadInt32BigEndian(P_1) == 0;
 		}
 		return false;
-	}
-
-	static BattleStartResponseClassifier()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

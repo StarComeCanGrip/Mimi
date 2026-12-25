@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Recovered;
 
@@ -21,10 +20,5 @@ internal sealed class BattleWatcherDisplayState
 		eZmyn2uNOJW = "";
 		E4pyn9Z5yli = "";
 		rfMynkZ70xm = new List<BattlePetCardViewModel>();
-	}
-
-	static BattleWatcherDisplayState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System.Drawing;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 
 
@@ -139,10 +138,5 @@ internal static class CardColorPalette
 	public static Color LAnybQ9GVuU()
 	{
 		return Color.FromArgb(169, 61, 50);
-	}
-
-	static CardColorPalette()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

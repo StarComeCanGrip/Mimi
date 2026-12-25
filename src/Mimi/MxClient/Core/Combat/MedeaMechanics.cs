@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -12,22 +11,12 @@ public static class MedeaMechanics
 	private sealed class CallbackScope7_0
 	{
 		public int S6KETb4XyEo;
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope7_1
 	{
 		public (int, int, int, int?) LfgETghr9Qb;
-
-		static CallbackScope7_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -38,22 +27,12 @@ public static class MedeaMechanics
 		public SpiritState Y4bETu19nth;
 
 		public CombatCatalog LnsETKxw8fK;
-
-		static CallbackScope9_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope9_1
 	{
 		public AttackAffect Oy9ETGCSdP7;
-
-		static CallbackScope9_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const ushort DrainSkill = 2648;
@@ -440,10 +419,5 @@ public static class MedeaMechanics
 				break;
 			}
 		}
-	}
-
-	static MedeaMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

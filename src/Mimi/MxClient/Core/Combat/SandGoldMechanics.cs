@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class SandGoldMechanics
 		{
 			P_0 = UU0u8YvXARd();
 			P_1 = n6Zu8irNWKM();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -261,11 +255,6 @@ public sealed class SandGoldMechanics
 			P_0 = EgLu8vHwmpS();
 			P_1 = Rriu8ZOPmyu();
 		}
-
-		static EntryEvent()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SandGoldCandidateState
@@ -304,33 +293,18 @@ public sealed class SandGoldMechanics
 			aMBu89tH3jg = -1;
 			bPXu8k1ie1Q = "";
 		}
-
-		static SandGoldCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope50_0
 	{
 		public bool? rFOuORW4mtG;
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope52_0
 	{
 		public bool? g9YuON6C322;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -339,22 +313,12 @@ public sealed class SandGoldMechanics
 		public Pet wZZuOkGhQ5o;
 
 		public uint UQhuOpFHfQ0;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_0
 	{
 		public Pet DaXuO1huKkS;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -367,11 +331,6 @@ public sealed class SandGoldMechanics
 		public SandGoldMechanics CfruD0I0sXs;
 
 		public SandGoldCandidateState a5duDEi31T1;
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -382,22 +341,12 @@ public sealed class SandGoldMechanics
 		public int[] JLyuDP3ylYc;
 
 		public CallbackScope56_0 j89uDGqmopV;
-
-		static CallbackScope56_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope56_2
 	{
 		public int OfIuDMq91Nm;
-
-		static CallbackScope56_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -410,11 +359,6 @@ public sealed class SandGoldMechanics
 		public int RE3uDrtfXAN;
 
 		public CallbackScope56_0 OK6uD5rMrqV;
-
-		static CallbackScope56_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -425,11 +369,6 @@ public sealed class SandGoldMechanics
 		public SandGoldMechanics V3juDDycVlU;
 
 		public int KUIuDJI9dAT;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -442,22 +381,12 @@ public sealed class SandGoldMechanics
 		public byte[] OkKuD7jyNA8;
 
 		public SpiritState c5BuDn56dfC;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope59_0
 	{
 		public Pet tw4uD3gk2pM;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -468,11 +397,6 @@ public sealed class SandGoldMechanics
 		public bool? DThuDqSSdVY;
 
 		public bool? goSuDvGvM2u;
-
-		static CallbackScope59_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -649,11 +573,6 @@ public sealed class SandGoldMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<int>)this).GetEnumerator();
-		}
-
-		static SeaPpHintsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1791,10 +1710,5 @@ public sealed class SandGoldMechanics
 	private bool tgHHSxHcjr0(EntryEvent P_0)
 	{
 		return P_0.EgLu8vHwmpS() > r72HSe2n8qQ;
-	}
-
-	static SandGoldMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

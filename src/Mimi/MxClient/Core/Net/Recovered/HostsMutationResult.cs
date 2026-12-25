@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net.Recovered;
@@ -137,10 +136,5 @@ internal  struct HostsMutationResult : IEquatable<HostsMutationResult>
 		P_0 = TJPg01yjmEm();
 		P_1 = TQRgEbKXWbP();
 		P_2 = EkOgEHhOthL();
-	}
-
-	static HostsMutationResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

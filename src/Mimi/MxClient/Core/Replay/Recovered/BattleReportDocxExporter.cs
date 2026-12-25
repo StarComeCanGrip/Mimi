@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 using MxClient.Core.Combat.Recovered;
@@ -153,7 +152,6 @@ internal static class BattleReportDocxExporter
 
 	static BattleReportDocxExporter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		t3LgehG0G9I = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 		BpEgeXhpkDn = "http://schemas.openxmlformats.org/package/2006/relationships";
 		v6RgeRcF7kB = "http://schemas.openxmlformats.org/package/2006/content-types";

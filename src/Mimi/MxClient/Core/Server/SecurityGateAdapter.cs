@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 using Mimi.Security;
 using Mimi.Security.Editions;
@@ -192,7 +191,6 @@ public static class SecurityGateAdapter
 
 	static SecurityGateAdapter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		aDdyNcDbi56 = new object();
 	}
 }

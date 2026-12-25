@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -145,10 +144,5 @@ internal sealed class GuardianSelection : IEquatable<GuardianSelection>
 	{
 		P_0 = a6cgTiqWJAy();
 		P_1 = AvygTnaKGNd();
-	}
-
-	static GuardianSelection()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

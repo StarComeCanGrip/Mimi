@@ -23,6 +23,8 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 	private (DateTime Started, uint Owner, int Index, uint Round)? _longjingLast;
 	private string _myMarks = "";
 	private string _rivalMarks = "";
+	private string _switchLabel = "";
+	private BadgeRow[] _switchRows = [];
 
 	internal Control Host => _host;
 
@@ -71,21 +73,31 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		base.WndProc(ref message);
 	}
 
-	internal void UpdateSkills(BattleState? state, bool showXiaoyu = true, bool showEnergy = true, bool showDew = true)
+	internal void UpdateSkills(BattleState? state, bool showXiaoyu = true, bool showEnergy = true, bool showDew = true) =>
+		UpdatePresentation(state, showXiaoyu, showEnergy, showDew, true, true, null);
+
+	internal void UpdatePresentation(BattleState? state, bool showXiaoyu, bool showEnergy, bool showDew,
+		bool showSword, bool showDragon, BattleAdvice? advice)
 	{
 		if (IsDisposed || Disposing) return;
 		SpiritState? active = state?.MyActive;
 		SpiritState? rival = state?.RivalActive;
 		bool longjing = showEnergy && LongjingSkillDisplay.IsLongjing(active);
 		ObserveLongjingPp(longjing ? state : null);
-		bool showMarks = FrostSwordSkillDisplay.ShowMarks(active) || FrostSwordSkillDisplay.ShowMarks(rival) ||
-			FrostDragonSkillDisplay.ShowMarks(active) || FrostDragonSkillDisplay.ShowMarks(rival) ||
-			(state != null && LongjingSkillDisplay.ShowMarks(state, showEnergy, showDew)) ||
-			(showXiaoyu && (XiaoyuSkillDisplay.ShowMarks(active) || XiaoyuSkillDisplay.ShowMarks(rival)));
+		bool dragon = showDragon && active != null && RuleBook.Is(active, PassiveKind.FrostDragon);
+		bool sword = showSword && active != null && RuleBook.Is(active, PassiveKind.FrostSword);
 		bool showSkills = active is { Died: false } && rival is { Died: false } &&
-			(RuleBook.Is(active, PassiveKind.FrostSword) || RuleBook.Is(active, PassiveKind.FrostDragon) ||
-			longjing || (showXiaoyu && active.Id == 3431));
+			(sword || dragon || longjing || (showXiaoyu && active.Id == 3431));
 		bool changed = false;
+		string switchLabel = "";
+		if (advice is { Slot: < 0 } && state != null && state.MySpirits.Exists(pet => pet.Index == -advice.Slot && BattleAdvisor.CanEnter(state, pet)))
+			switchLabel = $"★ {(advice.FromCodex ? "AI" : "本地")}推荐换宠 → {-advice.Slot}号 {advice.SwitchName}\n✓ {advice.Reason}";
+		if (_switchLabel != switchLabel)
+		{
+			_switchLabel = switchLabel;
+			_switchRows = switchLabel.Length == 0 ? [] : WrapRows(switchLabel, 352);
+			changed = true;
+		}
 		for (int slot = 0; slot < SkillCount; slot++)
 		{
 			string label = "";
@@ -97,19 +109,25 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 			}
 			else if (showSkills)
 			{
-				label = RuleBook.Is(active!, PassiveKind.FrostDragon)
+				label = dragon
 					? FrostDragonSkillDisplay.GetEffectLabel(active.SkillIds[slot], active, rival!, state!.MySpirits, state.Round)
-					: RuleBook.Is(active!, PassiveKind.FrostSword)
+					: sword
 						? FrostSwordSkillDisplay.GetEffectLabel(active.SkillIds[slot], active, rival!, state!.RivalSpirits)
 						: XiaoyuSkillDisplay.GetEffectLabel(active.SkillIds[slot], active, rival!, state!.RivalSpirits);
+			}
+			if (advice?.Slot == slot + 1 && active != null && BattleAdvisor.Available(active, slot))
+			{
+				string title = advice.FromCodex ? "★ AI推荐" : "★ 本地推荐";
+				if (!active.KnownPpAt(slot).HasValue) title += "·PP估算";
+				label = title + "\n✓ " + advice.Reason + (label.Length == 0 ? "" : "\n" + label);
 			}
 			if (label == _skillLabels[slot]) continue;
 			_skillLabels[slot] = label;
 			_skillRows[slot] = label.Length == 0 ? [] : WrapRows(label, 136);
 			changed = true;
 		}
-		string myMarks = showMarks ? OverlayMarks(active, "我方", showXiaoyu, state!.MyLingYa, LongjingSkillDisplay.IsLongjing(rival), showEnergy, showDew) : "";
-		string rivalMarks = showMarks ? OverlayMarks(rival, "对方", showXiaoyu, state!.RivalLingYa, longjing, showEnergy, showDew) : "";
+		string myMarks = OverlayMarks(active, "我方", showXiaoyu, state?.MyLingYa == true, LongjingSkillDisplay.IsLongjing(rival), showEnergy, showDew, showSword, showDragon);
+		string rivalMarks = OverlayMarks(rival, "对方", showXiaoyu, state?.RivalLingYa == true, longjing, showEnergy, showDew, showSword, showDragon);
 		if (!changed && _myMarks == myMarks && _rivalMarks == rivalMarks) return;
 		_myMarks = myMarks;
 		_rivalMarks = rivalMarks;
@@ -143,17 +161,17 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		_longjingLast = (state.StartedAt, state.MyUin, pet.Index, state.Round);
 	}
 
-	private static string OverlayMarks(SpiritState? pet, string side, bool showXiaoyu, bool hasBud, bool facingLongjing, bool showEnergy, bool showDew)
+	private static string OverlayMarks(SpiritState? pet, string side, bool showXiaoyu, bool hasBud, bool facingLongjing, bool showEnergy, bool showDew, bool showSword, bool showDragon)
 	{
 		if (pet is not { Died: false }) return "";
 		string marks = "";
-		if (RuleBook.Is(pet, PassiveKind.FrostDragon))
+		if (showDragon && RuleBook.Is(pet, PassiveKind.FrostDragon))
 		{
 			marks = $"霜契{pet.FrostPact}/15 冰霜{(pet.FrostDragonIceFrost ? "有" : "无")}";
 			string loop = FrostDragonSkillDisplay.LoopHint(pet, true);
 			if (loop.Length > 0) marks += "\n" + loop;
 		}
-		else if (RuleBook.Is(pet, PassiveKind.FrostSword) || pet.FrostSwordQi > 0 || pet.FrostSwordIntent > 0)
+		else if (showSword && (RuleBook.Is(pet, PassiveKind.FrostSword) || pet.FrostSwordQi > 0 || pet.FrostSwordIntent > 0))
 			marks = $"剑气{pet.FrostSwordQi}/6  剑意{pet.FrostSwordIntent}/6";
 		if (showXiaoyu && XiaoyuSkillDisplay.Clothing(pet) is { Length: > 0 } clothes)
 			marks += (marks.Length > 0 ? "\n" : "") + clothes;
@@ -165,7 +183,7 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 	private static string Marks(SpiritState? pet, string side) => pet is { Died: false }
 		? $"{side}  剑气{pet.FrostSwordQi}/6  剑意{pet.FrostSwordIntent}/6" : "";
 
-	private bool HasSkillLabels() => Array.Exists(_skillLabels, static label => label.Length > 0);
+	private bool HasSkillLabels() => _switchRows.Length != 0 || Array.Exists(_skillLabels, static label => label.Length > 0);
 
 	private void SyncWindow()
 	{
@@ -197,6 +215,8 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		if (_myMarks.Length == 0 && _rivalMarks.Length == 0 && !HasSkillLabels()) return;
 		float sx = ClientSize.Width / (float)ReferenceWidth;
 		float sy = ClientSize.Height / (float)ReferenceHeight;
+		if (_switchRows.Length > 0)
+			DrawBadge(args.Graphics, ScaleRect(296, 82, 664, 90 + 16 * _switchRows.Length, sx, sy), _switchRows, Color.Gold, sx);
 		for (int slot = 0; slot < SkillCount; slot++)
 		{
 			BadgeRow[] rows = _skillRows[slot];

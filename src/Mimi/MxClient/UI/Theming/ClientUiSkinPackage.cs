@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 
@@ -214,10 +213,5 @@ internal sealed class ClientUiSkinPackage : IEquatable<ClientUiSkinPackage>
 	{
 		this.Kind = "";
 		this.ChromeStyle = "";
-	}
-
-	static ClientUiSkinPackage()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

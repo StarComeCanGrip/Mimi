@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -77,10 +76,5 @@ public static class SceneHijack
 			return true;
 		}
 		return false;
-	}
-
-	static SceneHijack()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

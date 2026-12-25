@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
@@ -193,11 +192,6 @@ public sealed class SocketTap : IDisposable
 			P_0 = kxA0qvGbEq8();
 			P_1 = K0Z0qZ81fZP();
 		}
-
-		static RoomConnection()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PendingChallenge : IEquatable<PendingChallenge>
@@ -337,11 +331,6 @@ public sealed class SocketTap : IDisposable
 		{
 			P_0 = snk0q9dxMi4();
 			P_1 = X4B0qsN40pj();
-		}
-
-		static PendingChallenge()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -505,21 +494,11 @@ public sealed class SocketTap : IDisposable
 			P_1 = SA60vPZmtaA();
 			P_2 = HSQ0voLVMAU();
 		}
-
-		static LocalChallengeDecline()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private static class CachedMethodGroupDelegates
 	{
-
-		static CachedMethodGroupDelegates()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -528,11 +507,6 @@ public sealed class SocketTap : IDisposable
 		public SceneReplyForge nrg0vjxBkIi;
 
 		public SocketTap vy10vZipt6Y;
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static WsaReceiveCallback? dejyXfGcAGN;
@@ -4082,7 +4056,6 @@ public sealed class SocketTap : IDisposable
 
 	static SocketTap()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		AelyRxqMGZ8 = new HashSet<int> { 443, 8443 };
 		kxDyRejArIM = new object();
 		vH4yQ6kPThX = Environment.GetEnvironmentVariable("TIANJI_TAP_PASSIVE") == "1";

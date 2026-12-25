@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat;
 
 public sealed class RoutineBattleOrigin
@@ -128,10 +126,5 @@ public sealed class RoutineBattleOrigin
 	public RoutineBattleOrigin()
 	{
 		J91HoQ9hP0n = new object();
-	}
-
-	static RoutineBattleOrigin()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

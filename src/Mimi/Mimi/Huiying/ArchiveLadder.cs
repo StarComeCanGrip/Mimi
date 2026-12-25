@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -93,10 +92,5 @@ public sealed record ArchiveLadder
 		Source = this.Source;
 		Wins = this.Wins;
 		WinsObservedAt = this.WinsObservedAt;
-	}
-
-	static ArchiveLadder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

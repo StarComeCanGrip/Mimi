@@ -10,9 +10,10 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
+using MxClient.Core.Combat;
 using MxClient.Core.Replay;
 using MxClient.Core.Replay.Recovered;
+using MxClient.Startup;
 
 namespace MxClient.UI.Recovered;
 
@@ -28,11 +29,6 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 		internal RecordingStorage THk0YBW4XpA()
 		{
 			return new RecordingStorage(Dra0YUGcYBp.wdLyxRM8hto.Text, Dra0YUGcYBp.Jl3yxQtKQdv.Text, Dra0YUGcYBp.FfXyxNda1JI.Value);
-		}
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -222,11 +218,6 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public Button iwC0YQQ9SqE;
@@ -293,11 +284,6 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 			};
 			iFK0Y9c5AO4.Controls.Add(button, 2, row);
 		}
-
-		static CallbackScope7_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -310,11 +296,6 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 		public Progress<string> x7M04ga8bue;
 
 		public CallbackScope7_1 aKw04HT1Tyr;
-
-		static CallbackScope7_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -325,11 +306,6 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 		public TextBox EVK04ugH6XU;
 
 		public CallbackScope7_1 dqV04KHK40e;
-
-		static CallbackScope7_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly TextBox wdLyxRM8hto;
@@ -368,7 +344,7 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 		callbackScope7_.Dra0YUGcYBp = this;
 		CallbackScope7_1 CS_0024_003C_003E8__locals56 = new CallbackScope7_1();
 		CS_0024_003C_003E8__locals56.rML0YAY2Qvl = callbackScope7_;
-		Text = "录屏和游戏回放的存储设置";
+		Text = "录屏、游戏回放和对局经验的存储设置";
 		base.StartPosition = FormStartPosition.CenterParent;
 		base.FormBorderStyle = FormBorderStyle.FixedDialog;
 		base.MaximizeBox = (base.MinimizeBox = false);
@@ -477,7 +453,34 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 			}
 		};
 		CS_0024_003C_003E8__locals56.DDb0YkjJeT3.Controls.AddRange(new Control[4] { CS_0024_003C_003E8__locals56.S5a0YTpuEhG, CS_0024_003C_003E8__locals56.Qol0YpMfIRX, CS_0024_003C_003E8__locals56.iwC0YQQ9SqE, CS_0024_003C_003E8__locals56.lUI0Ysx9HbH });
-		CS_0024_003C_003E8__locals56.iFK0Y9c5AO4.Controls.Add(CS_0024_003C_003E8__locals56.DDb0YkjJeT3, 0, 5);
+		var layout = CS_0024_003C_003E8__locals56.iFK0Y9c5AO4;
+		var config = ApplicationStartup.GetConfig();
+		var experience = new CheckBox
+		{
+			Text = "每场玩家对战结束后自动提取双方操作（仅本机）",
+			AutoSize = true, Anchor = AnchorStyles.Left, Checked = config.AutoExtractBattleExperience
+		};
+		var openLibrary = new Button { Text = "打开经验库", AutoSize = true };
+		openLibrary.Click += delegate
+		{
+			try
+			{
+				string folder = BattleExperienceStore.Root;
+				Directory.CreateDirectory(folder);
+				Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true });
+			}
+			catch (Exception error) { MessageBox.Show(this, error.Message, "无法打开经验库"); }
+		};
+		layout.Controls.Add(experience, 0, 5);
+		layout.SetColumnSpan(experience, 2);
+		layout.Controls.Add(openLibrary, 2, 5);
+		FormClosed += delegate
+		{
+			if (DialogResult != DialogResult.OK || config.AutoExtractBattleExperience == experience.Checked) return;
+			config.AutoExtractBattleExperience = experience.Checked;
+			config.Save();
+		};
+		layout.Controls.Add(CS_0024_003C_003E8__locals56.DDb0YkjJeT3, 0, 6);
 		CS_0024_003C_003E8__locals56.iFK0Y9c5AO4.SetColumnSpan(CS_0024_003C_003E8__locals56.DDb0YkjJeT3, 3);
 		base.AcceptButton = CS_0024_003C_003E8__locals56.Qol0YpMfIRX;
 		base.CancelButton = CS_0024_003C_003E8__locals56.S5a0YTpuEhG;
@@ -492,10 +495,5 @@ internal sealed class RecordingStorageSettingsForm : ClientSurfaceForm
 			Anchor = AnchorStyles.Left,
 			Margin = new Padding(3, 6, 8, 6)
 		};
-	}
-
-	static RecordingStorageSettingsForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

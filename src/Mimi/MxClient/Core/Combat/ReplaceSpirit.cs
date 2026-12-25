@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -27,10 +26,5 @@ public sealed class ReplaceSpirit
 	public ReplaceSpirit()
 	{
 		this.BuffVars = new List<BuffInfo>();
-	}
-
-	static ReplaceSpirit()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

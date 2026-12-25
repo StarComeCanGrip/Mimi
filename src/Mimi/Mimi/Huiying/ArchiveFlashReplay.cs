@@ -3,7 +3,6 @@ using System.Buffers.Binary;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -161,10 +160,5 @@ public sealed record ArchiveFlashReplay
 		Frames = this.Frames;
 		SpiritIds = this.SpiritIds;
 		SkillIds = this.SkillIds;
-	}
-
-	static ArchiveFlashReplay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

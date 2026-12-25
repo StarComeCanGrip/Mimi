@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -112,11 +111,6 @@ public static class BrowserCache
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<string>)this).GetEnumerator();
-		}
-
-		static ProfilesIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -233,7 +227,6 @@ public static class BrowserCache
 
 	static BrowserCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Targets = new string[15]
 		{
 			"Cache", "Code Cache", "GPUCache", "ShaderCache", "GrShaderCache", "DawnCache", "DawnGraphiteCache", "DawnWebGPUCache", "Media Cache", "Service Worker/CacheStorage",

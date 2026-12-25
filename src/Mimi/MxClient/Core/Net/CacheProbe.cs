@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -19,11 +18,6 @@ public static class CacheProbe
 		public long UaB0QP0yMkm()
 		{
 			return (long)(((ulong)hx70QoAobPW << 32) | hke0Q6qZDvf);
-		}
-
-		static NativeFileTime()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -293,10 +287,5 @@ public static class CacheProbe
 			return num2 <= MaxTtlTicks;
 		}
 		return false;
-	}
-
-	static CacheProbe()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

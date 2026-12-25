@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -86,10 +85,5 @@ public sealed record ArchiveMove
 		Slot = this.Slot;
 		Action = this.Action;
 		StateSequence = this.StateSequence;
-	}
-
-	static ArchiveMove()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

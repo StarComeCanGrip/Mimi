@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -15,11 +14,6 @@ public static class BuffNames
 
 		public CallbackScope2_0()
 		{
-		}
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -90,7 +84,6 @@ public static class BuffNames
 
 	static BuffNames()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		SbggZtMhPyj = new byte[7] { 1, 2, 4, 7, 8, 11, 13 };
 	}
 }

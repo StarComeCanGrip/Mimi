@@ -1,4 +1,3 @@
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
 
@@ -26,10 +25,5 @@ internal static class RoutineEscapeEligibility
 			return RoutineAutoEscape.MayEscape(P_4, P_5);
 		}
 		return false;
-	}
-
-	static RoutineEscapeEligibility()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

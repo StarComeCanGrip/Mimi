@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MxClient.Core.Combat.Recovered;
-using Mimi.Deobfuscation;
 
 
 
@@ -17,7 +16,6 @@ internal static class ContinuationDefinitionCatalog
 
 	static ContinuationDefinitionCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ApTgtvAYRix = new ContinuationDefinition[383]
 		{
 			new ContinuationDefinition(44u, 2, false, ContinuationTimingBasis.ObservedExecutions, ContinuationDecision.Stop, "skill:5d352be5558b81140fe3c015a", "eca2b2c2e4e3fbaaffd956958a2225c220e70b9557ee8db8d2f39353f09a153c", 2, false, true, false, false, true, false, Array.Empty<ContinuationRefund>()),

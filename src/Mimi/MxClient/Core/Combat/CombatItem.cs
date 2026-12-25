@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -17,10 +16,5 @@ public sealed class CombatItem
     {
         Name = "";
         Desc = "";
-    }
-
-    static CombatItem()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

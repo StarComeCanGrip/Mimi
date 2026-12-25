@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -22,11 +21,6 @@ public sealed class ReplacementLedger
 		public ReplacementLedger miOKoleydO6;
 
 		public Func<bool> S1KKoIQSaAM;
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -37,11 +31,6 @@ public sealed class ReplacementLedger
 		public ReplacementLedger V7aKovj83i0;
 
 		public Func<string, ReplacementDeleteResult> uSCKoB5VybC;
-
-		static CallbackScope6_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly string x8THBzIwPj5;
@@ -350,10 +339,5 @@ public sealed class ReplacementLedger
 		}
 		string text2 = ((!url.Contains('?')) ? "?" : ((url.EndsWith('?') || url.EndsWith('&')) ? "" : "&"));
 		return url + text2 + text;
-	}
-
-	static ReplacementLedger()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Update;
@@ -23,11 +22,6 @@ public static class UpdateThrottle
 			this.SnoozedVersion = "";
 			this.LastAutoDate = "";
 			this.LastAutoVersion = "";
-		}
-
-		static State()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -117,10 +111,5 @@ public static class UpdateThrottle
 		state.LastAutoVersion = version ?? "";
 		state.SnoozedVersion = "";
 		Save(state);
-	}
-
-	static UpdateThrottle()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

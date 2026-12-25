@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat.Recovered;
@@ -22,7 +21,6 @@ internal static class SkillBlindImmunityCatalog
 
 	static SkillBlindImmunityCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ux2HrKyNJJs = new uint[1615]
 		{
 			4u, 23u, 42u, 53u, 56u, 67u, 86u, 93u, 95u, 97u,

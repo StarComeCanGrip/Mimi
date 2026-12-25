@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior;
@@ -34,10 +33,5 @@ public sealed class CleanPlan
 	{
 		this.Files = new List<CacheFile>();
 		this.Protected = new List<CacheFile>();
-	}
-
-	static CleanPlan()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

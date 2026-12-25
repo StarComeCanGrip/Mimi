@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -113,11 +112,6 @@ public sealed class CrownGuardMechanics
 		{
 			P_0 = VXyEeEQI3pj();
 			P_1 = kHSEePlO2Tn();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -251,11 +245,6 @@ public sealed class CrownGuardMechanics
 			P_0 = qMGEerEOPd9();
 			P_1 = y3bEe8MdCZr();
 			P_2 = Permanent;
-		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -441,55 +430,30 @@ public sealed class CrownGuardMechanics
 			P_2 = F9gEeBqvqyY();
 			P_3 = yEIEeUnwk4i();
 		}
-
-		static ConfirmedSwitch()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope32_0
 	{
 		public uint vM9EidVlZrS;
-
-		static CallbackScope32_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope42_0
 	{
 		public List<SpiritState> deKEiee80rE;
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope42_1
 	{
 		public int xEkEiFZhDYO;
-
-		static CallbackScope42_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope46_0
 	{
 		public uint CEREinyvLx9;
-
-		static CallbackScope46_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1226,10 +1190,5 @@ public sealed class CrownGuardMechanics
 			return result;
 		}
 		return new Plan(5, 0u, P_2: true);
-	}
-
-	static CrownGuardMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

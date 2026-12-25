@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -152,10 +151,5 @@ public static class TheaterPolicy
 	public static int FlashScaleMode(int scale)
 	{
 		return (scale != 0) ? 1 : 0;
-	}
-
-	static TheaterPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

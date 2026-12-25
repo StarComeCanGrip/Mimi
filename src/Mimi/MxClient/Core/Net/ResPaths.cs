@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -198,10 +197,5 @@ public static class ResPaths
 		case ".xml":
 			return "text/xml";
 		}
-	}
-
-	static ResPaths()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -3,7 +3,6 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -15,22 +14,12 @@ public static class BagSkillWire
 		public byte[] TKOEbK47rVw;
 
 		public uint Ra5EbPK9xJO;
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope5_0
 	{
 		public PlanOp WJcEbo6m0CS;
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Command = 720910u;
@@ -158,10 +147,5 @@ public static class BagSkillWire
 			}
 		}
 		return false;
-	}
-
-	static BagSkillWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

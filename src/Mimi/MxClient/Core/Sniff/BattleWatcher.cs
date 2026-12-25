@@ -31,6 +31,8 @@ namespace MxClient.Core.Sniff;
 
 public sealed partial class BattleWatcher : IDisposable
 {
+	private readonly BattleExperienceStore _experienceStore = new();
+
 	private struct EmergencyRequest(long P_0, long P_1, int P_2, uint P_3, int P_4, ushort P_5) : IEquatable<EmergencyRequest>
 	{
 		[CompilerGenerated]
@@ -214,11 +216,6 @@ public sealed partial class BattleWatcher : IDisposable
 			P_3 = uoV0l0Hfs7t();
 			P_4 = g2V0lKD7IO0();
 			P_5 = SYJ0l6UDvRw();
-		}
-
-		static EmergencyRequest()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -446,11 +443,6 @@ public sealed partial class BattleWatcher : IDisposable
 			P_6 = RXY0ljccm1q();
 			P_7 = Cra0lmZ5BEk();
 		}
-
-		static EmergencyActionWindow()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class WatcherSubscription : IDisposable
@@ -469,11 +461,6 @@ public sealed partial class BattleWatcher : IDisposable
 			{
 				battleWatcher.OVpyCm3t4vh.Release();
 			}
-		}
-
-		static WatcherSubscription()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -692,11 +679,6 @@ public sealed partial class BattleWatcher : IDisposable
 			P_5 = Slot;
 			P_6 = P9Z0IxhlAwe();
 		}
-
-		static RivalVisualRepairTarget()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -821,11 +803,6 @@ public sealed partial class BattleWatcher : IDisposable
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public BattleWatcher nlX0IsJREbB;
@@ -833,11 +810,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public OpponentRankKey sYl0ITxJyMO;
 
 		public uint sXG0IAixJ3W;
-
-		static CallbackScope153_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -851,11 +823,6 @@ public sealed partial class BattleWatcher : IDisposable
 	private sealed class CallbackScope189_0
 	{
 		public uint w8N0WHwneXD;
-
-		static CallbackScope189_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -866,11 +833,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public BattleWatcher Pdc0WugqYSN;
 
 		public string NUu0WKFT61e;
-
-		static CallbackScope218_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -885,11 +847,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public byte[] xDw0WMiIElj;
 
 		public int jJP0WS3fbEe;
-
-		static CallbackScope341_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -898,11 +855,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public BattleWatcher rId0WcFkWiu;
 
 		public bool mHu0Wr7mpYX;
-
-		static CallbackScope398_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -910,11 +862,6 @@ public sealed partial class BattleWatcher : IDisposable
 	private sealed class CallbackScope444_0
 	{
 		public TeamPet f6n0WtYib11;
-
-		static CallbackScope444_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -923,11 +870,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public BattleWatcher ttk0WCQEHQV;
 
 		public bool OW70Wh1f9He;
-
-		static CallbackScope485_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -936,11 +878,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public BattleWatcher lrp0WA2nh72;
 
 		public bool OfF0W19vh1p;
-
-		static CallbackScope510_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -949,11 +886,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public Adf.Frame Tph0Wz0f1xe;
 
 		public CallbackScope510_0 QBP0qbVc6TZ;
-
-		static CallbackScope510_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -964,11 +896,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public uint OQj0qH0Vy48;
 
 		public byte[] F790q04pgqh;
-
-		static CallbackScope512_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -983,11 +910,6 @@ public sealed partial class BattleWatcher : IDisposable
 		public byte[] jij0qGOmU1e;
 
 		public int zw30q6Zwboj;
-
-		static CallbackScope513_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1000,33 +922,18 @@ public sealed partial class BattleWatcher : IDisposable
 		public Adf.Frame YF80qxCrcY2;
 
 		public uint blh0qcseBrN;
-
-		static CallbackScope533_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope535_0
 	{
 		public PlayerProfile KiW0q55ETpn;
-
-		static CallbackScope535_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope536_0
 	{
 		public byte[] j6v0q8Z2kId;
-
-		static CallbackScope536_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -2956,6 +2863,7 @@ public sealed partial class BattleWatcher : IDisposable
 			if (!CS_0024_003C_003E8__locals13.z5d0WEkhjdK.HasValue || CS_0024_003C_003E8__locals13.Pdc0WugqYSN.Broadcast.Generation == CS_0024_003C_003E8__locals13.z5d0WEkhjdK.Value)
 			{
 				CS_0024_003C_003E8__locals13.Pdc0WugqYSN.InBattle = false;
+				CS_0024_003C_003E8__locals13.Pdc0WugqYSN.dKpywoERfBn.Experience = null;
 				CS_0024_003C_003E8__locals13.Pdc0WugqYSN.GetQueryObservations().MRxyQiYLJcy();
 				CS_0024_003C_003E8__locals13.Pdc0WugqYSN.dKpywoERfBn.Delay.Stop();
 				CS_0024_003C_003E8__locals13.Pdc0WugqYSN.BattleEndedAt = Environment.TickCount64;
@@ -4413,6 +4321,7 @@ public sealed partial class BattleWatcher : IDisposable
 			GetQueryObservations().MRxyQiYLJcy();
 			Scene = P_0;
 			InBattle = false;
+			dKpywoERfBn.Experience = null;
 			dKpywoERfBn.Delay.Stop();
 			LastBattleAt = 0L;
 			if (_socketTap.SceneHijackTarget != 0 && P_0 == _socketTap.SceneHijackTarget)
@@ -5827,6 +5736,9 @@ public sealed partial class BattleWatcher : IDisposable
 						Log?.Invoke($"routine lease: battle type={startResponse.CombatType} rival={startResponse.RivalInfo.Id} is NOT the routine's → routine frames blocked");
 					}
 					LastBattleByRoutine = CurrentBattleByRoutine;
+					dKpywoERfBn.Experience = BattleExperienceSession.Start(jSnywPdjHxo.State,
+						_hookActive && P_2 && !_socketTap.ReplayActive, CurrentBattleByRoutine,
+						ApplicationStartup.GetConfig()?.AutoExtractBattleExperience == true);
 					if (RecordFrames && _hookActive && P_2 && (RecordFilter?.Invoke(startResponse.CombatType, startResponse.RivalInfo.Id) ?? RecordPolicy.IsPlayer(startResponse.CombatType, startResponse.RivalInfo.Id)))
 					{
 						BattleRecorder.Start($"b{startResponse.CombatType}-{startResponse.RivalInfo.Id:X}", startResponse.MyInfo.Id, RecordPolicy.IsPlayer(startResponse.CombatType, startResponse.RivalInfo.Id));
@@ -6110,6 +6022,11 @@ public sealed partial class BattleWatcher : IDisposable
 					CombatResultInfo combatResInfo2 = fightResult.CombatResInfo;
 					if (combatResInfo2 != null && combatResInfo2.Finished != 0)
 					{
+						var experience = dKpywoERfBn.Experience;
+						dKpywoERfBn.Experience = null;
+						if (P_2 && !_socketTap.ReplayActive && ApplicationStartup.GetConfig()?.AutoExtractBattleExperience == true &&
+							experience?.Finish(CurrentCombatType, combatResInfo2.Finished) is { } match)
+							_experienceStore.Enqueue(match);
 						if (_hookActive && P_2 && !CurrentBattleByRoutine && dKpywoERfBn.Delay.Count > 10 && jSnywPdjHxo.MyUin != 0 && jSnywPdjHxo.MyUin != jSnywPdjHxo.RivalUin && RecordPolicy.IsPlayer(CurrentCombatType, jSnywPdjHxo.RivalUin))
 						{
 							A7YyCxhNWKB.Insert(0, (jSnywPdjHxo.MyUin, new DelayReport(jSnywPdjHxo.RivalUin, jSnywPdjHxo.RivalName ?? "", dKpywoERfBn.Delay.Count, DateTime.Now)));
@@ -6246,14 +6163,15 @@ public sealed partial class BattleWatcher : IDisposable
 		lock (_stateLock)
 		{
 			_disposed = true;
+			dKpywoERfBn.Experience = null;
 		}
 		_socketTap.Dispose();
 		W4FywKCsJTc.Dispose();
+		_experienceStore.Drain(TimeSpan.FromSeconds(2));
 	}
 
 	static BattleWatcher()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		kn3ywcCldQG = Environment.GetEnvironmentVariable("TIANJI_TAP_DEBUG") == "1";
 		zQ7ywXaveXV = Environment.GetEnvironmentVariable("TIANJI_MOTORCADE_PVP") == "1";
 		fjRywRaQyVJ = Environment.GetEnvironmentVariable("TIANJI_LOAD_PROBE") == "1";

@@ -1,6 +1,5 @@
 using System;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -64,10 +63,5 @@ public static class RoutineThrottle
 			return 0;
 		}
 		return result2 * 60;
-	}
-
-	static RoutineThrottle()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

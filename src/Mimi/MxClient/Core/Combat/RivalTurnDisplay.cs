@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat;
 
 public static class RivalTurnDisplay
@@ -158,10 +156,5 @@ public static class RivalTurnDisplay
 		}
 		string text = (string)obj;
 		return "换宠·" + text;
-	}
-
-	static RivalTurnDisplay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -23,10 +22,5 @@ public sealed class CombatWeather
     public CombatWeather()
     {
         Tooltip = "";
-    }
-
-    static CombatWeather()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

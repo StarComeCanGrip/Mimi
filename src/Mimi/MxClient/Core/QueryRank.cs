@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -43,10 +42,5 @@ internal record struct QueryRank
 		WinTimes = this.WinTimes;
 		FightTimes = this.FightTimes;
 		Source = this.Source;
-	}
-
-	static QueryRank()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

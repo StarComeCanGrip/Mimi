@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -81,10 +80,5 @@ public sealed record ArchiveProfile
 		Ladder = this.Ladder;
 		ElementBest = this.ElementBest;
 		Details = this.Details;
-	}
-
-	static ArchiveProfile()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

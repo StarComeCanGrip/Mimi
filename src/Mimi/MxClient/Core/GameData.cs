@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Data.Update;
 
@@ -121,8 +120,6 @@ public static class GameData
 
     static GameData()
     {
-        // 其余未整理代码仍依赖旧资源运行时；本轮保留真实初始化入口。
-        MainObfuscationRuntime.y9vKDXS2hFZ();
         SyncRoot = new object();
         _store = DataStore.Default;
         SourceDir = "";

@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Resources;
@@ -63,10 +62,5 @@ internal sealed class ActiveFileLease : IDisposable
 		{
 			NQdgMWrTn8m.Dispose();
 		}
-	}
-
-	static ActiveFileLease()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

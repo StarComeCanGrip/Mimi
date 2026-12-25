@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Chat;
@@ -61,10 +60,5 @@ internal sealed class ChatSendRateLimiter
 			}
 		}
 		return result;
-	}
-
-	static ChatSendRateLimiter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Drawing;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -160,10 +159,5 @@ public static class CardBadgeLayout
 		}
 		int num3 = Math.Max(1, (int)Math.Round((float)slot.Height * 14f / 17f));
 		return new Rectangle(slot.Right - num2, slot.Bottom - num3, num2, num3);
-	}
-
-	static CardBadgeLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

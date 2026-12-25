@@ -1,5 +1,4 @@
 using System.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Combat.Recovered;
@@ -27,10 +26,5 @@ internal static class EntryImmunityDisplay
 			return new TalentDisplayMark("entry_immunity", tip, null, HoverOnly: true, "本回合免控");
 		}
 		return null;
-	}
-
-	static EntryImmunityDisplay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

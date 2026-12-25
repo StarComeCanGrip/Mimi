@@ -1,5 +1,4 @@
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -42,10 +41,5 @@ public static class TipWrap
 			return stringBuilder.ToString();
 		}
 		return text ?? "";
-	}
-
-	static TipWrap()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

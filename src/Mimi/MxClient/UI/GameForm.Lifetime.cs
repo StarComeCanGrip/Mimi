@@ -11,6 +11,10 @@ public sealed partial class GameForm
 {
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
+        TryReleaseWindowResource(() => _adviceTimer?.Dispose());
+        TryReleaseWindowResource(() => _adviceSession?.Dispose());
+        TryReleaseWindowResource(() => _adviceConsole?.Dispose());
+        TryReleaseWindowResource(() => _frostSwordSkillOverlay?.Dispose());
         _fastVideoCancellation?.Cancel();
         _databaseUpdateCancellation?.Cancel();
         if (_networkEventsSubscribed)

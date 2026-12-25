@@ -3,7 +3,6 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 
 namespace MxClient.UI.Recovered;
@@ -128,10 +127,5 @@ internal sealed class HelpForm : ClientSurfaceForm
             ?? throw new InvalidOperationException("内置说明资源缺失：" + resourceName);
         using var reader = new StreamReader(stream, Encoding.UTF8);
         return reader.ReadToEnd();
-    }
-
-    static HelpForm()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -76,10 +75,5 @@ public static class EquipText
 			}
 		}
 		return string.Join("/", list);
-	}
-
-	static EquipText()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

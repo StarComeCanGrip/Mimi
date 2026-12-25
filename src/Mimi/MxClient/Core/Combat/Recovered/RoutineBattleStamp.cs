@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -129,10 +128,5 @@ internal struct RoutineBattleStamp(long P_0, int P_1, uint P_2) : IEquatable<Rou
 		P_0 = I02HoIGH2Iw();
 		P_1 = v2cHovw5kp8();
 		P_2 = sUSHoZtveBX();
-	}
-
-	static RoutineBattleStamp()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

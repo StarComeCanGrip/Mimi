@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -15,11 +14,6 @@ public static class PrisonFlameEstimate
 
 		public CallbackScope1_0()
 		{
-		}
-
-		static CallbackScope1_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -113,10 +107,5 @@ public static class PrisonFlameEstimate
 			return (Greater: null, Basis: text + "；目标物防种族或等级未确认");
 		}
 		return (Greater: false, Basis: text + "；对手物抗装+亲密，按约定不满足");
-	}
-
-	static PrisonFlameEstimate()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

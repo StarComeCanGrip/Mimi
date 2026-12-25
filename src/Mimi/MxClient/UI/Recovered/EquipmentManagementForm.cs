@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using MxClient.UI.Theming;
-using Mimi.Deobfuscation;
 using MxClient.Core.Pet;
 using MxClient.UI;
 
@@ -364,7 +363,6 @@ internal sealed class EquipmentManagementForm : ClientSurfaceForm
 
 	static EquipmentManagementForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		tbqYqD46Vc = new(string, int)[4]
 		{
 			("暴击", 9),

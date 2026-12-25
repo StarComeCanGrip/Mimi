@@ -1,7 +1,6 @@
 #define TRACE
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 using MxClient.Startup;
 
@@ -30,10 +29,5 @@ public sealed class JsBridge
 	public double MxSpeed()
 	{
 		return (double)ApplicationStartup.GetConfig().SpeedFactor;
-	}
-
-	static JsBridge()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

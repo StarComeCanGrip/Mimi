@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -84,10 +83,5 @@ public static class EquationMarkSummary
 			"强力抵抗(-2)" => "抵抗(-2)", 
 			_ => "待确认", 
 		};
-	}
-
-	static EquationMarkSummary()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -13,6 +13,12 @@ public sealed partial class GameForm
 		{
 			Bounds = fwi77cqedO(new Rectangle(0, 612, 959, 133)),
 			Visible = false,
+			AdviceModeChanged = () =>
+			{
+				ResetAdviceConsole();
+				rQSUAayTSL.CckDyTrlav();
+				RefreshBattleAdvice();
+			},
 			AntiBanChanged = OnAntiBanChanged,
 			BlockListAvoidanceChanged = OnBlockListAvoidanceChanged,
 			CardProbeChanged = OnCardProbeChanged,

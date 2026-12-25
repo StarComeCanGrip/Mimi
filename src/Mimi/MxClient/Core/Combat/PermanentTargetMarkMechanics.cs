@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 
@@ -121,11 +120,6 @@ public sealed class PermanentTargetMarkMechanics
 		{
 			P_0 = daMu6RKcYVy();
 			P_1 = fNBu62eB2ZQ();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -266,11 +260,6 @@ public sealed class PermanentTargetMarkMechanics
 		{
 			P_0 = Ap4uoyF6UEF();
 			P_1 = zXbuo0nEOC4();
-		}
-
-		static Mark()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -420,11 +409,6 @@ public sealed class PermanentTargetMarkMechanics
 			P_1 = fWmuo5NNAGC();
 			P_2 = jqquoOdxqRi();
 		}
-
-		static Reduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -434,11 +418,6 @@ public sealed class PermanentTargetMarkMechanics
 
 		public CallbackScope28_0()
 		{
-		}
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -450,11 +429,6 @@ public sealed class PermanentTargetMarkMechanics
 		public CallbackScope37_0()
 		{
 		}
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -465,11 +439,6 @@ public sealed class PermanentTargetMarkMechanics
 		public CallbackScope38_0()
 		{
 		}
-
-		static CallbackScope38_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -479,11 +448,6 @@ public sealed class PermanentTargetMarkMechanics
 
 		public CallbackScope39_0()
 		{
-		}
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1348,10 +1312,5 @@ global::MxClient.Core.Combat.AttackResInfo attackResInfo = default;
 	private string alVHuyvD5Yk(KeyValuePair<(Pet, Pet), Mark> P_0)
 	{
 		return NhaHETWJfWe(P_0.Key.Item1);
-	}
-
-	static PermanentTargetMarkMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Pet.Recovered;
 
 internal static class Species3306HpPressurePolicy
@@ -27,10 +25,5 @@ internal static class Species3306HpPressurePolicy
 			return P_1 >= P_0.Value;
 		}
 		return false;
-	}
-
-	static Species3306HpPressurePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat.Recovered;
 
 internal static class BattlePlayerNameFormatter
@@ -29,10 +27,5 @@ internal static class BattlePlayerNameFormatter
 			return text + name + ((uin == 0) ? "" : ("(" + uin + ")"));
 		}
 		return text + uin;
-	}
-
-	static BattlePlayerNameFormatter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

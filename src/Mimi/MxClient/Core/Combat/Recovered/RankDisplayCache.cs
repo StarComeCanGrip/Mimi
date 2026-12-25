@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -121,10 +120,5 @@ internal sealed class RankDisplayCache
 	{
 		cjsHGxMZv9M = new Dictionary<(uint, byte), (RankDisplayValue, long)>();
 		xsvHGccqqFq = "";
-	}
-
-	static RankDisplayCache()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

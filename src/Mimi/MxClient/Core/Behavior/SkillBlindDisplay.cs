@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
 
@@ -75,10 +74,5 @@ public static class SkillBlindDisplay
 			return text;
 		}
 		return text2;
-	}
-
-	static SkillBlindDisplay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

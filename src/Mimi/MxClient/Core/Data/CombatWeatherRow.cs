@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -14,10 +13,5 @@ public sealed class CombatWeatherRow
 	public CombatWeatherRow()
 	{
 		this.Tooltip = "";
-	}
-
-	static CombatWeatherRow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

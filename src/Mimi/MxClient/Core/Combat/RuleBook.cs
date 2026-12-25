@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 
@@ -20,7 +19,6 @@ public static class RuleBook
 
 	static RuleBook()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		vDHHMXBuAsI = new Dictionary<uint, SkillRule>();
 		AwqHMRHRSE1 = new List<PassiveRule>();
 		PassiveRule[] hLSH5afwdxx = BuiltInCombatRules.hLSH5afwdxx;

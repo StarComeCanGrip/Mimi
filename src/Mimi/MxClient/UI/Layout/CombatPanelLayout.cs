@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Layout;
 
@@ -41,10 +40,5 @@ internal sealed class CombatPanelLayout
 		V1XyHLK41wK = "";
 		UEPyH8yVh1b = new TextRegionLayout();
 		YiLyHOdDqfh = Array.Empty<TextRegionLayout>();
-	}
-
-	static CombatPanelLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

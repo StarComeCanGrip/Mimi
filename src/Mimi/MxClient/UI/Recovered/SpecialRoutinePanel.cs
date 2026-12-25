@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 using MxClient.Core.Pet.Recovered;
 
@@ -140,11 +139,6 @@ internal sealed class SpecialRoutinePanel : UserControl
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public SpecialRoutinePanel TVl0FMW4OwY;
@@ -153,11 +147,6 @@ internal sealed class SpecialRoutinePanel : UserControl
 
 		public CallbackScope11_0()
 		{
-		}
-
-		static CallbackScope11_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -168,11 +157,6 @@ internal sealed class SpecialRoutinePanel : UserControl
 
 		public CallbackScope13_0()
 		{
-		}
-
-		static CallbackScope13_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -357,10 +341,5 @@ internal sealed class SpecialRoutinePanel : UserControl
 		{
 			pbeydjLMTR6.Text = ((rurydvkS3vm.Items.Count == 0) ? "队伍中没有对应宠物，请刷新队伍。" : "请选择要操作的那只宠物。");
 		}
-	}
-
-	static SpecialRoutinePanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

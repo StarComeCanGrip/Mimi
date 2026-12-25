@@ -10,7 +10,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
 using MxClient.Core.Resources;
@@ -132,19 +131,9 @@ internal static class PetTalentCache
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public IEnumerable<int> yN407PKJTvI;
-
-		static CallbackScope13_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly string eguyYM5XUso;
@@ -157,7 +146,6 @@ internal static class PetTalentCache
 
 	static PetTalentCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		eguyYM5XUso = AppConfig.OwnDir;
 		FyVyYSKlIdk = new HttpClient
 		{

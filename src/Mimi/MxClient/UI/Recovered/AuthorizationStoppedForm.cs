@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 
 using MxClient.UI.Theming;
@@ -92,10 +91,5 @@ internal sealed class AuthorizationStoppedForm : ClientSurfaceForm
 	private void huWyY1hpqSn(object? _, FormClosedEventArgs P_1)
 	{
 		JP8yYf6pDH7.Dispose();
-	}
-
-	static AuthorizationStoppedForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data.Update;
@@ -67,10 +66,5 @@ public sealed class UpdateServiceOptions
 		this.RetryMax = TimeSpan.FromHours(6.0);
 		this.RequiredDocuments = 26;
 		this.RequiredWeatherRows = 26;
-	}
-
-	static UpdateServiceOptions()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

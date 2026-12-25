@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -13,22 +12,12 @@ public static class HealPolicy
 	private sealed class CallbackScope31_0
 	{
 		public int HyfKourxMgF;
-
-		static CallbackScope31_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope31_1
 	{
 		public int bWjKoPvXLj0;
-
-		static CallbackScope31_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -37,11 +26,6 @@ public static class HealPolicy
 		public int qKwKoolvBEX;
 
 		public int peKKoMLD6el;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Regex UGFHqjgaX6t;
@@ -675,7 +659,6 @@ public static class HealPolicy
 	{
 		while (true)
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			while (true)
 			{
 				UGFHqjgaX6t = new Regex("[。；;！!，,]|并|同时|且|则", RegexOptions.Compiled);

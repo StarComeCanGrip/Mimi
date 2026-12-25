@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 
 namespace MxClient.Core.Combat;
 
@@ -312,10 +310,5 @@ public sealed class ResistSwapRefreshGate
 		T1JH6AB2AD0 = -1;
 		sEMH61nPneG = -1;
 		i7RH6zEqm5n = "";
-	}
-
-	static ResistSwapRefreshGate()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

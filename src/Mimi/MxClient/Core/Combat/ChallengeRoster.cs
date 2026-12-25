@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -14,11 +13,6 @@ public static class ChallengeRoster
 	private sealed class CallbackScope18_0
 	{
 		public Dictionary<uint, string> s5AEKJvMqsA;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -276,7 +270,6 @@ public static class ChallengeRoster
 
 	static ChallengeRoster()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		XL6g3H8haKZ = new object();
 		K1mg30QBWAn = new HashSet<uint>();
 		kwlg3EYEGfs = new HashSet<uint>();

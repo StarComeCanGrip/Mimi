@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class YoulingMechanics
 			P_0 = nbmK0JSQgay();
 			P_1 = qYIK043Mf40();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Resource(int P_0, ushort P_1) : IEquatable<Resource>
@@ -226,11 +220,6 @@ public sealed class YoulingMechanics
 			P_0 = km6K0VIXbep();
 			P_1 = M8OK0WPfeUb();
 		}
-
-		static Resource()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class YoulingCandidateState
@@ -266,11 +255,6 @@ public sealed class YoulingMechanics
 			voDK0hsNSO8 = 1;
 			aRUK0ROX6Mw = true;
 		}
-
-		static YoulingCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class YoulingCounterRange
@@ -278,55 +262,30 @@ public sealed class YoulingMechanics
 		public int IycK09SvOrm;
 
 		public int lleK0kfls1a;
-
-		static YoulingCounterRange()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope37_0
 	{
 		public Pet mlIKEaIbxi8;
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope44_0
 	{
 		public YoulingCandidateState eApKEV9TaMc;
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope46_0
 	{
 		public ushort KW0KEIff49I;
-
-		static CallbackScope46_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope48_0
 	{
 		public Resource Fg8KEqUyYic;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -335,11 +294,6 @@ public sealed class YoulingMechanics
 		public Pet B4nKEZCBBeJ;
 
 		public int PUcKEU6bJMc;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -356,22 +310,12 @@ public sealed class YoulingMechanics
 		public bool hSSKERgl1RZ;
 
 		public byte PAoKEQnXDdc;
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_0
 	{
 		public ushort vUwKE2FbrCv;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1299,10 +1243,5 @@ public sealed class YoulingMechanics
 			return !tYSH7A4eCsr.Contains(P_0);
 		}
 		return false;
-	}
-
-	static YoulingMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

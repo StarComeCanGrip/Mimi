@@ -4,7 +4,6 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.UI;
 
@@ -54,11 +53,6 @@ internal sealed class TheaterBackgroundForm : ClientSurfaceForm
 			IReadOnlyList<(int, string)> readOnlyList = SceneCatalog.VersionsOf(num2);
 			string text = ((readOnlyList.Count <= 1) ? "" : ("可选版本：" + string.Join("，", readOnlyList.Select<(int, string), string>(((int Ver, string Name) x) => "v" + x.Ver + " " + x.Name))));
 			XZRHhji9j0T.Text = $"{num2} {value2}\r\n资源目录：{value}" + ((text.Length > 0) ? ("\r\n" + text) : "");
-		}
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -188,10 +182,5 @@ internal sealed class TheaterBackgroundForm : ClientSurfaceForm
 		base.Controls.AddRange(new Control[7] { label, CS_0024_003C_003E8__locals19.uaKHhv1n5Dj, label2, CS_0024_003C_003E8__locals19.BnkHhBPnssf, CS_0024_003C_003E8__locals19.XZRHhji9j0T, button, button2 });
 		base.AcceptButton = button;
 		base.CancelButton = button2;
-	}
-
-	static TheaterBackgroundForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

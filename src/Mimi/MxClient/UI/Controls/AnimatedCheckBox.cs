@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 
 using MxClient.UI.Rendering;
@@ -72,10 +71,5 @@ internal sealed class AnimatedCheckBox : CheckBox
 		Wq2yenaflrk = false;
 		Invalidate();
 		base.OnMouseLeave(P_0);
-	}
-
-	static AnimatedCheckBox()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

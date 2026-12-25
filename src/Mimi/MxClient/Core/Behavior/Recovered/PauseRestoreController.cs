@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 
@@ -148,11 +147,6 @@ internal sealed class PauseRestoreController
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static PauseAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -300,11 +294,6 @@ internal sealed class PauseRestoreController
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RestoreAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -370,10 +359,5 @@ internal sealed class PauseRestoreController
 
 	public PauseRestoreController()
 	{
-	}
-
-	static PauseRestoreController()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -63,10 +62,5 @@ public static class AssetCleaner
 	public static CleanReport CleanDefault()
 	{
 		return Clean(CacheLayout.DefaultRoots());
-	}
-
-	static AssetCleaner()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

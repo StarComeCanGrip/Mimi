@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Pet;
@@ -15,11 +14,6 @@ public static class EquipWire
 	private sealed class CallbackScope7_0
 	{
 		public uint[] zSn0CDhRGfk;
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint CmdList = 721028u;
@@ -178,10 +172,5 @@ public static class EquipWire
 			num += 7;
 		}
 		return true;
-	}
-
-	static EquipWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

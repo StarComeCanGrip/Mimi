@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Combat;
 using MxClient.UI;
@@ -370,10 +369,5 @@ internal sealed class PpRemovalImmunityForm : ClientSurfaceForm
 	private void zyByuJbS3j5(object? _, EventArgs P_1)
 	{
 		Close();
-	}
-
-	static PpRemovalImmunityForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

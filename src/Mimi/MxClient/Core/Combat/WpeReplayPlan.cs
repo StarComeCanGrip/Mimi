@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -69,10 +68,5 @@ public static class WpeReplayPlan
 			}
 		}
 		return list;
-	}
-
-	static WpeReplayPlan()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

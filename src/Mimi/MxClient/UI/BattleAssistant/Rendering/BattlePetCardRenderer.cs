@@ -6,7 +6,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
@@ -1715,7 +1714,6 @@ internal sealed class BattlePetCardRenderer
 
 	static BattlePetCardRenderer()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		HkkyVA0VOIC = new ColorMatrix(new float[5][]
 		{
 			new float[5] { 0.299f, 0.299f, 0.299f, 0f, 0f },

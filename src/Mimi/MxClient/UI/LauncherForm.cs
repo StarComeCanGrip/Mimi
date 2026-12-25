@@ -15,7 +15,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Diagnostics;
 using MxClient.Core.Server;
@@ -117,11 +116,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 			}
 			base.Dispose(P_0);
 		}
-
-		static LauncherRememberCheckBox()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class LauncherActionButton : Button
@@ -152,11 +146,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 			using Pen pen = new Pen(base.FlatAppearance.BorderColor);
 			P_0.Graphics.DrawRectangle(pen, 0, 0, base.Width - 1, base.Height - 1);
 			DpiTextMetrics.erUyMgry6Mk(P_0.Graphics, Text, Font, base.ClientRectangle, ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter);
-		}
-
-		static LauncherActionButton()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -223,11 +212,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback97_1StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -293,11 +277,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback97_4StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -306,11 +285,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		public WallpaperProject a1O0rJ6D32B;
 
 		public CancellationToken hJX0rdNX2v9;
-
-		static CallbackScope116_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -319,22 +293,12 @@ public sealed class LauncherForm : ClientSurfaceForm
 		public CancellationToken APN0r4P6tQB;
 
 		public WallpaperProject UYH0reDjy9a;
-
-		static CallbackScope119_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope154_0
 	{
 		public ReleaseNotesForm ipR0rFKdsn6;
-
-		static CallbackScope154_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -343,11 +307,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		public LauncherForm rn90rnbq0k6;
 
 		public IReadOnlyList<ServerNotice> B3r0raoP13d;
-
-		static CallbackScope180_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -480,11 +439,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static BeginAutoRegisterStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -648,11 +602,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ChooseWallpaperEngineAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -789,11 +738,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RestoreWallpaperEngineBackgroundAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -943,11 +887,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static RunAutoUpdateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1052,11 +991,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ShowNotesAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1245,11 +1179,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ShowUpdatePromptAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1417,11 +1346,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static VerifyWithServerAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3677,7 +3601,6 @@ public sealed class LauncherForm : ClientSurfaceForm
 
 	static LauncherForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		jIckz8M10C = new PointF(300f, 318f);
 		uKlpbZvfjE = new RectangleF(576f, 112f, 460f, 152f);
 		jUvpytg6JB = new RectangleF(600f, 166f, 316f, 48f);

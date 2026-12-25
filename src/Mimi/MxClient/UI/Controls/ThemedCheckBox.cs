@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Layout;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -68,10 +67,5 @@ internal sealed class ThemedCheckBox : CheckBox, IUiScalable
 			});
 		}
 		DpiTextMetrics.erUyMgry6Mk(graphics, Text, Font, new Rectangle(R50SPDpI1T(20f), 0, Math.Max(1, base.Width - R50SPDpI1T(20f)), base.Height), ClientThemeManager.vE9yHfQ4kRh(base.Enabled ? ForeColor : SystemColors.GrayText), TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-	}
-
-	static ThemedCheckBox()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

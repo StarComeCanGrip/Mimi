@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -209,10 +208,5 @@ internal sealed class ContinuationRefund : IEquatable<ContinuationRefund>
 		P_2 = D5wgm5jvvHW();
 		P_3 = T7AgmO5mldj();
 		P_4 = FNogmdhUdGI();
-	}
-
-	static ContinuationRefund()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

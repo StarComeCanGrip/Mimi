@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Server;
@@ -14,10 +13,5 @@ public sealed class MimiUpdateException : Exception
 	{
 		
 		this.Reason = reason;
-	}
-
-	static MimiUpdateException()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

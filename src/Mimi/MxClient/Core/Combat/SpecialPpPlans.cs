@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -49,10 +48,5 @@ public static class SpecialPpPlans
 			new PlanOp(PlanAction.Escape, 0, 0, 0u, 0u, 0u, 1, 0u, 0, 0).ToStep("逃跑"),
 			planOp4.ToStep("还原若木凰仪；核对乾明四至实际1PP")
 		});
-	}
-
-	static SpecialPpPlans()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

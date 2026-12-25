@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Replay;
 using MxClient.Core.Diag;
 using MxClient.Core.Replay.Recovered;
@@ -189,7 +188,5 @@ public sealed partial class GameForm
 			}
 			return removed;
 		}
-
-		static ReplayRemovalSession() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

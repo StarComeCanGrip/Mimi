@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 
@@ -97,7 +96,6 @@ internal sealed class BloodlineResourceDefinition
 
 	static BloodlineResourceDefinition()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		VubHunPWQ4x = new Dictionary<string, BloodlineResourceDefinition>(StringComparer.Ordinal);
 		nhnHuaetvGU = FlFHu8G8Sls("sly_layers", "狡黠", "已觉醒狡黠血脉的宠物持有的印记。");
 		wQLHu3WNZbR = FlFHu8G8Sls("gold_spirit", "灵力", "独脚金颀（独角金颀）的灵曜血脉所积累的灵力。");

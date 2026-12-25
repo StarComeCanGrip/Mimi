@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -74,10 +73,5 @@ public sealed record ArchivePp
 		Id = this.Id;
 		Pp = this.Pp;
 		ObservedSequence = this.ObservedSequence;
-	}
-
-	static ArchivePp()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

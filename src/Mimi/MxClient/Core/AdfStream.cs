@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -61,10 +60,5 @@ public sealed class AdfStream
 	public AdfStream()
 	{
 		U4XyIl4rk4P = new List<byte>();
-	}
-
-	static AdfStream()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

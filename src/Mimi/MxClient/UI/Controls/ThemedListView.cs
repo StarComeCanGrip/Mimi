@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Net;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -144,10 +143,5 @@ internal sealed class ThemedListView : ListView
 		DpiTextMetrics.erUyMgry6Mk(P_3: new Rectangle(x, y, width, P_0.Bounds.Height), dc: P_0.Graphics, P_1: p_, P_2: Font, P_4: p_2, P_5: TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter);
 		using Pen pen3 = new Pen(CardColorPalette.he1ybvfMGQD());
 		P_0.Graphics.DrawLine(pen3, 0, rect.Bottom - 1, rect.Right, rect.Bottom - 1);
-	}
-
-	static ThemedListView()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior;
@@ -70,11 +69,6 @@ public readonly record struct FlashSessionRenewal(
 		defaultInterpolatedStringHandler.AppendFormatted(AgeMs);
 		defaultInterpolatedStringHandler.AppendLiteral(")");
 		return defaultInterpolatedStringHandler.ToStringAndClear();
-	}
-
-	static FlashSessionRenewal()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

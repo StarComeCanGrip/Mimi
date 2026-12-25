@@ -5,7 +5,6 @@ using System.Net;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -135,11 +134,6 @@ public static class RelayTargetRegistry
 			P_0 = Target;
 			P_1 = vXt02hBxNsE();
 		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly ConcurrentDictionary<int, Entry> n2MgPHEg016;
@@ -215,7 +209,6 @@ public static class RelayTargetRegistry
 
 	static RelayTargetRegistry()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		n2MgPHEg016 = new ConcurrentDictionary<int, Entry>();
 	}
 }

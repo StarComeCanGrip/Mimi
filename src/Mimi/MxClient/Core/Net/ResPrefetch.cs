@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 
 namespace MxClient.Core.Net;
@@ -18,22 +17,12 @@ public static class ResPrefetch
 	private sealed class CallbackScope101_0
 	{
 		public List<string> Ryu09H4SwYA;
-
-		static CallbackScope101_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope95_0
 	{
 		public ushort iPF09EWfnMx;
-
-		static CallbackScope95_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -102,21 +91,11 @@ public static class ResPrefetch
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public ushort FBi09KCEJ4c;
 
 		public ushort Edw09PJYsxD;
-
-		static CallbackScope96_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -283,21 +262,11 @@ public static class ResPrefetch
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public ushort F3X096WxRbW;
 
 		public bool OHI09ofd9DK;
-
-		static CallbackScope97_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -572,11 +541,6 @@ public static class ResPrefetch
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PrefetchAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -718,11 +682,6 @@ public static class ResPrefetch
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PrefetchSceneAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -794,11 +753,6 @@ public static class ResPrefetch
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SafeEnsureAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -988,11 +942,6 @@ public static class ResPrefetch
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static UpgradeRecentAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1173,11 +1122,6 @@ public static class ResPrefetch
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static WarmAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1966,7 +1910,6 @@ public static class ResPrefetch
 
 	static ResPrefetch()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		DtSgPd5BWDe = 8388608L;
 		hpugPY8GJh2 = 67108864L;
 		GLvgP4v9MRj = new string[7] { "apps/SpiritStorageApp.swf", "apps/spiritStorageBg/Skin.xml", "apps/spiritStorageBg/0_big.jpg", "apps/spiritStorageBg/spiritListBG/0_big.png", "apps/spiritStorageBg/spiritCellBG/0_big.png", "apps/spiritStorageBg/spiritMsgBg/0_big.png", "apps/MediaPlayer.swf" };

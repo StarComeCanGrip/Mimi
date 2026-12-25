@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Update;
 using MxClient.UI.Theming;
 
@@ -220,11 +219,6 @@ internal sealed class RequiredUpdateForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static StartUpdateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -680,10 +674,5 @@ internal sealed class RequiredUpdateForm : ClientSurfaceForm
 				Invalidate();
 			}
 		}
-	}
-
-	static RequiredUpdateForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -15,10 +14,5 @@ public readonly record struct RivalTurnAction(
     int SpiritIndex = 0,
     bool PrimarySeen = false)
 {
-
-	static RivalTurnAction()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }
 

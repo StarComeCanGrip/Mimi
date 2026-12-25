@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Replay.Recovered;
 
 internal record struct ReplayAccount
@@ -18,6 +16,4 @@ internal record struct ReplayAccount
 		id = Id;
 		nickname = Nickname;
 	}
-
-	static ReplayAccount() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

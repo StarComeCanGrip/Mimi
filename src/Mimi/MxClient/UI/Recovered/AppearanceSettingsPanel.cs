@@ -8,7 +8,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Startup;
 using MxClient.UI.Controls;
@@ -26,11 +25,6 @@ internal sealed class AppearanceSettingsPanel : UserControl
 		public AppearanceSettingsPanel T2gHC6hnXFK;
 
 		public OutlinedActionButton M4HHCosfLhP;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -39,11 +33,6 @@ internal sealed class AppearanceSettingsPanel : UserControl
 		public string pkDHCStYSiu;
 
 		public CallbackScope49_0 r2dHCxiP5eI;
-
-		static CallbackScope49_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -54,11 +43,6 @@ internal sealed class AppearanceSettingsPanel : UserControl
 		public AppearanceSettingsPanel Ih6HC5yetNq;
 
 		public Action<Color> zIKHCLlicfl;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -69,11 +53,6 @@ internal sealed class AppearanceSettingsPanel : UserControl
 		public Action<bool> hSjHCDiNvei;
 
 		public ThemedCheckBox f6pHCJtvSOR;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -84,11 +63,6 @@ internal sealed class AppearanceSettingsPanel : UserControl
 		public Action<decimal> rONHC4pVNyh;
 
 		public ThemedNumericInput j2CHCemNSIp;
-
-		static CallbackScope61_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Rectangle[] wt4ooqPFca;
@@ -995,7 +969,6 @@ internal sealed class AppearanceSettingsPanel : UserControl
 
 	static AppearanceSettingsPanel()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		wt4ooqPFca = new Rectangle[4]
 		{
 			new Rectangle(6, 0, 290, 127),

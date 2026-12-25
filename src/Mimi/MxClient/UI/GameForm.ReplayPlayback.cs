@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Combat;
 using MxClient.Core.Net;
@@ -233,7 +232,5 @@ public sealed partial class GameForm
 			if (step.Cmd == 720900)
 				Rounds++;
 		}
-
-		static BroadcastReplaySession() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

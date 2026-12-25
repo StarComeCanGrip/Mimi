@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Interop;
 
@@ -427,10 +426,5 @@ internal static class ImportAddressTableHook
 		return result;
 		IL_00db:
 		return IntPtr.Zero;
-	}
-
-	static ImportAddressTableHook()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -10,7 +10,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -31,11 +30,6 @@ internal sealed class AsyncBitmapCache
 			A9C0FZcX5lI = Task.CompletedTask;
 			sBX0FmGRoas = new HashSet<Action>();
 		}
-
-		static BitmapCacheEntry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -46,11 +40,6 @@ internal sealed class AsyncBitmapCache
 		public int PBD0FCBbeQ0;
 
 		public BitmapCacheEntry wYf0FhDuDZV;
-
-		static CallbackScope6_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -61,22 +50,12 @@ internal sealed class AsyncBitmapCache
 		public AsyncBitmapCache pKX0FN4lP8E;
 
 		public int aWS0F2v6ZRD;
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope7_1
 	{
 		public byte[] TPf0Fk5rtou;
-
-		static CallbackScope7_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -330,11 +309,6 @@ internal sealed class AsyncBitmapCache
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ResolveAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -420,11 +394,6 @@ internal sealed class AsyncBitmapCache
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SaveAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -553,10 +522,5 @@ internal sealed class AsyncBitmapCache
 		stateMachine._003C_003E1__state = -1;
 		stateMachine._003C_003Et__builder.Start(ref stateMachine);
 		return stateMachine._003C_003Et__builder.Task;
-	}
-
-	static AsyncBitmapCache()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -114,11 +113,6 @@ public sealed class GaruruMissileMechanics
 		{
 			P_0 = resEmWaBocj();
 			P_1 = KHIEmBP994N();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -306,11 +300,6 @@ public sealed class GaruruMissileMechanics
 			P_4 = rsZEm1uTEMO();
 			P_5 = qQ9EtbaAhBX();
 		}
-
-		static Candidate()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class AxeLimit : IEquatable<AxeLimit>
@@ -459,11 +448,6 @@ public sealed class GaruruMissileMechanics
 			P_1 = FU6Et5ZhYWi();
 			P_2 = TUUEtObX2t6();
 		}
-
-		static AxeLimit()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class MissileCandidateState
@@ -481,11 +465,6 @@ public sealed class GaruruMissileMechanics
 		public MissileCandidateState()
 		{
 			BSEEtibsecE = new HashSet<Candidate>();
-		}
-
-		static MissileCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -746,22 +725,12 @@ public sealed class GaruruMissileMechanics
 			ColdPhaseMin = this.ColdPhaseMin;
 			ColdPhaseMax = this.ColdPhaseMax;
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope48_0
 	{
 		public int vNLEw4Ng13d;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -770,22 +739,12 @@ public sealed class GaruruMissileMechanics
 		public GuardState TrZEwibICJR;
 
 		public uint mFyEwFh2cE8;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope61_0
 	{
 		public uint B0fEwndWeye;
-
-		static CallbackScope61_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -794,11 +753,6 @@ public sealed class GaruruMissileMechanics
 		public AttackResInfo lo8Ew3tAJQ8;
 
 		public bool DxTEwVOEOM6;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1372,75 +1326,41 @@ public sealed class GaruruMissileMechanics
 		return true;
 	}
 
-	private static Candidate qICgpjlggHA(Candidate P_0, int P_1, bool P_2)
+	private static Candidate SpendMissiles(Candidate candidate, int amount, bool active)
 	{
-		int num = Math.Min(P_0.ApcEmhiH7dh(), Math.Max(0, P_1));
-		int num2 = P_0.KckEm9Qb5Bq() + ((P_2 && P_0.qQ9EtbaAhBX()) ? num : 0);
-		Candidate result = P_0;
-		result.HY9EmXHpe22(P_0.ApcEmhiH7dh() - num);
-		result.QwQEmNFgFw7(Math.Min(3, P_0.q3OEmQ9l6kY() + num2 / 7));
-		result.OKAEmkWJ3Be(num2 % 7);
-		return result;
+		int spent = Math.Min(candidate.ApcEmhiH7dh(), Math.Max(0, amount));
+		int total = candidate.KckEm9Qb5Bq() + (active && candidate.qQ9EtbaAhBX() ? spent : 0);
+		candidate.HY9EmXHpe22(candidate.ApcEmhiH7dh() - spent);
+		candidate.QwQEmNFgFw7(Math.Min(3, candidate.q3OEmQ9l6kY() + total / 7));
+		candidate.OKAEmkWJ3Be(total % 7);
+		return candidate;
 	}
 
-	private static IEnumerable<Candidate> NbMgpZMIuah(Candidate P_0, uint P_1, bool P_2, bool P_3)
+	private static void AddSkillOutcomes(HashSet<Candidate> outcomes, Candidate candidate, uint skill, bool active, bool hit)
 	{
-		int num = default(int);
-		int num2 = default(int);
-		while (true)
+		if (skill == Axe && hit)
 		{
-			switch (num)
-			{
-			default:
-				yield break;
-			case 1:
-				yield break;
-			case 5:
-				yield break;
-			case 4:
-				yield break;
-			case 2:
-			{
-				Candidate p_ = P_0;
-				p_.XrUEmT545Cw(num2 % 3);
-				yield return p_;
-				break;
-			}
-			case 0:
-			{
-				Candidate p_;
-				if (P_1 == 3113 && P_3)
-				{
-					p_ = P_0;
-					p_.QwQEmNFgFw7(Math.Max(0, P_0.q3OEmQ9l6kY() - 1));
-					yield return qICgpjlggHA(p_, 2, P_2);
-					break;
-				}
-				if (P_1 != 3115)
-				{
-					yield return P_0;
-					break;
-				}
-				num2 = P_0.tKyEmsqQoo2() + 1;
-				if (P_0.ApcEmhiH7dh() == 0)
-				{
-					yield return P_0;
-					break;
-				}
-				P_0 = qICgpjlggHA(P_0, num2 * 2, P_2);
-				if (P_0.ApcEmhiH7dh() > 0)
-				{
-					P_0 = qICgpjlggHA(P_0, 2, P_2);
-				}
-				p_ = P_0;
-				p_.XrUEmT545Cw(num2 % 3);
-				yield return p_;
-				break;
-			}
-			case 3:
-				yield break;
-			}
+			candidate.QwQEmNFgFw7(Math.Max(0, candidate.q3OEmQ9l6kY() - 1));
+			candidate = SpendMissiles(candidate, 2, active);
 		}
+		else if (skill == ColdStore)
+		{
+			int phase = candidate.tKyEmsqQoo2() + 1;
+			if (candidate.ApcEmhiH7dh() == 0)
+			{
+				outcomes.Add(candidate);
+			}
+			else
+			{
+				candidate = SpendMissiles(candidate, phase * 2, active);
+				if (candidate.ApcEmhiH7dh() > 0)
+				{
+					candidate = SpendMissiles(candidate, 2, active);
+				}
+			}
+			candidate.XrUEmT545Cw(phase % 3);
+		}
+		outcomes.Add(candidate);
 	}
 
 	private bool? a5LgpUnvef8(Pet P_0, MissileCandidateState P_1, uint P_2)
@@ -1906,7 +1826,13 @@ public sealed class GaruruMissileMechanics
 												{
 													B3pgpRUwrMt(missileCandidateState, pet3);
 												}
-												missileCandidateState.BSEEtibsecE = missileCandidateState.BSEEtibsecE.SelectMany((Candidate pJKD9EEmtB8XSpKWvYOr) => NbMgpZMIuah(pJKD9EEmtB8XSpKWvYOr, CS_0024_003C_003E8__locals45.lo8Ew3tAJQ8.SkillId, CS_0024_003C_003E8__locals45.DxTEwVOEOM6, !CS_0024_003C_003E8__locals45.lo8Ew3tAJQ8.IsMiss)).ToHashSet();
+												var attack = CS_0024_003C_003E8__locals45.lo8Ew3tAJQ8;
+												var outcomes = new HashSet<Candidate>();
+												foreach (Candidate currentCandidate in missileCandidateState.BSEEtibsecE)
+												{
+													AddSkillOutcomes(outcomes, currentCandidate, attack.SkillId, CS_0024_003C_003E8__locals45.DxTEwVOEOM6, !attack.IsMiss);
+												}
+												missileCandidateState.BSEEtibsecE = outcomes;
 											}
 											foreach (AttackAffect attackAffect in CS_0024_003C_003E8__locals45.lo8Ew3tAJQ8.AttackAffects)
 											{
@@ -2096,10 +2022,5 @@ public sealed class GaruruMissileMechanics
 	private bool yD9gps4scdj(Pet P_0)
 	{
 		return VcPgpffKw0Z[P_0] < G9YgsKPanHU;
-	}
-
-	static GaruruMissileMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

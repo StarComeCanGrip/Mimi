@@ -40,9 +40,4 @@ internal sealed class BattleResponseTimeoutClassifier
 	public BattleResponseTimeoutClassifier()
 	{
 	}
-
-	static BattleResponseTimeoutClassifier()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -40,10 +39,5 @@ public sealed class CombatTables
 		this.Weathers = weathers;
 		this.SkillDescriptions = skillDescriptions;
 		this.Talents = talents;
-	}
-
-	static CombatTables()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

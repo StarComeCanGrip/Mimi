@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 
 namespace MxClient.Core.Motorcade;
 
@@ -15,10 +13,5 @@ public readonly struct RankSnapshot
 	{
 		Level = level;
 		Star = star;
-	}
-
-	static RankSnapshot()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

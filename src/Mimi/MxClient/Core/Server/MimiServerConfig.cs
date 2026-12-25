@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Server;
@@ -26,11 +25,6 @@ public static class MimiServerConfig
 		public CallbackScope23_1()
 		{
 		}
-
-		static CallbackScope23_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -47,11 +41,6 @@ public static class MimiServerConfig
 
 		public CallbackScope26_1()
 		{
-		}
-
-		static CallbackScope26_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -308,10 +297,5 @@ public static class MimiServerConfig
 		{
 			P_1.yYC0jZ9ZgpC.Add(CS_0024_003C_003E8__locals4.pd30jmuQbvr);
 		}
-	}
-
-	static MimiServerConfig()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

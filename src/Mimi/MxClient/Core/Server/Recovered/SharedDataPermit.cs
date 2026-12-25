@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server.Recovered;
 
@@ -166,10 +165,5 @@ internal sealed class SharedDataPermit : IEquatable<SharedDataPermit>
 		P_0 = CgHyTfhFr52();
 		P_1 = xgmyAy1AuXt();
 		P_2 = GVvyA0fYq1G();
-	}
-
-	static SharedDataPermit()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

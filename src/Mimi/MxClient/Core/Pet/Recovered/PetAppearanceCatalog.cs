@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Pet.Recovered;
@@ -120,11 +119,6 @@ internal static class PetAppearanceCatalog
 			P_0 = N;
 			P_1 = Name;
 		}
-
-		static Skin()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -134,11 +128,6 @@ internal static class PetAppearanceCatalog
 
 		public CallbackScope10_0()
 		{
-		}
-
-		static CallbackScope10_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -284,7 +273,6 @@ internal static class PetAppearanceCatalog
 
 	static PetAppearanceCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		DQsH6R4qij8 = new object();
 	}
 }

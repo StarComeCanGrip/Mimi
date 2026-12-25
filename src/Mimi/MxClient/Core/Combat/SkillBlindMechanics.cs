@@ -267,11 +267,6 @@ public sealed class SkillBlindMechanics
 			P_4 = CaCunSuGhBQ();
 			P_5 = UMYunrwjinf();
 		}
-
-		static Rule()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Pet(uint P_0, byte P_1) : IEquatable<Pet>
@@ -377,11 +372,6 @@ public sealed class SkillBlindMechanics
 		{
 			P_0 = zMlunFGoWpN();
 			P_1 = j4BunaBveDU();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -508,11 +498,6 @@ public sealed class SkillBlindMechanics
 			P_0 = o0ounBaHHUG();
 			P_1 = btpunUfWUyc();
 			P_2 = QTOunwyphV5();
-		}
-
-		static Use()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -727,11 +712,6 @@ public sealed class SkillBlindMechanics
 			P_4 = ifeuaKQyKKv();
 			P_5 = Rule;
 		}
-
-		static Pending()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SkillBlindSourceState
@@ -743,11 +723,6 @@ public sealed class SkillBlindMechanics
 		public SkillBlindSourceState()
 		{
 			aFouaORiFlR = new HashSet<uint>();
-		}
-
-		static SkillBlindSourceState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -767,11 +742,6 @@ public sealed class SkillBlindMechanics
 		{
 			gVLua4DUbKf = new int[8];
 			m2wuaevc8Re = new HashSet<byte>();
-		}
-
-		static SkillBlindObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -807,11 +777,6 @@ public sealed class SkillBlindMechanics
 			n0HuaamFOb4 = new HashSet<(int, uint, byte, uint)>();
 			gLXua3yE2dv = new HashSet<(uint, byte, uint)>();
 		}
-
-		static PendingSkillBlindChanges()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -828,11 +793,6 @@ public sealed class SkillBlindMechanics
 		public byte HZOu305nLcJ;
 
 		public byte y9Zu3EUpxFp;
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -843,11 +803,6 @@ public sealed class SkillBlindMechanics
 		public FightResult QFWu3SQT2dE;
 
 		public PendingSkillBlindChanges h8Su3xdMOE2;
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -862,22 +817,12 @@ public sealed class SkillBlindMechanics
 		public Use VIwu38wEmiP;
 
 		public CallbackScope53_0 oiau3Oo5QFQ;
-
-		static CallbackScope53_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope54_0
 	{
 		public Pet Frmu3JSAE4g;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -886,11 +831,6 @@ public sealed class SkillBlindMechanics
 		public Pet SoUu3YfiwXs;
 
 		public uint tiau34ItSuI;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -911,11 +851,6 @@ public sealed class SkillBlindMechanics
 		public uint fTHu3VrYxjc;
 
 		public CombatCatalog BRSu3lnwCvo;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -942,11 +877,6 @@ public sealed class SkillBlindMechanics
 		public int QUIu3wOwGVD;
 
 		public CombatCatalog I1ku3C8F5On;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -955,11 +885,6 @@ public sealed class SkillBlindMechanics
 		public uint Vmwu3XFUrjU;
 
 		public int GV6u3RISYJ2;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -978,11 +903,6 @@ public sealed class SkillBlindMechanics
 		public Pet jUMu3AUUcgl;
 
 		public uint FTju315PXY0;
-
-		static CallbackScope70_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1016,11 +936,6 @@ public sealed class SkillBlindMechanics
 			}
 			return true;
 		}
-
-		static CallbackScope73_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1029,11 +944,6 @@ public sealed class SkillBlindMechanics
 		public byte o7luVMiIWMi;
 
 		public CallbackScope73_0 XeOuVSZfNfy;
-
-		static CallbackScope73_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1042,44 +952,24 @@ public sealed class SkillBlindMechanics
 		public CombatSkill WBfuVrGFKlV;
 
 		public CallbackScope73_0 UrvuV5XaenJ;
-
-		static CallbackScope73_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope74_0
 	{
 		public Pet UFAuV8j4vVe;
-
-		static CallbackScope74_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope75_0
 	{
 		public Pet mAduVDA8epe;
-
-		static CallbackScope75_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope78_0
 	{
 		public Pet tpCuVdEopfK;
-
-		static CallbackScope78_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly CombatModel BpSHrhLrIgO;
@@ -2893,7 +2783,6 @@ public sealed class SkillBlindMechanics
 
 	static SkillBlindMechanics()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		f0jHrRqrWo1 = new Dictionary<uint, Rule>
 		{
 			[24u] = new Rule(5, SkillSelectionBasis.Current, SkillBlindCondition.Hit),

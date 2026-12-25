@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Net;
 
@@ -26,11 +25,6 @@ internal static class ResourceReplacementManager
 		public byte[] c1i02akoqqt;
 
 		public string GQj023CivQM;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -43,11 +37,6 @@ internal static class ResourceReplacementManager
 		public string NMF02qPMdr4;
 
 		public bool TnP02vBZ57i;
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -109,11 +98,6 @@ internal static class ResourceReplacementManager
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
 		{
 			SetStateMachine(P_0);
-		}
-
-		static EnsureVersionConfigAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -568,7 +552,6 @@ internal static class ResourceReplacementManager
 
 	static ResourceReplacementManager()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		y8eguhsgCrA = new object();
 		MMrguXGWeds = new object();
 	}

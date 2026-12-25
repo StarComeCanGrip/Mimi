@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server.Recovered;
 
@@ -195,10 +194,5 @@ internal sealed class SharedVerification : IEquatable<SharedVerification>
 		P_0 = Until;
 		P_1 = Qq;
 		P_2 = Device;
-	}
-
-	static SharedVerification()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

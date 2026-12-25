@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -14,33 +13,18 @@ internal static class BattleMarkTextNormalizer
 	private sealed class CallbackScope13_0
 	{
 		public string KC2K6K8YSYZ;
-
-		static CallbackScope13_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope14_0
 	{
 		public string RKxK6GiD7s9;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope23_0
 	{
 		public string ThJK6SCWbmS;
-
-		static CallbackScope23_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -49,22 +33,12 @@ internal static class BattleMarkTextNormalizer
 		public int XksK6cjANvJ;
 
 		public string tnpK6r7T85O;
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope9_0
 	{
 		public string o6AK6Lp3mmX;
-
-		static CallbackScope9_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Regex qPsHWH2uXF9;
@@ -887,7 +861,6 @@ internal static class BattleMarkTextNormalizer
 
 	static BattleMarkTextNormalizer()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		qPsHWH2uXF9 = new Regex("[ \\t\u3000]*[:：][ \\t\u3000]*", RegexOptions.Compiled);
 		EglHW0vjcIO = new Regex("[?？~～≈≥≤]|待确认|未确认|待核实|待核对|未知|未定|不确定|未明确|不唯一|可能|候选|范围|未记录|未公开|[\\d%％]\\s*[-–—−至到]\\s*[-−]?\\d|\\d\\s*或|\\d+(?:\\s*/\\s*\\d+){2,}|\\d\\s*(?:以上|以下|起|\\+(?!\\s*\\d))|(?:^|[:：])\\s*(?:约|至少(?:剩)?|最多(?:剩)?|至多(?:剩)?)\\s*\\d", RegexOptions.Compiled);
 		QHcHWEUqqkd = new Regex("(?<=斩杀)≤(?=[0-9]+血(?:$|[（；·]))", RegexOptions.Compiled);

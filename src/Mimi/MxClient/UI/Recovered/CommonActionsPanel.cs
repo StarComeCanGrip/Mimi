@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Behavior;
 using MxClient.Core.Net;
@@ -15,88 +14,48 @@ internal sealed class CommonActionsPanel : ScalableFeaturePanel
 	private sealed class CallbackScope18_0
 	{
 		public bool f1IH2cPtqgs;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_1
 	{
 		public bool JSQH25n44k4;
-
-		static CallbackScope18_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_2
 	{
 		public bool v17H284Nysk;
-
-		static CallbackScope18_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_3
 	{
 		public bool P0CH2DtAV2D;
-
-		static CallbackScope18_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_4
 	{
 		public bool a4BH2dVCsEN;
-
-		static CallbackScope18_4()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_5
 	{
 		public bool r33H24pm8at;
-
-		static CallbackScope18_5()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_6
 	{
 		public bool n9rH2iT8x6C;
-
-		static CallbackScope18_6()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_7
 	{
 		public bool AkjH27iO3nJ;
-
-		static CallbackScope18_7()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly Action<string> ysPJUfsS2R;
@@ -510,10 +469,5 @@ internal sealed class CommonActionsPanel : ScalableFeaturePanel
 			wg5Jj2OKNN().ResPrefetch = CS_0024_003C_003E8__locals3.AkjH27iO3nJ;
 			ResPrefetch.Enabled = CS_0024_003C_003E8__locals3.AkjH27iO3nJ && Environment.GetEnvironmentVariable("TIANJI_RES_PREFETCH") != "0";
 		});
-	}
-
-	static CommonActionsPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

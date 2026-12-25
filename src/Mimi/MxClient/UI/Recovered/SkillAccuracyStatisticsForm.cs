@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 
 namespace MxClient.UI.Recovered;
@@ -173,11 +172,6 @@ internal sealed class SkillAccuracyStatisticsForm : ClientSurfaceForm
 			P_3 = Kind;
 			P_4 = Source;
 		}
-
-		static Card()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -229,11 +223,6 @@ internal sealed class SkillAccuracyStatisticsForm : ClientSurfaceForm
 			};
 			iGZ0izr241M.Controls.Add(CS_0024_003C_003E8__locals11.hmI0F0ygRor);
 		}
-
-		static CallbackScope1_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -242,11 +231,6 @@ internal sealed class SkillAccuracyStatisticsForm : ClientSurfaceForm
 		public string b1k0Fy4aOGT;
 
 		public CallbackScope1_0 RY90FgKXxfj;
-
-		static CallbackScope1_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -257,11 +241,6 @@ internal sealed class SkillAccuracyStatisticsForm : ClientSurfaceForm
 		public string MGa0FETKpOt;
 
 		public CallbackScope1_0 kOZ0FuwARUy;
-
-		static CallbackScope1_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public SkillAccuracyStatisticsForm()
@@ -384,10 +363,5 @@ internal sealed class SkillAccuracyStatisticsForm : ClientSurfaceForm
 		};
 		CS_0024_003C_003E8__locals29.N4R0iNHOKsn();
 		base.ActiveControl = CS_0024_003C_003E8__locals29.Jep0ip9dotN;
-	}
-
-	static SkillAccuracyStatisticsForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

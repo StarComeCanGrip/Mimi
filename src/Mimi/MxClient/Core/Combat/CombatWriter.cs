@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -75,10 +74,5 @@ public sealed class CombatWriter
 	public CombatWriter()
 	{
 		JFwgU5qMSr2 = new List<byte>(64);
-	}
-
-	static CombatWriter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

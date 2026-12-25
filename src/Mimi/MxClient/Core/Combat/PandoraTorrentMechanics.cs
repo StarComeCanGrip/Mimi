@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -114,11 +113,6 @@ public sealed class PandoraTorrentMechanics
 		{
 			P_0 = G32uEWlGjjP();
 			P_1 = YaQuEBFCTC8();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -274,11 +268,6 @@ public sealed class PandoraTorrentMechanics
 			P_2 = IJKuENBH0Ub();
 			P_3 = Target;
 		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Chain(uint P_0, int P_1) : IEquatable<Chain>
@@ -384,11 +373,6 @@ public sealed class PandoraTorrentMechanics
 		{
 			P_0 = n8MuuyqjKdC();
 			P_1 = lYquu04v8tP();
-		}
-
-		static Chain()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -552,11 +536,6 @@ public sealed class PandoraTorrentMechanics
 			P_3 = Version;
 			P_4 = zCIuuYGCVvN();
 		}
-
-		static Effect()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class TorrentActionObservation
@@ -594,22 +573,12 @@ public sealed class PandoraTorrentMechanics
 			GjpuuwG7DYm = new Dictionary<Pet, int>();
 			l6huuCDLTFT = new HashSet<string>(StringComparer.Ordinal);
 		}
-
-		static TorrentActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope43_0
 	{
 		public Pet pcOuuAVgSYI;
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -618,22 +587,12 @@ public sealed class PandoraTorrentMechanics
 		public AttackResInfo ebauKb1Leld;
 
 		public Head IZRuKygbaxW;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope48_0
 	{
 		public uint voQuK0YcNHR;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -642,11 +601,6 @@ public sealed class PandoraTorrentMechanics
 		public PandoraTorrentMechanics BGMuKuSvNjV;
 
 		public uint qqguKKLoBJP;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -655,11 +609,6 @@ public sealed class PandoraTorrentMechanics
 		public Pet lsIuKoyhJTh;
 
 		public Dictionary<string, TalentDisplayMark> j4MuKMfyFRs;
-
-		static CallbackScope49_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Skill = 3911u;
@@ -1446,10 +1395,5 @@ public sealed class PandoraTorrentMechanics
 	private bool xDRH0cFWXXN(KeyValuePair<(uint, byte, byte), uint> P_0)
 	{
 		return P_0.Value < sHBH0aJuTPN;
-	}
-
-	static PandoraTorrentMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -11,7 +11,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diag;
 using MxClient.Core.Motorcade;
 using MxClient.UI.Controls;
@@ -83,11 +82,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback26_2StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -153,11 +147,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback26_3StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -222,11 +211,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConstructorCallback26_8StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -298,43 +282,23 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public SplitContainer QY908JuaUHj;
 
 		public MotorcadeManagementForm QUx08d92i6v;
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope28_0
 	{
 		public MotorcadeWindow BTF084E2kW2;
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope28_1
 	{
 		public MotorcadeWindow OuB08i8ejP2;
-
-		static CallbackScope28_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -343,11 +307,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		public MotorcadeManagementForm E150876iyEw;
 
 		public (int, uint) zUV08ngXH3q;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -356,22 +315,12 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		public DateTime YoG083rAQ4n;
 
 		public CancellationTokenSource U6908Vbb63y;
-
-		static CallbackScope34_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_0
 	{
 		public Action wsx08IebTj3;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -531,11 +480,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static LoadAttendanceAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -621,11 +565,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static OnClaimLedgerClickedStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -748,11 +687,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReadWindowsAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1374,7 +1308,6 @@ internal sealed class MotorcadeManagementForm : ClientSurfaceForm
 
 	static MotorcadeManagementForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		oYfyyzOU5nK = new string[9] { "序号", "账号", "QQ", "当前段位", "最高段位", "胜场/总场", "负场", "其他结算", "状态" };
 	}
 

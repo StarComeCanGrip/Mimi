@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 
@@ -13,7 +12,6 @@ internal static class BuiltInCombatRules
 
 	static BuiltInCombatRules()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 hLSH5afwdxx = new PassiveRule[11]
 		{
 			new PassiveRule(PassiveKind.Salem, SourceMark.Verified, "talent 118 咏叹调 / 119 宣叙调（对方血脉不下发，不能按物种猜）", new uint[0], new ushort[2] { 118, 119 }, new Dictionary<string, int>

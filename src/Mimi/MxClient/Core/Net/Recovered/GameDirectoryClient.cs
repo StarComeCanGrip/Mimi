@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Net.Recovered;
@@ -88,11 +87,6 @@ internal static class GameDirectoryClient
 					return true;
 			}
 			return false;
-		}
-
-		static DirectoryPacketReader()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -382,11 +376,6 @@ internal static class GameDirectoryClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static QueryRoomsAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -552,11 +541,6 @@ internal static class GameDirectoryClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReadRoomPageAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -876,10 +860,5 @@ internal static class GameDirectoryClient
 			success = true;
 		}
 		return reader.IsValid && success;
-	}
-
-	static GameDirectoryClient()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

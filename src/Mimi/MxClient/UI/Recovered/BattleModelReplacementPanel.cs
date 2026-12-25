@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Net;
 using MxClient.Core.Pet.Recovered;
@@ -25,11 +24,6 @@ internal sealed class BattleModelReplacementPanel : UserControl
 		public RadioButton tvf04pThOGU;
 
 		public BattleModelReplacementPanel dTs04sr2mjH;
-
-		static CallbackScope27_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -40,44 +34,24 @@ internal sealed class BattleModelReplacementPanel : UserControl
 		public RadioButton DrK04fpNxZU;
 
 		public BattleModelReplacementPanel cw904zVhiUf;
-
-		static CallbackScope27_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope28_0
 	{
 		public ResourceReplacementForm peS0eyJ4Kx6;
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope31_0
 	{
 		public Action zNS0eHeSTfp;
-
-		static CallbackScope31_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope37_0
 	{
 		public string Y9k0eEpip8L;
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -86,33 +60,18 @@ internal sealed class BattleModelReplacementPanel : UserControl
 		public uint wuE0eKuJPTb;
 
 		public BattleModelReplacementPanel ybk0ePrhtN9;
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope46_0
 	{
 		public uint GY90e6aQ2Cr;
-
-		static CallbackScope46_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope48_0
 	{
 		public uint DJX0eMLvAsC;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private float WcKyrl4YnMF;
@@ -940,10 +899,5 @@ internal sealed class BattleModelReplacementPanel : UserControl
 	private object PsFyrehvW6F(uint P_0)
 	{
 		return hTTyrgUd0Yc(P_0);
-	}
-
-	static BattleModelReplacementPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

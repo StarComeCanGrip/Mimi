@@ -3,7 +3,6 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Pet.Recovered;
@@ -14,11 +13,6 @@ internal static class EffortAllocationPlanner
 	private sealed class CallbackScope6_0
 	{
 		public TeamPet Iib0C8nxaBs;
-
-		static CallbackScope6_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly uint[] jW7y1nNunQy;
@@ -141,7 +135,6 @@ internal static class EffortAllocationPlanner
 
 	static EffortAllocationPlanner()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		jW7y1nNunQy = new uint[6] { 17563652u, 17563651u, 17563655u, 17563654u, 17563656u, 17563653u };
 		vE0y1atG8Ft = new int[6] { 1, 0, 5, 3, 2, 4 };
 	}

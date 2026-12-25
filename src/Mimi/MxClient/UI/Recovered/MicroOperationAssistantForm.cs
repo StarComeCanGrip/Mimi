@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 using MxClient.Core.Pet.Recovered;
 using MxClient.UI.Controls;
@@ -83,11 +82,6 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -160,11 +154,6 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public MicroOperationAssistantForm eXD0e9B8D7i;
@@ -181,11 +170,6 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 				ForeColor = Color.FromArgb(51, 51, 51),
 				Font = eXD0e9B8D7i.Font
 			};
-		}
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -285,11 +269,6 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public OutlinedActionButton Unu0eToV2Hj;
@@ -297,22 +276,12 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 		public TabPage F1y0eAZRU0W;
 
 		public CallbackScope42_0 Fx70e1YbhWF;
-
-		static CallbackScope42_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope43_0
 	{
 		public MicroOperationPet DMF0ez98CyG;
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -393,11 +362,6 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ExecuteAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -486,11 +450,6 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RunSelectionAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -954,10 +913,5 @@ internal sealed class MicroOperationAssistantForm : ClientSurfaceForm
 			W77yOIcmJKm.Dispose();
 		}
 		base.Dispose(P_0);
-	}
-
-	static MicroOperationAssistantForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

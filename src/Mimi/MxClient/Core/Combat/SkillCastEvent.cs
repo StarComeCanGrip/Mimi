@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -165,10 +164,5 @@ public sealed record SkillCastEvent : BattleEvent
 		Weather = this.Weather;
 		SuperformType = this.SuperformType;
 		Hits = this.Hits;
-	}
-
-	static SkillCastEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -150,11 +149,6 @@ public sealed class ReplacementLedgerReport : IEquatable<ReplacementLedgerReport
 		Missing = this.Missing;
 		Failed = this.Failed;
 		Error = this.Error;
-	}
-
-	static ReplacementLedgerReport()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public ReplacementLedgerReport Clone()

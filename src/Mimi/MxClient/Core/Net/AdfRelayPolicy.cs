@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -39,7 +38,6 @@ public sealed class AdfRelayPolicy
 
 	static AdfRelayPolicy()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		XmogbQ20OHX = new AdfRelayPolicy();
 	}
 }

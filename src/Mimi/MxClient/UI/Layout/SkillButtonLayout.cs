@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 using MxClient.UI.Layout;
 
 namespace MxClient.UI.Layout;
@@ -20,10 +18,5 @@ internal sealed class SkillButtonLayout
 	{
 		RsXyghm5kTB = "";
 		LDiygRLaMF3 = "";
-	}
-
-	static SkillButtonLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

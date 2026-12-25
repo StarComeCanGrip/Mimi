@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -73,11 +72,6 @@ public readonly record struct CombatBar(
 		defaultInterpolatedStringHandler.AppendFormatted(EscapeRatio);
 		defaultInterpolatedStringHandler.AppendLiteral("]");
 		return defaultInterpolatedStringHandler.ToStringAndClear();
-	}
-
-	static CombatBar()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

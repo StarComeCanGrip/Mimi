@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class FieldResourceMechanics
 		{
 			P_0 = OujEqzMTvJK();
 			P_1 = j85EvgpAhT5();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -275,11 +269,6 @@ public sealed class FieldResourceMechanics
 			P_2 = Type;
 			P_3 = BZJEvLAjEal();
 		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ResourceCounterState
@@ -324,11 +313,6 @@ public sealed class FieldResourceMechanics
 		{
 			C1qEv7yWF3v = 0L;
 			qdiEvmGfxcl = "";
-		}
-
-		static ResourceCounterState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -454,11 +438,6 @@ public sealed class FieldResourceMechanics
 			WheelMin = this.WheelMin;
 			WheelMax = this.WheelMax;
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ResourceEffectObservation
@@ -483,11 +462,6 @@ public sealed class FieldResourceMechanics
 				gaXEvkn4tnn = ((!W8ZEvT3oQyN) ? 3 : 0);
 				nmTEvpAfaOu = 3;
 			}
-		}
-
-		static ResourceEffectObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -521,33 +495,18 @@ public sealed class FieldResourceMechanics
 			oR8EBHRiqO7 = new HashSet<byte>();
 			cnsEB0QRUoj = new HashSet<(Pet, uint, byte)>();
 		}
-
-		static ResourceRoundState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope37_0
 	{
 		public Pet oTYEB1Yb2om;
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope41_0
 	{
 		public AttackResInfo AaSEjyJhjrk;
-
-		static CallbackScope41_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -558,11 +517,6 @@ public sealed class FieldResourceMechanics
 		public int dc4Ej0wbY6O;
 
 		public byte[] o7TEjE8EELI;
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -620,33 +574,18 @@ public sealed class FieldResourceMechanics
 			}
 			return false;
 		}
-
-		static CallbackScope45_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope45_1
 	{
 		public AttackResInfo PtXEjS1tRYE;
-
-		static CallbackScope45_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope45_2
 	{
 		public Pet PDNEjcFUZgD;
-
-		static CallbackScope45_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -655,11 +594,6 @@ public sealed class FieldResourceMechanics
 		public FieldResourceMechanics yhxEjL1EmOX;
 
 		public Pet sFnEj8HBSwl;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -668,11 +602,6 @@ public sealed class FieldResourceMechanics
 		public AttackAffect RpAEjJTvSpV;
 
 		public Pet IIcEjdRcjKd;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -683,11 +612,6 @@ public sealed class FieldResourceMechanics
 		public AttackResInfo fKAEj7xIALc;
 
 		public AttackAffect NLDEjnq4O6A;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -702,11 +626,6 @@ public sealed class FieldResourceMechanics
 		public int NTfEjqiOsLv;
 
 		public int c7KEjvMq8bQ;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -717,11 +636,6 @@ public sealed class FieldResourceMechanics
 		public AttackResInfo OrVEjw6U50g;
 
 		public string c18EjCEiQBB;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -730,11 +644,6 @@ public sealed class FieldResourceMechanics
 		public AttackResInfo F4cEjNtgdy8;
 
 		public Pet A67Ej2q9VYP;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -743,22 +652,12 @@ public sealed class FieldResourceMechanics
 		public AttackResInfo tLyEjpjqYfG;
 
 		public Pet qfIEjs2l5V8;
-
-		static CallbackScope73_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope74_0
 	{
 		public Pet QCiEjAF5Wto;
-
-		static CallbackScope74_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -767,22 +666,12 @@ public sealed class FieldResourceMechanics
 		public AttackAffect KLSEjz7BmCP;
 
 		public Pet JeFEZb20OFl;
-
-		static CallbackScope81_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope92_0
 	{
 		public Pet FcdEZgJ6gx8;
-
-		static CallbackScope92_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -795,22 +684,12 @@ public sealed class FieldResourceMechanics
 		public int vt3EZGcZnNl;
 
 		public AttackAffect[] e85EZ6N8Opm;
-
-		static CallbackScope93_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope94_0
 	{
 		public Pet jkUEZMX3M8h;
-
-		static CallbackScope94_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -3669,10 +3548,5 @@ public sealed class FieldResourceMechanics
 				sLxg9hINvwy(p_, 1, 1);
 			}
 		}
-	}
-
-	static FieldResourceMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

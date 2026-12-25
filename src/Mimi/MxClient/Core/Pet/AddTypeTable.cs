@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Pet;
@@ -23,7 +22,6 @@ public static class AddTypeTable
 
 	static AddTypeTable()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		EJHyfaRI09S = new int[3] { 0, 10, 20 };
 		uNpyf3PcuWu = (from hp in EJHyfaRI09S
 			from atk in EJHyfaRI09S

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -363,10 +362,5 @@ public sealed class BudMechanics
 				P_3.RhSEKSStGLF[(false, P_1)] = P_2.HpLeft;
 			}
 		}
-	}
-
-	static BudMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

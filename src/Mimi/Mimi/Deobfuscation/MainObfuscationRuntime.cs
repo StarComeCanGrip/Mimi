@@ -6,7 +6,6 @@ using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace Mimi.Deobfuscation;
@@ -559,10 +558,6 @@ internal class MainObfuscationRuntime
 			}
 		}
 		return 0u;
-	}
-
-	internal static void y9vKDXS2hFZ()
-	{
 	}
 
 	private static Stream OEUKDRRDVov()

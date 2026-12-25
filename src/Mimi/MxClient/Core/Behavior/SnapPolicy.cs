@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -77,10 +76,5 @@ public static class SnapPolicy
 			list.Add("下");
 		}
 		return "已贴边：" + string.Join("", list);
-	}
-
-	static SnapPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

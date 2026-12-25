@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -152,11 +151,6 @@ public sealed class AutoUpdatePackage : IEquatable<AutoUpdatePackage>
 		Size = this.Size;
 		DownloadUrl = this.DownloadUrl;
 		Path = this.Path;
-	}
-
-	static AutoUpdatePackage()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public AutoUpdatePackage Clone() => new AutoUpdatePackage(this);

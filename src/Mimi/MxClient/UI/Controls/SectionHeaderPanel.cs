@@ -2,7 +2,6 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
 
@@ -54,10 +53,5 @@ internal sealed class SectionHeaderPanel : Panel
 		DpiTextMetrics.erUyMgry6Mk(graphics, yJFybsTycix(), ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 8.5f), new Rectangle(31, 46, base.Width - 60, 20), CardColorPalette.FJBybIxeD3I(), TextFormatFlags.NoPrefix);
 		using Pen pen = new Pen(CardColorPalette.he1ybvfMGQD());
 		graphics.DrawLine(pen, 16, base.Height - 8, base.Width - 16, base.Height - 8);
-	}
-
-	static SectionHeaderPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

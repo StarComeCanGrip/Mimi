@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class SpiritLureMechanics
 			P_0 = NaluqYGhMq4();
 			P_1 = rhMuqiaEr5y();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class LureObservationState
@@ -139,11 +133,6 @@ public sealed class SpiritLureMechanics
 		public LureObservationState()
 		{
 			CwTuqqy0fiY = new int[8];
-		}
-
-		static LureObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -271,11 +260,6 @@ public sealed class SpiritLureMechanics
 		{
 			P_0 = WcxuqCipIo3();
 			P_1 = L8RuqRnsqQh();
-		}
-
-		static Allocation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -452,11 +436,6 @@ public sealed class SpiritLureMechanics
 			P_3 = TeEuvHwIFyC();
 			P_4 = Entry;
 		}
-
-		static UseRequest()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -467,11 +446,6 @@ public sealed class SpiritLureMechanics
 		public uint ljkuvvF0AuV;
 
 		public SpiritLureMechanics xjkuvBhui8k;
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -480,44 +454,24 @@ public sealed class SpiritLureMechanics
 		public uint si7uvZvoj9T;
 
 		public byte zicuvUmyvHa;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope63_0
 	{
 		public FightResult P69uvw9XBwl;
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope64_0
 	{
 		public Pet mqOuvXBcTAx;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope65_0
 	{
 		public Pet f4muvQqCHYV;
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -526,11 +480,6 @@ public sealed class SpiritLureMechanics
 		public byte Qhfuv9bvoj0;
 
 		public int qIkuvkM6cCv;
-
-		static CallbackScope68_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -541,22 +490,12 @@ public sealed class SpiritLureMechanics
 		public Pet Q77uv1mJPJ3;
 
 		public AttackAffect A2iuvfQ6eDU;
-
-		static CallbackScope69_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope71_0
 	{
 		public Pet BgsuBbNK8hg;
-
-		static CallbackScope71_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -571,11 +510,6 @@ public sealed class SpiritLureMechanics
 		public Dictionary<Pet, int> D13uB6d5HRJ;
 
 		public Pet CdduBoHwocx;
-
-		static CallbackScope72_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3277u;
@@ -2478,7 +2412,6 @@ public sealed class SpiritLureMechanics
 
 	static SpiritLureMechanics()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		r4LH8xXF2wF = new HashSet<Allocation> { default(Allocation) };
 	}
 }

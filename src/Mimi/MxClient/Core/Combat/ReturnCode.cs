@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -12,10 +11,5 @@ public sealed record ReturnCode(
     int Code,
     string Message)
 {
-
-	static ReturnCode()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }
 

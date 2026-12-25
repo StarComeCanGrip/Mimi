@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -14,11 +13,6 @@ public static class SnowPressurePlan
 		public SnowPressureRoute gvgulXYptaC;
 
 		public bool sq3ulRmD7OX;
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -27,11 +21,6 @@ public static class SnowPressurePlan
 		public OneHpPetKey zZMul2q1wUJ;
 
 		public bool Ahful9PAaJv;
-
-		static CallbackScope22_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const int TargetSpecies = 2368;
@@ -447,7 +436,6 @@ public static class SnowPressurePlan
 
 	static SnowPressurePlan()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		qlkH5TkC4tH = new SnowPressureRoute(1650, 190, 150, 1, "残焰幻影");
 		aiWH5Aa6s1e = new SnowPressureRoute(1270, 240, 100, 2, "唯我独尊");
 		I61H51ke7iB = new SnowPressureRoute(3093, 100, 60, 1, "灵魂虹吸");

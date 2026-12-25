@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 namespace MxClient.UI.Theming;
@@ -423,7 +422,6 @@ internal static class SkinArtworkCache
 
 	static SkinArtworkCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		pvayIuac2EG = UVnylQRxdMk();
 		sQ7yIPiXtGK = "";
 		while (true)

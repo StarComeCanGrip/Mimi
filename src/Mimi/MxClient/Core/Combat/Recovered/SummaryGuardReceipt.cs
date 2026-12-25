@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat.Recovered;
@@ -158,10 +157,5 @@ internal  struct SummaryGuardReceipt : IEquatable<SummaryGuardReceipt>
 		P_1 = IZug1EfYBgq();
 		P_2 = kPkg1PUdlSp();
 		P_3 = VSZg1onJOEg();
-	}
-
-	static SummaryGuardReceipt()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -6,7 +6,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 using MxClient.UI.Recovered;
 using MxClient.UI.Rendering;
@@ -38,44 +37,24 @@ internal static class ClientThemeManager
 		public DrawMode? umD08TTT80s;
 
 		public TabDrawMode? QC408AV4rpm;
-
-		static OriginalControlTheme()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_0
 	{
 		public TabControl rPp0O06eR6Z;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope56_0
 	{
 		public ButtonBase WAy0Ouc8C7o;
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope58_0
 	{
 		public ListView Q4j0O6pUTZo;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public static Color V4Ry03HliVo;
@@ -1148,7 +1127,6 @@ internal static class ClientThemeManager
 	{
 		while (true)
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			while (true)
 			{
 				V4Ry03HliVo = Color.FromArgb(240, 240, 240);

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 using MxClient.Core.Combat.Recovered;
@@ -19,11 +18,6 @@ internal sealed class XuanwuReversalMechanics
 
 		public CallbackScope14_0()
 		{
-		}
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -197,10 +191,5 @@ internal sealed class XuanwuReversalMechanics
 		string text2 = ((text == null) ? "逆转" : ("逆转" + text + "层"));
 		string text3 = text2 + "（断彖）\n标记穿透斗转，断彖伤害仍受斗转阻挡。换下或阵亡均保留，每只宠物最多8层。\n" + ((P_1 == 8) ? "已达8层，" : "达到8层时，") + "这只宠物对敌使用技能时，威力伤害原数作用于自身，依赖该段威力伤害的吸血失效。";
 		P_0.TalentDisplayMarks["xuanwu_reversal"] = BloodlineResourceDefinition.CllHuILeIBo.eKjHuOQIt5J(text3, text2, text, MarkOrigin.Enemy);
-	}
-
-	static XuanwuReversalMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 
@@ -138,10 +137,5 @@ internal  struct RankDisplayValue : IEquatable<RankDisplayValue>
 		P_0 = PffHPTHUwN0();
 		P_1 = EfBHPfEkBw7();
 		P_2 = m5LHGyQfatL();
-	}
-
-	static RankDisplayValue()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

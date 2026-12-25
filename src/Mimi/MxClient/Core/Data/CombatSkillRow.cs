@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -43,10 +42,5 @@ public sealed class CombatSkillRow
 		this.Src = "";
 		this.Description = "";
 		this.Description2 = "";
-	}
-
-	static CombatSkillRow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

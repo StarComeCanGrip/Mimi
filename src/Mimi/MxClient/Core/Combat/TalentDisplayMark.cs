@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -198,11 +197,6 @@ public sealed class TalentDisplayMark : IEquatable<TalentDisplayMark>
 		Count = this.Count;
 		HoverOnly = this.HoverOnly;
 		Summary = this.Summary;
-	}
-
-	static TalentDisplayMark()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public TalentDisplayMark Clone() => new TalentDisplayMark(this);

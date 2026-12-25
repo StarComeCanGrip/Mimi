@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Behavior;
 using MxClient.Core.Net;
@@ -30,11 +29,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 		public GeneralSettingsPanel FrIHCU47vhv;
 
 		public Action<int> EQAHCmYuCt7;
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -124,11 +118,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -194,11 +183,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GeneralSettingsPanel FHgHhSbwbPL;
@@ -210,11 +194,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 		public ToolTip s4JHhrwmCE7;
 
 		public OutlinedActionButton p5iHh5u6Aih;
-
-		static CallbackScope45_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -223,11 +202,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 		public Action<bool> NFqHh8Rxkms;
 
 		public ThemedCheckBox XDSHhO2Pe9h;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -236,11 +210,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 		public ThemedRadioButton kGAHhJtfKiG;
 
 		public Action nsDHhd2Y3fd;
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -249,11 +218,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 		public Action<decimal> RsUHh4vRATD;
 
 		public ThemedNumericInput fOvHhe33xNp;
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly string[] PS6MZeUeeh;
@@ -989,7 +953,6 @@ internal sealed class GeneralSettingsPanel : UserControl
 
 	static GeneralSettingsPanel()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		PS6MZeUeeh = new string[1] { "24 帧 · 原画" };
 		yF8MUWecxt = new string[3] { "24 帧 · 原画", "48 帧", "60 帧" };
 		fJgMmlJNOr = new Rectangle[5]

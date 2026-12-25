@@ -7,7 +7,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 
 namespace MxClient.Core.Server;
@@ -96,11 +95,6 @@ public static class MimiNotesClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static GetAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -255,11 +249,6 @@ public static class MimiNotesClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static LoadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly HttpClient COOy2r8PZ7u;
@@ -300,7 +289,6 @@ public static class MimiNotesClient
 
 	static MimiNotesClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		COOy2r8PZ7u = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

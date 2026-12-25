@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
@@ -178,7 +177,6 @@ internal static class BattleBadgeRenderer
 
 	static BattleBadgeRenderer()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		lkTo9MBP4K = Color.FromArgb(138, 75, 8);
 		vP8okYfBrm = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 8f, FontStyle.Bold);
 		ewjopEbOjW = new Point[5]

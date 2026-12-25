@@ -16,7 +16,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 
 namespace MxClient.Core.Net;
@@ -29,33 +28,18 @@ public sealed class MitmProxy : IDisposable
 		public TcpClient QkS0Npkb11v;
 
 		public MitmProxy AbB0Nso0mt3;
-
-		static CallbackScope41_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope51_0
 	{
 		public bool? J3H0NAPW6us;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope52_0
 	{
 		public bool? IZB0NfkKcgC;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -163,11 +147,6 @@ public sealed class MitmProxy : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static AcceptLoopStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -714,11 +693,6 @@ public sealed class MitmProxy : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static HandleStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -836,11 +810,6 @@ public sealed class MitmProxy : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReadRequestAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -980,11 +949,6 @@ public sealed class MitmProxy : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ResolveAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1105,11 +1069,6 @@ public sealed class MitmProxy : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static WriteAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1198,11 +1157,6 @@ public sealed class MitmProxy : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static WriteRedirectAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1296,11 +1250,6 @@ public sealed class MitmProxy : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
 		{
 			SetStateMachine(P_0);
-		}
-
-		static ConnectSocketAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1566,7 +1515,6 @@ public sealed class MitmProxy : IDisposable
 
 	static MitmProxy()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		j0lgu6XxJ0j = new object();
 		AlWguoKup1O = new Dictionary<MitmProxy, bool>();
 		s9IguSiNTgq = new HttpClient

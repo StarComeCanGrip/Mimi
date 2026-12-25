@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -118,11 +117,6 @@ public static class BattleDamageCalculator
 			Min = this.Min;
 			Max = this.Max;
 		}
-
-		static DamageRange()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public static double StageMultiplier(int stage)
@@ -191,10 +185,5 @@ public static class BattleDamageCalculator
 			return new DamageRange(min, max);
 		}
 		throw new ArgumentOutOfRangeException();
-	}
-
-	static BattleDamageCalculator()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

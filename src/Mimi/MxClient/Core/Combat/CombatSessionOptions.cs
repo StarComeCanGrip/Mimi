@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -21,10 +20,5 @@ public sealed class CombatSessionOptions
 		this.AutoResLoad = true;
 		this.AutoMovieEnd = true;
 		this.AutoSkipAnimation = true;
-	}
-
-	static CombatSessionOptions()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

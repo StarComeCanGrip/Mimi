@@ -1,4 +1,3 @@
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Combat.Recovered;
@@ -17,10 +16,5 @@ internal static class HealingBlockDisplayPolicy
 			return P_1;
 		}
 		return false;
-	}
-
-	static HealingBlockDisplayPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

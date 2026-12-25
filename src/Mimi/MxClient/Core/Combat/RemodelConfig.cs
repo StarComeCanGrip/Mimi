@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -149,7 +148,6 @@ public sealed class RemodelConfig
 
 	static RemodelConfig()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		kKbH6WqeFZk = new JsonSerializerOptions
 		{
 			WriteIndented = true,

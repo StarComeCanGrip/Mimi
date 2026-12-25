@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior;
@@ -48,10 +47,5 @@ public sealed class ClickGuard
 		DGdHIUuIPk6 = "";
 		pGdHImo6uUa = long.MinValue;
 		this.WindowMs = 250;
-	}
-
-	static ClickGuard()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

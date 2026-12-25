@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -14,11 +13,6 @@ public sealed class CombatSession
 		public CombatSession FQyExUn5BGj;
 
 		public CombatDecodeException SZMExm95DCN;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -27,11 +21,6 @@ public sealed class CombatSession
 		public CombatSession twhExw1HMWZ;
 
 		public StartResponse k1LExCeZCUX;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -40,11 +29,6 @@ public sealed class CombatSession
 		public CombatSession bnuExXJabY3;
 
 		public ResLoadedAck BPtExRSbbt7;
-
-		static CallbackScope61_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -53,11 +37,6 @@ public sealed class CombatSession
 		public CombatSession YZgExN7FLiu;
 
 		public FightAck ri1Ex2kR3UR;
-
-		static CallbackScope62_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -66,11 +45,6 @@ public sealed class CombatSession
 		public CombatSession xHrExpQfHCt;
 
 		public FightResult zWYExspwCir;
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -79,11 +53,6 @@ public sealed class CombatSession
 		public CombatSession caiExAE6FjV;
 
 		public ReplaceSpirit B9wEx1o0pch;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -92,11 +61,6 @@ public sealed class CombatSession
 		public CombatSession BNdExzXLt6G;
 
 		public uint cvFEcbrUM9d;
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -105,11 +69,6 @@ public sealed class CombatSession
 		public CombatSession u5rEcgma9Od;
 
 		public ReplaceSkillAck oKHEcHhPKZZ;
-
-		static CallbackScope66_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -118,11 +77,6 @@ public sealed class CombatSession
 		public CombatSession BF4EcETbI11;
 
 		public SpiritUpgrade yt8Ecue6unB;
-
-		static CallbackScope67_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const byte SkillTypeSkill = 1;
@@ -771,10 +725,5 @@ public sealed class CombatSession
 		{
 			pZwgZzkEGpx = false;
 		}
-	}
-
-	static CombatSession()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

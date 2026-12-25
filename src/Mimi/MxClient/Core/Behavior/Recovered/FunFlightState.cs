@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior.Recovered;
@@ -149,10 +148,5 @@ internal  struct FunFlightState : IEquatable<FunFlightState>
 	{
 		P_0 = DTrHWAjvrVA();
 		P_1 = QBXHWzNMM9P();
-	}
-
-	static FunFlightState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

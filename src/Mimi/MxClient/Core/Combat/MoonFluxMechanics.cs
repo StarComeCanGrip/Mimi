@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class MoonFluxMechanics
 		{
 			P_0 = KuyE1yZ9keG();
 			P_1 = bQxE10tYgyU();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -307,11 +301,6 @@ public sealed class MoonFluxMechanics
 			P_4 = FkoE1YxwCDu();
 			P_5 = k2HE1igmKer();
 		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class MoonFluxCandidateState
@@ -336,11 +325,6 @@ public sealed class MoonFluxMechanics
 			{
 				new Plan(0, 0, 0, 0, P_4: false, P_5: false)
 			};
-		}
-
-		static MoonFluxCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -599,33 +583,18 @@ public sealed class MoonFluxMechanics
 			P_4 = zwEE1fD6ixB();
 			P_5 = TV7EfyH3jaq();
 		}
-
-		static Reduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope46_0
 	{
 		public int ntnublqbVpX;
-
-		static CallbackScope46_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope54_0
 	{
 		public FightResult Gt8ubWnaUYF;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -636,44 +605,24 @@ public sealed class MoonFluxMechanics
 		public Pet KkuubUWa4lj;
 
 		public AttackResInfo rQtubmQq1ZB;
-
-		static CallbackScope54_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope54_3
 	{
 		public Pet G1cubXgVQqI;
-
-		static CallbackScope54_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope56_0
 	{
 		public uint q2wubQPXw3v;
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope57_0
 	{
 		public int A9mub2rj7lW;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -684,22 +633,12 @@ public sealed class MoonFluxMechanics
 		public int bNhubs9QtF9;
 
 		public AttackAffect[] opDubThPqAm;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope68_0
 	{
 		public uint JyKub17xiAq;
-
-		static CallbackScope68_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3219u;
@@ -2035,10 +1974,5 @@ public sealed class MoonFluxMechanics
 			return kjUHytKJjn4 < P_0.IHrE1TTuimR();
 		}
 		return false;
-	}
-
-	static MoonFluxMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

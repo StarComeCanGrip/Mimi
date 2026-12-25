@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -114,11 +113,6 @@ public sealed class HealingRateWindowMechanics
 			P_0 = o6HE9LREmJH();
 			P_1 = Q3LE9DL7qqc();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Reduction(uint P_0, int P_1 = 0) : IEquatable<Reduction>
@@ -224,11 +218,6 @@ public sealed class HealingRateWindowMechanics
 		{
 			P_0 = N2bE97Vd5NO();
 			P_1 = GeeE93aYBcQ();
-		}
-
-		static Reduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -414,22 +403,12 @@ public sealed class HealingRateWindowMechanics
 			P_2 = oXEE9RqOIRY();
 			P_3 = z0DE92fq4R8();
 		}
-
-		static Preview()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope22_0
 	{
 		public Pet dmSEk64c4wg;
-
-		static CallbackScope22_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -442,22 +421,12 @@ public sealed class HealingRateWindowMechanics
 		public Pet IOaEk5ELl0Y;
 
 		public HealingRateWindowMechanics TGdEkLluqZc;
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope29_0
 	{
 		public Pet MWEEkDaKDUA;
-
-		static CallbackScope29_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -466,22 +435,12 @@ public sealed class HealingRateWindowMechanics
 		public HealingRateWindowMechanics VbQEkeOHWCy;
 
 		public uint SdTEkimnFLW;
-
-		static CallbackScope31_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope31_1
 	{
 		public Pet y30EkVSf3Yj;
-
-		static CallbackScope31_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1158,10 +1117,5 @@ public sealed class HealingRateWindowMechanics
 	private bool VtbgfjYGPQ4((Pet, Pet, uint) P_0)
 	{
 		return TOFgfUeS0Yl[P_0].N2bE97Vd5NO() <= JPQgfQggd3M;
-	}
-
-	static HealingRateWindowMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

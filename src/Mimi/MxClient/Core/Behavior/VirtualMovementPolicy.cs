@@ -1,6 +1,5 @@
 using System;
 using System.Buffers.Binary;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -29,10 +28,5 @@ public static class VirtualMovementPolicy
 			return false;
 		}
 		return false;
-	}
-
-	static VirtualMovementPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

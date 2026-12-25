@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Pet.Recovered;
 
 
@@ -117,10 +116,5 @@ internal  struct BloodGiftReadResult : IEquatable<BloodGiftReadResult>
 	{
 		P_0 = CSUyfstD171();
 		P_1 = Status;
-	}
-
-	static BloodGiftReadResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

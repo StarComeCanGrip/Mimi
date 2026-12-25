@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -128,11 +127,6 @@ internal sealed class RedJadeEnergyMechanics
 			P_0 = ze8urGW0IbT();
 			P_1 = zZturMZnVhC();
 		}
-
-		static Levels()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class EnergyObservationState
@@ -158,11 +152,6 @@ internal sealed class RedJadeEnergyMechanics
 		public SpiritState IMNurLXiwM6()
 		{
 			return WnaurO8hkwH;
-		}
-
-		static EnergyObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -297,22 +286,12 @@ internal sealed class RedJadeEnergyMechanics
 			P_1 = Slot;
 			P_2 = ilyurVdtvKt();
 		}
-
-		static Turn()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope26_0
 	{
 		public byte eb0urZ4DO26;
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -678,10 +657,5 @@ internal sealed class RedJadeEnergyMechanics
 				Origin = MarkOrigin.Self
 			};
 		}
-	}
-
-	static RedJadeEnergyMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

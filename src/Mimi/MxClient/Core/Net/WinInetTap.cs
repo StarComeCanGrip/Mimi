@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Interop;
 
@@ -737,7 +736,6 @@ public static class WinInetTap
 
 	static WinInetTap()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		tbyg6bElGtM = new HashSet<nint>();
 		MJmg6yax9qt = new object();
 		cNtg6gKImJh = Path.Combine(Path.GetTempPath(), "mx_wininet.log");

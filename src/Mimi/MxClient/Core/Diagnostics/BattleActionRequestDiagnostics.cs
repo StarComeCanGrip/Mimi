@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Diagnostics;
 
@@ -124,10 +123,5 @@ internal static class BattleActionRequestDiagnostics
 		catch
 		{
 		}
-	}
-
-	static BattleActionRequestDiagnostics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

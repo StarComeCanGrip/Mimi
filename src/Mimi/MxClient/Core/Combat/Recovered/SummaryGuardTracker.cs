@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -173,11 +172,6 @@ internal static class SummaryGuardTracker
 			P_3 = f9nEQHRA3rI();
 			P_4 = BLmEQucqDdD();
 		}
-
-		static OpeningField()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -236,11 +230,6 @@ internal static class SummaryGuardTracker
 				}).ToArray());
 			}
 		}
-
-		static CallbackScope4_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -249,22 +238,12 @@ internal static class SummaryGuardTracker
 		public AttackResInfo ITqEQZjy0Fq;
 
 		public SpiritState lNDEQUvxYPs;
-
-		static CallbackScope4_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope5_0
 	{
 		public uint lqOEQt67GoO;
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static bool nVjg1OGrE8A(ushort P_0)
@@ -645,10 +624,5 @@ internal static class SummaryGuardTracker
 			list.Add(summaryGuardReceipt);
 			P_0.qADgi9r8rml(list.ToArray());
 		}
-	}
-
-	static SummaryGuardTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

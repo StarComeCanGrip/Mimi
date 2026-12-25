@@ -10,7 +10,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diagnostics;
 using MxClient.Core.Privacy;
 
@@ -24,22 +23,12 @@ internal static class GroupVerificationClient
 		public string k8q0jThaZaW;
 
 		public uint OxA0jAOg5Og;
-
-		static CallbackScope16_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope17_0
 	{
 		public string tMM0jfQN3TN;
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -52,11 +41,6 @@ internal static class GroupVerificationClient
 		public Func<HttpContent?> aDW0ZylLqKl;
 
 		public string eR50ZgdseZi;
-
-		static CallbackScope3_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -65,11 +49,6 @@ internal static class GroupVerificationClient
 		public string eIY0Z0ssd6Y;
 
 		public CallbackScope3_0 RZr0ZEifnkx;
-
-		static CallbackScope3_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -241,11 +220,6 @@ internal static class GroupVerificationClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static CheckAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -329,11 +303,6 @@ internal static class GroupVerificationClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RevalidateOnStartAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -502,11 +471,6 @@ internal static class GroupVerificationClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static SendWithFallbackAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -645,11 +609,6 @@ internal static class GroupVerificationClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SendWithRetryAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -853,11 +812,6 @@ internal static class GroupVerificationClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SubmitAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1203,7 +1157,6 @@ internal static class GroupVerificationClient
 
 	static GroupVerificationClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Db2ypDcI802 = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 
 using MxClient.UI.Layout;
@@ -210,10 +209,5 @@ internal sealed class ChoiceDialogForm : ClientSurfaceForm
 	internal static int X02F1LXtPV(int P_0, ref CallbackScope3_0 P_1)
 	{
 		return (int)Math.Round((float)P_0 * P_1.zvIH9jpgGf0);
-	}
-
-	static ChoiceDialogForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

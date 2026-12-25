@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -226,10 +225,5 @@ BloodGiftChange? result3 = default;
 			}
 		}
 		return null;
-	}
-
-	static BloodGiftWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

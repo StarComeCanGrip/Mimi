@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -99,10 +98,5 @@ public sealed record ArchiveBattle
 		TimelineVersion = this.TimelineVersion;
 		TimelineComplete = this.TimelineComplete;
 		FlashReplay = this.FlashReplay;
-	}
-
-	static ArchiveBattle()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

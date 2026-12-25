@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Interop;
 
@@ -23,10 +22,5 @@ internal static class WindowCornerStyle
 			{
 			}
 		}
-	}
-
-	static WindowCornerStyle()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

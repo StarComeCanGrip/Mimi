@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -71,7 +70,6 @@ public static class RoutinePresets
 
 	static RoutinePresets()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		All = new RoutinePreset[17]
 		{
 			new RoutinePreset("诺格佩勒 0PP", "诺格佩勒0PP(嗑药)V2.0.0.txt", Pp: true, 2962u, new ushort[1] { 2682 }),

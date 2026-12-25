@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Diag;
 
@@ -93,10 +92,5 @@ internal sealed record PerformanceHeader
 		SamplingFailures = this.SamplingFailures;
 		CheckpointFailures = this.CheckpointFailures;
 		Battle = this.Battle;
-	}
-
-	static PerformanceHeader()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -8,7 +8,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
@@ -1531,7 +1530,6 @@ internal sealed class TeamBattleOverviewForm : ClientSurfaceForm
 
 	static TeamBattleOverviewForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		G4DekeiU3J = new Dictionary<string, Image>();
 		WAaepxjciM = Color.FromArgb(234, 241, 251);
 		v7WesE1hBl = Color.FromArgb(201, 219, 243);

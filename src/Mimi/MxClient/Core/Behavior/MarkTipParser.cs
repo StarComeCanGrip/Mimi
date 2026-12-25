@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -160,10 +159,5 @@ public static class MarkTipParser
 			num = num2 + 1;
 		}
 		return list.OrderBy<(int, int, int, int), int>(((int NameStart, int NameLength, int SuffixStart, int SuffixLength) range) => range.NameStart).ToArray();
-	}
-
-	static MarkTipParser()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

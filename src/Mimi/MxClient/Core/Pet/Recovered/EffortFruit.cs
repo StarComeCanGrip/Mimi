@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Pet.Recovered;
@@ -137,10 +136,5 @@ internal  struct EffortFruit : IEquatable<EffortFruit>
 		P_0 = j8jyAQLUAK6();
 		P_1 = v6UyA92E76P();
 		P_2 = IROyAsU9FVW();
-	}
-
-	static EffortFruit()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

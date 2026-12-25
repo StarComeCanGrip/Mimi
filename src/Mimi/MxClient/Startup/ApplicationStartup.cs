@@ -72,11 +72,6 @@ internal static partial class ApplicationStartup
 		public CallbackScope17_0()
 		{
 		}
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -89,11 +84,6 @@ internal static partial class ApplicationStartup
 		public CallbackScope17_1()
 		{
 		}
-
-		static CallbackScope17_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -103,11 +93,6 @@ internal static partial class ApplicationStartup
 
 		public CallbackScope28_0()
 		{
-		}
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -125,11 +110,6 @@ internal static partial class ApplicationStartup
 		public CallbackScope33_0()
 		{
 		}
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -144,11 +124,6 @@ internal static partial class ApplicationStartup
 		internal void y0RHt7j0fM6(string s)
 		{
 			HZ2HtnGQaGZ.AppendLine(DateTime.Now.ToString("HH:mm:ss.fff") + " " + s);
-		}
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -165,11 +140,6 @@ internal static partial class ApplicationStartup
 		{
 			wCbHt38INms.AppendLine(DateTime.Now.ToString("HH:mm:ss.fff") + " " + s);
 		}
-
-		static CallbackScope38_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -184,11 +154,6 @@ internal static partial class ApplicationStartup
 		internal void ddJHtVDf0yq(string s)
 		{
 			VIFHtlpnFu6.AppendLine(DateTime.Now.ToString("HH:mm:ss.fff") + " " + s);
-		}
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -212,11 +177,6 @@ internal static partial class ApplicationStartup
 		{
 			return "https://17roco.qq.com/cgi-bin/spirit_train?angel_uin=" + Uri.EscapeDataString(P_1.tEMHtBNiBLq.AngelUin) + "&angel_key=" + Uri.EscapeDataString(P_1.tEMHtBNiBLq.AngelKey) + "&time=" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + "&cmd=6&unkown=" + Uri.EscapeDataString(P_1.tEMHtBNiBLq.Unknown) + "&skey=" + Uri.EscapeDataString(P_1.tEMHtBNiBLq.Skey) + "&id=" + yHSHtvNkoam + extra;
 		}
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -239,11 +199,6 @@ internal static partial class ApplicationStartup
 		{
 			n9QHtZJirF5.AppendLine(DateTime.Now.ToString("HH:mm:ss.fff") + " " + s);
 		}
-
-		static CallbackScope41_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -260,11 +215,6 @@ internal static partial class ApplicationStartup
 		internal void qoiHtUt67hu(string s)
 		{
 			AddHtt31pSm.AppendLine(s);
-		}
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -288,11 +238,6 @@ internal static partial class ApplicationStartup
 		{
 			oYGHtXVBI9S.AppendLine(DateTime.Now.ToString("HH:mm:ss") + " " + s);
 		}
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -303,11 +248,6 @@ internal static partial class ApplicationStartup
 		public CallbackScope49_0()
 		{
 		}
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -317,11 +257,6 @@ internal static partial class ApplicationStartup
 
 		public CallbackScope50_0()
 		{
-		}
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -334,11 +269,6 @@ internal static partial class ApplicationStartup
 
 		public CallbackScope52_0()
 		{
-		}
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -405,6 +335,8 @@ internal static partial class ApplicationStartup
 	[STAThread]
 	private static int Main(string[] P_0)
 	{
+		if (P_0 is [MxClient.UI.BattleAssistant.AdviceConsole.ViewerArgument])
+			return MxClient.UI.BattleAssistant.AdviceConsole.RunViewer();
 		EmbeddedAssemblyResolver.kLjw4iIsCLsZtxc4lksN0j();
 		if (P_0.Length >= 3 && P_0[0] == "--export-replay-video")
 		{
@@ -4373,8 +4305,7 @@ float result = default;
 
 	static ApplicationStartup()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-		MainObfuscationRuntime.y9vKDXS2hFZ();
+		RuntimeHelpers.RunClassConstructor(typeof(MainObfuscationRuntime).TypeHandle);
 		EmbeddedAssemblyResolver.kLjw4iIsCLsZtxc4lksN0j();
 		currentConfig = new AppConfig();
 		gameApi = null;

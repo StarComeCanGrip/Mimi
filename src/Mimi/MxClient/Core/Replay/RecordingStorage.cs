@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Replay;
 
@@ -26,7 +25,6 @@ internal sealed record RecordingStorage
 
 		static Shared()
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			FileName = Path.Combine(AppConfig.OwnDir, "recording-storage.json");
 			Gate = new object();
 			Value = Default;
@@ -66,11 +64,6 @@ internal sealed record RecordingStorage
 	private sealed class CallbackScope43_0
 	{
 		public bool legacy;
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -415,10 +408,5 @@ internal sealed record RecordingStorage
 		VideoDirectory = this.VideoDirectory;
 		ReplayDirectory = this.ReplayDirectory;
 		VideoLimitGb = this.VideoLimitGb;
-	}
-
-	static RecordingStorage()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

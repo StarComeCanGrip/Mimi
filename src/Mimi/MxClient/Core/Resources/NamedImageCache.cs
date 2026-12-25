@@ -6,7 +6,6 @@ using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 using MxClient.Core.Resources;
@@ -23,11 +22,6 @@ internal static class NamedImageCache
 
 		public CallbackScope2_0()
 		{
-		}
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -114,7 +108,6 @@ internal static class NamedImageCache
 
 	static NamedImageCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		dj0zMblGl9 = new Dictionary<string, Image>(StringComparer.Ordinal);
 		k74zS9xa94 = new ImageRetryBackoff();
 	}

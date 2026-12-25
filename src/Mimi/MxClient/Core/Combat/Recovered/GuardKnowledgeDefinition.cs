@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat.Recovered;
@@ -179,10 +178,5 @@ internal  struct GuardKnowledgeDefinition : IEquatable<GuardKnowledgeDefinition>
 		P_2 = PFHgThvmiJA();
 		P_3 = Source;
 		P_4 = wuvgT2FddU2();
-	}
-
-	static GuardKnowledgeDefinition()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

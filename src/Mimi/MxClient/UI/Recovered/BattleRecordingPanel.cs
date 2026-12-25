@@ -4,7 +4,6 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Media;
 using MxClient.Core.Replay.Recovered;
 using MxClient.UI.Controls;
@@ -38,8 +37,6 @@ internal sealed partial class BattleRecordingPanel : UserControl
 			account = Account;
 			isCurrent = IsCurrent;
 		}
-
-		static ReplayAccountOption() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 
@@ -425,6 +422,4 @@ internal sealed partial class BattleRecordingPanel : UserControl
 		_screenRecordingMenu.Items.Add(new ToolStripSeparator());
 		_screenRecordingMenu.Items.Add(new ToolStripMenuItem("打开录屏文件夹", null, delegate { OpenScreenRecordingFolderRequested?.Invoke(); }));
 	}
-
-	static BattleRecordingPanel() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

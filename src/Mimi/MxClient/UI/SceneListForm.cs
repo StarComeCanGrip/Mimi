@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 using MxClient.UI.Theming;
@@ -21,11 +20,6 @@ public sealed class SceneListForm : ClientSurfaceForm
 
 		public CallbackScope10_0()
 		{
-		}
-
-		static CallbackScope10_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -203,10 +197,5 @@ public sealed class SceneListForm : ClientSurfaceForm
 			kASyJcct2Wj();
 			P_1.Handled = true;
 		}
-	}
-
-	static SceneListForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

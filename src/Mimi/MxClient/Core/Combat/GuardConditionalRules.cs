@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -12,11 +11,6 @@ public static class GuardConditionalRules
 	private sealed class CallbackScope0_0
 	{
 		public int IilEwmiLSKt;
-
-		static CallbackScope0_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public static int? ResolveTeamDuration(uint skillId, CombatModel model, CombatCatalog? cat, uint casterUin, int casterIndex)
@@ -92,10 +86,5 @@ public static class GuardConditionalRules
 			return null;
 		}
 		return null;
-	}
-
-	static GuardConditionalRules()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

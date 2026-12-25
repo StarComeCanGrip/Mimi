@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -16,11 +15,6 @@ public static class AodenuoSuppression
 		public CallbackScope6_0()
 		{
 		}
-
-		static CallbackScope6_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -33,11 +27,6 @@ public static class AodenuoSuppression
 		public CallbackScope7_0()
 		{
 		}
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -47,11 +36,6 @@ public static class AodenuoSuppression
 
 		public CallbackScope7_1()
 		{
-		}
-
-		static CallbackScope7_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -184,10 +168,5 @@ public static class AodenuoSuppression
 			return Pp(after) == Pp(before) - 1;
 		}
 		return false;
-	}
-
-	static AodenuoSuppression()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

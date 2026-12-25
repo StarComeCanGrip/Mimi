@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -12,22 +11,12 @@ internal sealed class SkillEffectEvidenceTracker
 	private sealed class CallbackScope12_0
 	{
 		public AttackResInfo GF5EJfqaEsV;
-
-		static CallbackScope12_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_0
 	{
 		public uint TaIEdbsWdWW;
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -38,22 +27,12 @@ internal sealed class SkillEffectEvidenceTracker
 		public byte aMBEdEwZprJ;
 
 		public AttackResInfo rhNEducDqpK;
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope19_0
 	{
 		public AttackResInfo QZXEd683LWl;
-
-		static CallbackScope19_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -398,10 +377,5 @@ internal sealed class SkillEffectEvidenceTracker
 			return tt9gCjyVH0G(CS_0024_003C_003E8__locals10.QZXEd683LWl);
 		}
 		return false;
-	}
-
-	static SkillEffectEvidenceTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

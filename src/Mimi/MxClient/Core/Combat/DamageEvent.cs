@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -82,10 +81,5 @@ public sealed record DamageEvent : BattleEvent
 		HitTimes = this.HitTimes;
 		HasAllHp = this.HasAllHp;
 		AllSpiritsHp = this.AllSpiritsHp;
-	}
-
-	static DamageEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -229,7 +228,6 @@ public sealed class BattleInsight
 
 	static BattleInsight()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		pmPg4TTTkok = new BattleInsight();
 	}
 }

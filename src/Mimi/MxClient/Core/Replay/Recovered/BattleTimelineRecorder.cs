@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using Mimi.Huiying;
 using MxClient.Core.Combat;
 
@@ -13,11 +12,6 @@ internal sealed class BattleTimelineRecorder
 	private sealed class CallbackScope14_0
 	{
 		public bool WAo0ZvE68QJ;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -26,22 +20,12 @@ internal sealed class BattleTimelineRecorder
 		public AttackAffect Dih0ZjxjYbl;
 
 		public BattleTimelineRecorder MqO0ZZr0YDJ;
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope21_0
 	{
 		public uint BlQ0ZmT8cL6;
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly uint SKJysrgdew3;
@@ -278,10 +262,5 @@ internal sealed class BattleTimelineRecorder
 			return keyValuePair.Value;
 		})
 			.ToArray();
-	}
-
-	static BattleTimelineRecorder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

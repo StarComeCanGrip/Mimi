@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -98,10 +97,5 @@ public sealed class CombatReader
 	{
 		FJRgUx56b0R(n);
 		J2QgUruXAAV += n;
-	}
-
-	static CombatReader()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

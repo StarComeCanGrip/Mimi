@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 using MxClient.Core.Resources;
 using MxClient.Core.Net;
@@ -30,11 +29,6 @@ internal sealed class ResourceReplacementRuleForm : ClientSurfaceForm
 
 		public CallbackScope8_0()
 		{
-		}
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -285,10 +279,5 @@ internal sealed class ResourceReplacementRuleForm : ClientSurfaceForm
 			ThemedMessageBox.KxVDa71I1h(this, "匹配串不能为空。", "奶龙微端 · 资源替换", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			base.DialogResult = DialogResult.None;
 		}
-	}
-
-	static ResourceReplacementRuleForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

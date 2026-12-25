@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -137,10 +136,5 @@ public sealed class PetOption : IEquatable<PetOption>
 		Name = this.Name;
 		Slot = this.Slot;
 		CatchTime = this.CatchTime;
-	}
-
-	static PetOption()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

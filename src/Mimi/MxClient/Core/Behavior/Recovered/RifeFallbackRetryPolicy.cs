@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 
 
@@ -96,10 +95,5 @@ internal sealed class RifeFallbackRetryPolicy
 	public RifeFallbackRetryPolicy()
 	{
 		MGFHjjPTKHX = 60;
-	}
-
-	static RifeFallbackRetryPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

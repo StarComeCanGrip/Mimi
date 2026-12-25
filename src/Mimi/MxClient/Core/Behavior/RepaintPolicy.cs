@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Behavior;
 
 public static class RepaintPolicy
@@ -38,10 +36,5 @@ public static class RepaintPolicy
 			return msSinceLast >= num;
 		}
 		return true;
-	}
-
-	static RepaintPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

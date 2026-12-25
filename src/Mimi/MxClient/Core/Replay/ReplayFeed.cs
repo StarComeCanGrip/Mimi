@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Replay;
 
@@ -11,7 +10,6 @@ public sealed class ReplayFeed
 {
 	public sealed record Item(int Ts, uint Cmd, byte[] Bytes)
 	{
-		static Item() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	private readonly List<Item> _items;
@@ -102,6 +100,4 @@ public sealed class ReplayFeed
 		}
 		return Finished ? -1 : 0;
 	}
-
-	static ReplayFeed() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

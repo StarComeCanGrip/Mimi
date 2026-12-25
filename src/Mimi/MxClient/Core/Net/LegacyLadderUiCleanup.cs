@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 
 namespace MxClient.Core.Net;
@@ -15,11 +14,6 @@ public static class LegacyLadderUiCleanup
 	private sealed class CallbackScope8_0
 	{
 		public string rj70NwCfmRk;
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const string ResourcePath = "/plugins/LadderMatch/LadderMatchPluginLib.swf";
@@ -183,10 +177,5 @@ public static class LegacyLadderUiCleanup
 		catch
 		{
 		}
-	}
-
-	static LegacyLadderUiCleanup()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -3,7 +3,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Replay;
 
 using MxClient.UI.Controls;
@@ -686,10 +685,5 @@ internal sealed class HuiyingSettingsPanel : ScalableFeaturePanel, IUiScalable
 	private void t1kNB1Du6p()
 	{
 		hRA2Ve0pDC?.Invoke();
-	}
-
-	static HuiyingSettingsPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

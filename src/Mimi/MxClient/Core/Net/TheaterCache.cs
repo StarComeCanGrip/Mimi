@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 
 namespace MxClient.Core.Net;
@@ -298,11 +297,6 @@ public static class TheaterCache
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ApplyAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -414,11 +408,6 @@ public static class TheaterCache
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static FetchAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const ushort Scene = 144;
@@ -501,7 +490,6 @@ public static class TheaterCache
 
 	static TheaterCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		a6fgGek6NbL = new SemaphoreSlim(1, 1);
 		VWHgGifhdnY = "";
 		VeVgGFowO4T = new Dictionary<string, byte[]>();

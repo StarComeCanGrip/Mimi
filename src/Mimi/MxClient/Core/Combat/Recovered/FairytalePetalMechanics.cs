@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -61,11 +60,6 @@ internal sealed class FairytalePetalMechanics
 			}
 			rapEqhLkowH = hp;
 		}
-
-		static PetalObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -76,11 +70,6 @@ internal sealed class FairytalePetalMechanics
 		public PetalObservationState GgKEqsQp0K6;
 
 		public byte yB3EqTPjKo2;
-
-		static CallbackScope19_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -317,10 +306,5 @@ internal sealed class FairytalePetalMechanics
 				Origin = MarkOrigin.Self
 			};
 		}
-	}
-
-	static FairytalePetalMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

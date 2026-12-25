@@ -11,7 +11,6 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Net.Recovered;
 
@@ -23,11 +22,6 @@ public static class HostsPatch
 	private sealed class CallbackScope18_0
 	{
 		public ProcessStartInfo tDE0NIJ8DvP;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -178,11 +172,6 @@ public static class HostsPatch
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ElevateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -261,11 +250,6 @@ public static class HostsPatch
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static EnsureWithElevationAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -402,11 +386,6 @@ public static class HostsPatch
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RemoveWithElevationAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -756,7 +735,6 @@ public static class HostsPatch
 
 	static HostsPatch()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		B0ug0UoQ0iL = "";
 	}
 }

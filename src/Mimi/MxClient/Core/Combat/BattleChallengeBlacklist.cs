@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -17,11 +16,6 @@ public static class BattleChallengeBlacklist
 
 		public CallbackScope11_0()
 		{
-		}
-
-		static CallbackScope11_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -198,7 +192,6 @@ public static class BattleChallengeBlacklist
 
 	static BattleChallengeBlacklist()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		o4ngYxBSvNI = new object();
 	}
 }

@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Combat.Recovered;
 using MxClient.Core.Pet;
@@ -81,11 +80,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback24_12StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -151,11 +145,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback24_14StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -220,11 +209,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConstructorCallback24_3StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -296,11 +280,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback24_6StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -311,11 +290,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		public AnimatedContextMenu Ewd0JOQhc7n;
 
 		public BattlePlanEditorForm aJB0JDoJkjC;
-
-		static CallbackScope24_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -383,21 +357,11 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public int Kbq0JY6PUM4;
 
 		public CallbackScope24_0 joA0J4vVCnd;
-
-		static CallbackScope24_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -408,11 +372,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		public AnimatedContextMenu ndj0J72SwMp;
 
 		public CallbackScope24_0 B4e0JnvrF9K;
-
-		static CallbackScope24_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -421,22 +380,12 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		public uint rEk0J3hTWMC;
 
 		public CallbackScope24_2 RXY0JVujRhf;
-
-		static CallbackScope24_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope30_0
 	{
 		public Action a2d0JI6dT3R;
-
-		static CallbackScope30_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -445,11 +394,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		public int gUH0Jv5Le4g;
 
 		public TeamPet rws0JBE6kd7;
-
-		static CallbackScope38_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -570,11 +514,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static AddUnequipStepsAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -703,11 +642,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ChangeRecordingAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -843,11 +777,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ExecuteAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -937,11 +866,6 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static VerifyAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1916,10 +1840,5 @@ internal sealed class BattlePlanEditorForm : ClientSurfaceForm
 			return P_0 != MbyyS07aYom;
 		}
 		return false;
-	}
-
-	static BattlePlanEditorForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

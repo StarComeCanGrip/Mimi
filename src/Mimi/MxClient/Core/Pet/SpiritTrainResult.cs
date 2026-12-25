@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet;
 
@@ -120,11 +119,6 @@ public sealed class SpiritTrainResult : IEquatable<SpiritTrainResult>
 		Ok = this.Ok;
 		Message = this.Message;
 		Raw = this.Raw;
-	}
-
-	static SpiritTrainResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public SpiritTrainResult Clone()

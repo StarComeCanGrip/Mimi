@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Motorcade;
@@ -64,10 +63,5 @@ public sealed class ModeSpec
 	public ModeSpec()
 	{
 		Tail = Array.Empty<byte>();
-	}
-
-	static ModeSpec()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

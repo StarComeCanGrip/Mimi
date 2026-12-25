@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 using MxClient.Core.Pet.Recovered;
 
@@ -144,10 +143,5 @@ internal sealed class EmergencyPetOption : IEquatable<EmergencyPetOption>
 		P_0 = qWvxCORXH4();
 		P_1 = Name;
 		P_2 = QH4xNibRQg();
-	}
-
-	static EmergencyPetOption()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

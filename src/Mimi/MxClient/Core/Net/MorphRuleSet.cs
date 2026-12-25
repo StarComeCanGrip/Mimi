@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -284,7 +283,6 @@ public sealed class MorphRuleSet
 
 	static MorphRuleSet()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		UZfgKQlfi0I = new JsonSerializerOptions
 		{
 			WriteIndented = true,

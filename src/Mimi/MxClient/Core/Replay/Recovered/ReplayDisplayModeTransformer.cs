@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Replay.Recovered;
@@ -42,6 +41,4 @@ internal static class ReplayDisplayModeTransformer
 		frames[startIndex] = frames[startIndex] with { Body = updated };
 		return new ReplayPlan(frames);
 	}
-
-	static ReplayDisplayModeTransformer() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

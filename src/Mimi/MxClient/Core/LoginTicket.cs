@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -136,11 +135,6 @@ public sealed class LoginTicket : IEquatable<LoginTicket>
 		Skey = this.Skey;
 		Pskey = this.Pskey;
 		Raw = this.Raw;
-	}
-
-	static LoginTicket()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public LoginTicket Clone()

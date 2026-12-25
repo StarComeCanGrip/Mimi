@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -58,10 +57,5 @@ public sealed class SpiritPropertysVar
 	{
 		this.CurrentSkills = new List<SpiritSkillInfo>();
 		this.NewSkills = new List<SpiritSkillInfo>();
-	}
-
-	static SpiritPropertysVar()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

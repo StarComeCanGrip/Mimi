@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.UI;
@@ -31,10 +30,5 @@ public sealed class FlashEventSink : StandardOleMarshalObject, IFlashEvents
 	public void FlashCall(string request)
 	{
 		Vaw49XJIrg(request);
-	}
-
-	static FlashEventSink()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

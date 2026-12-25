@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI.Layout;
 
@@ -165,10 +164,5 @@ internal struct WorkspaceCardLayout(WorkspaceCardPlacement P_0, int P_1, int P_2
 		P_0 = kXwHZnLtg2g();
 		P_1 = w8QHZVFKdT9();
 		P_2 = lT2HZW98oyd();
-	}
-
-	static WorkspaceCardLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,10 +114,5 @@ public sealed class OneHpHealer : IEquatable<OneHpHealer>
 		Pet = this.Pet;
 		Skill = this.Skill;
 		Kind = this.Kind;
-	}
-
-	static OneHpHealer()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

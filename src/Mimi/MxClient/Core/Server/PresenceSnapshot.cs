@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -178,10 +177,5 @@ public struct PresenceSnapshot : IEquatable<PresenceSnapshot>
 		InGame = this.InGame;
 		InBattle = this.InBattle;
 		UptimeSec = this.UptimeSec;
-	}
-
-	static PresenceSnapshot()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

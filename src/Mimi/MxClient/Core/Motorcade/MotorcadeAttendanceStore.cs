@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat;
@@ -157,11 +156,6 @@ internal static class MotorcadeAttendanceStore
 			P_0 = igw0TICiM3t();
 			P_1 = bhp0TvkAivc();
 			P_2 = yn80TZT5qi6();
-		}
-
-		static Totals()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -463,10 +457,5 @@ internal static class MotorcadeAttendanceStore
 			P_0 = "'" + P_0;
 		}
 		return "\"" + P_0.Replace("\"", "\"\"") + "\"";
-	}
-
-	static MotorcadeAttendanceStore()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -11,7 +11,6 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Pet.Recovered;
 
@@ -163,11 +162,6 @@ public sealed class SpiritTrainClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ChangeBloodGiftAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -291,11 +285,6 @@ public sealed class SpiritTrainClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ReadEquippedBloodGiftAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -370,11 +359,6 @@ public sealed class SpiritTrainClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReadEquippedBloodGiftIndexAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -707,7 +691,6 @@ public sealed class SpiritTrainClient
 
 	static SpiritTrainClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Items = new SpiritTrainItem[6]
 		{
 			new SpiritTrainItem("云朵棉花糖", 67373623L, 0, 0),

@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data.Update;
@@ -36,10 +35,5 @@ public sealed class UpdateState
 
 	public UpdateState()
 	{
-	}
-
-	static UpdateState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

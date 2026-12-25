@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -12,11 +11,6 @@ internal static class BattleDisplayOptionSelection
 	private sealed class CallbackScope1_0
 	{
 		public AppConfig CUmKGeiY2hZ;
-
-		static CallbackScope1_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static bool tbQHVjKSe9Q(BattleDisplayOption P_0)
@@ -61,10 +55,5 @@ internal static class BattleDisplayOptionSelection
 			return null;
 		}
 		return null;
-	}
-
-	static BattleDisplayOptionSelection()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

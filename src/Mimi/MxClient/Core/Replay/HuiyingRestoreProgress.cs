@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Replay;
 
@@ -79,10 +78,5 @@ internal sealed record HuiyingRestoreProgress
 		Active = this.Active;
 		StartedAt = this.StartedAt;
 		Completed = this.Completed;
-	}
-
-	static HuiyingRestoreProgress()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

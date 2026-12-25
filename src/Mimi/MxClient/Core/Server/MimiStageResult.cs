@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -129,10 +128,5 @@ public sealed class MimiStageResult : IEquatable<MimiStageResult>
 		Root = this.Root;
 		Files = this.Files;
 		Bytes = this.Bytes;
-	}
-
-	static MimiStageResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

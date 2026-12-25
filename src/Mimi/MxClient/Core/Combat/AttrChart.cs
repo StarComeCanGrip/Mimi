@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -75,7 +74,6 @@ public static class AttrChart
 
 	static AttrChart()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Names = new string[21]
 		{
 			"普通", "火", "水", "电", "草", "冰", "武", "毒", "土", "翼",

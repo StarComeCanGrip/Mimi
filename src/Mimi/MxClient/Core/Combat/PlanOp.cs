@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -35,11 +34,6 @@ public sealed class PlanOp : IEquatable<PlanOp>
 	private sealed class CallbackScope59_0
 	{
 		public PlanOp HHOuxwPcVF0;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -674,11 +668,6 @@ public sealed class PlanOp : IEquatable<PlanOp>
 				P_2.zOQuxjkxOEo[i] = false;
 			}
 		}
-	}
-
-	static PlanOp()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public PlanOp Clone()

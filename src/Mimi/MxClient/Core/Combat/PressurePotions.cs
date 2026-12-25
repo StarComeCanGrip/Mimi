@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -170,22 +169,12 @@ public static class PressurePotions
 			P_1 = RsnucFdh6Qf();
 			P_2 = sd1uca7rnU9();
 		}
-
-		static DosePath()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope13_0
 	{
 		public PressurePotion C7bucmgEq7v;
-
-		static CallbackScope13_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -549,7 +538,6 @@ public static class PressurePotions
 
 	static PressurePotions()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		while (true)
 		{
 			h9hHPqWvVFa = new PressurePotion(16842754u, 30, "小瓶HP药剂");

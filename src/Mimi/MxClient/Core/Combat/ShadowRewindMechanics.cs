@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -114,11 +113,6 @@ public sealed class ShadowRewindMechanics
 		{
 			P_0 = lgruFbIKV7x();
 			P_1 = DU6uFHmCWNT();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -266,11 +260,6 @@ public sealed class ShadowRewindMechanics
 			P_2 = yyXuF579Ubj();
 			P_3 = kpuuFOaTFYA();
 		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class RewindCounterSnapshot
@@ -284,11 +273,6 @@ public sealed class ShadowRewindMechanics
 		public RewindCounterSnapshot()
 		{
 			twOuFnPlNRf = new int[8];
-		}
-
-		static RewindCounterSnapshot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -344,55 +328,30 @@ public sealed class ShadowRewindMechanics
 		{
 			UiruFCVIVhj = new HashSet<Plan>();
 		}
-
-		static RewindRoundState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope33_0
 	{
 		public bool kyWu7hTkPgd;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_0
 	{
 		public FightResult yDSu7ReoxuY;
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_1
 	{
 		public Plan HPeu72SESrS;
-
-		static CallbackScope39_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope53_0
 	{
 		public string[] KOnu7kxPEmv;
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3309u;
@@ -1231,10 +1190,5 @@ public sealed class ShadowRewindMechanics
 			return string.Join('、', array);
 		}
 		return "全0";
-	}
-
-	static ShadowRewindMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -148,10 +147,5 @@ public sealed class RoundDelayMonitor
 
 	public RoundDelayMonitor()
 	{
-	}
-
-	static RoundDelayMonitor()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

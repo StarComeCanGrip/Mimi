@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class TwinIceMechanics
 			P_0 = CCQuTETeGKu();
 			P_1 = oWtuTPiYGeC();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class TwinIceCounterState
@@ -135,11 +129,6 @@ public sealed class TwinIceMechanics
 		public uint JTYuTLppx9q;
 
 		public bool VBpuT8qahIQ;
-
-		static TwinIceCounterState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Ambiguous : IEquatable<Ambiguous>
@@ -324,77 +313,42 @@ public sealed class TwinIceMechanics
 			P_2 = b4duT3bt1hO();
 			P_3 = Mt2uTI6phhG();
 		}
-
-		static Ambiguous()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_0
 	{
 		public FightResult F3KuTAkQsuB;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope49_0
 	{
 		public AttackResInfo OVIuTztHH4D;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope50_0
 	{
 		public Pet eFAuAyg4QSn;
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope51_0
 	{
 		public Pet WlyuAHbD352;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope52_0
 	{
 		public int k6WuAusBXal;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope54_0
 	{
 		public uint xrnuAPBVjHi;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 2900u;
@@ -1078,10 +1032,5 @@ public sealed class TwinIceMechanics
 			return null;
 		}
 		return (value.j8TuTxmNElf, value.MPEuTc2RqT1, malHe6u8Dce.Count((Pet p) => p.CCQuTETeGKu() != CS_0024_003C_003E8__locals3.xrnuAPBVjHi));
-	}
-
-	static TwinIceMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

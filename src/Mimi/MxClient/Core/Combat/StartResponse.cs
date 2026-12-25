@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -40,10 +39,5 @@ public sealed class StartResponse
 		this.Code = new ReturnCode(0, "");
 		this.MyInfo = new ObjCombatInfo();
 		this.RivalInfo = new ObjCombatInfo();
-	}
-
-	static StartResponse()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

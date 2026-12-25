@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -36,33 +35,18 @@ internal sealed class VeilStanceMechanics
 		{
 			return Wt5uAMJ7R4Q;
 		}
-
-		static TrackedStanceState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope20_0
 	{
 		public AttackResInfo MDpuAnRoUre;
-
-		static CallbackScope20_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope21_0
 	{
 		public AttackResInfo XgSuA3OJkTS;
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -289,10 +273,5 @@ internal sealed class VeilStanceMechanics
 				}
 			}
 		}
-	}
-
-	static VeilStanceMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

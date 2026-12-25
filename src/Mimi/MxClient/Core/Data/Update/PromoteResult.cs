@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Data.Update;
 
@@ -115,10 +114,5 @@ public sealed class PromoteResult : IEquatable<PromoteResult>
 		Outcome = this.Outcome;
 		Message = this.Message;
 		Manifest = this.Manifest;
-	}
-
-	static PromoteResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

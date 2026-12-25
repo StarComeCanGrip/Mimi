@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Diag;
 
@@ -146,7 +145,6 @@ public static class TheaterTrace
 
 	static TheaterTrace()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		EJsg5gDjqem = new object();
 	}
 }

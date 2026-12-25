@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Pet;
 using MxClient.Core.Pet.Recovered;
@@ -366,11 +365,6 @@ internal sealed class TeamManagementPanel : UserControl
 			P_12 = IRi0DuO4fxS();
 			P_13 = Ms20DGbfASp();
 		}
-
-		static Scheme()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -379,11 +373,6 @@ internal sealed class TeamManagementPanel : UserControl
 		public int Wg00DtqfvFZ;
 
 		public TeamManagementPanel Rtb0DwQPnvU;
-
-		static CallbackScope218_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -418,11 +407,6 @@ internal sealed class TeamManagementPanel : UserControl
 			count.Width = 40;
 			count.Location = new Point(216, top + (type.Height - count.Height) / 2);
 		}
-
-		static CallbackScope228_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -436,33 +420,18 @@ internal sealed class TeamManagementPanel : UserControl
 	private sealed class CallbackScope238_0
 	{
 		public TeamPet pvk0DsKhoMl;
-
-		static CallbackScope238_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope243_0
 	{
 		public Action AIv0DAnQNi8;
-
-		static CallbackScope243_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope262_0
 	{
 		public PetOption q8m0DztDxMa;
-
-		static CallbackScope262_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private float Iuty6ohMiEq;
@@ -2783,7 +2752,6 @@ internal sealed class TeamManagementPanel : UserControl
 
 	static TeamManagementPanel()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		KNNy6IUO9G8 = new string[3] { "0", "10", "20" };
 		zj1y697Cgxk = new int[6] { 5, 0, 2, 1, 3, 4 };
 		e0Ry6kkiZ6e = new string[6] { "精力", "攻击", "魔攻", "防御", "魔抗", "速度" };

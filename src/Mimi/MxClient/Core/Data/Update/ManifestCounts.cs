@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data.Update;
@@ -126,10 +125,5 @@ public sealed class ManifestCounts
 
 	public ManifestCounts()
 	{
-	}
-
-	static ManifestCounts()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

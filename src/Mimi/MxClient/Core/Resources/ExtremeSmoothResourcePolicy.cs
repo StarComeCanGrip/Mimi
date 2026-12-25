@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -142,11 +141,6 @@ internal static class ExtremeSmoothResourcePolicy
 			P_0 = Resource;
 			P_1 = Original;
 			P_2 = bD70QwwLeMk();
-		}
-
-		static SceneRoute()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -326,7 +320,6 @@ internal static class ExtremeSmoothResourcePolicy
 
 	static ExtremeSmoothResourcePolicy()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		NbagHcxVWx0 = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
 		{
 			"ControlBar", "TopIconBar", "Home", "Manor", "SpiritBooks", "DiscoveryTravel", "TaskV5", "TaskPanel", "DailyTask", "DiamondTask",

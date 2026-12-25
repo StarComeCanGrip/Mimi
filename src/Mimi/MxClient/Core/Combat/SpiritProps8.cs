@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -16,10 +15,5 @@ public sealed record SpiritProps8(
     sbyte Dp,
     sbyte Crit)
 {
-
-	static SpiritProps8()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }
 

@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Media;
 
@@ -187,11 +186,6 @@ public sealed class GameRecorder
 			BitRate = this.BitRate;
 			Quality = this.Quality;
 		}
-
-		static VideoPreset()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static class ComVTableAccess
@@ -262,11 +256,6 @@ public sealed class GameRecorder
 		public unsafe static int fBG0kWIkB3J(nint P_0, uint P_1, nint P_2, nint P_3)
 		{
 			return ((delegate* unmanaged[Stdcall]<nint, uint, nint, nint, int>)Slot(P_0, 4))(P_0, P_1, P_2, P_3);
-		}
-
-		static ComVTableAccess()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -341,7 +330,6 @@ public sealed class GameRecorder
 
 		static MediaFoundationNative()
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			nXb0kjCgILc = new Guid("73646976-0000-0010-8000-00AA00389B71");
 			ARn0kZgFAfE = new Guid("34363248-0000-0010-8000-00AA00389B71");
 			QBi0kU8kwjQ = new Guid("00000016-0000-0010-8000-00AA00389B71");
@@ -422,11 +410,6 @@ public sealed class GameRecorder
 
 		[DllImport("gdi32.dll", EntryPoint = "StretchBlt")]
 		public static extern bool weT0pKp7i6F(nint P_0, int P_1, int P_2, int P_3, int P_4, nint P_5, int P_6, int P_7, int P_8, int P_9, uint P_10);
-
-		static ScreenCaptureNative()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public static readonly int[] FpsChoices;
@@ -999,7 +982,6 @@ public sealed class GameRecorder
 
 	static GameRecorder()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		FpsChoices = new int[3] { 24, 30, 60 };
 		QualityNames = new string[3] { "流畅", "高清", "原画" };
 	}

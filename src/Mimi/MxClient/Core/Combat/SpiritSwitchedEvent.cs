@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -61,10 +60,5 @@ public sealed record SpiritSwitchedEvent : BattleEvent
 	{
 		Round = this.Round;
 		Spirit = this.Spirit;
-	}
-
-	static SpiritSwitchedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

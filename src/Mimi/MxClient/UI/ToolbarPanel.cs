@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 using MxClient.Startup;
@@ -20,11 +19,6 @@ public sealed class ToolbarPanel : Panel
 
 		public CallbackScope3_0()
 		{
-		}
-
-		static CallbackScope3_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -132,10 +126,5 @@ public sealed class ToolbarPanel : Panel
 		using ConfigDialog configDialog = new ConfigDialog();
 		UiScaleManager.GSPyFdn57jA(configDialog, UiScaleManager.j2hyFnuv4WA);
 		configDialog.ShowDialog(M4vyi9TvN8d);
-	}
-
-	static ToolbarPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

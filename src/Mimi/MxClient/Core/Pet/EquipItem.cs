@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 
@@ -188,11 +187,6 @@ public sealed class EquipItem : IEquatable<EquipItem>
 		SpecialValue = this.SpecialValue;
 		WearerSpecies = this.WearerSpecies;
 		WearerCatch = this.WearerCatch;
-	}
-
-	static EquipItem()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public EquipItem Clone() => new EquipItem(this);

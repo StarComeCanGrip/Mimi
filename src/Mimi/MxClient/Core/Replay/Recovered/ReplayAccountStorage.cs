@@ -6,7 +6,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using Microsoft.Win32.SafeHandles;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Replay.Recovered;
 
@@ -309,6 +308,4 @@ internal static class ReplayAccountStorage
 				_migratedFolders[key] = modifiedUtc;
 		}
 	}
-
-	static ReplayAccountStorage() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -57,10 +56,5 @@ public static class PlaybackPolicy
 	public static string Describe(PlaybackPreset p)
 	{
 		return $"{p.Name}：画质 {TheaterPolicy.QualityName(p.Quality)} · 定时器 {((p.TimerMs == 0) ? "系统默认" : (p.TimerMs + "ms"))} · 重绘 {((p.RepaintMs == 0) ? "立即" : (p.RepaintMs + "ms"))}" + (p.BoostPriority ? " · 优先级 AboveNormal" : "");
-	}
-
-	static PlaybackPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

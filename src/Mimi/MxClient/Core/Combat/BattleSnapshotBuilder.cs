@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -15,6 +14,7 @@ public static class BattleSnapshotBuilder
 			Version = version,
 			CapturedAtMs = nowMs,
 			InBattle = inBattle,
+			HasSubmittedSkill = model.HasSubmittedSkill,
 			Delay = rules.Delay.Snapshot,
 			Urgent = urgent,
 			State = battleState,
@@ -48,10 +48,5 @@ public static class BattleSnapshotBuilder
 			array[i] = new SpiritReadout(P_0.BudOf(P_2, index), P_0.LayerOf(P_2, index), P_0.GangQiLabel(P_2, index));
 		}
 		return array;
-	}
-
-	static BattleSnapshotBuilder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

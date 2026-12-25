@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior.Recovered;
 
@@ -107,10 +106,5 @@ internal sealed class AdaptiveFlashQualityController
 	public AdaptiveFlashQualityController()
 	{
 		fl3HWUB1cnx = 2;
-	}
-
-	static AdaptiveFlashQualityController()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net.Recovered;
@@ -64,10 +63,5 @@ internal sealed class PacketByteBuffer
 			eR7ggc0BmT5 = 0;
 		}
 		return result;
-	}
-
-	static PacketByteBuffer()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Rendering;
 
 
@@ -41,10 +40,5 @@ internal sealed class OutlinedActionButton : Button
 		graphics.SmoothingMode = SmoothingMode.None;
 		DpiTextMetrics.erUyMgry6Mk(graphics, Text, Font, new Rectangle(0, 0, base.Width, base.Height), ClientThemeManager.vE9yHfQ4kRh(base.Enabled ? Color.FromArgb(51, 51, 51) : Color.FromArgb(160, 160, 160)), TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
 		HoverAnimationPainter.Paint(this, graphics);
-	}
-
-	static OutlinedActionButton()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

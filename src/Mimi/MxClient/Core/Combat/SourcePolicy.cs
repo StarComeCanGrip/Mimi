@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat;
 
 public static class SourcePolicy
@@ -17,10 +15,5 @@ public static class SourcePolicy
 		case SourceMark.Server:
 			return true;
 		}
-	}
-
-	static SourcePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

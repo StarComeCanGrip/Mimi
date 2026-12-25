@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Chat;
 
@@ -108,10 +107,5 @@ internal static class ChatPrivacyPolicy
 			return P_0.EnumerateRunes().Count();
 		}
 		return 0;
-	}
-
-	static ChatPrivacyPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

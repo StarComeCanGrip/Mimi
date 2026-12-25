@@ -6,7 +6,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.UI.Wallpaper;
@@ -497,10 +496,5 @@ internal sealed class AnimatedWallpaperImage : IDisposable
 	{
 		rfaAi0ABlK.Dispose();
 		d6jAe8ApNs.Dispose();
-	}
-
-	static AnimatedWallpaperImage()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

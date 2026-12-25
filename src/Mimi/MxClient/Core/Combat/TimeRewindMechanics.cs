@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -114,11 +113,6 @@ public sealed class TimeRewindMechanics
 		{
 			P_0 = TxxukeUt7iC();
 			P_1 = ky0uk7hl8SH();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -306,11 +300,6 @@ public sealed class TimeRewindMechanics
 			P_4 = gxSukRH1EUA();
 			P_5 = dtNuk212DZO();
 		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private enum RewindEventKind
@@ -346,11 +335,6 @@ public sealed class TimeRewindMechanics
 		{
 			Ep5upowFbu6 = new HashSet<Plan>();
 		}
-
-		static RewindRoundFlags()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class RewindCounterState
@@ -367,11 +351,6 @@ public sealed class TimeRewindMechanics
 		{
 			UrnupccvqEV = new int[8];
 			S2JuprArsqu = new HashSet<byte>();
-		}
-
-		static RewindCounterState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -393,44 +372,24 @@ public sealed class TimeRewindMechanics
 			kBoupDZEcKN = new HashSet<Pet>();
 			QOhupJY7WGc = new Dictionary<Pet, HashSet<int>>();
 		}
-
-		static RewindCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope43_0
 	{
 		public bool QW2usWVphKw;
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope51_0
 	{
 		public FightResult v8PusvhPoIu;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope51_1
 	{
 		public Plan RknusZ9tqnB;
-
-		static CallbackScope51_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -439,11 +398,6 @@ public sealed class TimeRewindMechanics
 		public int Unxusm7Reg0;
 
 		public CallbackScope51_1 AjOusteOhsg;
-
-		static CallbackScope51_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -452,22 +406,12 @@ public sealed class TimeRewindMechanics
 		public Pet Ud7usCxNt83;
 
 		public RewindCounterState AZiushXe4aW;
-
-		static CallbackScope51_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope54_0
 	{
 		public bool? ltXusRx9Bk7;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -476,33 +420,18 @@ public sealed class TimeRewindMechanics
 		public Pet ATUus2wYOA2;
 
 		public RewindCounterState R4Hus9jBwIY;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope64_0
 	{
 		public SpiritState XMpussroVp0;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope67_0
 	{
 		public RewindRoundFlags QalusASsmqG;
-
-		static CallbackScope67_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3308u;
@@ -1711,7 +1640,6 @@ public sealed class TimeRewindMechanics
 
 	static TimeRewindMechanics()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		WPkH4J32H1c = new string[5] { "time_rewind/self", "time_rewind/pending", "time_rewind/rewound", "time_rewind/weather", "time_rewind/departure" };
 	}
 

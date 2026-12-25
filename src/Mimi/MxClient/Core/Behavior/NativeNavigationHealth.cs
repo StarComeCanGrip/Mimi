@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior;
@@ -71,11 +70,6 @@ public readonly record struct NativeNavigationHealth(
 		}
 		health = new NativeNavigationHealth(text[2] == '1', text[4] == '1', text[6] - 48, text[8] == '1');
 		return true;
-	}
-
-	static NativeNavigationHealth()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

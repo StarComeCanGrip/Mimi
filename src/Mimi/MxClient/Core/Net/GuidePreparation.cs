@@ -2,7 +2,6 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -98,10 +97,5 @@ public sealed class GuidePreparation : IDisposable
 		{
 			Interlocked.Exchange(ref xYjg0rQZmCg, null)?.Invoke();
 		}
-	}
-
-	static GuidePreparation()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

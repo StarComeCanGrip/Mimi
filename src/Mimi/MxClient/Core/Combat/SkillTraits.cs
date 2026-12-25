@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -141,11 +140,6 @@ public static class SkillTraits
 			Mine = this.Mine;
 			Index = this.Index;
 			SkillId = this.SkillId;
-		}
-
-		static Act()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -289,11 +283,6 @@ public static class SkillTraits
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(int, int)>)this).GetEnumerator();
-		}
-
-		static TipControlHighlightsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -564,7 +553,6 @@ public static class SkillTraits
 
 	static SkillTraits()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		aHKH5l9FHNZ = new Regex("睡眠|沉睡|麻醉|冰冻|混乱|恐惧|迷惑|魅惑|束缚|石化|眩晕", RegexOptions.Compiled);
 		tUQH5Ih386j = new Regex("(?:(?<![免疫解除])(?:冰冻|睡眠|恐惧|沉睡|石化|眩晕)对手|[令使让]对手(?:陷入|进入)?(?:冰冻|睡眠|恐惧|沉睡|石化|眩晕)|[令使]对手.{0,8}无法行动|对手.{0,4}(?:陷入|进入)(?:冰冻|睡眠|恐惧|沉睡|石化|眩晕))", RegexOptions.Compiled);
 		NSoH5WPFG9S = new HashSet<uint>

@@ -283,7 +283,6 @@ internal sealed class BufferedTraceWriter : IDisposable
 
 	static BufferedTraceWriter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		x4agxGjSuIt = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 	}
 }

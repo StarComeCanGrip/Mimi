@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -71,10 +70,5 @@ public sealed record PpChangedEvent : BattleEvent
 		OwnerUin = this.OwnerUin;
 		Index = this.Index;
 		PpLeft = this.PpLeft;
-	}
-
-	static PpChangedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

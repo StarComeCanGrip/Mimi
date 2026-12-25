@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior.Recovered;
@@ -360,10 +359,5 @@ internal  struct BattleNavigationState : IEquatable<BattleNavigationState>
 		P_7 = QdeHlMhLda9();
 		P_8 = Fl4Hlc7n50y();
 		P_9 = yNlHlLIoIbc();
-	}
-
-	static BattleNavigationState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

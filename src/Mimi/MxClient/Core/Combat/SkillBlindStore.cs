@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -133,11 +132,6 @@ public sealed class SkillBlindStore
 			P_1 = V5RuVadhNDx();
 			P_2 = yghuVlSGLWN();
 		}
-
-		static Target()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Source(uint P_0, byte P_1, uint P_2) : IEquatable<Source>
@@ -264,11 +258,6 @@ public sealed class SkillBlindStore
 			P_1 = iBkuVCNjTx8();
 			P_2 = h2VuVRmnpYt();
 		}
-
-		static Source()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class UseCountState
@@ -282,11 +271,6 @@ public sealed class SkillBlindStore
 			WDJuVs5IY6H = new Dictionary<Source, int>();
 			JfuuVTlr0sr = new HashSet<int>();
 		}
-
-		static UseCountState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ExpirationState
@@ -297,22 +281,12 @@ public sealed class SkillBlindStore
 		{
 			LiAuV184dyR = new Dictionary<Source, uint>();
 		}
-
-		static ExpirationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope16_0
 	{
 		public uint eUtulPTBOPl;
-
-		static CallbackScope16_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -321,11 +295,6 @@ public sealed class SkillBlindStore
 		public uint muMul6pJg9b;
 
 		public byte JqYuloBCLfS;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -334,11 +303,6 @@ public sealed class SkillBlindStore
 		public KeyValuePair<Target, ExpirationState> mRNulSHg5iM;
 
 		public CallbackScope18_0 hrtulxlDh14;
-
-		static CallbackScope18_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -347,22 +311,12 @@ public sealed class SkillBlindStore
 		public UseCountState d7Aul509itI;
 
 		public IReadOnlyCollection<Source> VEvulLSI2XX;
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope24_0
 	{
 		public uint Y4MulOZlfqX;
-
-		static CallbackScope24_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -721,10 +675,5 @@ public sealed class SkillBlindStore
 		goto IL_00f3;
 		IL_00f3:
 		P_4.Add(new SkillBlindChangedEvent(CS_0024_003C_003E8__locals3.Y4MulOZlfqX, P_3, P_0.OMkuVFsORfp(), P_0.V5RuVadhNDx(), P_0.yghuVlSGLWN(), num, SkillBlindKind.Rounds));
-	}
-
-	static SkillBlindStore()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

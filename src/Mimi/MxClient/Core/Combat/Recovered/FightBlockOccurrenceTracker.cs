@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 
@@ -189,11 +188,6 @@ internal sealed class FightBlockOccurrenceTracker
 		{
 			return ((IEnumerable<(FightBlock, int)>)this).GetEnumerator();
 		}
-
-		static ReadIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly Dictionary<(byte, string), int> R9gHbGnYWlt;
@@ -220,10 +214,5 @@ internal sealed class FightBlockOccurrenceTracker
 	public FightBlockOccurrenceTracker()
 	{
 		R9gHbGnYWlt = new Dictionary<(byte, string), int>();
-	}
-
-	static FightBlockOccurrenceTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

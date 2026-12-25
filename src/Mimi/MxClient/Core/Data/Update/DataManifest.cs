@@ -6,7 +6,6 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data.Update;
@@ -120,7 +119,6 @@ public sealed class DataManifest
 
 	static DataManifest()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		XCog8iI5RxA = new JsonSerializerOptions
 		{
 			PropertyNameCaseInsensitive = true,

@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -116,11 +115,6 @@ public sealed class CraneResonanceMechanics
 			P_0 = jJpEdxkWoTF();
 			P_1 = f6PEd5qkyQt();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ResonanceCandidateState
@@ -154,11 +148,6 @@ public sealed class CraneResonanceMechanics
 			Op4Ed4wCO2q = new HashSet<int> { 0 };
 			RioEdF5D6kQ = 1;
 			RsBEd73whL8 = 2;
-		}
-
-		static ResonanceCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -194,11 +183,6 @@ public sealed class CraneResonanceMechanics
 			{
 				vJqEdZlbEfo[i] = Math.Clamp(vJqEdZlbEfo[i] + readOnlySpan[i], (i == 5) ? (-12) : (-6), 6);
 			}
-		}
-
-		static ResonanceCountRange()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -399,11 +383,6 @@ public sealed class CraneResonanceMechanics
 			P_4 = bRIEdAFtnxk();
 			P_5 = EYuEdzKvKmN();
 		}
-
-		static Reduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -412,22 +391,12 @@ public sealed class CraneResonanceMechanics
 		public Pet a99E4Eco6rF;
 
 		public ResonanceCandidateState lAeE4uaghJ7;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_1
 	{
 		public int EGnE46mQX3H;
-
-		static CallbackScope55_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -447,33 +416,18 @@ public sealed class CraneResonanceMechanics
 			}
 			return YloE4c14UBo.h90ghIdeaE9.GetValueOrDefault(new Pet(EnYE4rxG4gS, (byte)pet.Index));
 		}
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope58_0
 	{
 		public int[] cP1E4LaCE9S;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope58_1
 	{
 		public int i7fE4OPnTjf;
-
-		static CallbackScope58_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -482,11 +436,6 @@ public sealed class CraneResonanceMechanics
 		public CraneResonanceMechanics yIQE4J46AJe;
 
 		public uint zIpE4d7ZCoh;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -495,11 +444,6 @@ public sealed class CraneResonanceMechanics
 		public uint eYXE4efPjJI;
 
 		public CraneResonanceMechanics X04E4ip8uYB;
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -510,11 +454,6 @@ public sealed class CraneResonanceMechanics
 	private sealed class CallbackScope66_0
 	{
 		public Pet LVsE4kQPbZK;
-
-		static CallbackScope66_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -523,11 +462,6 @@ public sealed class CraneResonanceMechanics
 		public Pet ANXE4AZ1etc;
 
 		public Pet mywE41ISWKO;
-
-		static CallbackScope67_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -536,11 +470,6 @@ public sealed class CraneResonanceMechanics
 		public CraneResonanceMechanics z7yE4zEkT7X;
 
 		public uint TVOEeb8EIKv;
-
-		static CallbackScope72_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -705,11 +634,6 @@ public sealed class CraneResonanceMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<bool>)this).GetEnumerator();
-		}
-
-		static OptionsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1963,10 +1887,5 @@ public sealed class CraneResonanceMechanics
 	private bool uepghFhj33G(Reduction P_0)
 	{
 		return P_0.maNEd2UMmsJ() >= Math.Max(a55ghXYyB5P, sWLghR15kB4);
-	}
-
-	static CraneResonanceMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

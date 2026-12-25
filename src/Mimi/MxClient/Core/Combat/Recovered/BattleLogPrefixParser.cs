@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -57,10 +56,5 @@ internal static class BattleLogPrefixParser
 			return (item, P_0.Substring(num2, P_0.Length - num2));
 		}
 		return ("", P_0);
-	}
-
-	static BattleLogPrefixParser()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

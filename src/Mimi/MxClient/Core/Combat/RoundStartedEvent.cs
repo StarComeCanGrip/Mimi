@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -63,10 +62,5 @@ public sealed record RoundStartedEvent : BattleEvent
 	public void Deconstruct(out uint Round)
 	{
 		Round = this.Round;
-	}
-
-	static RoundStartedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

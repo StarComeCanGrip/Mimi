@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 using MxClient.Core.Combat.Recovered;
 
@@ -19,7 +18,6 @@ internal static class BenchDamageSourceCatalog
 
 	static BenchDamageSourceCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		AqrgaHgbOpX = new BenchDamageSourceDefinition[227]
 		{
 			new BenchDamageSourceDefinition(1371u, "魂飞魄散", "protocol/lkb_skills.json#/867/formula_text:paragraph=3"),

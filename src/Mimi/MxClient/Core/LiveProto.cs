@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -294,11 +293,6 @@ public static class LiveProto
 			Port = this.Port;
 			Pad = this.Pad;
 		}
-
-		static DirEntry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public sealed class DirReply
@@ -319,11 +313,6 @@ public static class LiveProto
 		public DirReply()
 		{
 			this.Entries = new List<DirEntry>();
-		}
-
-		static DirReply()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -528,10 +517,5 @@ public static class LiveProto
 			return result;
 		}
 		return 0u;
-	}
-
-	static LiveProto()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

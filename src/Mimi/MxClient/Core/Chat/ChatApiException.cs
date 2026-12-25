@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Chat;
@@ -21,10 +20,5 @@ internal sealed class ChatApiException : Exception
 	public string FLLyN2MwwMa()
 	{
 		return MVxyNkhwXUR;
-	}
-
-	static ChatApiException()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

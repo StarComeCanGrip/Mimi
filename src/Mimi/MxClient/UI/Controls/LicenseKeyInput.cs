@@ -5,7 +5,6 @@ using System.Drawing.Text;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.UI.Theming;
 
@@ -324,10 +323,5 @@ internal sealed class LicenseKeyInput : Control
 			p9ayekb9l5E = !p9ayekb9l5E;
 			Invalidate();
 		}
-	}
-
-	static LicenseKeyInput()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

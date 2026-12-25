@@ -12,7 +12,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Data.Update;
 
 namespace MxClient.Core.Net;
@@ -248,11 +247,6 @@ public static class VerConfig
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static EnsureAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly SemaphoreSlim iMxgGaOQj7D;
@@ -395,7 +389,6 @@ public static class VerConfig
 
 	static VerConfig()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		iMxgGaOQj7D = new SemaphoreSlim(1, 1);
 		KDRgG39X9aR = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 		yungGVXf7Cj = new Regex("<file\\b[^>]*>", RegexOptions.Compiled);

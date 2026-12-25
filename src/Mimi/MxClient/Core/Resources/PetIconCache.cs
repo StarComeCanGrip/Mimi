@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -23,11 +22,6 @@ internal static class PetIconCache
 		public bool fPl0n9fnRcO;
 
 		public bool SrI0nktNqcr;
-
-		static CallbackScope12_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -232,11 +226,6 @@ internal static class PetIconCache
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ResolveAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly HttpClient ie9yaFHObxo;
@@ -414,7 +403,6 @@ internal static class PetIconCache
 
 	static PetIconCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ie9yaFHObxo = new HttpClient
 		{
 			Timeout = TimeSpan.FromSeconds(12.0)

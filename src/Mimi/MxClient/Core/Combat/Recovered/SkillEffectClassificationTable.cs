@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat.Recovered;
 
 // 原程序的广播/持续效果启发式分类；不是游戏官方的完整效果定义。
@@ -1789,10 +1787,5 @@ internal static class SkillEffectClassificationTable
             10004u => SkillEffectFlags.ContinuousBroadcastCandidate, // 冰冻
             _ => SkillEffectFlags.None,
         };
-    }
-
-    static SkillEffectClassificationTable()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

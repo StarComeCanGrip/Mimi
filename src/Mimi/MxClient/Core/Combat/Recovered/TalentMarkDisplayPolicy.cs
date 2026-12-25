@@ -917,9 +917,4 @@ internal static class TalentMarkDisplayPolicy
 			select tip.Trim()).Distinct<string>(StringComparer.Ordinal).ToArray();
 		return P_0 + "\n\n标记\n" + ((array.Length == 0) ? "暂无已显示的标记。" : string.Join("\n\n", array));
 	}
-
-	static TalentMarkDisplayPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }

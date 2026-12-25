@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Server;
 using MxClient.Core.Server.Recovered;
 
@@ -181,11 +180,6 @@ internal sealed class ChatSession : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static PollOnceAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -373,11 +367,6 @@ internal sealed class ChatSession : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PumpAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -540,11 +529,6 @@ internal sealed class ChatSession : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static SendAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -672,11 +656,6 @@ internal sealed class ChatSession : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static StartAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -959,10 +938,5 @@ internal sealed class ChatSession : IDisposable
 		{
 			ChatApiClient.TWdyNzVsiBa(num, wAbHaH65Eq4, CancellationToken.None);
 		}
-	}
-
-	static ChatSession()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.UI.Layout;
@@ -163,10 +162,5 @@ internal  struct MxRect : IEquatable<MxRect>
 		P_1 = tFbygaisTh2();
 		P_2 = OoNyglinggY();
 		P_3 = QEHygqGmodx();
-	}
-
-	static MxRect()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

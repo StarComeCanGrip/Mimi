@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -114,11 +113,6 @@ public sealed class SatietyMechanics
 		{
 			P_0 = HrquDUd9avX();
 			P_1 = VasuDw3YqdL();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -274,11 +268,6 @@ public sealed class SatietyMechanics
 			P_2 = Type;
 			P_3 = YnUuD1ynF0w();
 		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SatietyCounterState
@@ -302,11 +291,6 @@ public sealed class SatietyMechanics
 		public SatietyCounterState xlquJEggg2b()
 		{
 			return (SatietyCounterState)MemberwiseClone();
-		}
-
-		static SatietyCounterState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -334,33 +318,18 @@ public sealed class SatietyMechanics
 			riIuJDbVRUk = new List<AttackAffect>();
 			YHmuJJHpN8J = new Dictionary<string, int>(StringComparer.Ordinal);
 		}
-
-		static SatietyActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope42_0
 	{
 		public ReplaceSpirit X7EuJZivHBc;
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope44_0
 	{
 		public uint sKAuJtX7a6R;
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -384,11 +353,6 @@ public sealed class SatietyMechanics
 	private sealed class CallbackScope48_1
 	{
 		public Pet HdpuJ9AJo1D;
-
-		static CallbackScope48_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1178,10 +1142,5 @@ public sealed class SatietyMechanics
 		{
 			value.q3iuJP52vbE = (value.EbsuJGJZSxP = (value.VcuuJ6isetf = 0u));
 		}
-	}
-
-	static SatietyMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

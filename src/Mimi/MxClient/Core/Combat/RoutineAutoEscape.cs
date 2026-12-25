@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat;
 
 public static class RoutineAutoEscape
@@ -41,10 +39,5 @@ public static class RoutineAutoEscape
 			return $"这场不是例程开的（combatType={combatType}）";
 		}
 		return "";
-	}
-
-	static RoutineAutoEscape()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

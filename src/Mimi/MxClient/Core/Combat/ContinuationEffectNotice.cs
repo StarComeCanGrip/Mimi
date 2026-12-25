@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -410,11 +409,6 @@ public sealed class ContinuationEffectNotice : IEquatable<ContinuationEffectNoti
 		IsExpiry = this.IsExpiry;
 		OnDeath = this.OnDeath;
 		Kind = this.Kind;
-	}
-
-	static ContinuationEffectNotice()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public ContinuationEffectNotice Clone() => new ContinuationEffectNotice(this);

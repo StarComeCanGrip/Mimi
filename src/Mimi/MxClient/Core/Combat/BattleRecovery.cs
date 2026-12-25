@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -160,11 +159,6 @@ public static class BattleRecovery
 			Serial = this.Serial;
 			Body = this.Body;
 		}
-
-		static Frame()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const int StuckInBattleCode = 61;
@@ -259,10 +253,5 @@ public static class BattleRecovery
 			10 => "服务端忙 / 这个场景不能开战（0x0A，大剧院 144 必回）。先切到战斗地图（脚本里的 355）再开。", 
 			_ => "开战被服务端拒绝（0x" + code.ToString("X") + "）。", 
 		};
-	}
-
-	static BattleRecovery()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

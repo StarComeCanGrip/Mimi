@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Diag;
 using MxClient.Core.Replay.Recovered;
@@ -84,11 +83,6 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback11_1StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -153,11 +147,6 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConstructorCallback11_2StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -224,11 +213,6 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback11_3StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -241,11 +225,6 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		public string fiY0cf4SWSb;
 
 		public string y4Y0czSFWN3;
-
-		static CallbackScope13_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -256,22 +235,12 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		public CancellationToken LCW0rgUwk2e;
 
 		public LocalBattleHistoryForm e4f0rHoUuck;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope18_0
 	{
 		public int S2s0rEbKypE;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -474,11 +443,6 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static LoadSelectionAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -702,11 +666,6 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReloadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1139,10 +1098,5 @@ internal sealed class LocalBattleHistoryForm : ClientSurfaceForm
 	private string dyB21xpjBk(SpiritSkillInfo P_0)
 	{
 		return $"{gPv2NEFBg9(P_0.Id)}（PP {P_0.PpLeft}）";
-	}
-
-	static LocalBattleHistoryForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

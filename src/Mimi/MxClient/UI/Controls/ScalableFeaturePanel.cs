@@ -4,7 +4,6 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Layout;
 using MxClient.UI.Recovered;
 using MxClient.UI.Rendering;
@@ -20,11 +19,6 @@ internal abstract class ScalableFeaturePanel : UserControl
 		public Action<bool> bqp08qcAm1e;
 
 		public ThemedCheckBox lom08vTcg2N;
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -33,22 +27,12 @@ internal abstract class ScalableFeaturePanel : UserControl
 		public ThemedRadioButton cqa08jSvwgf;
 
 		public Action TQG08Z7PWRJ;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope19_0
 	{
 		public Action YQH08m9BmTV;
-
-		static CallbackScope19_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -57,11 +41,6 @@ internal abstract class ScalableFeaturePanel : UserControl
 		public Action<decimal> FNb08w9UR63;
 
 		public ThemedNumericInput deY08CsXKnf;
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	protected float kjuyHwuYGCL;
@@ -328,10 +307,5 @@ internal abstract class ScalableFeaturePanel : UserControl
 			return;
 		}
 		DpiTextMetrics.erUyMgry6Mk(P_0, P_1, P_2, P_3, ClientThemeManager.vE9yHfQ4kRh(P_4), p_);
-	}
-
-	static ScalableFeaturePanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

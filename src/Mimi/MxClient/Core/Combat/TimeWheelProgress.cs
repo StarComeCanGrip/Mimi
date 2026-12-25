@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -200,10 +199,5 @@ public sealed class TimeWheelProgress : IEquatable<TimeWheelProgress>
 		Min = this.Min;
 		Max = this.Max;
 		MaxHp = this.MaxHp;
-	}
-
-	static TimeWheelProgress()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

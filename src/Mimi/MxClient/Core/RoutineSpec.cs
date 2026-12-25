@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core;
@@ -41,11 +40,6 @@ public readonly record struct RoutineSpec(
 			}
 		}
 		return new RoutineSpec("fangkong", 803648u, 2682, 3, "压防控：乾明四至 0xA7A ×3 → 逃跑（FUN_1400a7850）");
-	}
-
-	static RoutineSpec()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

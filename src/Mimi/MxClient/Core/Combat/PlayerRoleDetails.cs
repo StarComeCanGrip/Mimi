@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -16,10 +15,5 @@ public sealed record PlayerRoleDetails(
     byte TitleId,
     byte TitleLevel)
 {
-
-	static PlayerRoleDetails()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }
 

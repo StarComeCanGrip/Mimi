@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat.Recovered;
@@ -137,10 +136,5 @@ internal readonly struct BenchDamageSourceDefinition : IEquatable<BenchDamageSou
 		P_0 = Id;
 		P_1 = Name;
 		P_2 = Source;
-	}
-
-	static BenchDamageSourceDefinition()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

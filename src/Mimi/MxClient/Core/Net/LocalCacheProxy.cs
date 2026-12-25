@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -21,11 +20,6 @@ public sealed class LocalCacheProxy : IDisposable
 		public HttpListenerContext DR20Nh3SMPb;
 
 		public LocalCacheProxy i0I0NXw9x1d;
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -100,11 +94,6 @@ public sealed class LocalCacheProxy : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static BootstrapAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -376,11 +365,6 @@ public sealed class LocalCacheProxy : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static HandleAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -520,11 +504,6 @@ public sealed class LocalCacheProxy : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static LoopAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -596,11 +575,6 @@ public sealed class LocalCacheProxy : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static WriteAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -734,7 +708,6 @@ public sealed class LocalCacheProxy : IDisposable
 
 	static LocalCacheProxy()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		E6igEV9eMA2 = new HttpClient(new HttpClientHandler
 		{
 			AutomaticDecompression = DecompressionMethods.All,

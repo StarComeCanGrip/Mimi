@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 using MxClient.Core.Combat.Recovered;
@@ -32,11 +31,6 @@ internal sealed class JinyaoSleepMechanics
 		{
 			iWpEptrB24t = P_0;
 		}
-
-		static SleepObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -48,11 +42,6 @@ internal sealed class JinyaoSleepMechanics
 
 		public CallbackScope15_0()
 		{
-		}
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -308,10 +297,5 @@ internal sealed class JinyaoSleepMechanics
 		}
 		string text = string.Join("·", list);
 		P_0.iWpEptrB24t.TalentDisplayMarks["jinyao_sleep"] = BloodlineResourceDefinition.y2MHulPaEpt.eKjHuOQIt5J(text, text, null, MarkOrigin.Self);
-	}
-
-	static JinyaoSleepMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

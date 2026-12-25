@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 using MxClient.Core.Combat.Recovered;
 
@@ -123,11 +122,6 @@ public sealed class PanlongMechanics
 			P_0 = nLZuKLIJRQf();
 			P_1 = Ic2uKDoWrcP();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PanlongObservationState
@@ -142,11 +136,6 @@ public sealed class PanlongMechanics
 
 		public PanlongObservationState()
 		{
-		}
-
-		static PanlongObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -335,11 +324,6 @@ public sealed class PanlongMechanics
 			P_4 = kM6uKCjYnej();
 			P_5 = KALuKRMFB87();
 		}
-
-		static Cycle()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public sealed class Readout : IEquatable<Readout>
@@ -492,11 +476,6 @@ public sealed class PanlongMechanics
 			AttackStageMin = this.AttackStageMin;
 			AttackStageMax = this.AttackStageMax;
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -506,11 +485,6 @@ public sealed class PanlongMechanics
 
 		public CallbackScope44_0()
 		{
-		}
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -528,11 +502,6 @@ public sealed class PanlongMechanics
 		public CallbackScope47_0()
 		{
 		}
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -542,11 +511,6 @@ public sealed class PanlongMechanics
 
 		public CallbackScope53_0()
 		{
-		}
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -2320,10 +2284,5 @@ public sealed class PanlongMechanics
 			}
 		}
 		return false;
-	}
-
-	static PanlongMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

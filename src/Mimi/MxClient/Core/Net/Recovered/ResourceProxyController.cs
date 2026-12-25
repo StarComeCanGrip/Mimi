@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 using MxClient.Startup;
 
@@ -147,11 +146,6 @@ internal static class ResourceProxyController
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static DisableAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -332,11 +326,6 @@ internal static class ResourceProxyController
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static EnsureStartedAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -444,11 +433,6 @@ internal static class ResourceProxyController
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReleaseForCloseAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -581,11 +565,6 @@ internal static class ResourceProxyController
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RepairStaleAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -725,11 +704,6 @@ internal static class ResourceProxyController
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static StartCompatibilityAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -953,7 +927,6 @@ internal static class ResourceProxyController
 
 	static ResourceProxyController()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		HuogKc2nd7W = new SemaphoreSlim(1, 1);
 		PPMgK5lR9lH = "";
 		v8PgKLshT6R = "";

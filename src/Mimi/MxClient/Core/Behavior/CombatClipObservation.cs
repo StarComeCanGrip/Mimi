@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -71,10 +70,5 @@ internal sealed record CombatClipObservation
 		Frame = this.Frame;
 		TotalFrames = this.TotalFrames;
 		Playing = this.Playing;
-	}
-
-	static CombatClipObservation()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

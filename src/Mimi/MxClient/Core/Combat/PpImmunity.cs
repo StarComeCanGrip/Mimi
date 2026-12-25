@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -21,7 +20,6 @@ public static class PpImmunity
 
 	static PpImmunity()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		UHpHKzKeUJH = new HashSet<ushort>
 		{
 			1116, 1163, 1172, 1184, 1185, 1200, 1219, 1222, 1225, 1241,

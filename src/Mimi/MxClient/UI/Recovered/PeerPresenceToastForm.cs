@@ -1,7 +1,6 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Interop;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -152,7 +151,6 @@ internal sealed class PeerPresenceToastForm : ClientSurfaceForm
 
 	static PeerPresenceToastForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		SZnyiIPC2WT = Color.FromArgb(30, 34, 40);
 		G18yiW7HHRA = Color.FromArgb(58, 68, 82);
 		eXIyiqA4W7p = Color.FromArgb(10, 132, 255);

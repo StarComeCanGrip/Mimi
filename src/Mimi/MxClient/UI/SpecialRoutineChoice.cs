@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Pet.Recovered;
 
 namespace MxClient.UI;
@@ -65,10 +64,5 @@ internal sealed record SpecialRoutineChoice
 	{
 		Kind = this.Kind;
 		CatchTime = this.CatchTime;
-	}
-
-	static SpecialRoutineChoice()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

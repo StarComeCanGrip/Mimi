@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 using MxClient.Core.Replay;
 
@@ -346,7 +345,6 @@ internal static class SharedDataConsentManager
 
 	static SharedDataConsentManager()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		GkWyADYjAuZ = new object();
 		XgHyAJHUySP = new Dictionary<(uint, SharedDataAccess), CancellationTokenSource>();
 	}

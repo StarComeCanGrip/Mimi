@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 
@@ -122,11 +121,6 @@ public sealed class DragonSoulMechanics
 			P_0 = DjjElZsF5uJ();
 			P_1 = t7mEltTPOcM();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private  struct Plan : IEquatable<Plan>
@@ -238,11 +232,6 @@ public sealed class DragonSoulMechanics
 		{
 			P_0 = HpFEl20R8QG();
 			P_1 = GBvElpRPhxL();
-		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -470,11 +459,6 @@ public sealed class DragonSoulMechanics
 			P_2 = IcqEI6WYFQl();
 			P_3 = qpvEISIXraI();
 		}
-
-		static ConfirmedSwitch()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -484,11 +468,6 @@ public sealed class DragonSoulMechanics
 
 		public CallbackScope37_0()
 		{
-		}
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -501,11 +480,6 @@ public sealed class DragonSoulMechanics
 
 		public CallbackScope40_0()
 		{
-		}
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -539,11 +513,6 @@ public sealed class DragonSoulMechanics
 			}
 			J6aEWSom8Ue.RuKEWKUKBN2[key] = Math.Max(valueOrDefault, count);
 		}
-
-		static CallbackScope40_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -553,11 +522,6 @@ public sealed class DragonSoulMechanics
 
 		public CallbackScope40_2()
 		{
-		}
-
-		static CallbackScope40_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -569,11 +533,6 @@ public sealed class DragonSoulMechanics
 		public CallbackScope42_0()
 		{
 		}
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -583,11 +542,6 @@ public sealed class DragonSoulMechanics
 
 		public CallbackScope42_1()
 		{
-		}
-
-		static CallbackScope42_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -601,11 +555,6 @@ public sealed class DragonSoulMechanics
 		public CallbackScope43_0()
 		{
 		}
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -617,11 +566,6 @@ public sealed class DragonSoulMechanics
 
 		public CallbackScope43_1()
 		{
-		}
-
-		static CallbackScope43_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1929,10 +1873,5 @@ public sealed class DragonSoulMechanics
 	internal byte BHEgNrlgl7A(uint P_0)
 	{
 		return NKUgNOWdplp.GetValueOrDefault(P_0);
-	}
-
-	static DragonSoulMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

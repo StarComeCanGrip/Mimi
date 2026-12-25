@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Pet.Recovered;
@@ -89,10 +88,5 @@ internal static class GuardianSelectionParser
 			return flag;
 		}
 		return false;
-	}
-
-	static GuardianSelectionParser()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

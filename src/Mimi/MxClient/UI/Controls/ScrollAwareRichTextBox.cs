@@ -4,7 +4,6 @@ using System.Drawing.Drawing2D;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Rendering;
 
 namespace MxClient.UI.Controls;
@@ -444,10 +443,5 @@ internal sealed class ScrollAwareRichTextBox : RichTextBox
 	public ScrollAwareRichTextBox()
 	{
 		ki5yxbf7FIV = true;
-	}
-
-	static ScrollAwareRichTextBox()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

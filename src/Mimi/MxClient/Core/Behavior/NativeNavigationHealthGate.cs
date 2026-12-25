@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -125,10 +124,5 @@ public sealed class NativeNavigationHealthGate
 		}
 		vwFHB0jFIwD = true;
 		return true;
-	}
-
-	static NativeNavigationHealthGate()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

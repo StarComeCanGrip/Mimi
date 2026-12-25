@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Pet.Recovered;
@@ -188,10 +187,5 @@ internal sealed class TeamObservation : IEquatable<TeamObservation>
 		P_1 = MDpyUnnto3u();
 		P_2 = arWyUVLqDnu();
 		P_3 = ohvyUWYJm97();
-	}
-
-	static TeamObservation()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

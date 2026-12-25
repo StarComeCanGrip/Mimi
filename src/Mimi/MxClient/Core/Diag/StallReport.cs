@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Diag;
 
@@ -138,10 +137,5 @@ public static class StallReport
 		catch
 		{
 		}
-	}
-
-	static StallReport()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

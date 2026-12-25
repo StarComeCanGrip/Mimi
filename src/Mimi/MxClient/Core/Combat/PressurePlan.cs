@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -187,10 +186,5 @@ public sealed class PressurePlan : IEquatable<PressurePlan>
 		Script = this.Script;
 		TargetText = this.TargetText;
 		Mode = this.Mode;
-	}
-
-	static PressurePlan()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

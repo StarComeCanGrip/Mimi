@@ -4,7 +4,6 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diagnostics;
 
 namespace MxClient.Core.Behavior.Recovered;
@@ -402,10 +401,5 @@ internal sealed class MemoryOptimizationController : IDisposable
 			IMbydE2Iq5g = P10yJwmfnYW();
 			action();
 		}
-	}
-
-	static MemoryOptimizationController()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

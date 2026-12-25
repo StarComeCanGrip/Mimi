@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 
 namespace MxClient.Core.Pet;
 
@@ -36,7 +34,6 @@ public static class SpiritRelation
 
 	static SpiritRelation()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Odpyfnnatgb = new string[6] { "无", "亲密", "不弃", "形影", "灵犀", "友好" };
 	}
 }

@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -178,10 +177,5 @@ public static class CombatJson
 			["attackList"] = jsonArray,
 			["obtainItems"] = jsonArray4
 		};
-	}
-
-	static CombatJson()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

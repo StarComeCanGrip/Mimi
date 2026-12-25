@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -29,11 +28,6 @@ public sealed class BloodRules
 		{
 			NT0Eum58TwB = new List<int>();
 			fkuEutnyMJl = new HashSet<int>();
-		}
-
-		static BloodlineObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -69,11 +63,6 @@ public sealed class BloodRules
 		{
 			mpBEuNj68Hy = new List<int>();
 		}
-
-		static BloodlineHitAccumulator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class BloodlineRoundToggleState
@@ -88,11 +77,6 @@ public sealed class BloodRules
 		{
 			OAJEusicyTV = true;
 		}
-
-		static BloodlineRoundToggleState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class BloodlineCounterRange
@@ -100,22 +84,12 @@ public sealed class BloodRules
 		public int AN4EufyZK4O;
 
 		public int vwoEuzdAQFS;
-
-		static BloodlineCounterRange()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope63_0
 	{
 		public bool evxEKEi5v7C;
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -129,22 +103,12 @@ public sealed class BloodRules
 	private sealed class CallbackScope69_1
 	{
 		public int jhnEKPUj0So;
-
-		static CallbackScope69_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope72_0
 	{
 		public CombatCatalog i0YEK6FeIC0;
-
-		static CallbackScope72_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const ushort TalentShiYuan = 24;
@@ -743,10 +707,12 @@ public sealed class BloodRules
 		return result;
 	}
 
-	private static bool FN4garvlUT8(int P_0, CombatCatalog? P_1)
+	internal static bool IsEnvironment(int field, CombatCatalog? catalog)
 	{
-		return (P_1?.Weather(P_0)?.Tooltip ?? "").Split('：')[0].EndsWith("环境");
+		return catalog?.Weather(field)?.Tooltip.Contains("环境：", StringComparison.Ordinal) == true;
 	}
+
+	internal static double SalemSongMultiplier(int songs) => 1 + 0.5 * Math.Clamp(songs - 1, 0, 2);
 
 	private static ushort[] Hquga591meF(SpiritState? sp, bool P_1)
 	{
@@ -796,8 +762,8 @@ public sealed class BloodRules
 		int vkPgahSsf4Y = VkPgahSsf4Y;
 		bool flag = ((vkPgahSsf4Y == 0 || vkPgahSsf4Y == 21 || vkPgahSsf4Y == 100) ? true : false);
 		bool flag2 = !flag && P_1 < uZhgaXUP1iW;
-		bool flag3 = flag2 && !FN4garvlUT8(VkPgahSsf4Y, cat);
-		bool flag4 = flag2 && FN4garvlUT8(VkPgahSsf4Y, cat);
+		bool flag3 = flag2 && !IsEnvironment(VkPgahSsf4Y, cat);
+		bool flag4 = flag2 && IsEnvironment(VkPgahSsf4Y, cat);
 		bool flag5 = P_0.Weather == 21;
 		int num = ((P_0.Weather == 100 || P_0.SkillBgFlag == 0) ? 1 : 0);
 		bool flag6 = (byte)num != 0;
@@ -922,7 +888,7 @@ public sealed class BloodRules
 				.Append(3);
 			if (bloodlineCounterRange.vwoEuzdAQFS > 0)
 			{
-				stringBuilder.Append("：威力技能 ×").Append((0.5 + 0.5 * (double)bloodlineCounterRange.vwoEuzdAQFS).ToString("0.#")).Append("，每次出招回复 ")
+				stringBuilder.Append("：威力技能 ×").Append(SalemSongMultiplier(bloodlineCounterRange.vwoEuzdAQFS).ToString("0.#")).Append("，每次出招回复 ")
 					.Append(bloodlineCounterRange.vwoEuzdAQFS)
 					.Append(" 精力");
 			}
@@ -1276,10 +1242,5 @@ public sealed class BloodRules
 			return true;
 		}
 		return false;
-	}
-
-	static BloodRules()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -10,7 +10,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 
 namespace MxClient.Core.Server;
@@ -99,11 +98,6 @@ public static class MimiUpdatePrompt
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static GetAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -394,11 +388,6 @@ public static class MimiUpdatePrompt
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static TryBuildAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -522,7 +511,6 @@ public static class MimiUpdatePrompt
 
 	static MimiUpdatePrompt()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ScSypyhVacy = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

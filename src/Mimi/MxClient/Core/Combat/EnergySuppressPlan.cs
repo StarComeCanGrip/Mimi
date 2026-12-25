@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat;
 
 public static class EnergySuppressPlan
@@ -74,10 +72,5 @@ public static class EnergySuppressPlan
 				0
 			}, ExpectAck: false, 0)
 		};
-	}
-
-	static EnergySuppressPlan()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

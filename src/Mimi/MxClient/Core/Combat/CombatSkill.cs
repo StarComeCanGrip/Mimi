@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -28,10 +27,5 @@ public sealed class CombatSkill
         Power = "--";
         Src = "";
         Description = "";
-    }
-
-    static CombatSkill()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

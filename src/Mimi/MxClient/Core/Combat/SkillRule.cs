@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -51,10 +50,5 @@ public sealed class SkillRule
 	public bool Has(SkillEffectKind kind)
 	{
 		return (object)Effect(kind) != null;
-	}
-
-	static SkillRule()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

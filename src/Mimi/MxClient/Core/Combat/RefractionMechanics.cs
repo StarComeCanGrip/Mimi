@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 using MxClient.Core.Combat.Recovered;
 
@@ -123,11 +122,6 @@ public sealed class RefractionMechanics
 			P_0 = k5qurCWkeHS();
 			P_1 = We7urRun3bX();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private  struct Plan : IEquatable<Plan>
@@ -240,11 +234,6 @@ public sealed class RefractionMechanics
 			P_0 = zf2urTsnSXg();
 			P_1 = x6durfbWKXT();
 		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -257,11 +246,6 @@ public sealed class RefractionMechanics
 		public CallbackScope42_0()
 		{
 		}
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -271,11 +255,6 @@ public sealed class RefractionMechanics
 
 		public CallbackScope43_0()
 		{
-		}
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -287,11 +266,6 @@ public sealed class RefractionMechanics
 		public CallbackScope45_0()
 		{
 		}
-
-		static CallbackScope45_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -301,11 +275,6 @@ public sealed class RefractionMechanics
 
 		public CallbackScope45_1()
 		{
-		}
-
-		static CallbackScope45_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -317,11 +286,6 @@ public sealed class RefractionMechanics
 		public CallbackScope52_0()
 		{
 		}
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -332,11 +296,6 @@ public sealed class RefractionMechanics
 		public CallbackScope52_1()
 		{
 		}
-
-		static CallbackScope52_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -346,11 +305,6 @@ public sealed class RefractionMechanics
 
 		public CallbackScope52_2()
 		{
-		}
-
-		static CallbackScope52_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1710,10 +1664,5 @@ public sealed class RefractionMechanics
 	private string vlQH6P9usUd(Pet P_0)
 	{
 		return e75HGQq210V(P_0)?.TalentDisplayMarks.GetValueOrDefault("refraction/self")?.Tip;
-	}
-
-	static RefractionMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

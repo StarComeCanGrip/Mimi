@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 using MxClient.Core.Combat.Recovered;
-using Mimi.Deobfuscation;
 
 
 
@@ -440,10 +439,5 @@ internal sealed class ContinuationDefinition : IEquatable<ContinuationDefinition
 		P_12 = f5QgtM8dZwZ();
 		P_13 = z9wgtccb3MF();
 		P_14 = EU7gtLS1yyi();
-	}
-
-	static ContinuationDefinition()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -17,10 +16,5 @@ public static class ImageScalePolicy
 			return ImageFilter.Nearest;
 		}
 		return ImageFilter.Bicubic;
-	}
-
-	static ImageScalePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

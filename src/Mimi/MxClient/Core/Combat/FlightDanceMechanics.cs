@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -114,11 +113,6 @@ public sealed class FlightDanceMechanics
 			P_0 = SoFEmoWUAnR();
 			P_1 = pAcEmxNQGIg();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class DanceObservationState
@@ -136,11 +130,6 @@ public sealed class FlightDanceMechanics
 		public bool hYLEm4WLuor;
 
 		public uint v2iEme9C88J;
-
-		static DanceObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -688,10 +677,5 @@ public sealed class FlightDanceMechanics
 	{
 		P_3.Fu4Em34OZnv |= P_0.TalentDisplayMarks.GetValueOrDefault(P_1) != P_2;
 		P_0.TalentDisplayMarks[P_1] = P_2;
-	}
-
-	static FlightDanceMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

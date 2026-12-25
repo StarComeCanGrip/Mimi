@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -15,6 +14,8 @@ public sealed class BattleSnapshot
 	public long CapturedAtMs { get; init; }
 
 	public bool InBattle { get; init; }
+
+	internal bool HasSubmittedSkill { get; init; }
 
 	public RoundDelaySnapshot Delay { get; init; }
 
@@ -119,10 +120,5 @@ public sealed class BattleSnapshot
 		this.Mine = Array.Empty<SpiritReadout>();
 		this.Rival = Array.Empty<SpiritReadout>();
 		this.Insight = BattleInsight.Empty;
-	}
-
-	static BattleSnapshot()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

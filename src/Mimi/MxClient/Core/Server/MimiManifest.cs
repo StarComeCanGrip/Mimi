@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -157,10 +156,5 @@ public sealed class MimiManifest : IEquatable<MimiManifest>
 		Signature = this.Signature;
 		Alg = this.Alg;
 		KeyId = this.KeyId;
-	}
-
-	static MimiManifest()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

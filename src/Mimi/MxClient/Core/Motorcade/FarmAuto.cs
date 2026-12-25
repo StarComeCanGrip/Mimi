@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Motorcade;
@@ -111,10 +110,5 @@ public sealed class FarmAuto
 			uayg6nC3yky = false;
 			IvHg6Y2TI4O(255, "农场中止：" + reason);
 		}
-	}
-
-	static FarmAuto()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

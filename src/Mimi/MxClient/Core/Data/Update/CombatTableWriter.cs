@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data.Update;
@@ -210,7 +209,6 @@ public static class CombatTableWriter
 
 	static CombatTableWriter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		FileNames = new string[6] { "spirit_skills.json", "spirits.json", "items.json", "weathers.json", "skill_desc.json", "talents.json" };
 		JsonWriterOptions jsonWriterOptions = default(JsonWriterOptions);
 		jsonWriterOptions.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;

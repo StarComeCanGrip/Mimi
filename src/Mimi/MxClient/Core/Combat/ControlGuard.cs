@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -30,22 +29,12 @@ public static class ControlGuard
 		public bool itpEJQJGGAN;
 
 		public SpiritState tCyEJNKntCV;
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope7_1
 	{
 		public GuardState t56EJ9kufof;
-
-		static CallbackScope7_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Regex YAngCF4lc5x;
@@ -805,7 +794,6 @@ public static class ControlGuard
 
 	static ControlGuard()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		YAngCF4lc5x = new Regex("([0-9]+)\\s*回合", RegexOptions.Compiled);
 		FI3gC7LhG0Q = new Regex("(?<turns>[0-9]{1,2}|[一二三四五六七八九十])\\s*回合(?:(?:内|中)[，、]?)?\\s*(?:自身|自己)?\\s*(?:免疫(?:所有)?(?:异常(?:状态)?|控制(?:类?异常)?)|不会被控制|获得防控)|(?:免疫(?:所有)?(?:异常(?:状态)?|控制(?:类?异常)?)|不会被控制|获得防控)(?:(?:及|与|和|、)负面(?:强化)?)?(?:(?:并)?召唤[^，。；、：]{1,18}?(?:均持续|持续)|[，,]?(?:均持续|持续))?\\s*(?<turns>[0-9]{1,2}|[一二三四五六七八九十])\\s*回合", RegexOptions.Compiled);
 		squgCn9Lchs = new Regex("若|如果|则|几率|概率|先手时|后手时|成功时|失败时|首回合|次回合|末回合|后续回合|短暂|暂时|短时间|对手(?:可|会)?$|使对手|忽视对手", RegexOptions.Compiled);

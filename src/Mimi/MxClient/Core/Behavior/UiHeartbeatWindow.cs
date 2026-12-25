@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -101,10 +100,5 @@ public sealed class UiHeartbeatWindow
 	public UiHeartbeatWindow()
 	{
 		HnRHZuixNlk = new int[256];
-	}
-
-	static UiHeartbeatWindow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

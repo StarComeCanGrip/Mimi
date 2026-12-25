@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -95,7 +94,6 @@ public static class PressureOneHp
 
     static PressureOneHp()
     {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
         DrainSpecies = new int[6] { 2831, 2830, 2166, 2213, 2330, 2604 };
         HealerSpecies = new int[17]
         {

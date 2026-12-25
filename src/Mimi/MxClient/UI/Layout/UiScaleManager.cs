@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Controls;
 
@@ -196,11 +195,6 @@ internal static class UiScaleManager
 			P_2 = l7K0n8WjqcO();
 			P_3 = WjX0nJorftk();
 		}
-
-		static Original()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -350,7 +344,6 @@ internal static class UiScaleManager
 
 	static UiScaleManager()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		p7TyFFXBa0a = new ConditionalWeakTable<Control, Original>();
 		BVpyF7VO8aq = new ConditionalWeakTable<Font, Dictionary<float, Font>>();
 		j2hyFnuv4WA = 1f;

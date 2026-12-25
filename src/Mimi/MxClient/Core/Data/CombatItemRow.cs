@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -25,10 +24,5 @@ public sealed class CombatItemRow
 	{
 		this.Name = "";
 		this.Desc = "";
-	}
-
-	static CombatItemRow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

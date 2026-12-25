@@ -8,7 +8,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 using MxClient.Core.Net;
 using MxClient.UI;
@@ -33,11 +32,6 @@ internal sealed class DirectoryReplacementForm : ClientSurfaceForm
 		public CallbackScope11_0()
 		{
 		}
-
-		static CallbackScope11_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -49,11 +43,6 @@ internal sealed class DirectoryReplacementForm : ClientSurfaceForm
 
 		public CallbackScope11_1()
 		{
-		}
-
-		static CallbackScope11_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -301,7 +290,6 @@ internal sealed class DirectoryReplacementForm : ClientSurfaceForm
 
 	static DirectoryReplacementForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		UYJzI8ukJ9 = new(string, string)[6]
 		{
 			("全部资源（按文件名自动匹配）", ""),
@@ -394,11 +382,6 @@ private struct EnsureVersionConfigAsyncStateMachine : IAsyncStateMachine
 	{
 		//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 		this.SetStateMachine(P_0);
-	}
-
-	static EnsureVersionConfigAsyncStateMachine()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

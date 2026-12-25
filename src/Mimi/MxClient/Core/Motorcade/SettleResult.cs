@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 
 namespace MxClient.Core.Motorcade;
 
@@ -16,10 +14,5 @@ public sealed class SettleResult
 	public SettleResult()
 	{
 		Verdict = "未确认";
-	}
-
-	static SettleResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

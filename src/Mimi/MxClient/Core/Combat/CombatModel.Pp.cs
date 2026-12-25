@@ -7,6 +7,8 @@ namespace MxClient.Core.Combat;
 public sealed partial class CombatModel
 {
 	private readonly HashSet<(uint Round, bool Mine, byte Index, int Slot)> _frostThornPpEstimates = new();
+	internal bool HasSubmittedSkill => _pendingPpUse is { } pending && pending.Round > Round && pending.Pet.Index == MyActiveIndex;
+
 	public void NoteSkillSent(uint skillId, byte spiritIndex = 0, bool playbackClick = false)
 	{
 		if (playbackClick || skillId == 0) return;

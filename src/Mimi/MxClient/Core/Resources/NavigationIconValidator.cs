@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -28,10 +27,5 @@ internal static class NavigationIconValidator
 			}
 		}
 		return false;
-	}
-
-	static NavigationIconValidator()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

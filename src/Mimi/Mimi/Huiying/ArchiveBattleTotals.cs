@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -79,10 +78,5 @@ public sealed record ArchiveBattleTotals
 		Wins = this.Wins;
 		Losses = this.Losses;
 		Escapes = this.Escapes;
-	}
-
-	static ArchiveBattleTotals()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

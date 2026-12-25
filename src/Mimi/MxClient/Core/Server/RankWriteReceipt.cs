@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -70,10 +69,5 @@ internal sealed record RankWriteReceipt
 	{
 		LadderWritten = this.LadderWritten;
 		ElementWritten = this.ElementWritten;
-	}
-
-	static RankWriteReceipt()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

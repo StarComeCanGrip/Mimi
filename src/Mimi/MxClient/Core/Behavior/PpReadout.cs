@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -61,10 +60,5 @@ public static class PpReadout
 		case PpLevel.Full:
 			return "PP 充足";
 		}
-	}
-
-	static PpReadout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

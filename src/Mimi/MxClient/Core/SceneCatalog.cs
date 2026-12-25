@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core;
@@ -19,11 +18,6 @@ public static class SceneCatalog
 		public CallbackScope15_0()
 		{
 		}
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -33,11 +27,6 @@ public static class SceneCatalog
 
 		public CallbackScope7_0()
 		{
-		}
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -206,7 +195,6 @@ public static class SceneCatalog
 
 	static SceneCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		SEQyj26mkTy = new Dictionary<int, (int, string)>();
 		SjPyj9QZWi2 = new Dictionary<int, List<(int, string)>>();
 		QcYyjkaTUH8 = new Dictionary<(int, int), string>();

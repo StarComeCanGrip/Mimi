@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -222,7 +221,6 @@ public sealed class RecruitBoard
 
 	static RecruitBoard()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Common = new int[39]
 		{
 			3220, 3266, 2980, 3219, 3277, 3018, 2768, 2585, 3226, 2531,

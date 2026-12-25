@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 
 namespace MxClient.Core.Net;
@@ -16,11 +15,6 @@ public static class CombatPlaybackPatch
 		public CacheItem T2g0QVpukwl;
 
 		public bool OWy0Ql7PTkI;
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const string PatchedSha256 = "CF6EFC3AA2CAF9AB983EDA9EDDAA70D2EF56D5662C89A27BA35D3493D5D1BF56";
@@ -149,7 +143,6 @@ public static class CombatPlaybackPatch
 
 	static CombatPlaybackPatch()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		tgqgHbNqWty = new object();
 	}
 }

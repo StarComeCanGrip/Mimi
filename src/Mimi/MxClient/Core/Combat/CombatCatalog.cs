@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 using MxClient.Core.Data;
 
 namespace MxClient.Core.Combat;
@@ -127,7 +126,6 @@ public sealed class CombatCatalog
 
     static CombatCatalog()
     {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
         JsonOptions = new JsonSerializerOptions
         {
             PropertyNameCaseInsensitive = true,

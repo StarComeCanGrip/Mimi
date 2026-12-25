@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 
 
@@ -169,11 +168,6 @@ public static class MimiPresence
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static BeatAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -308,11 +302,6 @@ public static class MimiPresence
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static FetchPublicIpv4AsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -582,7 +571,6 @@ public static class MimiPresence
 
 	static MimiPresence()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		zHiy23LO6lj = DateTime.UtcNow;
 		O3ky2VIIR7s = new Lazy<Task>(Jwwy2dEUWLd);
 		sd9y2lsLy15 = "";

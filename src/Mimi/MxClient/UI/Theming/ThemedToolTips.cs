@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -26,11 +25,6 @@ internal static class ThemedToolTips
 		public TooltipThemeState()
 		{
 		}
-
-		static TooltipThemeState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -42,11 +36,6 @@ internal static class ThemedToolTips
 
 		public CallbackScope3_0()
 		{
-		}
-
-		static CallbackScope3_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -138,7 +127,6 @@ internal static class ThemedToolTips
 
 	static ThemedToolTips()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		JEiD1f83Pf = new ConditionalWeakTable<ToolTip, TooltipThemeState>();
 		tVkDfNLver = new List<WeakReference<ToolTip>>();
 	}

@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -92,10 +91,5 @@ public sealed record ArchiveRoleDetails
 		TitleLevel = this.TitleLevel;
 		ObservedAt = this.ObservedAt;
 		Source = this.Source;
-	}
-
-	static ArchiveRoleDetails()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

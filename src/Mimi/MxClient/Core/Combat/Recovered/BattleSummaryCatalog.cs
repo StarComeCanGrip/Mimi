@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -12,11 +11,6 @@ internal static class BattleSummaryCatalog
 	private sealed class CallbackScope11_0
 	{
 		public string LbgKGITC6fa;
-
-		static CallbackScope11_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -34,22 +28,12 @@ internal static class BattleSummaryCatalog
 			}
 			return Array.IndexOf<string>(Hx8KGBLqXwJ, key);
 		}
-
-		static CallbackScope12_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope8_0
 	{
 		public string T5AKGUFPiMJ;
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal static readonly BattleSummaryCategory[] FfEHISLVs2x;
@@ -483,7 +467,6 @@ internal static class BattleSummaryCatalog
 
 	static BattleSummaryCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		FfEHISLVs2x = new BattleSummaryCategory[5]
 		{
 			new BattleSummaryCategory("guard", "防控回合提醒"),

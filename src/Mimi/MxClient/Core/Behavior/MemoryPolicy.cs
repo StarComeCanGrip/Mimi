@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -115,10 +114,5 @@ public static class MemoryPolicy
 	public static string FormatMb(long bytes)
 	{
 		return ((double)bytes / 1048576.0).ToString("F1") + "MB";
-	}
-
-	static MemoryPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

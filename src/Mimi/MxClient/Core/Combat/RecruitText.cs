@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -76,10 +75,5 @@ public static class RecruitText
 		return false;
 		IL_01b0:
 		return true;
-	}
-
-	static RecruitText()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

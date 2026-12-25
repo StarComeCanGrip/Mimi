@@ -5,7 +5,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI.Theming;
 
@@ -712,7 +711,6 @@ internal static class LauncherDrawingTheme
 
 	static LauncherDrawingTheme()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ublT6DtwGd = Color.FromArgb(179, 64, 47);
 		XcLTotdgjL = Color.FromArgb(201, 80, 60);
 		xvmTMOYJNN = Color.FromArgb(116, 183, 155);

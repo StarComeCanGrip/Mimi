@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class SoulChainMechanics
 			P_0 = dxSulT4jlbw();
 			P_1 = ogkulfULCCO();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private enum ChainStateKind
@@ -139,11 +133,6 @@ public sealed class SoulChainMechanics
 		public int wOEuIK1UGRG;
 
 		public byte[]? KtXuIPXLoWp;
-
-		static ChainCounterObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ChainCandidateState
@@ -174,11 +163,6 @@ public sealed class SoulChainMechanics
 		{
 			SgwuI6GWAFs = new HashSet<Pet>();
 			GDFuIOQpdSD = new HashSet<int>();
-		}
-
-		static ChainCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -335,44 +319,24 @@ public sealed class SoulChainMechanics
 			P_2 = WequIajlO3i();
 			P_3 = Wq3uIl3N44G();
 		}
-
-		static TargetEffect()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope36_0
 	{
 		public Pet RV2uW7KR0CW;
-
-		static CallbackScope36_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_0
 	{
 		public Pet MYTuW3N9aA1;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope52_0
 	{
 		public Pet W3suWWHdwkB;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -393,11 +357,6 @@ public sealed class SoulChainMechanics
 		{
 			return vC5uWU4uH4K.k1eHLamESyJ[p].KtXuIPXLoWp?.Sum((byte n) => n) ?? 1020;
 		}
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -406,11 +365,6 @@ public sealed class SoulChainMechanics
 		public Pet H6puWCY51VW;
 
 		public CallbackScope53_0 Gd3uWhYJ4l2;
-
-		static CallbackScope53_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -419,11 +373,6 @@ public sealed class SoulChainMechanics
 		public SoulChainMechanics SjiuWQEyBvo;
 
 		public SpiritState APFuWNhuPRp;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -432,22 +381,12 @@ public sealed class SoulChainMechanics
 		public AttackResInfo DoJuW9DrOdU;
 
 		public SoulChainMechanics wZiuWkhPm3I;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_1
 	{
 		public Pet PA5uWsIFD7D;
-
-		static CallbackScope55_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -456,11 +395,6 @@ public sealed class SoulChainMechanics
 		public Pet SrGuWflLvyJ;
 
 		public CallbackScope55_0 f9fuWzaFOu5;
-
-		static CallbackScope55_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -469,44 +403,24 @@ public sealed class SoulChainMechanics
 		public SoulChainMechanics UituqyVXPFc;
 
 		public Pet iC9uqgPHix6;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope58_0
 	{
 		public Pet CLCuq0NRXtp;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope59_0
 	{
 		public Pet fRhuqKfsgsY;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope60_0
 	{
 		public Pet i8puqGAPUBm;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -523,11 +437,6 @@ public sealed class SoulChainMechanics
 				KeyValuePair<string, TalentDisplayMark> keyValuePair = m;
 				return keyValuePair.Value.ToString();
 			}));
-		}
-
-		static CallbackScope68_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1616,10 +1525,5 @@ public sealed class SoulChainMechanics
 			}
 		}
 		return text != CS_0024_003C_003E8__locals11.whDuqo2mZU6();
-	}
-
-	static SoulChainMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

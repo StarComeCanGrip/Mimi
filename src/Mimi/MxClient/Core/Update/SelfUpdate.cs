@@ -12,7 +12,6 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 using MxClient.Core.Server;
 
@@ -137,11 +136,6 @@ public static class SelfUpdate
 			Sha256 = this.Sha256;
 			Size = this.Size;
 		}
-
-		static Package()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -247,11 +241,6 @@ public static class SelfUpdate
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static CheckAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -684,11 +673,6 @@ public static class SelfUpdate
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static DownloadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -824,11 +808,6 @@ public static class SelfUpdate
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static Sha256AsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -971,7 +950,6 @@ public static class SelfUpdate
 
 	static SelfUpdate()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		UpdateHttpClient = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -20,10 +19,5 @@ public sealed class CodexSkillRow
 		this.Name = "";
 		this.Description = "";
 		this.Description2 = "";
-	}
-
-	static CodexSkillRow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

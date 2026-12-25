@@ -1,6 +1,5 @@
 using System;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -11,7 +10,6 @@ public static class CombatText
 
 	static CombatText()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Encoding gb;
 		try
 		{

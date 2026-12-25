@@ -6,7 +6,6 @@ using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 using PacketDotNet;
 using SharpPcap;
 using SharpPcap.LibPcap;
@@ -32,22 +31,12 @@ public sealed class AdfSniffer : IDisposable
 			B8o0Vm73IoA = new AdfStream();
 			S4v0VhVMve8 = new SortedDictionary<uint, byte[]>();
 		}
-
-		static TcpStreamReassemblyState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope28_0
 	{
 		public IPAddress oOh0V2DqjTH;
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly List<ILiveDevice> SHsyUoHWFCT;
@@ -352,10 +341,5 @@ public sealed class AdfSniffer : IDisposable
 		SHsyUoHWFCT = new List<ILiveDevice>();
 		lORyUMJPEKn = new Dictionary<string, TcpStreamReassemblyState>();
 		this.LastError = "";
-	}
-
-	static AdfSniffer()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

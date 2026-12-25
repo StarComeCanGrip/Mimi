@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -60,10 +59,5 @@ internal sealed class ResourceCooldownTracker
 		}
 		qbLHj9Er1JJ();
 		return false;
-	}
-
-	static ResourceCooldownTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

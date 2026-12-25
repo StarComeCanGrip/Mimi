@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -53,10 +52,5 @@ internal sealed record PerformanceSnapshot
 	{
 		Header = this.Header;
 		Samples = this.Samples;
-	}
-
-	static PerformanceSnapshot()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

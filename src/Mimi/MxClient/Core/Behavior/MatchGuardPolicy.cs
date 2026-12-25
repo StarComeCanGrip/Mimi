@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Behavior;
 
 public static class MatchGuardPolicy
@@ -11,10 +9,5 @@ public static class MatchGuardPolicy
 			return now - requested >= 5000;
 		}
 		return false;
-	}
-
-	static MatchGuardPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

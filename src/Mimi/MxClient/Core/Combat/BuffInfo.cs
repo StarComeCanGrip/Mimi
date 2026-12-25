@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -121,10 +120,5 @@ public sealed class BuffInfo : IEquatable<BuffInfo>
 		Id = this.Id;
 		BuffType = this.BuffType;
 		Cause = this.Cause;
-	}
-
-	static BuffInfo()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

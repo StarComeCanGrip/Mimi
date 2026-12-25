@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -66,10 +65,5 @@ public sealed record ArchiveConsentRequest
 	{
 		Account = this.Account;
 		Enabled = this.Enabled;
-	}
-
-	static ArchiveConsentRequest()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

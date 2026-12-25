@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet.Recovered;
 
@@ -15,11 +14,6 @@ internal sealed class MicroOperationPet : IEquatable<MicroOperationPet>
 		public int u8g0iy17Sbg;
 
 		public uint PU80igXDkPX;
-
-		static CallbackScope24_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -201,10 +195,5 @@ internal sealed class MicroOperationPet : IEquatable<MicroOperationPet>
 		P_2 = dapyOTMDEZD();
 		P_3 = i0AyOfaZefv();
 		P_4 = ra7yDyceQux();
-	}
-
-	static MicroOperationPet()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

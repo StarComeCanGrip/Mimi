@@ -15,3 +15,6 @@ using System.Security.Permissions;
 [assembly: AssemblyFileVersion("78.91.0.0")]
 [assembly: AssemblyInformationalVersion("78.91")]
 [assembly: AssemblyVersion("78.91.0.0")]
+#if DEBUG
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("CombatRecoveryChecks")]
+#endif

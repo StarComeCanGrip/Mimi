@@ -1,4 +1,3 @@
-using Mimi.Deobfuscation;
 using System;
 using MxClient.Core.Server;
 
@@ -49,10 +48,5 @@ public static class TrainerRank
 		int tierIndex = (trainerLevel - 1) / DivisionsPerTier;
 		int division = (trainerLevel - 1) % DivisionsPerTier + 1;
 		return $"{TierNames[tierIndex]}训练师{division}段";
-	}
-
-	static TrainerRank()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

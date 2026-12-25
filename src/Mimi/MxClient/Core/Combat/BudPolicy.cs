@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -43,10 +42,5 @@ public static class BudPolicy
 			return "花蕾" + s.Nourish + "/" + 3;
 		}
 		return "花蕾已采";
-	}
-
-	static BudPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

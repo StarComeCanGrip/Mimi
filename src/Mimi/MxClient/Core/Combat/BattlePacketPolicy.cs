@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat;
 
 public static class BattlePacketPolicy
@@ -70,10 +68,5 @@ public static class BattlePacketPolicy
 			return $"战斗中不发动作帧（0x{cmd:X6}，这场不是本局例程开的）";
 		}
 		return $"原生开局尚未确认，不发旧例程动作（0x{cmd:X6}）";
-	}
-
-	static BattlePacketPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

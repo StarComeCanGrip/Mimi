@@ -9,7 +9,6 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI.Wallpaper;
 
@@ -506,10 +505,5 @@ internal static class WallpaperProjectStore
 			return text;
 		}
 		return null;
-	}
-
-	static WallpaperProjectStore()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

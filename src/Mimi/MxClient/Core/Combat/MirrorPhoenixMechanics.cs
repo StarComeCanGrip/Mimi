@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 
@@ -122,11 +121,6 @@ public sealed class MirrorPhoenixMechanics
 		{
 			P_0 = CdGETJ6xVJC();
 			P_1 = wNXET4G9NTm();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -261,11 +255,6 @@ public sealed class MirrorPhoenixMechanics
 			P_1 = Target;
 			P_2 = ClpETqCD3fu();
 		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class HpFact : IEquatable<HpFact>
@@ -392,11 +381,6 @@ public sealed class MirrorPhoenixMechanics
 			P_0 = Pet;
 			P_1 = B3PETNLuuc8();
 		}
-
-		static HpFact()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PpFact : IEquatable<PpFact>
@@ -522,11 +506,6 @@ public sealed class MirrorPhoenixMechanics
 		{
 			P_0 = Pet;
 			P_1 = txfEAg73fjc();
-		}
-
-		static PpFact()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -668,11 +647,6 @@ public sealed class MirrorPhoenixMechanics
 			P_0 = LfEEASJp25m();
 			P_1 = j5YEAr881cO();
 		}
-
-		static AllFact()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PhoenixCounterState
@@ -701,11 +675,6 @@ public sealed class MirrorPhoenixMechanics
 		public PhoenixCounterState()
 		{
 		}
-
-		static PhoenixCounterState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal sealed class PhoenixActionObservation
@@ -727,11 +696,6 @@ public sealed class MirrorPhoenixMechanics
 			mcYEA3h4ymt = P_0;
 			eDqEAW59PmD = new List<object>();
 			cjXEAqq47M7 = new Dictionary<string, int>(StringComparer.Ordinal);
-		}
-
-		static PhoenixActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -755,11 +719,6 @@ public sealed class MirrorPhoenixMechanics
 
 		public CallbackScope53_0()
 		{
-		}
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -790,11 +749,6 @@ public sealed class MirrorPhoenixMechanics
 			}
 			NJ4EAQxrmiV.Clear();
 		}
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -812,11 +766,6 @@ public sealed class MirrorPhoenixMechanics
 
 		public CallbackScope54_1()
 		{
-		}
-
-		static CallbackScope54_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -2257,10 +2206,5 @@ public sealed class MirrorPhoenixMechanics
 			P_2.JyVEAtDP1Pk.cjXEAqq47M7[key] = num2;
 			P_2.JyVEAtDP1Pk.eDqEAW59PmD.Add(P_1);
 		}
-	}
-
-	static MirrorPhoenixMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

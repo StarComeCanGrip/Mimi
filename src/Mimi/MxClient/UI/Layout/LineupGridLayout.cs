@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.UI.Layout;
@@ -175,10 +174,5 @@ internal  struct LineupGridLayout : IEquatable<LineupGridLayout>
 		P_0 = mJsHvLxR1cW();
 		P_1 = wqtHvDxho8S();
 		P_2 = ceWHvYc8GbN();
-	}
-
-	static LineupGridLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

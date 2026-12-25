@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior;
@@ -70,10 +69,5 @@ public sealed class ErrorDigest
 		G4MHWxMOw5K = new Dictionary<string, int>(StringComparer.Ordinal);
 		this.WindowMs = 60000;
 		this.RepeatEvery = 10;
-	}
-
-	static ErrorDigest()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

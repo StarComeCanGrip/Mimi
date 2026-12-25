@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet;
 
@@ -204,10 +203,5 @@ public sealed class SpiritTrainCredentials : IEquatable<SpiritTrainCredentials>
 			}
 		}
 		return "";
-	}
-
-	static SpiritTrainCredentials()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

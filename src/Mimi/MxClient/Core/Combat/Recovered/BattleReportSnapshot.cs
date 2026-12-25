@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -162,10 +161,5 @@ internal sealed class BattleReportSnapshot : IEquatable<BattleReportSnapshot>
 	{
 		Lines = kJDgelUZM5Q;
 		P_1 = JJpgeI9tyuP();
-	}
-
-	static BattleReportSnapshot()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

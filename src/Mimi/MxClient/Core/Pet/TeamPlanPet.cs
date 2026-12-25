@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Pet;
@@ -137,10 +136,5 @@ public  struct TeamPlanPet : IEquatable<TeamPlanPet>
 		Id = this.Id;
 		CatchTime = this.CatchTime;
 		Equips = this.Equips;
-	}
-
-	static TeamPlanPet()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

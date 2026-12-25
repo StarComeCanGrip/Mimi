@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Combat.Recovered;
 
@@ -174,11 +173,6 @@ public static class CombatRound
 			P_0 = h2UEoE8gLnX();
 			P_1 = pbtEoPbqcVW();
 			CarriedBuffs = k0kEoSW6xYG;
-		}
-
-		static EntryNotice()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -418,11 +412,6 @@ public static class CombatRound
 			P_6 = wR5EoBEwhZQ();
 			P_7 = hrgEoULDU3F();
 		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class RoundEntryAccumulator
@@ -438,11 +427,6 @@ public static class CombatRound
 			XD8Eok7OoEF = -1;
 			fjrEopBb9vq = new List<EntryNotice>();
 			l73EosHpoCI = new HashSet<(uint, uint, byte, byte)>();
-		}
-
-		static RoundEntryAccumulator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -576,11 +560,6 @@ public static class CombatRound
 			P_0 = Frame;
 			Trace = vgIEMEgquKN;
 			P_2 = x8pEMu8d7tE();
-		}
-
-		static PendingFight()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -944,22 +923,12 @@ public static class CombatRound
 				}
 			}
 		}
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_1
 	{
 		public ReplaceSpirit ytcESiR3T2l;
-
-		static CallbackScope15_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -980,44 +949,24 @@ public static class CombatRound
 			}
 			return flag;
 		}
-
-		static CallbackScope15_10()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_11
 	{
 		public SkillCastEvent RqeESVANBA8;
-
-		static CallbackScope15_11()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_2
 	{
 		public EntryNotice okLESIQcCCp;
-
-		static CallbackScope15_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_3
 	{
 		public EntryNotice ffsESq2hMoi;
-
-		static CallbackScope15_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1030,11 +979,6 @@ public static class CombatRound
 		internal bool qcdESvmeIHZ(Entry e)
 		{
 			return e.J5rEoYNhFv7() == (DZlESBeeCNZ.pbtEoPbqcVW().Id == fuOESjCMfsI.sufES0RKlw8.MyUin);
-		}
-
-		static CallbackScope15_4()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1068,11 +1012,6 @@ public static class CombatRound
 				return false;
 			}));
 		}
-
-		static CallbackScope15_5()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1081,11 +1020,6 @@ public static class CombatRound
 		public AttackResInfo AdGESCWXTns;
 
 		public CallbackScope15_0 y54EShbLDuX;
-
-		static CallbackScope15_6()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1094,22 +1028,12 @@ public static class CombatRound
 		public int QYPESQamWAF;
 
 		public CallbackScope15_5 XUJESNLrq4V;
-
-		static CallbackScope15_7()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_8
 	{
 		public AttackResInfo Fs9ESkjeSEK;
-
-		static CallbackScope15_8()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1118,11 +1042,6 @@ public static class CombatRound
 		public ContinuationEffectNotice Gj2ESsdCHnB;
 
 		public CallbackScope15_0 kNmESTdNsKU;
-
-		static CallbackScope15_9()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1131,11 +1050,6 @@ public static class CombatRound
 		public CombatModel hDhESz1HqdK;
 
 		public ReplaceSpirit HhLExbnHAUa;
-
-		static CallbackScope9_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly ConditionalWeakTable<BattleBroadcast, RoundEntryAccumulator> XgvgjgFT0nk;
@@ -1249,6 +1163,7 @@ public static class CombatRound
 		}
 		bool result = (flag3 || flag4) | rules.Blood.BeginDecision(model.Round + 1, cat) | rules.Photography.BeginDecision(model.Round + 1) | rules.Computation.BeginDecision(model.Round + 1) | rules.Crane.BeginDecision(model.Round + 1) | rules.Garuru.BeginDecision(model.Round + 1) | rules.Diana.BeginDecision(model.Round + 1) | rules.FlatHealing.BeginDecision(model.Round + 1) | rules.HealingBlock.BeginDecision(model.Round + 1) | rules.TimedTargets.BeginDecision(model.Round + 1, cat) | rules.HealingRateWindow.BeginDecision(model.Round + 1) | rules.PercentageHealing.BeginDecision(model.Round + 1) | rules.SoulChain.BeginDecision(model.Round + 1) | rules.ImmortalSeals.BeginDecision(model.Round + 1) | rules.FlightDance.BeginDecision(model.Round + 1) | rules.PermanentTargets.BeginDecision(model.Round + 1) | rules.Sea.BeginDecision(model.Round + 1) | rules.GuardLifecycle.BeginDecision(model.Round + 1) | rules.TwinIce.BeginDecision(model.Round + 1) | rules.YakRage.BeginDecision(model.Round + 1) | rules.Morpheus.Refresh(cat) | rules.DragonSoul.Refresh(cat) | rules.CrownGuard.BeginDecision(model.Round + 1) | rules.TimeRewind.BeginDecision(model.Round + 1) | rules.ShadowRewind.BeginDecision(model.Round + 1) | rules.SandGold.BeginDecision(model.Round + 1) | rules.ThunderAngel.BeginDecision(model.Round + 1) | rules.Refraction.BeginDecision(model.Round + 1) | rules.MoonFlux.BeginDecision(model.Round + 1) | rules.FieldResources.BeginDecision(model.Round + 1) | rules.Panlong.Refresh() | rules.Satiety.BeginDecision(model.Round + 1) | rules.PandoraTorrent.BeginDecision(model.Round + 1) | rules.NightKing.RefreshDisplay(cat, model.Round + 1);
 		rules.a8wgjSXBbyq();
+		rules.Experience?.Ready(model.State);
 		return result;
 	}
 
@@ -1258,6 +1173,7 @@ public static class CombatRound
 		CS_0024_003C_003E8__locals52.hDhESz1HqdK = model;
 		CS_0024_003C_003E8__locals52.HhLExbnHAUa = cs;
 		YgZgB16ouoB(CS_0024_003C_003E8__locals52.hDhESz1HqdK, rules, broadcast, cat);
+		var beforeSwitch = rules.Experience?.Before(model.State);
 		if (CS_0024_003C_003E8__locals52.HhLExbnHAUa.OldIndex != CS_0024_003C_003E8__locals52.HhLExbnHAUa.NewIndex && rules.LAdgj8I7Zf6().HpyHxiMFSIn(CS_0024_003C_003E8__locals52.hDhESz1HqdK.Round))
 		{
 			List<SpiritState> list = CS_0024_003C_003E8__locals52.hDhESz1HqdK.State.SideOf(CS_0024_003C_003E8__locals52.HhLExbnHAUa.Id);
@@ -1325,6 +1241,7 @@ public static class CombatRound
 		{
 			broadcast.Render(item, CS_0024_003C_003E8__locals52.hDhESz1HqdK.State, cat);
 		}
+		rules.Experience?.Switched(beforeSwitch, model.State, cs);
 	}
 
 	private static bool YgZgB16ouoB(CombatModel P_0, CombatRules P_1, BattleBroadcast P_2, CombatCatalog? cat)
@@ -1393,6 +1310,14 @@ public static class CombatRound
 	}
 
 	public static bool Settle(CombatModel model, CombatRules rules, BattleBroadcast broadcast, FightResult result, CombatCatalog? cat, Action<string>? trace, long? receivedAtMs = null, bool partialReport = false)
+	{
+		var before = rules.Experience?.Before(model.State, result.Round);
+		if (!SettleCore(model, rules, broadcast, result, cat, trace, receivedAtMs, partialReport)) return false;
+		rules.Experience?.Settled(before, model.State, result, rules.Continuations);
+		return true;
+	}
+
+	private static bool SettleCore(CombatModel model, CombatRules rules, BattleBroadcast broadcast, FightResult result, CombatCatalog? cat, Action<string>? trace, long? receivedAtMs, bool partialReport)
 	{
 		int num = 0;
 		IEnumerator<SkillCastEvent> enumerator = null;
@@ -2455,7 +2380,6 @@ public static class CombatRound
 
 	static CombatRound()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		XgvgjgFT0nk = new ConditionalWeakTable<BattleBroadcast, RoundEntryAccumulator>();
 		HY0gjHciowr = new ConditionalWeakTable<BattleBroadcast, PendingFight>();
 	}

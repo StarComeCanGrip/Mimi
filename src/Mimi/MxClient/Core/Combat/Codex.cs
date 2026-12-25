@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Data;
 
 namespace MxClient.Core.Combat;
@@ -121,11 +120,6 @@ public static class Codex
 			Desc = this.Desc;
 			Desc2 = this.Desc2;
 		}
-
-		static SkillInfo()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public sealed class TalentInfo : IEquatable<TalentInfo>
@@ -231,11 +225,6 @@ public static class Codex
 			Name = this.Name;
 			Des = this.Des;
 		}
-
-		static TalentInfo()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SkillDescriptionText
@@ -246,11 +235,6 @@ public static class Codex
 		public string? desc { get; set; }
 
 		public string? desc2 { get; set; }
-
-		static SkillDescriptionText()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class TalentDescriptionText
@@ -259,11 +243,6 @@ public static class Codex
 		public string? name { get; set; }
 
 		public string? des { get; set; }
-
-		static TalentDescriptionText()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static Dictionary<string, SkillInfo> Qwcg368vFni;
@@ -328,7 +307,6 @@ public static class Codex
 
 	static Codex()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Qwcg368vFni = new Dictionary<string, SkillInfo>();
 		ApHg3ocwmGi = new Dictionary<string, TalentInfo>();
 	}

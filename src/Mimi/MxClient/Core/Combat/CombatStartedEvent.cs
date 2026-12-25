@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Text.Json.Nodes;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -25,10 +24,5 @@ public sealed class CombatStartedEvent : CombatEventArgs
 
 	public CombatStartedEvent()
 	{
-	}
-
-	static CombatStartedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

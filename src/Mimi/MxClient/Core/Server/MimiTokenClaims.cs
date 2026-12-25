@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -159,10 +158,5 @@ public sealed class MimiTokenClaims : IEquatable<MimiTokenClaims>
 		GraceSeconds = this.GraceSeconds;
 		Expired = this.Expired;
 		Features = this.Features;
-	}
-
-	static MimiTokenClaims()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

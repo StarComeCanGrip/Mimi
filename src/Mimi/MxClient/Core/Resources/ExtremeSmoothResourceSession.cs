@@ -10,7 +10,6 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Net;
 
 namespace MxClient.Core.Resources;
@@ -103,19 +102,9 @@ internal sealed class ExtremeSmoothResourceSession : IDisposable
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public ConcurrentDictionary<string, byte[]> g2a0QfFy4iH;
-
-		static CallbackScope10_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -285,11 +274,6 @@ internal sealed class ExtremeSmoothResourceSession : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static CreateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly HashSet<string> OKfgHimbGK0;
@@ -407,10 +391,5 @@ internal sealed class ExtremeSmoothResourceSession : IDisposable
 		{
 			CacheInjector.Delete(item);
 		}
-	}
-
-	static ExtremeSmoothResourceSession()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

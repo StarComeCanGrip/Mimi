@@ -7,7 +7,6 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -17,11 +16,6 @@ public sealed class CustomPlan : IEquatable<CustomPlan>
 	private sealed class CallbackScope40_0
 	{
 		public HashSet<uint> BPGEivUww3k;
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -304,7 +298,6 @@ public sealed class CustomPlan : IEquatable<CustomPlan>
 
 	static CustomPlan()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		MadgXCuAwS4 = new JsonSerializerOptions
 		{
 			WriteIndented = true,

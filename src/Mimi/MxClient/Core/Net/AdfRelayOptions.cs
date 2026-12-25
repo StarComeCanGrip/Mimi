@@ -1,7 +1,6 @@
 using System;
 using System.Net;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -49,10 +48,5 @@ public sealed class AdfRelayOptions
 		this.DrainTimeout = TimeSpan.FromSeconds(10.0);
 		this.MaxBuffered = 1048576;
 		this.ResolveTimeout = TimeSpan.FromMilliseconds(500.0);
-	}
-
-	static AdfRelayOptions()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

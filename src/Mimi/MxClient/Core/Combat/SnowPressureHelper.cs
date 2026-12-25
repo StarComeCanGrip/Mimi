@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -108,10 +107,5 @@ public sealed class SnowPressureHelper : IEquatable<SnowPressureHelper>
 	{
 		Pet = this.Pet;
 		Route = this.Route;
-	}
-
-	static SnowPressureHelper()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

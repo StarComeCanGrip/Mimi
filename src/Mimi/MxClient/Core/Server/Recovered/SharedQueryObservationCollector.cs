@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Net.Recovered;
 
@@ -55,22 +54,12 @@ internal sealed class SharedQueryObservationCollector
 		{
 			I3i0BluJCN8 = P_0;
 		}
-
-		static PendingBattleUpload()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope50_0
 	{
 		public QueryBattle WVJ0B2BZlnW;
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -83,22 +72,12 @@ internal sealed class SharedQueryObservationCollector
 		public SharedDataPermit ztc0BsMm9Ab;
 
 		public CancellationTokenSource Oqb0BT76XKo;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope52_0
 	{
 		public string LR20B1fJCQm;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -238,11 +217,6 @@ internal sealed class SharedQueryObservationCollector
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SendAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -836,10 +810,5 @@ internal sealed class SharedQueryObservationCollector
 		_leaderboardRows = Array.Empty<QueryLadder>();
 		_leaderboardRankLevels = new Dictionary<uint, int>();
 		cYdyNbFKfUB = Array.Empty<QueryLadder>();
-	}
-
-	static SharedQueryObservationCollector()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

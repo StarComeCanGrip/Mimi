@@ -1,6 +1,5 @@
 using System;
 using System.Drawing;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -35,10 +34,5 @@ public static class BadgeLayout
 		int num2 = index / num;
 		int num3 = index % num;
 		return new Rectangle(area.X + num3 * (16 + gapX), area.Y + num2 * (16 + gapY), 16, 16);
-	}
-
-	static BadgeLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Resources;
@@ -56,10 +55,5 @@ internal sealed class ImageRetryBackoff
 	public ImageRetryBackoff()
 	{
 		JTTHbypNI2e = new Dictionary<string, (long, int)>(StringComparer.Ordinal);
-	}
-
-	static ImageRetryBackoff()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

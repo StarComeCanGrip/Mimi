@@ -1,5 +1,4 @@
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Rendering;
 
@@ -16,10 +15,5 @@ internal class BufferedFlowLayoutPanel : FlowLayoutPanel
 
 	public BufferedFlowLayoutPanel()
 	{
-	}
-
-	static BufferedFlowLayoutPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

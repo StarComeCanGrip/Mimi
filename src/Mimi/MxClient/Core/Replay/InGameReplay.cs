@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Replay;
@@ -49,13 +48,10 @@ public static class InGameReplay
 					break;
 			}
 		}
-
-		static ReplayStartSignal() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public sealed record Group(uint WaitFor, List<ReplayPlan.Step> Frames)
 	{
-		static Group() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	internal sealed class ReplayCommandTracker
@@ -94,8 +90,6 @@ public static class InGameReplay
 			_observed[index] = received;
 			return true;
 		}
-
-		static ReplayCommandTracker() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public const uint NpcUin = 2053767492u;
@@ -313,6 +307,4 @@ public static class InGameReplay
 
 	public static uint RecorderUin(ReplayPlan plan, int startIndex) => startIndex < 0 || startIndex >= plan.Steps.Count
 		? 0u : plan.Steps[startIndex].Uin;
-
-	static InGameReplay() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

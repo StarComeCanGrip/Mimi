@@ -6,7 +6,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Recovered;
 using MxClient.Core.Diagnostics;
@@ -22,11 +21,6 @@ internal static class DiagnosticExportDialog
 
 		public CallbackScope5_0()
 		{
-		}
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -191,11 +185,6 @@ awaiter = Task.Run(() => ExceptionDiagnostics.q4TgxB6kIeB(callbackState1._003C_0
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static ShowAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static bool kFVdnRhOIY;
@@ -242,10 +231,5 @@ awaiter = Task.Run(() => ExceptionDiagnostics.q4TgxB6kIeB(callbackState1._003C_0
 		stateMachine._003C_003E1__state = -1;
 		stateMachine._003C_003Et__builder.Start(ref stateMachine);
 		return stateMachine._003C_003Et__builder.Task;
-	}
-
-	static DiagnosticExportDialog()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

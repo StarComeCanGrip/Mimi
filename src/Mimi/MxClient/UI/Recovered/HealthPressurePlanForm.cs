@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.UI.Theming;
 
@@ -139,11 +138,6 @@ internal sealed class HealthPressurePlanForm : ClientSurfaceForm
 		{
 			P_0 = Pet;
 			P_1 = Ert0JXN0SRY();
-		}
-
-		static Selection()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -285,11 +279,6 @@ internal sealed class HealthPressurePlanForm : ClientSurfaceForm
 			P_0 = uUC0J1dnVXy();
 			P_1 = Ojh0dbiPmV6();
 		}
-
-		static Snapshot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal sealed record PetPreference
@@ -380,11 +369,6 @@ internal sealed class HealthPressurePlanForm : ClientSurfaceForm
 			SnowPicked = this.SnowPicked;
 			TargetHp = this.TargetHp;
 		}
-
-		static PetPreference()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal sealed record Preferences
@@ -446,11 +430,6 @@ internal sealed class HealthPressurePlanForm : ClientSurfaceForm
 		{
 			Mode = this.Mode;
 			Pets = this.Pets;
-		}
-
-		static Preferences()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -754,11 +733,6 @@ internal sealed class HealthPressurePlanForm : ClientSurfaceForm
 			bool value;
 			return new PetPreference(teamPet.Species, teamPet.CatchTime, teamPet.Slot, RegularSelections.GetValueOrDefault(key), SnowSelections.TryGetValue(key, out value) ? value : ((object)RememberedPreferences == null && P1nySdhGcEm(teamPet)), (int)TargetValues.GetValueOrDefault(key));
 		}
-
-		static PlanEditorState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public PressurePlan? y2bySevVlad { get; private set; }
@@ -945,10 +919,5 @@ internal sealed class HealthPressurePlanForm : ClientSurfaceForm
 			return P_0.CatchTime != 0;
 		}
 		return false;
-	}
-
-	static HealthPressurePlanForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

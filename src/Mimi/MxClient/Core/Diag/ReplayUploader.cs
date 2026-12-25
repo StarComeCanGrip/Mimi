@@ -10,7 +10,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.Core.Replay;
 using MxClient.Core.Server;
@@ -198,11 +197,6 @@ ServerLicenseState serverLicenseState = default;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static UploadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly HttpClient awcgrjH1DIy;
@@ -289,7 +283,6 @@ ServerLicenseState serverLicenseState = default;
 
 	static ReplayUploader()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		awcgrjH1DIy = new MxClient.Core.Privacy.OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

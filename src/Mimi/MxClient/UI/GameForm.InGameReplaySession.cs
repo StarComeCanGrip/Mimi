@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Net;
 using MxClient.Core.Replay;
@@ -186,7 +185,5 @@ public sealed partial class GameForm
 			AwaitingAnimation = false;
 			UpdateFastForward();
 		}
-
-		static InGameReplaySession() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

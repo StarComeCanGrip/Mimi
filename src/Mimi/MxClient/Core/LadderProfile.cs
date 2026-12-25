@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core;
@@ -58,10 +57,5 @@ internal readonly record struct LadderProfile
 		AllNums = this.AllNums;
 		LeftPlayTimes = this.LeftPlayTimes;
 		RankLevel = this.RankLevel;
-	}
-
-	static LadderProfile()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

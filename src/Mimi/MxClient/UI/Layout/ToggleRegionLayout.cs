@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 using MxClient.UI.Layout;
 
 namespace MxClient.UI.Layout;
@@ -15,10 +13,5 @@ internal sealed class ToggleRegionLayout
 	public ToggleRegionLayout()
 	{
 		TabName = "";
-	}
-
-	static ToggleRegionLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -116,11 +115,6 @@ public sealed class GuardLifecycleMechanics
 		{
 			P_0 = nmaEXyjJepU();
 			P_1 = A1XEX0qs83g();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -261,11 +255,6 @@ public sealed class GuardLifecycleMechanics
 		{
 			P_0 = yYcEXc2Jest();
 			P_1 = MfnEXLFK4AK();
-		}
-
-		static Permanent()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -451,11 +440,6 @@ public sealed class GuardLifecycleMechanics
 			P_2 = Gn5EXI8c2Z3();
 			P_3 = e0KEXvlQQqe();
 		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Grant : IEquatable<Grant>
@@ -604,11 +588,6 @@ public sealed class GuardLifecycleMechanics
 			P_1 = tHGEX9ikNqh();
 			P_2 = RNIEXsLEJKB();
 		}
-
-		static Grant()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Window : IEquatable<Window>
@@ -748,11 +727,6 @@ public sealed class GuardLifecycleMechanics
 		{
 			P_0 = n4lERudadS1();
 			P_1 = wxfERGe8OxV();
-		}
-
-		static Window()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -894,22 +868,12 @@ public sealed class GuardLifecycleMechanics
 			P_0 = DvJERORE2eu();
 			P_1 = RG8ERdCaFyJ();
 		}
-
-		static BarrierEntry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope54_0
 	{
 		public Pet KeYERvSRDKB;
-
-		static CallbackScope54_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -920,22 +884,12 @@ public sealed class GuardLifecycleMechanics
 		public int R96ERwJ8AJe;
 
 		public int qQUERCNMsBK;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope57_0
 	{
 		public uint fWOERXWTb8p;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -944,11 +898,6 @@ public sealed class GuardLifecycleMechanics
 		public Pet M9VERNxllxT;
 
 		public GuardLifecycleMechanics p0IER27bW4q;
-
-		static CallbackScope59_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1125,11 +1074,6 @@ public sealed class GuardLifecycleMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-
-		static PetsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3053,10 +2997,5 @@ public sealed class GuardLifecycleMechanics
 	internal int? UARgAVCJfVn(uint P_0, byte P_1)
 	{
 		return jDXgAWct8GP.GetValueOrDefault(new Pet(P_0, P_1));
-	}
-
-	static GuardLifecycleMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

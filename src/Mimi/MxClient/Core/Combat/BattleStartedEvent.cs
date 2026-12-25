@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -52,10 +51,5 @@ public sealed record BattleStartedEvent : BattleEvent
 	public void Deconstruct(out StartResponse Start)
 	{
 		Start = this.Start;
-	}
-
-	static BattleStartedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

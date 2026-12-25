@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI.Wallpaper;
 
@@ -133,10 +132,5 @@ internal sealed class WallpaperProject : IEquatable<WallpaperProject>
 		P_3 = Video;
 		P_4 = SourcePreview;
 		P_5 = SourceVideo;
-	}
-
-	static WallpaperProject()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -60,10 +59,5 @@ internal sealed record QueryPlayer
 		Uin = this.Uin;
 		Nickname = this.Nickname;
 		TrainerLevel = this.TrainerLevel;
-	}
-
-	static QueryPlayer()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

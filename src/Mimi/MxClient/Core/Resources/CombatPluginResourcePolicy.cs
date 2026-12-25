@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -38,10 +37,5 @@ internal static class CombatPluginResourcePolicy
 			return true;
 		}
 		return false;
-	}
-
-	static CombatPluginResourcePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

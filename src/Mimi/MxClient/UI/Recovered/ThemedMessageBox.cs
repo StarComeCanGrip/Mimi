@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 using MxClient.UI.Layout;
 using MxClient.UI.Rendering;
@@ -22,11 +21,6 @@ internal static class ThemedMessageBox
 		private sealed class CallbackScope4_0
 		{
 			public Bitmap ASCKM4T04Ti;
-
-			static CallbackScope4_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		private readonly MessageBoxButtons T3tHNaTppxB;
@@ -228,11 +222,6 @@ internal static class ThemedMessageBox
 			}
 			base.OnFormClosing(P_0);
 		}
-
-		static MessageDialogForm()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -310,10 +299,5 @@ internal static class ThemedMessageBox
 	internal static DialogResult ulMD3IDESM(ref CallbackScope2_0 P_0)
 	{
 		return MessageBox.Show(P_0.PKKHNIZVEjc, P_0.fiTHNWJ0sgZ, P_0.BPAHNqNHJgY, P_0.MfIHNvW1mts, P_0.MtOHNBP3k29, P_0.GgMHNjnwaAE);
-	}
-
-	static ThemedMessageBox()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

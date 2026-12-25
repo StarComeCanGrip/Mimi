@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class ImmortalSealMechanics
 		{
 			P_0 = Q1TEkBhnXNv();
 			P_1 = JZyEkUsaPto();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -246,11 +240,6 @@ public sealed class ImmortalSealMechanics
 			P_0 = ksZEkQAOs88();
 			P_1 = A4vEk98JhbQ();
 			P_2 = jYREksHXbDH();
-		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -414,11 +403,6 @@ public sealed class ImmortalSealMechanics
 			P_1 = VOgEpGNYA2q();
 			P_2 = dkTEpMMi25v();
 		}
-
-		static Fatal()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SealCandidateState
@@ -438,22 +422,12 @@ public sealed class ImmortalSealMechanics
 				new Plan(2, P_1: false, 0u)
 			};
 		}
-
-		static SealCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope33_0
 	{
 		public Plan gq9Epq5gDo9;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -467,11 +441,6 @@ public sealed class ImmortalSealMechanics
 		{
 			return string.Join('|', from p in buDEpjtwFIG.Cdrgfs2WBw0()
 				select p.Item2.TalentDisplayMarks.GetValueOrDefault("immortal-seals/self")?.ToString());
-		}
-
-		static CallbackScope35_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -631,11 +600,6 @@ public sealed class ImmortalSealMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-
-		static PetsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1112,10 +1076,5 @@ public sealed class ImmortalSealMechanics
 		Plan result = P_0;
 		result.jFYEkTdZTrQ(0u);
 		return result;
-	}
-
-	static ImmortalSealMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

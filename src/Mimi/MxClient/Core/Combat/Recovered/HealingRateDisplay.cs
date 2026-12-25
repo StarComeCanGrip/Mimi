@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -93,10 +92,5 @@ internal static class HealingRateDisplay
 			return talentDisplayMark3;
 		}
 		return P_0;
-	}
-
-	static HealingRateDisplay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

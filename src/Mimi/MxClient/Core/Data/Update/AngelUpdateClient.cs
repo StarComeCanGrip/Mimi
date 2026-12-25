@@ -15,7 +15,6 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Data.Update;
 
@@ -164,11 +163,6 @@ public sealed class AngelUpdateClient : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static CheckAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -309,11 +303,6 @@ public sealed class AngelUpdateClient : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConditionalGetAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -470,11 +459,6 @@ public sealed class AngelUpdateClient : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConnectDirectAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -635,11 +619,6 @@ public sealed class AngelUpdateClient : IDisposable
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<string>)this).GetEnumerator();
-		}
-
-		static ProbeRootsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -950,11 +929,6 @@ public sealed class AngelUpdateClient : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ResolveViaDohAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1280,7 +1254,6 @@ public sealed class AngelUpdateClient : IDisposable
 
 	static AngelUpdateClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		pGjg8yirPs0 = new Regex("<Conf\\b(?=[^>]*\\bname\\s*=\\s*\"config\")(?=[^>]*\\bsrc\\s*=\\s*\"([^\"]+)\")[^>]*>", RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.CultureInvariant);
 		mejg8gX5fJY = wGRg8bnS8bZ();
 		Ihmg8Hs40wr = new Dictionary<string, (IPAddress, long)>(StringComparer.OrdinalIgnoreCase);

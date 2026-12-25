@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.UI;
 
@@ -87,11 +86,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -158,11 +152,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GroupVerificationForm VdW0nwJhNT9;
@@ -171,11 +160,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 
 		public CallbackScope17_0()
 		{
-		}
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -187,11 +171,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 		public CallbackScope17_1()
 		{
 		}
-
-		static CallbackScope17_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -201,11 +180,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 
 		public CallbackScope18_0()
 		{
-		}
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -377,11 +351,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static SubmitAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -686,7 +655,6 @@ internal sealed class GroupVerificationForm : ClientSurfaceForm
 		int num = 5;
 		while (true)
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			while (true)
 			{
 				while (true)

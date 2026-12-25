@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 
 namespace MxClient.Core.Motorcade;
 
@@ -17,10 +15,5 @@ public sealed class LedgerResult
 	{
 		Message = "";
 		Raw = "";
-	}
-
-	static LedgerResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

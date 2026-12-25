@@ -2,7 +2,6 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -166,10 +165,5 @@ public static class SwapFix
 			}
 		}
 		return null;
-	}
-
-	static SwapFix()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

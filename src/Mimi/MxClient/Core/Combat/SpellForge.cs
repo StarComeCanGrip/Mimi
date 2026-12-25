@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -141,7 +140,6 @@ public static class SpellForge
 
 	static SpellForge()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		DvyHLXVamxy = "";
 	}
 }

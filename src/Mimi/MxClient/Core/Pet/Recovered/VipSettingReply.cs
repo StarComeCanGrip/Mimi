@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Pet.Recovered;
@@ -116,10 +115,5 @@ internal  struct VipSettingReply : IEquatable<VipSettingReply>
 	{
 		P_0 = ICJHewU55f4();
 		P_1 = bFCHeXGthLu();
-	}
-
-	static VipSettingReply()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

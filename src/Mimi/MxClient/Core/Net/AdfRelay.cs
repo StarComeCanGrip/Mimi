@@ -12,7 +12,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 using MxClient.Core.Net.Recovered;
 
@@ -168,11 +167,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 				P_1 = LSvK8N5pZur();
 				P_2 = lF7K8kQq35F();
 			}
-
-			static Handshake()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -185,11 +179,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			public Socket NlEKOgHupdq;
 
 			public RelayConnection vPcKOHdM9rb;
-
-			static CallbackScope20_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -448,11 +437,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static AdfPumpAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -551,11 +535,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static ConnectAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -685,11 +664,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static DispatchAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -892,11 +866,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static DispatchCoreAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1000,11 +969,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static EmitAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1090,11 +1054,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static GuardAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -1294,11 +1253,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static HandshakeAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1433,11 +1387,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static RawPumpAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1540,11 +1489,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static ReadAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1617,11 +1561,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static ReadChunkAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -1726,11 +1665,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static ReadPreambleAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -1853,11 +1787,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static ResolveTargetAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -2168,11 +2097,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static RunAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2346,11 +2270,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static StripGatewayPrefaceAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2440,11 +2359,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static TryFlushGatewayPrefaceAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2527,11 +2441,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 			{
 				SetStateMachine(stateMachine);
-			}
-
-			static WriteCountedAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -3068,11 +2977,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			KqL0RhqeU9c.UeX0QbWTkjt(P_0, CancellationToken.None).AsTask().GetAwaiter()
 				.GetResult();
 		}
-
-		static RelayConnection()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SerializedSocketWriter
@@ -3193,11 +3097,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 			{
 				SetStateMachine(stateMachine);
 			}
-
-			static WriteAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		private readonly Socket eyE0Qgwlm7A;
@@ -3241,11 +3140,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 				ks00QHUmgao.Release();
 			}
 		}
-
-		static SerializedSocketWriter()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -3254,11 +3148,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 		public RelayConnection fBd0QEBf1VR;
 
 		public AdfRelay UbB0QudGFyW;
-
-		static CallbackScope41_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -3405,11 +3294,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static AcceptLoopAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3580,11 +3464,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static DisposeAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -3683,11 +3562,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static RunSessionAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -3775,11 +3649,6 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static WaitForIdleAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3988,10 +3857,5 @@ public sealed class AdfRelay : IDisposable, IAsyncDisposable
 	public void Dispose()
 	{
 		DisposeAsync().AsTask().GetAwaiter().GetResult();
-	}
-
-	static AdfRelay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

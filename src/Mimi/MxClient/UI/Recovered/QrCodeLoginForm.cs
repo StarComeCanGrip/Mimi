@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Server;
 
@@ -82,11 +81,6 @@ internal sealed class QrCodeLoginForm : Form
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConstructorCallback9_1StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -253,11 +247,6 @@ internal sealed class QrCodeLoginForm : Form
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static CreateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -440,11 +429,6 @@ internal sealed class QrCodeLoginForm : Form
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PollAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -575,11 +559,6 @@ internal sealed class QrCodeLoginForm : Form
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static StartAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly WebView2 E2yyxSZgyYg;
@@ -697,10 +676,5 @@ internal sealed class QrCodeLoginForm : Form
 	private void EXeyxGEIDky(object? _, FormClosedEventArgs P_1)
 	{
 		rOZyxcUg1iY.Stop();
-	}
-
-	static QrCodeLoginForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

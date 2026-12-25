@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.UI;
 
@@ -127,10 +126,5 @@ internal sealed class TargetHealthInputForm : ClientSurfaceForm
 		{
 			ML1yYOay40O(num);
 		}
-	}
-
-	static TargetHealthInputForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

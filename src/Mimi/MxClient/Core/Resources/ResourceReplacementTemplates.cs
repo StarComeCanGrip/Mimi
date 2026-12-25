@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Resources;
 
@@ -160,18 +159,12 @@ internal static class ResourceReplacementTemplates
 			P_2 = Build;
 			P_3 = cir02GweXox();
 		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public static readonly Entry[] qoWguicrmmk;
 
 	static ResourceReplacementTemplates()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		qoWguicrmmk = new Entry[7]
 		{
 			new Entry("宠物模型 · 战斗", "/res/combat/spirits/3432-.swf", (string id) => "/res/combat/spirits/" + id + "-.swf", "填宠物编号，例如 3432"),

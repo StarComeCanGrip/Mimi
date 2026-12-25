@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diag;
 
 namespace MxClient.Core.Net;
@@ -157,11 +156,6 @@ public sealed class SceneReplyForge
 			P_0 = bps09LbWmqP();
 			P_1 = jrJ09D1B0ue();
 			P_2 = Version;
-		}
-
-		static CachedReply()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -325,33 +319,18 @@ public sealed class SceneReplyForge
 			P_1 = hk009v0sXye();
 			P_2 = vr709ZQFXM1();
 		}
-
-		static Pending()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope57_0
 	{
 		public Adf.Frame rRD099tpq18;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope57_1
 	{
 		public long HBl09pMnd9U;
-
-		static CallbackScope57_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint CmdChangeScene = 196612u;
@@ -827,10 +806,5 @@ public sealed class SceneReplyForge
 		P_1 = BinaryPrimitives.ReadUInt16BigEndian(P_0.Body);
 		P_2 = BinaryPrimitives.ReadUInt16BigEndian(P_0.Body.AsSpan(2));
 		return true;
-	}
-
-	static SceneReplyForge()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

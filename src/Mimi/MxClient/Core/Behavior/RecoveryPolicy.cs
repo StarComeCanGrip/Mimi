@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Behavior;
 
 public static class RecoveryPolicy
@@ -102,10 +100,5 @@ public static class RecoveryPolicy
 			return HospitalStep.NoScene;
 		}
 		return HospitalStep.InBattle;
-	}
-
-	static RecoveryPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -58,10 +57,5 @@ internal readonly record struct QueryStar
 		Rank = this.Rank;
 		SmallRank = this.SmallRank;
 		Star = this.Star;
-	}
-
-	static QueryStar()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

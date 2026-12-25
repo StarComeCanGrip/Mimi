@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core;
@@ -59,10 +58,5 @@ public sealed class LiveOptions
 		this.Routine = "";
 		this.Seconds = 90;
 		this.OutDir = "live_out";
-	}
-
-	static LiveOptions()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

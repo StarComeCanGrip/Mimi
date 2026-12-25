@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -148,7 +147,6 @@ public sealed class CombatModeResult : IEquatable<CombatModeResult>
 
 	static CombatModeResult()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Pass = new CombatModeResult(CombatModeDecision.Pass, null, Array.Empty<(uint, byte[])>(), null);
 	}
 }

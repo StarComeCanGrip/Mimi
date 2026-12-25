@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet.Recovered;
 
@@ -187,10 +186,5 @@ internal sealed class EffortPlan : IEquatable<EffortPlan>
 		P_1 = ERmy16bOBg6();
 		P_2 = gtPy1SyTVdi();
 		P_3 = BZvy1rxar8C();
-	}
-
-	static EffortPlan()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

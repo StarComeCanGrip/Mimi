@@ -22,11 +22,6 @@ internal sealed class SharedQueryPanel : ScalableFeaturePanel
 		public SharedQueryPanel dEX0YliuTu7;
 
 		public Action<bool> SjB0YIMdbXy;
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -35,11 +30,6 @@ internal sealed class SharedQueryPanel : ScalableFeaturePanel
 		public TextBox YEM0YqtTuIc;
 
 		public string eAK0YvYRYXq;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -186,11 +176,6 @@ internal sealed class SharedQueryPanel : ScalableFeaturePanel
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RunStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -420,10 +405,5 @@ internal sealed class SharedQueryPanel : ScalableFeaturePanel
 			I2WyxjryPdo.BringToFront();
 		}
 		Invalidate();
-	}
-
-	static SharedQueryPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

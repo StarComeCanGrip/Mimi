@@ -8,7 +8,6 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 namespace MxClient.UI.Theming;
@@ -68,11 +67,6 @@ internal static class ClientAppearanceSettings
 			this.ColorCard = "";
 			this.ColorCardHover = "";
 			this.ColorMilkName = "";
-		}
-
-		static AppearanceSettingsSnapshot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -478,7 +472,6 @@ internal static class ClientAppearanceSettings
 
 	static ClientAppearanceSettings()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		KbE6421BwH = Color.FromArgb(240, 240, 240);
 		Yx16eqRr7y = Color.FromArgb(249, 249, 249);
 		frH6ir4cj2 = Color.FromArgb(248, 248, 248);

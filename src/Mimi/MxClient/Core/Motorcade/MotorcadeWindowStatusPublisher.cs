@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diag;
 
 namespace MxClient.Core.Motorcade;
@@ -17,11 +16,6 @@ internal sealed class MotorcadeWindowStatusPublisher : IDisposable
 		public MotorcadeWindowStatusPublisher WmL0TnOREq6;
 
 		public MotorcadeWindow k4F0Ta698OA;
-
-		static CallbackScope9_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly string e5dgcow3JkK;
@@ -193,10 +187,5 @@ internal sealed class MotorcadeWindowStatusPublisher : IDisposable
 		}).Invoke())
 		{
 		}
-	}
-
-	static MotorcadeWindowStatusPublisher()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

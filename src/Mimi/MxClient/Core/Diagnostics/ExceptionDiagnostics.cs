@@ -11,7 +11,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diag;
 
 using MxClient.Core.Diagnostics;
@@ -147,11 +146,6 @@ internal static class ExceptionDiagnostics
 			P_0 = Ugh0sQsFwy6;
 			P_1 = Kind;
 			P_2 = jmV0spD3oCq;
-		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -306,11 +300,6 @@ internal static class ExceptionDiagnostics
 		private void Ms40TgZvp2j(object? P_0)
 		{
 			s3b0TbdbmMF();
-		}
-
-		static SessionDiagnosticWriter()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -556,7 +545,6 @@ internal static class ExceptionDiagnostics
 
 	static ExceptionDiagnostics()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		tZlgxhcanjm = new string[4] { "current.1.jsonl", "current.jsonl", "previous.1.jsonl", "previous.jsonl" };
 		RpjgxXv9Vp0 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 		o6OgxR21IEp = new object();

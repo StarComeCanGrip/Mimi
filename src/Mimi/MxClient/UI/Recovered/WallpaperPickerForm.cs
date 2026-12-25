@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 using MxClient.UI.Wallpaper;
 
@@ -95,21 +94,11 @@ internal sealed class WallpaperPickerForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback8_4StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private static class CachedMethodGroupDelegates
 	{
-
-		static CachedMethodGroupDelegates()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly ListBox EnO1i53n90;
@@ -385,10 +374,5 @@ internal sealed class WallpaperPickerForm : ClientSurfaceForm
 		stateMachine._003C_003E4__this = this;
 		stateMachine._003C_003E1__state = -1;
 		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-	}
-
-	static WallpaperPickerForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

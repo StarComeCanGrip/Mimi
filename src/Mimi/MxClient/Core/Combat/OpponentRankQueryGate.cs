@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -24,10 +23,5 @@ public sealed class OpponentRankQueryGate
 
 		_lastRequestedBattle = current;
 		return true;
-	}
-
-	static OpponentRankQueryGate()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

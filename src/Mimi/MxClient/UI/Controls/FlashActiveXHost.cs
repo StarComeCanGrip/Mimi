@@ -4,7 +4,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.UI;
 
@@ -792,10 +791,5 @@ internal sealed partial class FlashActiveXHost : AxHost
 		}
 		P_2 = P_2 + " setVar=" + g7d4EvMylM("SetVariable", "FlashVars", P_1);
 		return flag2;
-	}
-
-	static FlashActiveXHost()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Behavior;
 
@@ -134,7 +133,6 @@ internal static class UnhandledExceptionReporter
 
 	static UnhandledExceptionReporter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		RJwdLQPrJP = new ErrorDigest();
 		TiwdDt6g41 = true;
 	}

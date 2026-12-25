@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -41,10 +40,5 @@ public readonly record struct OneHpPetKey
 	{
 		Species = this.Species;
 		CatchTime = this.CatchTime;
-	}
-
-	static OneHpPetKey()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

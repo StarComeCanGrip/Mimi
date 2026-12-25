@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Net;
 
 namespace MxClient.Core.Resources;
@@ -19,11 +18,6 @@ internal sealed class FlashPlaybackResourceSession : IDisposable
 	private sealed class CallbackScope26_0
 	{
 		public byte[] QQo0NbpNrpd;
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -93,11 +87,6 @@ internal sealed class FlashPlaybackResourceSession : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static CheckCurrentMovieAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -348,11 +337,6 @@ internal sealed class FlashPlaybackResourceSession : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static TryPrepareAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly HttpClient qkkgH22xFHr;
@@ -540,7 +524,6 @@ internal sealed class FlashPlaybackResourceSession : IDisposable
 
 	static FlashPlaybackResourceSession()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		qkkgH22xFHr = new HttpClient
 		{
 			Timeout = TimeSpan.FromSeconds(3.0),

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -35,10 +34,5 @@ public sealed class CombatResultInfo
 		this.SpiritPropsVar = new List<SpiritPropertysVar>();
 		this.ObtainItems = new List<ObtainItem>();
 		this.SpiritInfos = new List<CapturedSpirit>();
-	}
-
-	static CombatResultInfo()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

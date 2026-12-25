@@ -9,7 +9,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 using MxClient.Core.Replay;
 using MxClient.Core.Replay.Recovered;
@@ -203,11 +202,6 @@ public static class BattleRecorder
 			P_3 = eja0p4oa7f1();
 			P_4 = DBx0pFhmlaC();
 			P_5 = Ufr0pamh3qq();
-		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -406,11 +400,6 @@ public static class BattleRecorder
 			Permit = drM0pTSZE7q;
 			P_4 = ANi0pAvyyon();
 		}
-
-		static Session()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -423,11 +412,6 @@ public static class BattleRecorder
 		public string gMT0sMtDCJ8;
 
 		public DateTimeOffset Y1F0sS6ZIMD;
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -567,11 +551,6 @@ public static class BattleRecorder
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static StopAndUploadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -802,7 +781,6 @@ public static class BattleRecorder
 
 	static BattleRecorder()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		jWlgMRDsjgZ = new object();
 	}
 }

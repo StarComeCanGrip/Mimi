@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Diagnostics;
 using MxClient.UI.Recovered;
@@ -103,10 +102,5 @@ internal static class StartupUserNotice
 			return true;
 		}
 		return false;
-	}
-
-	static StartupUserNotice()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

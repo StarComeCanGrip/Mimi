@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -134,10 +133,5 @@ public sealed class MimiManifestFile : IEquatable<MimiManifestFile>
 		Size = this.Size;
 		Url = this.Url;
 		ContentType = this.ContentType;
-	}
-
-	static MimiManifestFile()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

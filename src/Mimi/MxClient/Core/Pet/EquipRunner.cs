@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Pet;
@@ -19,22 +18,12 @@ public sealed class EquipRunner
 		public HashSet<(int, uint)> cU60CZsda27;
 
 		public bool Igl0CUoGjTf;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope16_0
 	{
 		public List<EquipItem> lGG0CtavuG0;
-
-		static CallbackScope16_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -43,11 +32,6 @@ public sealed class EquipRunner
 		public int yjV0CwLPUHG;
 
 		public uint bpL0CCy76Nd;
-
-		static CallbackScope16_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -56,11 +40,6 @@ public sealed class EquipRunner
 		public PlanEquip GB60CXvcjyn;
 
 		public CallbackScope16_1 N0V0CRWv9ju;
-
-		static CallbackScope16_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -69,11 +48,6 @@ public sealed class EquipRunner
 		public EquipItem S5D0CNIfw1f;
 
 		public CallbackScope16_2 hB70C2MDpfn;
-
-		static CallbackScope16_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -82,22 +56,12 @@ public sealed class EquipRunner
 		public (int, uint, int, IReadOnlyList<PlanEquip>) FLp0CpJqWBm;
 
 		public CallbackScope16_0 tK40CsjPhru;
-
-		static CallbackScope16_4()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope16_5
 	{
 		public PlanEquip vNQ0CAjb7a9;
-
-		static CallbackScope16_5()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -139,11 +103,6 @@ public sealed class EquipRunner
 			}
 			return true;
 		}
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -154,11 +113,6 @@ public sealed class EquipRunner
 		public int l6H0hGfZVk7;
 
 		public CallbackScope18_0 WFF0h6gEG6M;
-
-		static CallbackScope18_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -517,11 +471,6 @@ public sealed class EquipRunner
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ApplyPlanAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -596,11 +545,6 @@ public sealed class EquipRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ListAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -698,11 +642,6 @@ public sealed class EquipRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SendAndWaitStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -886,11 +825,6 @@ public sealed class EquipRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static TakeOffAllAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1176,11 +1110,6 @@ public sealed class EquipRunner
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static WearBestAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1255,11 +1184,6 @@ public sealed class EquipRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static WornByAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1384,10 +1308,5 @@ public sealed class EquipRunner
 		stateMachine._003C_003E1__state = -1;
 		stateMachine._003C_003Et__builder.Start(ref stateMachine);
 		return stateMachine._003C_003Et__builder.Task;
-	}
-
-	static EquipRunner()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

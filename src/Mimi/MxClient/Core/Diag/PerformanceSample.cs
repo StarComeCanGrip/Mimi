@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 
 
@@ -817,11 +816,6 @@ internal sealed record PerformanceSample
 	public PerformanceSample()
 	{
 		SpeedFactor = 1m;
-	}
-
-	static PerformanceSample()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public override int GetHashCode()

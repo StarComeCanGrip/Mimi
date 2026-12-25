@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -11,11 +10,6 @@ public static class CombatEventCollector
 	private sealed class CallbackScope2_0
 	{
 		public AttackResInfo OnSEEsvfVSV;
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public static IReadOnlyList<BattleEvent> FromStart(StartResponse start)
@@ -158,10 +152,5 @@ public static class CombatEventCollector
 			}
 		}
 		return b;
-	}
-
-	static CombatEventCollector()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

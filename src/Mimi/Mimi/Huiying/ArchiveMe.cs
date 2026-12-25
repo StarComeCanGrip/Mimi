@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -95,10 +94,5 @@ public sealed record ArchiveMe
 		Pokedex = this.Pokedex;
 		Battles = this.Battles;
 		CloudRetentionDays = this.CloudRetentionDays;
-	}
-
-	static ArchiveMe()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

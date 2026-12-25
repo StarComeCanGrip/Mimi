@@ -83,9 +83,4 @@ internal static class BloodlineDisclosurePolicy
 			_ => "本局已觉醒并携带。", 
 		};
 	}
-
-	static BloodlineDisclosurePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }

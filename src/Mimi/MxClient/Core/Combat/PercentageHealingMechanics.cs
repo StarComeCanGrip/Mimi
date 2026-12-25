@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -112,11 +111,6 @@ public sealed class PercentageHealingMechanics
 		{
 			P_0 = BK3uPqcYotg();
 			P_1 = mcruPjHDcqj();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -271,11 +265,6 @@ public sealed class PercentageHealingMechanics
 			P_1 = cUNuPQdUK3H();
 			P_2 = Type;
 			P_3 = Target;
-		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -498,11 +487,6 @@ public sealed class PercentageHealingMechanics
 			P_5 = ymjuGLTRGfl();
 			P_6 = CybuGDL6n9X();
 		}
-
-		static Window()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Trap : IEquatable<Trap>
@@ -643,11 +627,6 @@ public sealed class PercentageHealingMechanics
 			P_2 = Cast;
 			P_3 = WfUuGmHHkcj();
 		}
-
-		static Trap()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -669,11 +648,6 @@ public sealed class PercentageHealingMechanics
 			}
 			return false;
 		}
-
-		static CallbackScope32_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -686,11 +660,6 @@ public sealed class PercentageHealingMechanics
 		public int kMIu6VrWGsx;
 
 		public byte[] M1uu6lTYPFI;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -701,11 +670,6 @@ public sealed class PercentageHealingMechanics
 		public Pet Jrcu6vn0re1;
 
 		public PercentageHealingMechanics wh9u6BiKZRB;
-
-		static CallbackScope34_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -724,11 +688,6 @@ public sealed class PercentageHealingMechanics
 				keyValuePair = p;
 				return key + keyValuePair.Value.ToString();
 			}));
-		}
-
-		static CallbackScope37_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1571,10 +1530,5 @@ public sealed class PercentageHealingMechanics
 	private bool kPCHEaQIFtH(KeyValuePair<(Pet, Pet, uint), Trap> P_0)
 	{
 		return P_0.Value.Cast + 2 < C33HEUw0Fuo;
-	}
-
-	static PercentageHealingMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

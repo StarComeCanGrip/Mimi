@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class A101GuardMechanics
 		{
 			P_0 = H5C0fReycmT();
 			P_1 = Mp50f2LVNkq();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -253,11 +247,6 @@ public sealed class A101GuardMechanics
 			P_0 = Pet;
 			P_1 = Type;
 			P_2 = UL90zgao64E();
-		}
-
-		static ActionKey()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -399,33 +388,18 @@ public sealed class A101GuardMechanics
 			P_0 = Qwk0zxfFNpw();
 			P_1 = lGe0z5YBeQH();
 		}
-
-		static Cast()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope33_0
 	{
 		public Pet Gyt0zn7tKg1;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope36_0
 	{
 		public FightResult jwT0z3HG8BX;
-
-		static CallbackScope36_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -595,11 +569,6 @@ public sealed class A101GuardMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-
-		static PetsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1528,10 +1497,5 @@ public sealed class A101GuardMechanics
 			return ys3gDu1mgKf[new Pet(uid, (byte)index)].lGe0z5YBeQH();
 		}
 		return null;
-	}
-
-	static A101GuardMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

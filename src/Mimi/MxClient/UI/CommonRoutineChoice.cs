@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI;
 
@@ -72,10 +71,5 @@ internal sealed record CommonRoutineChoice
 		Skill = this.Skill;
 		Count = this.Count;
 		CancelBloodline = this.CancelBloodline;
-	}
-
-	static CommonRoutineChoice()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

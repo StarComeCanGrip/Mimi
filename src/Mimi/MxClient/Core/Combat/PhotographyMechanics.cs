@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class PhotographyMechanics
 		{
 			P_0 = gg9uMKYU8bm();
 			P_1 = KR6uM6Eg5cx();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -275,11 +269,6 @@ public sealed class PhotographyMechanics
 			P_2 = Type;
 			P_3 = LHjuMecG28X();
 		}
-
-		static ActionKey()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PhotographyCandidate
@@ -316,11 +305,6 @@ public sealed class PhotographyMechanics
 		{
 			return string.Join(',', eASuMB7fU7g.Order()) + $"/{EY4uMj1CZBY}/{LQauMZejZ7P}/{cCduMUUrNT3}";
 		}
-
-		static PhotographyCandidate()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PhotographyRoundState
@@ -342,11 +326,6 @@ public sealed class PhotographyMechanics
 			{
 				new PhotographyCandidate()
 			};
-		}
-
-		static PhotographyRoundState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -473,11 +452,6 @@ public sealed class PhotographyMechanics
 		{
 			P_0 = Target;
 			P_1 = KffuMTBJwMj();
-		}
-
-		static Shot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -612,66 +586,36 @@ public sealed class PhotographyMechanics
 			P_1 = Until;
 			P_2 = h5XuS61jach();
 		}
-
-		static Debuff()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope38_0
 	{
 		public Pet PWpuxM50nv2;
-
-		static CallbackScope38_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope44_0
 	{
 		public uint FXTuxc48t36;
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope51_0
 	{
 		public FightResult R90uxLjRtJQ;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope58_0
 	{
 		public HashSet<uint> THIuxDIrlf5;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope61_0
 	{
 		public HashSet<uint> xtXuxdDQors;
-
-		static CallbackScope61_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3432u;
@@ -1576,10 +1520,5 @@ public sealed class PhotographyMechanics
 	private string x5gHK0GnZAI(uint P_0)
 	{
 		return i5QHKLJm47P?.Skill(P_0)?.Name ?? ("#" + P_0);
-	}
-
-	static PhotographyMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

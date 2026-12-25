@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Behavior.Recovered;
@@ -179,10 +178,5 @@ internal  struct BattlePlaybackObservation : IEquatable<BattlePlaybackObservatio
 		P_2 = WG5gMznhaul();
 		P_3 = VUhgSgBYNPa();
 		P_4 = IuZgSEAwLGm();
-	}
-
-	static BattlePlaybackObservation()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

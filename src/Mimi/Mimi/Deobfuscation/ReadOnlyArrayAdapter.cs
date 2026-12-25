@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace Mimi.Deobfuscation;
@@ -147,10 +146,5 @@ internal sealed class ReadOnlyArrayAdapter<V93L53HZNI6llkViVJ2p> : IEnumerable, 
 	void IList<V93L53HZNI6llkViVJ2p>.RemoveAt(int P_0)
 	{
 		throw new NotSupportedException();
-	}
-
-	static ReadOnlyArrayAdapter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

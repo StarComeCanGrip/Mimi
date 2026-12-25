@@ -3,7 +3,6 @@ using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 
 using MxClient.UI.Controls;
@@ -22,11 +21,6 @@ internal sealed class SharedDataAgreementForm : ClientSurfaceForm
 
 		public CallbackScope0_0()
 		{
-		}
-
-		static CallbackScope0_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -92,10 +86,5 @@ internal sealed class SharedDataAgreementForm : ClientSurfaceForm
 			CS_0024_003C_003E8__locals4.bYH0iJ3idAJ.Focus();
 			CS_0024_003C_003E8__locals4.bYH0iJ3idAJ.Select(0, 0);
 		};
-	}
-
-	static SharedDataAgreementForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

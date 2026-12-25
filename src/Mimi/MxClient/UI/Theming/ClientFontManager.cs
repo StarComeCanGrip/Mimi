@@ -4,7 +4,6 @@ using System.Drawing.Text;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Startup;
 
@@ -25,7 +24,6 @@ internal static class ClientFontManager
 
 	static ClientFontManager()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		OZnyFbr0XNW = "";
 		RPVyFypCLAQ = 1f;
 		try

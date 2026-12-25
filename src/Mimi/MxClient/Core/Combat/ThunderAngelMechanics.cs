@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -116,11 +115,6 @@ public sealed class ThunderAngelMechanics
 		{
 			P_0 = TFEuB8lsMMA();
 			P_1 = eqxuBJtSvAT();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -308,11 +302,6 @@ public sealed class ThunderAngelMechanics
 			P_4 = YIFuBUyBgxh();
 			P_5 = dpwuBwMbHI4();
 		}
-
-		static Candidate()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ThunderCandidateState
@@ -356,11 +345,6 @@ public sealed class ThunderAngelMechanics
 			DIUuju7w34C = "";
 			ktSujKkrTAl = new HashSet<Pet>();
 		}
-
-		static ThunderCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ThunderCounterObservation
@@ -382,33 +366,18 @@ public sealed class ThunderAngelMechanics
 			QsXujSuU7GU = new int[8];
 			bZ0ujxVEPOK = new HashSet<byte>();
 		}
-
-		static ThunderCounterObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_0
 	{
 		public byte qmluZd1xLVQ;
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_1
 	{
 		public Candidate fWuuZ4AvdKc;
-
-		static CallbackScope39_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -417,55 +386,30 @@ public sealed class ThunderAngelMechanics
 		public ThunderAngelMechanics Im2uZFXZxr3;
 
 		public uint Lq9uZ7RxmcS;
-
-		static CallbackScope45_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope45_1
 	{
 		public int jrjuZV1xK9n;
-
-		static CallbackScope45_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope49_0
 	{
 		public Pet DkFuZIQ8ICh;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope51_0
 	{
 		public AttackResInfo c1WuZqpFSg1;
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope53_0
 	{
 		public byte zrJuZBVerEb;
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -578,11 +522,6 @@ public sealed class ThunderAngelMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<bool>)this).GetEnumerator();
-		}
-
-		static OptionsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1878,10 +1817,5 @@ public sealed class ThunderAngelMechanics
 				spiritState2.TalentDisplayMarks[$"thunder/bright/{pet.TFEuB8lsMMA()}/{pet.eqxuBJtSvAT()}"] = new TalentDisplayMark("bright_light", "明光：" + k0OHDoPABH7(p_2) + " / 3（钧霆奥德诺，推断）\n场上任一方换下即失效；满3层会被来源的主动威力技能清除。", PetSlotListFormatter.gKtgCpeKWUS(p_2), HoverOnly: false, "明光" + PetSlotListFormatter.tXVgCTWAK91(p_2, 3));
 			}
 		}
-	}
-
-	static ThunderAngelMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

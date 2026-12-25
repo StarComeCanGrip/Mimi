@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Motorcade;
@@ -63,11 +62,6 @@ public sealed class MotorcadeAuto
 			VerifyDelayMs = 3000;
 			VerifyTimeoutMs = 30000;
 		}
-
-		static Options()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public readonly struct OpenWarInfo(byte type, uint selfUin, string selfName, uint oppUin, string oppName)
@@ -81,11 +75,6 @@ public sealed class MotorcadeAuto
 		public readonly uint OppUin = oppUin;
 
 		public readonly string OppName = oppName;
-
-		static OpenWarInfo()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint CmdMatch = 722201u;
@@ -751,7 +740,6 @@ public sealed class MotorcadeAuto
 
 	static MotorcadeAuto()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Na8goMg2iTk = new byte[6] { 4, 4, 0, 0, 0, 0 };
 	}
 }

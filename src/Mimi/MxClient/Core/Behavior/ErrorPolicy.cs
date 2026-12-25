@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -62,10 +61,5 @@ public static class ErrorPolicy
 	public static string StatusFor(Exception? e)
 	{
 		return "已屏蔽报错：" + OneLine(e);
-	}
-
-	static ErrorPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

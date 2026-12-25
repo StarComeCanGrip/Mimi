@@ -14,7 +14,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 
 namespace MxClient.Core.Server;
@@ -154,11 +153,6 @@ public static class MimiUpdateClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static StageAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -420,7 +414,6 @@ public static class MimiUpdateClient
 
 	static MimiUpdateClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ManifestHttpClient = new OperatorServiceHttpClient
 		{
 			Timeout = MimiServerConfig.HttpTimeout

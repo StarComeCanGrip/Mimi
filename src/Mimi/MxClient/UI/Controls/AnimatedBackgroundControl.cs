@@ -5,7 +5,6 @@ using System.Drawing.Text;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using MxClient.UI.Rendering;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Layout;
 using MxClient.UI.Theming;
@@ -251,10 +250,5 @@ internal sealed class AnimatedBackgroundControl : Control
 		IL_0099:
 		Rectangle rectangle = Rectangle.Ceiling(RectangleF.Union(pyrDoxEVFK, RlIDMdZ35C));
 		Invalidate(new Rectangle((int)((float)rectangle.X * lMTDEvMhq4()), (int)((float)rectangle.Y * lMTDEvMhq4()), (int)Math.Ceiling((float)rectangle.Width * lMTDEvMhq4()) + 2, (int)Math.Ceiling((float)rectangle.Height * lMTDEvMhq4()) + 2));
-	}
-
-	static AnimatedBackgroundControl()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

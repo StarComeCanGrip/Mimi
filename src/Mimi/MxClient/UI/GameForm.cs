@@ -352,11 +352,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			P_1 = klHH9Nvt4Ab();
 			P_2 = IuHH9kMvW84();
 		}
-
-		static CompactBtn()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private delegate nint WindowSubclassCallback(nint hWnd, uint msg, nint wParam, nint lParam, nuint id, nuint data);
@@ -396,11 +391,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			graphics.InterpolationMode = InterpolationMode.HighQualityBilinear;
 			graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
 			graphics.DrawImage(VsZHkEJtqXs, base.ClientRectangle);
-		}
-
-		static ScreenshotOverlayForm()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -646,11 +636,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			P_2 = HM0HkLJN8NO();
 			P_3 = e0CHkDancWm();
 		}
-
-		static WpeReplayOptions()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PressureMemory
@@ -665,11 +650,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			Format = "custom-pressure-v1";
 			Accounts = new Dictionary<uint, HealthPressurePlanForm.Preferences>();
 		}
-
-		static PressureMemory()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class BattleRoutineSession : IDisposable
@@ -681,11 +661,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope35_0()
 			{
-			}
-
-			static CallbackScope35_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -703,11 +678,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope36_0()
 			{
 			}
-
-			static CallbackScope36_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -719,11 +689,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope36_1()
 			{
-			}
-
-			static CallbackScope36_1()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -741,11 +706,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope44_0()
 			{
 			}
-
-			static CallbackScope44_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -758,11 +718,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope44_1()
 			{
 			}
-
-			static CallbackScope44_1()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -772,11 +727,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope48_0()
 			{
-			}
-
-			static CallbackScope48_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -788,11 +738,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope50_0()
 			{
 			}
-
-			static CallbackScope50_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -803,11 +748,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope53_0()
 			{
 			}
-
-			static CallbackScope53_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -817,11 +757,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope54_0()
 			{
-			}
-
-			static CallbackScope54_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -855,11 +790,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 				}
 				return false;
 			}
-
-			static CallbackScope55_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -871,11 +801,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope55_1()
 			{
-			}
-
-			static CallbackScope55_1()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -889,11 +814,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope55_2()
 			{
 			}
-
-			static CallbackScope55_2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -904,11 +824,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 			public CallbackScope56_0()
 			{
 			}
-
-			static CallbackScope56_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -918,11 +833,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope60_0()
 			{
-			}
-
-			static CallbackScope60_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -945,11 +855,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 				}
 				return false;
 			}
-
-			static CallbackScope61_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -971,11 +876,6 @@ public sealed partial class GameForm : ClientSurfaceForm
 
 			public CallbackScope63_0()
 			{
-			}
-
-			static CallbackScope63_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -1293,11 +1193,6 @@ wlMkOUHkFpQ4J7Bidlw8.i2yHpoNUErt.FrameIn -= delegate(Adf.Frame frame)
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static ActAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -1673,11 +1568,6 @@ wlMkOUHkFpQ4J7Bidlw8.SuCHp4PqCAa = (from p in array.Select(delegate(TeamPet p)
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ApplyBagAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1846,11 +1736,6 @@ var callbackState10 = this;
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ApplyEquipAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -1948,11 +1833,6 @@ var callbackState10 = this;
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ArrangePlanRosterAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2033,11 +1913,6 @@ var callbackState10 = this;
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static CloseAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -2187,11 +2062,6 @@ var callbackState10 = this;
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static CloseOneHpAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -2499,11 +2369,6 @@ static bool EvaluateRecoveredFilter1(ref ClosePressureAsyncStateMachine state, g
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ClosePressureAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2592,11 +2457,6 @@ if (wlMkOUHkFpQ4J7Bidlw8.GetRoutineBattleState().MySpirits.Any((SpiritState p) =
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static PressLeadAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2678,11 +2538,6 @@ result = wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().FirstOrDefault((TeamPet p
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static ReadPressureBagPetAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -2787,11 +2642,6 @@ result = wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().FirstOrDefault((TeamPet p
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ReadPressureInventoryAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -2871,11 +2721,6 @@ if (!awaiter.GetResult() || !wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().Any((
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static ReadPressureLeadAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -2982,11 +2827,6 @@ if (!awaiter.GetResult() || !wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().Any((
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static RestorePlanRosterAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -3129,11 +2969,6 @@ if (!awaiter.GetResult() || !wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().Any((
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static RestorePlanSkillsAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -3289,11 +3124,6 @@ if (!awaiter.GetResult() || !wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().Any((
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static RestorePressureLeadAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -3459,11 +3289,6 @@ if (!awaiter.GetResult() || !wlMkOUHkFpQ4J7Bidlw8.fBfHp6xZ6Dw.JJbV0t7Qwi().Any((
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static SendBagAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -3787,11 +3612,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static StartAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -3893,11 +3713,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static SwitchAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -3987,11 +3802,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static WaitAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -4545,11 +4355,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			stateMachine._003C_003Et__builder.Start(ref stateMachine);
 			return stateMachine._003C_003Et__builder.Task;
 		}
-
-		static BattleRoutineSession()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ReservedAction : IEquatable<ReservedAction>
@@ -4910,11 +4715,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			P_6 = X1PHp9fli0H();
 			P_7 = o05HpsbGZgN();
 		}
-
-		static ReservedAction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class BattleRankKey : IEquatable<BattleRankKey>
@@ -5180,11 +4980,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			P_5 = xACHsaBOQDu();
 			P_6 = ExhHslagSYL();
 		}
-
-		static BattleRankKey()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SharedQuerySessionState
@@ -5278,11 +5073,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 		public void lTWHTyI7WA3(RankLookupMiss P_0)
 		{
 			T79HT66sppI = P_0;
-		}
-
-		static SharedQuerySessionState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -5394,11 +5184,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ChangeAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -5505,11 +5290,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static PauseAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -5687,11 +5467,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ReadAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -5769,11 +5544,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static RefreshTargetAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -5887,11 +5657,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static RestoreAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -6072,11 +5837,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			}
 			return false;
 		}
-
-		static PetRoutineScope()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed record OneHpRecovery
@@ -6164,11 +5924,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			Original = this.Original;
 			Allowed = this.Allowed;
 		}
-
-		static OneHpRecovery()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class OneHpRecoverySession
@@ -6183,11 +5938,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			public CallbackScope17_0()
 			{
 			}
-
-			static CallbackScope17_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -6198,11 +5948,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			public CallbackScope17_1()
 			{
 			}
-
-			static CallbackScope17_1()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -6212,11 +5957,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 
 			public CallbackScope17_2()
 			{
-			}
-
-			static CallbackScope17_2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -6230,11 +5970,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			public CallbackScope17_3()
 			{
 			}
-
-			static CallbackScope17_3()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -6244,11 +5979,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 
 			public CallbackScope20_0()
 			{
-			}
-
-			static CallbackScope20_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -6260,11 +5990,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 			public CallbackScope21_0()
 			{
 			}
-
-			static CallbackScope21_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[CompilerGenerated]
@@ -6274,11 +5999,6 @@ awaiter = wlMkOUHkFpQ4J7Bidlw8.qgxHkTX4o0f(() => callbackState28._003C_003E8__1.
 
 			public CallbackScope22_0()
 			{
-			}
-
-			static CallbackScope22_0()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -6483,11 +6203,6 @@ _003Cpet_003E5__2 = result.Single((TeamPet p) => OneHpPetKey.Of(p) == callbackSt
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static EnsurePpStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -6609,11 +6324,6 @@ _003Cpet_003E5__2 = result.Single((TeamPet p) => OneHpPetKey.Of(p) == callbackSt
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static ExchangeStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -6764,11 +6474,6 @@ var callbackState11 = this;
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static PrepareLivingPetStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -6856,11 +6561,6 @@ var callbackState11 = this;
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static ReadStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -6978,11 +6678,6 @@ var callbackState11 = this;
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static RestoreStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -7094,11 +6789,6 @@ var callbackState11 = this;
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static ResumeRecoveryStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -7200,11 +6890,6 @@ TeamPet teamPet = awaiter2.GetResult().Single((TeamPet p) => OneHpPetKey.Of(p) =
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static ReviveTargetStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -7507,11 +7192,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
 			}
-
-			static SetAsyncStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -7668,11 +7348,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(stateMachine);
-			}
-
-			static WarehouseStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -7874,7 +7549,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 
 		static OneHpRecoverySession()
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			Hg7HT9tncYn = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 		}
 
@@ -8107,11 +7781,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 
 		[DllImport("TianjiRifeDisplay.dll", EntryPoint = "rife_display_release", ExactSpelling = true)]
 		public static extern void OlZHAcq6TSE(nint P_0);
-
-		static RifeDisplaySurfaceForm()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ScheduledBattleRoutine
@@ -8161,11 +7830,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 				return head.Serial == 1297633346;
 			}
 			return false;
-		}
-
-		static ScheduledBattleRoutine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 		public async Task PauseVipRecoveryAsync()
 		{
@@ -8274,11 +7938,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 				_watcher.FrameIn -= onFrame;
 			}
 		}
-
-		static BattleWatcherTeamLink()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -8352,11 +8011,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public static readonly CachedDelegates YeTHz8iNCnr;
@@ -8365,7 +8019,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 
 		static CachedDelegates()
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			YeTHz8iNCnr = new CachedDelegates();
 		}
 
@@ -8386,11 +8039,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 		public CallbackScope1025_0()
 		{
 		}
-
-		static CallbackScope1025_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -8405,11 +8053,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 		public CallbackScope1026_0()
 		{
 		}
-
-		static CallbackScope1026_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -8421,11 +8064,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 
 		public CallbackScope1026_1()
 		{
-		}
-
-		static CallbackScope1026_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -8439,11 +8077,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 		public CallbackScope1035_0()
 		{
 		}
-
-		static CallbackScope1035_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -8454,11 +8087,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 
 		public CallbackScope1037_0()
 		{
-		}
-
-		static CallbackScope1037_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -8627,11 +8255,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -8726,11 +8349,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -8797,11 +8415,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine3()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GraphicsSettingsForm R420HxoEyTh;
@@ -8813,11 +8426,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 		public CallbackScope1090_0()
 		{
 		}
-
-		static CallbackScope1090_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -8827,11 +8435,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 
 		public CallbackScope1090_1()
 		{
-		}
-
-		static CallbackScope1090_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -8843,11 +8446,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 		public CallbackScope1090_2()
 		{
 		}
-
-		static CallbackScope1090_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -8857,11 +8455,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 
 		public CallbackScope1091_0()
 		{
-		}
-
-		static CallbackScope1091_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -8874,11 +8467,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 
 		public CallbackScope1126_0()
 		{
-		}
-
-		static CallbackScope1126_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -8898,11 +8486,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 		public CallbackScope1151_0()
 		{
 		}
-
-		static CallbackScope1151_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -8912,11 +8495,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 
 		public CallbackScope1167_0()
 		{
-		}
-
-		static CallbackScope1167_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -8993,11 +8571,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GameForm yeh0HvrHryT;
@@ -9008,11 +8581,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 
 		public CallbackScope1170_0()
 		{
-		}
-
-		static CallbackScope1170_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9142,11 +8710,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GameForm M4h0HUn735o;
@@ -9155,11 +8718,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope1171_0()
 		{
-		}
-
-		static CallbackScope1171_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9183,11 +8741,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			}
 			return teamPet.Slot - 1;
 		}
-
-		static CallbackScope1171_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9197,11 +8750,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope1171_2()
 		{
-		}
-
-		static CallbackScope1171_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9222,11 +8770,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope1194_0()
 		{
-		}
-
-		static CallbackScope1194_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9250,11 +8793,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope1195_0()
 		{
 		}
-
-		static CallbackScope1195_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9269,11 +8807,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope1199_0()
 		{
 		}
-
-		static CallbackScope1199_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9284,11 +8817,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope1225_0()
 		{
 		}
-
-		static CallbackScope1225_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9298,11 +8826,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope1227_0()
 		{
-		}
-
-		static CallbackScope1227_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9316,11 +8839,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope1228_0()
 		{
 		}
-
-		static CallbackScope1228_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9332,11 +8850,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope1228_1()
 		{
-		}
-
-		static CallbackScope1228_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9352,11 +8865,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope1232_0()
 		{
 		}
-
-		static CallbackScope1232_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9369,11 +8877,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope1232_1()
 		{
 		}
-
-		static CallbackScope1232_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9385,11 +8888,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope18_0()
 		{
-		}
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9530,11 +9028,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		{
 			pfF009ytXIa.Dispose();
 		}
-
-		static CallbackScope239_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9546,11 +9039,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope239_1()
 		{
-		}
-
-		static CallbackScope239_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9568,11 +9056,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope239_2()
 		{
 		}
-
-		static CallbackScope239_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9587,11 +9070,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope239_3()
 		{
 		}
-
-		static CallbackScope239_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9603,11 +9081,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope239_4()
 		{
-		}
-
-		static CallbackScope239_4()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9623,11 +9096,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope239_5()
 		{
 		}
-
-		static CallbackScope239_5()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9640,11 +9108,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope240_0()
 		{
 		}
-
-		static CallbackScope240_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9654,11 +9117,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope240_1()
 		{
-		}
-
-		static CallbackScope240_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9671,11 +9129,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope241_0()
 		{
-		}
-
-		static CallbackScope241_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9691,11 +9144,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope250_0()
 		{
 		}
-
-		static CallbackScope250_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9707,11 +9155,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope271_0()
 		{
-		}
-
-		static CallbackScope271_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9785,11 +9228,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				Kp40uivhkbA.c0v7airI71(CS_0024_003C_003E8__locals5.Jqf0unW7cup);
 			}
 		}
-
-		static CallbackScope425_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9802,11 +9240,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope425_1()
 		{
 		}
-
-		static CallbackScope425_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -9818,11 +9251,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope43_0()
 		{
 		}
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9832,11 +9260,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope44_0()
 		{
-		}
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9849,11 +9272,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope459_0()
 		{
-		}
-
-		static CallbackScope459_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9869,11 +9287,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope469_0()
 		{
 		}
-
-		static CallbackScope469_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9884,11 +9297,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope474_0()
 		{
 		}
-
-		static CallbackScope474_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9898,11 +9306,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope474_1()
 		{
-		}
-
-		static CallbackScope474_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9925,11 +9328,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			}
 			return true;
 		}
-
-		static CallbackScope475_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -9942,11 +9340,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope484_0()
 		{
-		}
-
-		static CallbackScope484_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -9964,11 +9357,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope494_0()
 		{
 		}
-
-		static CallbackScope494_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9979,11 +9367,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope500_0()
 		{
 		}
-
-		static CallbackScope500_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -9993,11 +9376,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope510_0()
 		{
-		}
-
-		static CallbackScope510_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -10013,11 +9391,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope513_0()
 		{
 		}
-
-		static CallbackScope513_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -10030,11 +9403,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope525_0()
 		{
 		}
-
-		static CallbackScope525_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -10046,11 +9414,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope527_0()
 		{
-		}
-
-		static CallbackScope527_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -10264,11 +9627,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GameForm S5G0PiXfWWj;
@@ -10308,11 +9666,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				return Task.FromResult(result: false);
 			}
 			return S5G0PiXfWWj.RequestPetBagAsync(e5h0PFwwyrA);
-		}
-
-		static CallbackScope530_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -10364,11 +9717,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			}
 			return list.ToArray();
 		}
-
-		static CallbackScope531_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -10385,11 +9733,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope533_0()
 		{
 		}
-
-		static CallbackScope533_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -10401,11 +9744,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope540_0()
 		{
-		}
-
-		static CallbackScope540_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -10436,11 +9774,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope581_0()
 		{
 		}
-
-		static CallbackScope581_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -10450,11 +9783,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope582_0()
 		{
-		}
-
-		static CallbackScope582_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -10472,11 +9800,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope583_0()
 		{
 		}
-
-		static CallbackScope583_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -10488,11 +9811,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope585_0()
 		{
-		}
-
-		static CallbackScope585_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -10650,11 +9968,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public BattleWatcher TnN0Gc7Q6uk;
@@ -10682,11 +9995,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				})
 				orderby p.Slot
 				select p).ToArray();
-		}
-
-		static CallbackScope590_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -11197,11 +10505,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public GameForm Wtx0GJZkghu;
@@ -11210,11 +10513,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope591_0()
 		{
-		}
-
-		static CallbackScope591_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -11235,11 +10533,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope602_1()
 		{
 		}
-
-		static CallbackScope602_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -11249,11 +10542,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope613_0()
 		{
-		}
-
-		static CallbackScope613_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -11370,11 +10658,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
-			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -11536,11 +10819,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -11668,11 +10946,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
-			}
-
-			static AsyncCallbackStateMachine3()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -11902,11 +11175,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			}
 			return $"{vSS0GCnb4WK(kq2mcXyAClqYQ0hWhEH6.j8jyAQLUAK6())}需要 {kq2mcXyAClqYQ0hWhEH6.v6UyA92E76P()} 个，背包只有 {inventory.GetValueOrDefault(kq2mcXyAClqYQ0hWhEH6.j8jyAQLUAK6())} 个";
 		}
-
-		static CallbackScope614_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -11928,11 +11196,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			}
 			return false;
 		}
-
-		static CallbackScope614_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -11943,11 +11206,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope614_2()
 		{
 		}
-
-		static CallbackScope614_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -11957,11 +11215,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope614_3()
 		{
-		}
-
-		static CallbackScope614_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12053,11 +11306,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public int csB06P5nu7e;
@@ -12066,11 +11314,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope648_0()
 		{
-		}
-
-		static CallbackScope648_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12092,11 +11335,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope655_0()
 		{
-		}
-
-		static CallbackScope655_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12171,11 +11409,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
-			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -12315,11 +11548,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public SharedQuerySessionState jJ506LiusmZ;
@@ -12355,11 +11583,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			stateMachine.U6BK5GHyxX5.Start(ref stateMachine);
 			return stateMachine.U6BK5GHyxX5.Task;
 		}
-
-		static CallbackScope669_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -12391,11 +11614,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope700_0()
 		{
 		}
-
-		static CallbackScope700_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -12405,11 +11623,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope701_0()
 		{
-		}
-
-		static CallbackScope701_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12444,11 +11657,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope740_0()
 		{
 		}
-
-		static CallbackScope740_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -12467,11 +11675,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope749_0()
 		{
 		}
-
-		static CallbackScope749_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -12483,11 +11686,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope750_0()
 		{
-		}
-
-		static CallbackScope750_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12508,11 +11706,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope751_0()
 		{
-		}
-
-		static CallbackScope751_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12666,11 +11859,6 @@ awaiter = Task.Run(delegate
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		[StructLayout(LayoutKind.Auto)]
@@ -12743,11 +11931,6 @@ awaiter = Task.Run(delegate
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
-			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -12895,11 +12078,6 @@ awaiter = Task.Run(delegate
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine3()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public string GRw0o4xTcm4;
@@ -12956,11 +12134,6 @@ awaiter = Task.Run(delegate
 			stateMachine.mqeK5lYnd4T.Start(ref stateMachine);
 			return stateMachine.mqeK5lYnd4T.Task;
 		}
-
-		static CallbackScope751_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -12972,11 +12145,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope751_2()
 		{
-		}
-
-		static CallbackScope751_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -12991,11 +12159,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope751_3()
 		{
-		}
-
-		static CallbackScope751_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13109,11 +12272,6 @@ awaiter = Task.Run(delegate
 			}
 			return false;
 		}
-
-		static CallbackScope752_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13146,11 +12304,6 @@ awaiter = Task.Run(delegate
 				return new ArchivePet(id, name, level, index, null, hp, maxHp, skills);
 			}).ToArray();
 		}
-
-		static CallbackScope753_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13162,11 +12315,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope753_1()
 		{
-		}
-
-		static CallbackScope753_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13258,11 +12406,6 @@ awaiter = Task.Run(delegate
 			{
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
-			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
 			}
 		}
 
@@ -13365,11 +12508,6 @@ awaiter = Task.Run(delegate
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine2()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public Form SyO0MS559HY;
@@ -13413,11 +12551,6 @@ awaiter = Task.Run(delegate
 			stateMachine.surK5XlJ8pL.Start(ref stateMachine);
 			return stateMachine.surK5XlJ8pL.Task;
 		}
-
-		static CallbackScope754_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -13435,11 +12568,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope813_0()
 		{
 		}
-
-		static CallbackScope813_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13451,11 +12579,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope815_0()
 		{
-		}
-
-		static CallbackScope815_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13469,11 +12592,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope815_1()
 		{
 		}
-
-		static CallbackScope815_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13485,11 +12603,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope829_0()
 		{
-		}
-
-		static CallbackScope829_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13503,11 +12616,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope833_0()
 		{
 		}
-
-		static CallbackScope833_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13520,11 +12628,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope894_0()
 		{
 		}
-
-		static CallbackScope894_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13536,11 +12639,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope894_1()
 		{
-		}
-
-		static CallbackScope894_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13556,11 +12654,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope900_0()
 		{
 		}
-
-		static CallbackScope900_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13572,11 +12665,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope964_0()
 		{
-		}
-
-		static CallbackScope964_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13591,11 +12679,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope970_0()
 		{
-		}
-
-		static CallbackScope970_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13627,11 +12710,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope974_0()
 		{
 		}
-
-		static CallbackScope974_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -13656,11 +12734,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope977_1()
 		{
-		}
-
-		static CallbackScope977_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13687,11 +12760,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope979_1()
 		{
 		}
-
-		static CallbackScope979_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13710,11 +12778,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope988_0()
 		{
 		}
-
-		static CallbackScope988_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13726,11 +12789,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope988_1()
 		{
-		}
-
-		static CallbackScope988_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13748,11 +12806,6 @@ awaiter = Task.Run(delegate
 		public CallbackScope994_0()
 		{
 		}
-
-		static CallbackScope994_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -13766,11 +12819,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope994_1()
 		{
-		}
-
-		static CallbackScope994_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13891,22 +12939,12 @@ awaiter = Task.Run(delegate
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public IReadOnlyList<int> XaC0cQ16c4X;
 
 		public CallbackScope995_0()
 		{
-		}
-
-		static CallbackScope995_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -13919,11 +12957,6 @@ awaiter = Task.Run(delegate
 
 		public CallbackScope996_0()
 		{
-		}
-
-		static CallbackScope996_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -14345,11 +13378,6 @@ int[] expected = _003Cpet_003E5__3.Efforts.Select((byte value, int stat) => valu
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static AllocateEffortAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -14593,11 +13621,6 @@ int[] expected = _003Cpet_003E5__3.Efforts.Select((byte value, int stat) => valu
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static BattleOnceStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -14717,11 +13740,6 @@ result = new BattlePlanRecorder(_003C_003E8__1.fvE0G0fAq2F, delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static BeginPlanRecordingAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -14955,11 +13973,6 @@ awaiter = Task.Run(delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ChangeRifeComponentAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -15240,11 +14253,6 @@ _003Cname_003E5__7 = needed.First((PressurePotion p) => p.ItemId == callbackStat
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static EnsurePressureHpStockAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -15520,11 +14528,6 @@ _003Cname_003E5__7 = needed.First((PressurePotion p) => p.ItemId == callbackStat
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static EnsureSnowHpStockAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -15683,11 +14686,6 @@ _003Cname_003E5__7 = needed.First((PressurePotion p) => p.ItemId == callbackStat
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ExchangeAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -15867,11 +14865,6 @@ _003Cname_003E5__7 = needed.First((PressurePotion p) => p.ItemId == callbackStat
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ExpireInviteAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -16082,11 +15075,6 @@ _003Cname_003E5__7 = needed.First((PressurePotion p) => p.ItemId == callbackStat
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static FireSpellCoreAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -16905,11 +15893,6 @@ var callbackState66 = this;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static GameQueryResultAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -17167,11 +16150,6 @@ _003C_003E8__1.R420HxoEyTh.HandleCreated += delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static OpenGamePictureSettingsStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -17450,11 +16428,6 @@ _003C_003E8__1.NAr0M8FGDJp.CoreWebView2.NavigationCompleted += delegate(object? 
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static OpenHuiyingAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -18171,11 +17144,6 @@ _003C_003E8__1.NAr0M8FGDJp.CoreWebView2.NavigationCompleted += delegate(object? 
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static PressFirstPetAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -18300,11 +17268,6 @@ gameForm.BeginInvoke(delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ProbeTianjiPeerAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -18512,11 +17475,6 @@ result2 = result?.Where((EquipItem item) => item.WornBy(callbackState53._003C_00
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ReadCustomPlanEquipsAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -18985,11 +17943,6 @@ _003C_003E7__wrap5 = source.Where(((string Kind, uint Command, bool Selected) r)
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static ReadFreshHuiyingAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -19213,11 +18166,6 @@ _003C_003E7__wrap5 = source.Where(((string Kind, uint Command, bool Selected) r)
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static ReadPressureGuardianHpAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -19353,11 +18301,6 @@ _003C_003E7__wrap5 = source.Where(((string Kind, uint Command, bool Selected) r)
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RefreshTeamNowAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -19588,11 +18531,6 @@ static bool EvaluateRecoveredFilter4(ref ResolveBattleRankAsyncStateMachine stat
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ResolveBattleRankAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -19962,11 +18900,6 @@ int num4 = default;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RestoreHeldTheaterAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -20208,11 +19141,6 @@ awaiter = Task.Run(delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RestoreHuiyingAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -20578,11 +19506,6 @@ static bool EvaluateRecoveredFilter5(ref RunAgreedQueryAsyncStateMachine state, 
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RunAgreedQueryAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -20741,11 +19664,6 @@ static bool EvaluateRecoveredFilter5(ref RunAgreedQueryAsyncStateMachine state, 
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RunEquipAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -20936,11 +19854,6 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RunHospitalHealStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -21501,11 +20414,6 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RunMicroStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -21644,11 +20552,6 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RunQueryAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -21923,11 +20826,6 @@ array = (from p in gameForm.JJbV0t7Qwi()
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RunSpecialMicroAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -22131,11 +21029,6 @@ BattleWatcher _battleWatcher = default;
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RunTeamAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -22900,11 +21793,6 @@ BattleWatcher _battleWatcher = default;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RunWpePresetStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -23369,11 +22257,6 @@ TeamSkill? teamSkill = teamPet.Skills.FirstOrDefault((TeamSkill s) => s.Id == ca
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RunXikeliMicroAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -23481,11 +22364,6 @@ TeamSkill? teamSkill = teamPet.Skills.FirstOrDefault((TeamSkill s) => s.Id == ca
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RunYaJingLiStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -24214,11 +23092,6 @@ List<CombatSkill> source = (from id in _003C_003E8__1.tPk0K0gLKTt.Model.MySpirit
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static RunYaJingLiNativeFallbackStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -24400,11 +23273,6 @@ _003Cpets_003E5__4 = _003Cpets_003E5__4.Select(delegate(TeamPlanPet p)
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static SaveTeamAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -24805,11 +23673,6 @@ int num3 = default;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static SendSuppressFramesStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -24970,11 +23833,6 @@ _003C_003E8__1.EdL0PnLlRfH.FormClosed += delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ShowRoutineDialogStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -25239,11 +24097,6 @@ if (gameForm._battleWatcher == _003Cb_003E5__2 && _003Cb_003E5__2.TeamPetsSnapsh
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static StartTalentAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -26408,11 +25261,6 @@ var callbackState137 = this;
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static SyncHuiyingAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -26553,11 +25401,6 @@ awaiter = Task.Run(delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static TickHuiyingLocalStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -26842,11 +25685,6 @@ awaiter = Task.Run(delegate
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static ToggleTheaterFreeStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -27146,11 +25984,6 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static TryRunAodenuoSuppressionAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -31426,6 +30259,15 @@ bool flag = default;
 			case "致谢":
 				ShowAcknowledgments();
 				return;
+			case "AI推荐":
+				_battleAssistantPanel.ToggleAiAdvice(this);
+				return;
+			case "AI联动":
+				ToggleAdviceLink();
+				return;
+			case "执行推荐":
+				ExecuteAdvice(false);
+				return;
 			case "联系对方":
 				CopyOpponentQq();
 				return;
@@ -33326,7 +32168,8 @@ bool flag = default;
 			bool flag = j == _selectedAssistantTabIndex;
 			Point point = ClientThemeManager.UDDyE8hs146[flag ? "tabActive" : "tab"];
 			Color color = ((flag && SkinArtworkCache.dHOyIgg2pdt()) ? SkinArtworkCache.SjUyILSI3YO : Color.Black);
-			ClientThemeManager.MLCy0dJJM1f(P_0, ClientAppearanceSettings.B0j6xLJZHg(fSmQy4yg9JxB7RKogNk1.TabName), new Rectangle(rectangle.X, rectangle.Y, rectangle.Width, 23), color, true, point.X, point.Y);
+			string label = AssistantTabLabel(fSmQy4yg9JxB7RKogNk1.TabName);
+			ClientThemeManager.MLCy0dJJM1f(P_0, label, new Rectangle(rectangle.X, rectangle.Y, rectangle.Width, 23), color, true, point.X, point.Y);
 		}
 	}
 
@@ -42372,7 +41215,7 @@ int num3 = default;
 									CallbackScope894_1 CS_0024_003C_003E8__locals17 = new CallbackScope894_1();
 									CS_0024_003C_003E8__locals17.iJG0SPjUETs = CS_0024_003C_003E8__locals15;
 									CS_0024_003C_003E8__locals17.jYj0SKMQ1nb = current.TabName;
-									NKrhtoKYuA.Items.Add(ClientAppearanceSettings.B0j6xLJZHg(CS_0024_003C_003E8__locals17.jYj0SKMQ1nb), null, delegate
+									NKrhtoKYuA.Items.Add(AssistantTabLabel(CS_0024_003C_003E8__locals17.jYj0SKMQ1nb), null, delegate
 									{
 										CS_0024_003C_003E8__locals17.iJG0SPjUETs.uZ60SHxvdn0.omlIZ1SmUr(CS_0024_003C_003E8__locals17.jYj0SKMQ1nb);
 									});
@@ -43067,6 +41910,7 @@ int num3 = default;
 
 	protected override void OnDeactivate(EventArgs e)
 	{
+		StopAdviceLink("已切出微端，联动停止");
 		vmqITYJuuu("deactivated");
 		base.OnDeactivate(e);
 	}
@@ -50232,7 +49076,6 @@ bool flag = default;
 
 	static GameForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		EG8U3odfnN = new CompactBtn[11]
 		{
 			new CompactBtn("刷新", new Rectangle(2, 590, 46, 21), false),

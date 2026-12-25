@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -21,10 +20,5 @@ public sealed class SpiritUpgrade
 	{
 		this.Spirit = new SpiritInfo();
 		this.PropsVar = new SpiritPropertysVar();
-	}
-
-	static SpiritUpgrade()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

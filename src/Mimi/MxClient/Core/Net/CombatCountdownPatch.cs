@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Data.Update;
 using MxClient.Startup;
 
@@ -124,11 +123,6 @@ public static class CombatCountdownPatch
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static FetchOriginalAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -354,11 +348,6 @@ public static class CombatCountdownPatch
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static InstallAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -447,11 +436,6 @@ public static class CombatCountdownPatch
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
 		{
 			SetStateMachine(P_0);
-		}
-
-		static DelayedInstallAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -562,7 +546,6 @@ public static class CombatCountdownPatch
 
 	static CombatCountdownPatch()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		wu4ggsPV1B9 = new string[2] { "/plugins/Combat/CombatPluginLib.swf", "/plugins/Combat/CombatPluginLib.60430.swf" };
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Data;
@@ -21,7 +20,6 @@ public readonly record struct CombatStats(
 
 	static CombatStats()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Zero = new CombatStats(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
 	}
 }

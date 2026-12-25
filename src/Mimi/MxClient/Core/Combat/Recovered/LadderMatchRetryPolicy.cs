@@ -307,9 +307,4 @@ internal sealed class LadderMatchRetryPolicy
         }
         return false;
     }
-
-    static LadderMatchRetryPolicy()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
-    }
 }

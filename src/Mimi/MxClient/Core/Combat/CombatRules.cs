@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -15,22 +14,12 @@ public sealed class CombatRules
 	private sealed class CallbackScope184_0
 	{
 		public byte[] KBkExcxN821;
-
-		static CallbackScope184_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope196_0
 	{
 		public AttackResInfo j0REx5VWgp3;
-
-		static CallbackScope196_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -39,11 +28,6 @@ public sealed class CombatRules
 		public bool PLtEx8alDtE;
 
 		public int PS1ExOA8hIo;
-
-		static CallbackScope197_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -65,11 +49,6 @@ public sealed class CombatRules
 		public uint ET0ExeBN0sA;
 
 		public AttackResInfo UOsExiUDtiQ;
-
-		static CallbackScope198_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -80,33 +59,18 @@ public sealed class CombatRules
 		public int O5oEx3UKfFE;
 
 		public bool j6JExVL5t2a;
-
-		static CallbackScope203_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope203_1
 	{
 		public AttackResInfo Q5TExWJeT6W;
-
-		static CallbackScope203_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope204_0
 	{
 		public uint MrkExva2xGX;
-
-		static CallbackScope204_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly CombatModel TbfgjafcsI4;
@@ -208,6 +172,8 @@ public sealed class CombatRules
 	public ExplicitContinuationMechanics ExplicitContinuations { get; }
 
 	public ContinuationMechanics Continuations { get; }
+
+	internal BattleExperienceSession? Experience { get; set; }
 
 	public FlightDanceMechanics FlightDance { get; }
 
@@ -410,6 +376,7 @@ public sealed class CombatRules
 
 	public void Reset()
 	{
+		Experience = null;
 		Buds.Reset();
 		FlatHealing.Reset();
 		HealingBlock.Reset();
@@ -1903,10 +1870,5 @@ public sealed class CombatRules
 				reference = P_1;
 			}
 		}
-	}
-
-	static CombatRules()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

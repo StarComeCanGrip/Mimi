@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Layout;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -19,22 +18,12 @@ internal sealed class DockableWorkspacePanel : BufferedPanel
 		public Control ASJ0OMKg9nq;
 
 		public DockableWorkspacePanel DqZ0OSryWaD;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope36_0
 	{
 		public Action aED0OcZrpR6;
-
-		static CallbackScope36_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -47,11 +36,6 @@ internal sealed class DockableWorkspacePanel : BufferedPanel
 		public Point EUx0OOJOXuw;
 
 		public Point bJ40OD1PfDP;
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -62,11 +46,6 @@ internal sealed class DockableWorkspacePanel : BufferedPanel
 		public Point tDx0OYmE8cW;
 
 		public Point aKr0O4Zi3mZ;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly UiTransitionAnimator cR4yE2CDCqS;
@@ -491,10 +470,5 @@ internal sealed class DockableWorkspacePanel : BufferedPanel
 	private void SmayEq4yFjR(object? _, EventArgs P_1)
 	{
 		NXAyEdZIWuq();
-	}
-
-	static DockableWorkspacePanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -162,11 +161,6 @@ internal sealed class DelayedTooltipController : IDisposable
 		{
 			return (int)Math.Ceiling(P_1.KdnKMbwCgO0.MeasureString(O4OHCaaHbO4, ypjHCnLkC5D, P_0, P_1.viJKMgli4Rk).Height) + 1;
 		}
-
-		static RichTooltipForm()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -175,11 +169,6 @@ internal sealed class DelayedTooltipController : IDisposable
 		public DelayedTooltipController VwgHCWHVbIp;
 
 		public RichTooltipForm kN5HCqmZKRo;
-
-		static CallbackScope10_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly Timer PiMMHB47tf;
@@ -333,10 +322,5 @@ internal sealed class DelayedTooltipController : IDisposable
 	{
 		PiMMHB47tf.Stop();
 		Ttso1dGG3B();
-	}
-
-	static DelayedTooltipController()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

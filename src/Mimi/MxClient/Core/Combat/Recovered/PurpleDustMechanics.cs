@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -33,22 +32,12 @@ internal sealed class PurpleDustMechanics
 				}
 			}
 		}
-
-		static PurpleDustTargetState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope10_0
 	{
 		public AttackResInfo CYKucfII4Ll;
-
-		static CallbackScope10_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly PurpleDustTargetState UpPHPQbeETS;
@@ -117,10 +106,5 @@ internal sealed class PurpleDustMechanics
 	{
 		UpPHPQbeETS = new PurpleDustTargetState();
 		aDjHPNVGqUX = new PurpleDustTargetState();
-	}
-
-	static PurpleDustMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

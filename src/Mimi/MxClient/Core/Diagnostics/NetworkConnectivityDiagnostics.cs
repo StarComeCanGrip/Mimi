@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Diagnostics;
 
@@ -124,11 +123,6 @@ internal sealed class NetworkConnectivityDiagnostics
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static CheckResolutionAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -386,7 +380,6 @@ internal sealed class NetworkConnectivityDiagnostics
 
 	static NetworkConnectivityDiagnostics()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		mJEgrlMsjW1 = new Lazy<Task<bool?>>(Ig7grYbS9jc);
 	}
 }

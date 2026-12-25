@@ -3,7 +3,6 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -203,11 +202,6 @@ public static class Adf
 			CheckSum = this.CheckSum;
 			Length = this.Length;
 		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public struct Frame : IEquatable<Frame>
@@ -334,11 +328,6 @@ public static class Adf
 			Head = this.Head;
 			Body = this.Body;
 		}
-
-		static Frame()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const ushort Magic = 38183;
@@ -416,10 +405,5 @@ public static class Adf
 	public static string Describe(Frame f)
 	{
 		return $"magic=0x{38183:X4} cmd=0x{f.Head.CmdId:X6} uin={f.Head.Uin} seq={f.Head.Serial} len={f.Body.Length}";
-	}
-
-	static Adf()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

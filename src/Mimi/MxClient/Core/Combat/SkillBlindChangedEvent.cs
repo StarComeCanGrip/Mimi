@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -109,10 +108,5 @@ public sealed record SkillBlindChangedEvent : BattleEvent
 		SkillId = this.SkillId;
 		Remaining = this.Remaining;
 		Kind = this.Kind;
-	}
-
-	static SkillBlindChangedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

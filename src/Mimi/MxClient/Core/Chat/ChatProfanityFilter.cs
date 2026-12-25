@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Chat;
@@ -18,11 +17,6 @@ internal static class ChatProfanityFilter
 
 		public CallbackScope2_0()
 		{
-		}
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -66,7 +60,6 @@ internal static class ChatProfanityFilter
 
 	static ChatProfanityFilter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		HZvPrCVXCv = new string[32]
 		{
 			"傻逼", "傻屄", "傻比", "傻b", "煞笔", "煞筆", "脑残", "腦殘", "狗杂种", "狗雜種",

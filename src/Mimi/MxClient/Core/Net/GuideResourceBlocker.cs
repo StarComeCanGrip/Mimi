@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Resources;
 
 namespace MxClient.Core.Net;
@@ -19,11 +18,6 @@ public static class GuideResourceBlocker
 	private sealed class CallbackScope14_0
 	{
 		public List<string> JSd0Noi3QX1;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -32,11 +26,6 @@ public static class GuideResourceBlocker
 		public string Kew0NSm9oGQ;
 
 		public GuideCacheItemState Jlr0NxbTKiI;
-
-		static CallbackScope18_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -377,11 +366,6 @@ public static class GuideResourceBlocker
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PrepareAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -484,11 +468,6 @@ public static class GuideResourceBlocker
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static RepairLegacyAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly SemaphoreSlim VoMg0elCwUI;
@@ -533,7 +512,6 @@ public static class GuideResourceBlocker
 
 	static GuideResourceBlocker()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		VoMg0elCwUI = new SemaphoreSlim(1, 1);
 		QNjg0ibpYZn = new ConcurrentDictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
 		CNLg0FtxqnP = "";

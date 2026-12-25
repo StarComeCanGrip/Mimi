@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Behavior;
 
 public static class DpiPolicy
@@ -72,10 +70,5 @@ public static class DpiPolicy
 			return DpiChoice.UnawareGdiScaled;
 		}
 		return DpiChoice.System;
-	}
-
-	static DpiPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

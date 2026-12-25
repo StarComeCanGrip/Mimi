@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Net;
 
 namespace MxClient.Core.Resources;
@@ -128,10 +127,5 @@ internal sealed class NavigationIconResourceSession : IDisposable
 		aQNgKA3gHrj = "https://res.17roco.qq.com/tianji-native/" + Guid.NewGuid().ToString("N") + "/";
 		AZkgK17fOsN = new List<string>();
 		ijKgKfw42nE = new object();
-	}
-
-	static NavigationIconResourceSession()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

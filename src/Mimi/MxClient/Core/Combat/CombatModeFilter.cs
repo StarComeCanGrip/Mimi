@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -119,7 +118,6 @@ public sealed class CombatModeFilter
 
 	static CombatModeFilter()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		NewsBlockedBody = new byte[46]
 		{
 			10, 44, 8, 255, 255, 255, 255, 15, 18, 36,

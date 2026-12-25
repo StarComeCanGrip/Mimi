@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -731,10 +730,5 @@ public sealed class SpiritState
 		this.GangA = -1;
 		this.GangTip = "";
 		this.GangCap = 2;
-	}
-
-	static SpiritState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

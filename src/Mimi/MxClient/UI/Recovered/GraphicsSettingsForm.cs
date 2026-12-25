@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.UI.Controls;
 using MxClient.UI.Theming;
@@ -523,7 +522,6 @@ internal sealed class GraphicsSettingsForm : ClientSurfaceForm
 
 	static GraphicsSettingsForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		EYeQsHPWH1 = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 9f, FontStyle.Bold);
 	}
 

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -102,10 +101,5 @@ internal sealed record QueryBattle
 		Delays = this.Delays;
 		Team = this.Team;
 		ObservedAt = this.ObservedAt;
-	}
-
-	static QueryBattle()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

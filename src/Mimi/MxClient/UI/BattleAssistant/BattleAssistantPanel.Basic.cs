@@ -22,6 +22,37 @@ namespace MxClient.UI.Recovered;
 
 internal sealed partial class BattleAssistantPanel
 {
+	private readonly ComboBox _advicePicker = new();
+	internal Action? AdviceModeChanged { get; init; }
+
+	private static int AdviceMode(AppConfig config) => !config.ShowBattleAdvice ? 0 : config.UseCodexAdvice ? 2 : 1;
+
+	internal void ToggleAiAdvice(IWin32Window owner) =>
+		SetAdviceMode(owner, AdviceMode(ApplicationStartup.GetConfig()) == 2 ? 1 : 2);
+
+	private void SetAdviceMode(IWin32Window owner, int mode)
+	{
+		var config = ApplicationStartup.GetConfig();
+		if (mode == AdviceMode(config)) return;
+		if (mode == 2)
+		{
+			_advicePicker.SelectedIndex = AdviceMode(config);
+			if (!System.IO.File.Exists(CodexBattleAdvisor.Executable))
+			{
+				MessageBox.Show(owner, "未找到 npm 安装的 Windows x64 Codex CLI，请先安装并登录。", "实时选招推荐");
+				return;
+			}
+			if (MessageBox.Show(owner, "仅本次启动启用：微端调用本机 Codex，使用你配置的模型服务（可能为第三方），向该服务发送本局双方宠物、技能、PP、血量、战斗状态和估伤，可能消耗额度。不会附带账号、昵称或战斗日志。\n\n控制台显示局面、进度和建议。关闭窗口不影响推荐。超时保留本地判断，不自动出招或换宠。确认信任当前模型服务并启用？",
+				"启用 Codex 推荐", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+		}
+		config.ShowBattleAdvice = mode != 0;
+		config.UseCodexAdvice = mode == 2;
+		_advicePicker.SelectedIndex = mode;
+		config.Save();
+		_setStatus?.Invoke(mode switch { 2 => "AI推荐已开启（仅本次启动）", 1 => "已切换到本地推荐", _ => "已关闭选招推荐" });
+		AdviceModeChanged?.Invoke();
+	}
+
 	private void CreateBasicControls()
 	{
 		var heightLabel = new Label
@@ -146,7 +177,16 @@ internal sealed partial class BattleAssistantPanel
 		{
 			_onCommand?.Invoke("执行方案");
 		};
-		Control[] array = new Control[5] { heightLabel, heightPicker, outlinedActionButton3, outlinedActionButton, outlinedActionButton2 };
+		var advicePicker = _advicePicker;
+		advicePicker.SetBounds(854, 105, 84, 22);
+		advicePicker.Font = _smallFont;
+		advicePicker.DropDownStyle = ComboBoxStyle.DropDownList;
+		advicePicker.AccessibleName = "实时选招推荐";
+		advicePicker.Items.AddRange(["推荐关闭", "本地推荐", "AI推荐"]);
+		advicePicker.SelectedIndex = AdviceMode(ApplicationStartup.GetConfig());
+		advicePicker.SelectionChangeCommitted += delegate { SetAdviceMode(this, advicePicker.SelectedIndex); };
+		_toolTip.SetToolTip(advicePicker, "在技能上方显示建议，不自动出招。AI推荐需单独授权，回放不发送。重启后恢复本地推荐。");
+		Control[] array = [heightLabel, heightPicker, outlinedActionButton3, outlinedActionButton, outlinedActionButton2, advicePicker];
 		base.Controls.AddRange(array);
 		_basicControls.AddRange(array);
 	}

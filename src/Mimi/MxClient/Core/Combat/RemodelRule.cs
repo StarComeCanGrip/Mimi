@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -16,10 +15,5 @@ public sealed class RemodelRule
 	public RemodelRule()
 	{
 		this.Note = "";
-	}
-
-	static RemodelRule()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

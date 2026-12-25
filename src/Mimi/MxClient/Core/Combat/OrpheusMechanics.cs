@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -33,11 +32,6 @@ public sealed class OrpheusMechanics
 		public OrpheusActionObservation()
 		{
 			zTUuHhVUJOl = new HashSet<string>(StringComparer.Ordinal);
-		}
-
-		static OrpheusActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -165,11 +159,6 @@ public sealed class OrpheusMechanics
 			NearLimit = this.NearLimit;
 			Summary = this.Summary;
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -187,22 +176,12 @@ public sealed class OrpheusMechanics
 	private sealed class CallbackScope23_0
 	{
 		public AttackResInfo Webu0KnLRLh;
-
-		static CallbackScope23_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope25_0
 	{
 		public AttackResInfo gB6u06tUJK6;
-
-		static CallbackScope25_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -216,11 +195,6 @@ public sealed class OrpheusMechanics
 	private sealed class CallbackScope31_0
 	{
 		public ushort HZku0S4crBx;
-
-		static CallbackScope31_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const ushort Talent = 95;
@@ -817,10 +791,5 @@ public sealed class OrpheusMechanics
 	internal static void A7iHHrRMiAQ(int P_0, ref CallbackScope29_0 P_1)
 	{
 		P_1.qifu0o5SO5J |= (ushort)(1 << Math.Clamp(P_0, 0, 8));
-	}
-
-	static OrpheusMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

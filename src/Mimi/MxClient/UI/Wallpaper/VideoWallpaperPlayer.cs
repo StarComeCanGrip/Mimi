@@ -7,7 +7,6 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Diagnostics;
 
 namespace MxClient.UI.Wallpaper;
@@ -27,11 +26,6 @@ internal sealed class VideoWallpaperPlayer : IDisposable
 		public VideoWallpaperPlayer xnD05K94VvW;
 
 		public string GRv05PXSaAq;
-
-		static CallbackScope41_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Guid YS8TzXilZ1;
@@ -614,7 +608,6 @@ internal sealed class VideoWallpaperPlayer : IDisposable
 
 	static VideoWallpaperPlayer()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		YS8TzXilZ1 = new Guid("fb394f3d-ccf1-42ee-bbb3-f9b845d5681d");
 		KuhAbcaHpv = new Guid("0f81da2c-b537-4672-a8b2-a681b17307a3");
 		c43Ay5MX2t = new Guid("48eba18e-f8c9-4687-bf11-0a74c9f96a8f");

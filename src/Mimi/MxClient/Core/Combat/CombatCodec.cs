@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -13,11 +12,6 @@ public static class CombatCodec
 		public byte[] vVpEK167PJc;
 
 		public byte[] KjJEKfSGNYn;
-
-		static CallbackScope27_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -682,10 +676,5 @@ public static class CombatCodec
 			return null;
 		}
 		return P_0.Spirits[num];
-	}
-
-	static CombatCodec()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

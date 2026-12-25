@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Behavior;
 
@@ -18,7 +17,6 @@ internal static class PetSkillCacheLoader
 
 	static PetSkillCacheLoader()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		ugyyokQCjhM = new PetSkillCache(nqEyoQNTTpF, EXCyo2EBI7b);
 		AppDomain.CurrentDomain.ProcessExit += delegate
 		{

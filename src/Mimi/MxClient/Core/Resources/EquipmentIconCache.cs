@@ -6,7 +6,6 @@ using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 using MxClient.Core.Combat;
 
@@ -112,11 +111,6 @@ internal static class EquipmentIconCache
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public int fxdH98WDXeg;
@@ -129,11 +123,6 @@ internal static class EquipmentIconCache
 
 		public CallbackScope3_0()
 		{
-		}
-
-		static CallbackScope3_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -178,7 +167,6 @@ internal static class EquipmentIconCache
 
 	static EquipmentIconCache()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		hn3YTT9Vfy = Path.Combine(AppConfig.OwnDir, "equips");
 		da7YA1TaJR = new HttpClient
 		{

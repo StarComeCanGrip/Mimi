@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -76,10 +75,5 @@ public sealed class CombatRuntime
 	private void WVPgD70mVyt(object? _, CombatStartedEvent P_1)
 	{
 		LastStarted = P_1.Start;
-	}
-
-	static CombatRuntime()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

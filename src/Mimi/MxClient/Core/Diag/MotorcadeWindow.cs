@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -105,10 +104,5 @@ internal sealed record MotorcadeWindow
 		Lineup = this.Lineup;
 		Rank = this.Rank;
 		PeakRank = this.PeakRank;
-	}
-
-	static MotorcadeWindow()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

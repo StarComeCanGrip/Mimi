@@ -3,7 +3,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Interop;
 
@@ -198,7 +197,6 @@ internal static class RifeComponentInstaller
 
 	static RifeComponentInstaller()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		wvUgMKo16Oy = new(string, string)[7]
 		{
 			("TianjiRifeDisplay.dll", "6B314F7368E5B81B728BCD65304D091D9D01DC7176134DE4A8FD5D4A68933ECE"),

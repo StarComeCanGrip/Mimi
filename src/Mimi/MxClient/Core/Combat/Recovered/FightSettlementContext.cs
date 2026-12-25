@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -214,11 +213,6 @@ internal sealed class FightSettlementContext
 			P_5 = QXPEcmSreBk();
 			P_6 = PEfEcC9EoTD();
 		}
-
-		static Death()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Receipt : IEquatable<Receipt>
@@ -352,22 +346,12 @@ internal sealed class FightSettlementContext
 			P_1 = Slot;
 			P_2 = SBOErydii05();
 		}
-
-		static Receipt()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope23_0
 	{
 		public ContinuationEffectNotice xAaEr4657xA;
-
-		static CallbackScope23_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -490,33 +474,18 @@ internal sealed class FightSettlementContext
 				wYcErBy5xDl[uid] = num3;
 			}
 		}
-
-		static CallbackScope25_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope25_1
 	{
 		public uint df8ErmKPtK3;
-
-		static CallbackScope25_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope25_2
 	{
 		public AttackResInfo rxKErwOVNyB;
-
-		static CallbackScope25_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private HashSet<Receipt>? yTSgU2Mqgg3;
@@ -1319,10 +1288,5 @@ internal sealed class FightSettlementContext
 			return fightResult;
 		}
 		return P_0;
-	}
-
-	static FightSettlementContext()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

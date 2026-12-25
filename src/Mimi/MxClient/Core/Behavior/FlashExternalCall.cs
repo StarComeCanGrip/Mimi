@@ -8,7 +8,6 @@ using System.Text;
 using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -131,11 +130,6 @@ public static class FlashExternalCall
 			Account = this.Account;
 			Mode = this.Mode;
 		}
-
-		static Invocation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const string PlatformMethod = "get_platfrom_src";
@@ -241,10 +235,5 @@ public static class FlashExternalCall
 		{
 			return false;
 		}
-	}
-
-	static FlashExternalCall()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

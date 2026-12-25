@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -12,11 +11,6 @@ internal static class HealingAmountEstimator
 	private sealed class CallbackScope1_0
 	{
 		public AttackResInfo brtuLZsAH13;
-
-		static CallbackScope1_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -25,11 +19,6 @@ internal static class HealingAmountEstimator
 		public TalentDisplayMark LAMuLtfuR7r;
 
 		public string qC9uLwpZFTk;
-
-		static CallbackScope1_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal static bool HuGHogrRGe5(int P_0, int P_1, HpVar P_2)
@@ -191,10 +180,5 @@ internal static class HealingAmountEstimator
 			return (num, item);
 		}
 		return null;
-	}
-
-	static HealingAmountEstimator()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

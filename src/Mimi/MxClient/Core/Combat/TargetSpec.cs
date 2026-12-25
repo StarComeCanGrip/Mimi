@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -57,10 +56,5 @@ public static class TargetSpec
 			return value.ToString(CultureInfo.InvariantCulture);
 		}
 		return value + "／" + maxHp + "（" + ((double)value * 100.0 / (double)maxHp).ToString("0.#", CultureInfo.InvariantCulture) + "%）";
-	}
-
-	static TargetSpec()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

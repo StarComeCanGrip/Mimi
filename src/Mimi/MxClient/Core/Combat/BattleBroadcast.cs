@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -139,11 +138,6 @@ public sealed class BattleBroadcast
 			Rows = hItEbOCDInV;
 			P_1 = dIxEbDUMerR();
 		}
-
-		static ExportSnapshot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct TextRange(int P_0, int P_1) : IEquatable<TextRange>
@@ -249,11 +243,6 @@ public sealed class BattleBroadcast
 		{
 			P_0 = sK7Eb7GNtTP();
 			P_1 = t2jEb3yvbjX();
-		}
-
-		static TextRange()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -417,11 +406,6 @@ public sealed class BattleBroadcast
 			P_1 = B0YEbtBfVFY();
 			P_2 = lxmEbhOBkJR();
 			P_3 = UCOEbQZNA7c();
-		}
-
-		static LineFormat()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -649,11 +633,6 @@ public sealed class BattleBroadcast
 			P_6 = PsJEyr8sLlW();
 			P_7 = OrpEy8uN5Qd();
 		}
-
-		static OrderSlot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class LineVisibilityState
@@ -661,11 +640,6 @@ public sealed class BattleBroadcast
 		public bool HiHEyaEWD7D;
 
 		public bool W4oEy3DTOvM;
-
-		static LineVisibilityState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public sealed class BroadcastCursor
@@ -681,11 +655,6 @@ public sealed class BattleBroadcast
 		public BroadcastCursor()
 		{
 			Generation = -1;
-		}
-
-		static BroadcastCursor()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -812,11 +781,6 @@ public sealed class BattleBroadcast
 			P_0 = KWbEyqdu37k();
 			P_1 = PXnEyjd3uNa();
 			P_2 = GxcEymCtPdZ();
-		}
-
-		static SettlementSource()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1010,11 +974,6 @@ public sealed class BattleBroadcast
 			P_3 = NX0Egg39unS();
 			P_4 = zZUEgEgF3xw();
 		}
-
-		static GuardLine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct GuardReadout(string P_0, string P_1) : IEquatable<GuardReadout>
@@ -1149,11 +1108,6 @@ public sealed class BattleBroadcast
 			P_0 = J4tEgrAhEBx();
 			P_1 = P6TEg83fPjw();
 		}
-
-		static GuardReadout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class BufferedReportScope : IDisposable
@@ -1207,11 +1161,6 @@ public sealed class BattleBroadcast
 			}
 			hTyEg3cDxUl.DJQgJhaem4N();
 		}
-
-		static BufferedReportScope()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ReportOrderingState
@@ -1240,11 +1189,6 @@ public sealed class BattleBroadcast
 		{
 			cLtEgW4GrkT = P_0;
 			n9cEgqYao9U = P_1;
-		}
-
-		static ReportOrderingState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1312,11 +1256,6 @@ public sealed class BattleBroadcast
 				return bq9EgQ62EXK;
 			}
 			return s0LEgRDYDYf;
-		}
-
-		static ReportLineState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1424,44 +1363,24 @@ public sealed class BattleBroadcast
 			P_0 = jlJEHELoq9i();
 			P_1 = tArEHPkmuPB();
 		}
-
-		static DisplayRow()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope116_0
 	{
 		public uint P6OEHQwgvFZ;
-
-		static CallbackScope116_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope117_0
 	{
 		public uint UavEHTO6p6l;
-
-		static CallbackScope117_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope120_0
 	{
 		public int I5dEH1NbEO7;
-
-		static CallbackScope120_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1483,33 +1402,18 @@ public sealed class BattleBroadcast
 		public (uint, uint, byte) zHRE0ENc6rn;
 
 		public SkillCastEvent yCYE0u9eSF1;
-
-		static CallbackScope146_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope148_0
 	{
 		public ReplaceSpirit a9sE0GYyiBC;
-
-		static CallbackScope148_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope157_0
 	{
 		public SpiritState dddE0oyKGmG;
-
-		static CallbackScope157_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1532,11 +1436,6 @@ public sealed class BattleBroadcast
 		public bool KOUE0Dd8kR7;
 
 		public OrderSlot? yQ2E0JlITFD;
-
-		static CallbackScope172_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1628,11 +1527,6 @@ public sealed class BattleBroadcast
 				NYoE0i1aAUx.OA0EgNsO6P7[tuple] = NYoE0i1aAUx.OA0EgNsO6P7.GetValueOrDefault(tuple) | CS_0024_003C_003E8__locals21.V1IE0WTQjOq;
 			}
 		}
-
-		static CallbackScope187_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1645,22 +1539,12 @@ public sealed class BattleBroadcast
 		public ReportOrderingKind V1IE0WTQjOq;
 
 		public CallbackScope187_0 GGZE0q8YByu;
-
-		static CallbackScope187_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope187_3
 	{
 		public BuffInfo E20E0BVdPhu;
-
-		static CallbackScope187_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1680,11 +1564,6 @@ public sealed class BattleBroadcast
 		public bool iF5E0C0ZkFv;
 
 		public FightSettlementContext.Death tkdE0hDRbMc;
-
-		static CallbackScope193_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1712,11 +1591,6 @@ public sealed class BattleBroadcast
 		public BattleBroadcast PaXEEgGgxJa;
 
 		public ContinuationEffectNotice FDfEEHoy0Ov;
-
-		static CallbackScope200_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1725,11 +1599,6 @@ public sealed class BattleBroadcast
 		public int KB1EEEhOTOq;
 
 		public CallbackScope200_0 cSsEEuA03xd;
-
-		static CallbackScope200_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1792,11 +1661,6 @@ public sealed class BattleBroadcast
 				}));
 			}
 		}
-
-		static CallbackScope201_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1807,33 +1671,18 @@ public sealed class BattleBroadcast
 		public (int, string)[] XtfEEerbyOS;
 
 		public int DxWEEitGA5m;
-
-		static CallbackScope56_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope86_0
 	{
 		public FightResult sq9EEaQxHP7;
-
-		static CallbackScope86_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope98_0
 	{
 		public ContinuationEffectNotice vVnEEW8RQCT;
-
-		static CallbackScope98_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2105,11 +1954,6 @@ public sealed class BattleBroadcast
 		{
 			return ((IEnumerable<GuardLine>)this).GetEnumerator();
 		}
-
-		static GuardMessagesIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2274,11 +2118,6 @@ public sealed class BattleBroadcast
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(int, int)>)this).GetEnumerator();
-		}
-
-		static StatusHighlightsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -7070,7 +6909,6 @@ public sealed class BattleBroadcast
 
 	static BattleBroadcast()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		D0qgdo4wihB = new Regex("(?:陷入|携带|(?<=”))[\\[【](?<names>[^\\[\\]【】\\r\\n]+)[\\]】](?=状态(?:生效。)?$|异常，请留意）|[；）])|（携带(?<names>[\\p{L}、]+)异常）$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 		NKQgdMPOLtR = new Regex("^(?:\\[Round-[0-9]+\\] )?\\[抓瞎\\] .+[\\[【][^\\]】]+[\\]】]剩余(?<number>[0-9]+)(?:次|回合)(?:，限制结束)?$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 	}

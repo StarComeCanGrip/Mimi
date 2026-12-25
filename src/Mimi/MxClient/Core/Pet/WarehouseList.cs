@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet;
 
@@ -43,10 +42,5 @@ public static class WarehouseList
 			num3++;
 		}
 		return null;
-	}
-
-	static WarehouseList()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

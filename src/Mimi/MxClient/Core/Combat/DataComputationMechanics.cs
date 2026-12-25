@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -114,11 +113,6 @@ public sealed class DataComputationMechanics
 		{
 			P_0 = KlqEiwHGgRF();
 			P_1 = pf8EiXer9sA();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -326,11 +320,6 @@ public sealed class DataComputationMechanics
 			P_5 = a3pEFGOvh5w();
 			P_6 = TPHEFMOsWgr();
 		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ComputationCandidateState
@@ -356,11 +345,6 @@ public sealed class DataComputationMechanics
 			Xp0EFYYmpu3 = new HashSet<Plan>();
 			m7TEF4Jw0iK = new HashSet<int> { 0 };
 			SRqEFncIR7Z = "";
-		}
-
-		static ComputationCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -524,11 +508,6 @@ public sealed class DataComputationMechanics
 			P_1 = YZlEFj9jdoD();
 			P_2 = rXBEFm6ryqD();
 		}
-
-		static OwnEvidence()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ComputationObservation
@@ -538,11 +517,6 @@ public sealed class DataComputationMechanics
 		public int WkPEFNItge3;
 
 		public byte? fafEF2q4Wag;
-
-		static ComputationObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Healing(int P_0, int P_1, int P_2) : IEquatable<Healing>
@@ -669,77 +643,42 @@ public sealed class DataComputationMechanics
 			P_1 = aoFEF12w7ug();
 			P_2 = aPtE7bLBKYT();
 		}
-
-		static Healing()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope35_0
 	{
 		public SpiritState m3mE71FBMcb;
-
-		static CallbackScope35_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope35_1
 	{
 		public HashSet<byte> pFEE7zjUSUa;
-
-		static CallbackScope35_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope46_0
 	{
 		public uint qAvEnyn5EiO;
-
-		static CallbackScope46_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_0
 	{
 		public FightResult m4iEn0ObNvQ;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_1
 	{
 		public Plan qJnEnK9fgFo;
-
-		static CallbackScope47_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_2
 	{
 		public AttackResInfo QmTEnG6CId6;
-
-		static CallbackScope47_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -750,55 +689,30 @@ public sealed class DataComputationMechanics
 		public int kjZEnSC2Ood;
 
 		public Pet UaGEnxRIGMu;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope50_0
 	{
 		public HashSet<int> mkbEnrDYRYb;
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_0
 	{
 		public uint mDFEnLoX9xe;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope58_0
 	{
 		public ComputationCandidateState dx3EnOd0Iog;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope65_0
 	{
 		public string[] KUWEnJwCB6E;
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3409u;
@@ -1860,10 +1774,5 @@ public sealed class DataComputationMechanics
 	private bool dUPgRMdbVFF(KeyValuePair<Pet, ComputationCandidateState> P_0)
 	{
 		return P_0.Key.KlqEiwHGgRF() == AkggRSgL27G.MyUin;
-	}
-
-	static DataComputationMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

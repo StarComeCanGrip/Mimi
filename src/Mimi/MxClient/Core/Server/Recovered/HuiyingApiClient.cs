@@ -13,7 +13,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using Mimi.Huiying;
 using MxClient.Core.Privacy;
 using MxClient.Core.Replay;
@@ -31,11 +30,6 @@ internal static class HuiyingApiClient
 		{
 			return JsonSerializer.SerializeToUtf8Bytes(VRu0Cyjh8sp, pg1yAwaqxnc);
 		}
-
-		static CallbackScope12_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -44,11 +38,6 @@ internal static class HuiyingApiClient
 		public string byP0CH1K4GT;
 
 		public uint v6B0C063bfp;
-
-		static CallbackScope20_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -57,11 +46,6 @@ internal static class HuiyingApiClient
 		public string i2H0CuMj98P;
 
 		public HuiyingRestoreProgress C8T0CKxFP1A;
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -70,11 +54,6 @@ internal static class HuiyingApiClient
 		public HashSet<string> pBF0CGMyiAe;
 
 		public string BTy0C6mrJdg;
-
-		static CallbackScope22_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -219,11 +198,6 @@ internal static class HuiyingApiClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConsentStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -352,11 +326,6 @@ internal static class HuiyingApiClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PairStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -451,11 +420,6 @@ internal static class HuiyingApiClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static RevokeStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -546,11 +510,6 @@ internal static class HuiyingApiClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SendStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -722,11 +681,6 @@ internal static class HuiyingApiClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static UploadStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1032,7 +986,6 @@ internal static class HuiyingApiClient
 
 	static HuiyingApiClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		NZ1yAtEMCMC = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

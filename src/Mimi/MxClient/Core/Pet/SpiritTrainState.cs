@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -178,10 +177,5 @@ public sealed class SpiritTrainState : IEquatable<SpiritTrainState>
 		Type = this.Type;
 		Attrs = this.Attrs;
 		Raw = this.Raw;
-	}
-
-	static SpiritTrainState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

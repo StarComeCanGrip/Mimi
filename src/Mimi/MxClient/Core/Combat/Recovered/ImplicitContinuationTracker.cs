@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 
 namespace MxClient.Core.Combat.Recovered;
@@ -114,11 +113,6 @@ internal sealed class ImplicitContinuationTracker
 		{
 			P_0 = E7RuUfi7sG6();
 			P_1 = PR4umyUGuao();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -289,11 +283,6 @@ internal sealed class ImplicitContinuationTracker
 			P_1 = IBnumxLXWM3();
 			P_2 = ISwum5DlHRu();
 			P_3 = YZ8umOBrODF();
-		}
-
-		static SeedDrain()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -675,11 +664,6 @@ internal sealed class ImplicitContinuationTracker
 			P_12 = tmZutEtdYQa();
 			P_13 = KvcutPKnX7T();
 		}
-
-		static Cycle()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Readout : IEquatable<Readout>
@@ -855,11 +839,6 @@ internal sealed class ImplicitContinuationTracker
 			P_3 = Kind;
 			P_4 = BJhutZ2vSCH();
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class SettlementObservationState
@@ -887,11 +866,6 @@ internal sealed class ImplicitContinuationTracker
 			VTZutpgEQNT = Array.Empty<int>();
 			bpwutsBnTka = Array.Empty<byte>();
 			gtLutTfM2gr = Array.Empty<byte>();
-		}
-
-		static SettlementObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1068,11 +1042,6 @@ internal sealed class ImplicitContinuationTracker
 			P_3 = AmquwPpXaCc();
 			P_4 = NuLuwoNFk7Y();
 		}
-
-		static DueInduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1081,11 +1050,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet RKLuhqxxWiY;
 
 		public Pet sVbuhvaoXhE;
-
-		static CallbackScope101_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1096,55 +1060,30 @@ internal sealed class ImplicitContinuationTracker
 		public CombatCatalog QgeuhtgOP7i;
 
 		public AttackResInfo Id0uhwCYdYl;
-
-		static CallbackScope102_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope106_0
 	{
 		public SkillCastEvent agmuhh8qbAd;
-
-		static CallbackScope106_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope107_0
 	{
 		public SkillCastEvent IdGuhRrfVdQ;
-
-		static CallbackScope107_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope62_0
 	{
 		public Pet iiNuhNwMtn8;
-
-		static CallbackScope62_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope65_0
 	{
 		public int Ekjuh9x86Bq;
-
-		static CallbackScope65_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1153,33 +1092,18 @@ internal sealed class ImplicitContinuationTracker
 		public SkillCastEvent sVNuhps61OJ;
 
 		public ImplicitContinuationTracker eQvuhs2n44H;
-
-		static CallbackScope68_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope69_0
 	{
 		public Pet YKQuhAITfDc;
-
-		static CallbackScope69_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope74_0
 	{
 		public AttackResInfo gZWuhzwmDaO;
-
-		static CallbackScope74_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -1212,22 +1136,12 @@ internal sealed class ImplicitContinuationTracker
 			}
 			return false;
 		}
-
-		static CallbackScope76_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope77_0
 	{
 		public AttackResInfo IZ4uXdAS6Jm;
-
-		static CallbackScope77_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1236,33 +1150,18 @@ internal sealed class ImplicitContinuationTracker
 		public int jIruXetfiGm;
 
 		public CallbackScope77_0 YEguXiv06x4;
-
-		static CallbackScope77_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope80_0
 	{
 		public Pet P5EuX7ou3cO;
-
-		static CallbackScope80_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope81_0
 	{
 		public Pet tj2uXa8OQnk;
-
-		static CallbackScope81_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1271,33 +1170,18 @@ internal sealed class ImplicitContinuationTracker
 		public Pet ldQuXI3cKaI;
 
 		public AttackResInfo BeSuXW6bQMc;
-
-		static CallbackScope85_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope86_0
 	{
 		public AttackResInfo n3auXZ01029;
-
-		static CallbackScope86_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope92_0
 	{
 		public uint GlwuXmV7Zy3;
-
-		static CallbackScope92_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1720,11 +1604,6 @@ internal sealed class ImplicitContinuationTracker
 			}
 			return false;
 		}
-
-		static CallbackScope96_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1733,11 +1612,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet rdXuRriVL7p;
 
 		public CallbackScope96_0 qB7uR5CNRvw;
-
-		static CallbackScope96_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1746,11 +1620,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet R8WuR8tM2di;
 
 		public uint lqduROGxPS6;
-
-		static CallbackScope96_10()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1759,11 +1628,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet B7cuRJ86w4w;
 
 		public (Pet, uint) i8PuRdZ267s;
-
-		static CallbackScope96_11()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1772,11 +1636,6 @@ internal sealed class ImplicitContinuationTracker
 		public uint PjIuR4oJXRY;
 
 		public CallbackScope96_0 Tc2uRe9JkRH;
-
-		static CallbackScope96_12()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1785,11 +1644,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet B2wuRFb3oN6;
 
 		public uint DYmuR7Txnti;
-
-		static CallbackScope96_13()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1798,11 +1652,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet u55uR3WfpAe;
 
 		public uint aJTuRVYxrYK;
-
-		static CallbackScope96_14()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1963,11 +1812,6 @@ internal sealed class ImplicitContinuationTracker
 			}
 			return true;
 		}
-
-		static CallbackScope96_15()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1978,11 +1822,6 @@ internal sealed class ImplicitContinuationTracker
 		public bool r0huRAwdgxT;
 
 		public CallbackScope96_15 SZJuR1KowLC;
-
-		static CallbackScope96_17()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1995,11 +1834,6 @@ internal sealed class ImplicitContinuationTracker
 		public SettlementObservationState ipMuQyMtg3w;
 
 		public AttackResInfo joXuQgkaGjI;
-
-		static CallbackScope96_18()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2008,11 +1842,6 @@ internal sealed class ImplicitContinuationTracker
 		public AttackAffect YlUuQ0TwGTT;
 
 		public CallbackScope96_18 T27uQERYCWc;
-
-		static CallbackScope96_19()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2033,11 +1862,6 @@ internal sealed class ImplicitContinuationTracker
 		public SpiritState zHhuQLoboSP;
 
 		public CallbackScope96_0 zWLuQ8SVeGb;
-
-		static CallbackScope96_20()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2046,11 +1870,6 @@ internal sealed class ImplicitContinuationTracker
 		public AttackAffect X9fuQJSmnNJ;
 
 		public CallbackScope96_20 mxquQdTQa6R;
-
-		static CallbackScope96_21()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2059,11 +1878,6 @@ internal sealed class ImplicitContinuationTracker
 		public Pet gOluQetpXN7;
 
 		public SettlementObservationState soeuQiN7k0l;
-
-		static CallbackScope96_22()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2072,22 +1886,12 @@ internal sealed class ImplicitContinuationTracker
 		public AttackAffect dHyuQ7IMUYR;
 
 		public CallbackScope96_22 sJguQnWeZhD;
-
-		static CallbackScope96_23()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope96_3
 	{
 		public int BDVuQ3YUtx1;
-
-		static CallbackScope96_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2100,11 +1904,6 @@ internal sealed class ImplicitContinuationTracker
 		public int OiAuQqNFlTa;
 
 		public SettlementObservationState P6PuQvMQ2nL;
-
-		static CallbackScope96_4()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2115,11 +1914,6 @@ internal sealed class ImplicitContinuationTracker
 		public AttackResInfo DXXuQZ4454N;
 
 		public CallbackScope96_0 lMXuQUbnXGR;
-
-		static CallbackScope96_5()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2142,22 +1936,12 @@ internal sealed class ImplicitContinuationTracker
 		public bool WGuuNPEN18v;
 
 		public CallbackScope96_0 uPkuNGh2iBn;
-
-		static CallbackScope96_6()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope96_7
 	{
 		public int dyCuNx5DNJ6;
-
-		static CallbackScope96_7()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2172,11 +1956,6 @@ internal sealed class ImplicitContinuationTracker
 		public int anfuNONjZTw;
 
 		public CallbackScope96_6 CcLuNDu2UvH;
-
-		static CallbackScope96_8()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2185,11 +1964,6 @@ internal sealed class ImplicitContinuationTracker
 		public (Pet, uint) mNkuNdCWbUg;
 
 		public int m7ruNYXtaPC;
-
-		static CallbackScope96_9()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2208,11 +1982,6 @@ internal sealed class ImplicitContinuationTracker
 		public byte[][] nV9uNI1T3ZJ;
 
 		public int aPJuNWDVGbe;
-
-		static CallbackScope98_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2221,22 +1990,12 @@ internal sealed class ImplicitContinuationTracker
 		public byte[] KkUuNBF35Nd;
 
 		public CallbackScope98_0 FhYuNjT1lch;
-
-		static CallbackScope98_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope99_0
 	{
 		public Pet t6JuNUurBVa;
-
-		static CallbackScope99_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly Dictionary<(Pet, uint), Cycle> mHoHJ9tR8jk;
@@ -7560,10 +7319,5 @@ internal sealed class ImplicitContinuationTracker
 		s61HdnFXhll = new Dictionary<Pet, (int, ushort, byte)>();
 		Li5HdalU8TS = new Dictionary<Pet, (int, ushort, byte)>();
 		lcWHd3NQSMB = new List<ContinuationEffectNotice>();
-	}
-
-	static ImplicitContinuationTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

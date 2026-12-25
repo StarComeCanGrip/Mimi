@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -127,11 +126,6 @@ public static class MarkIcons
 			Name = this.Name;
 			Source = this.Source;
 		}
-
-		static Spec()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public sealed class ToggleSpec : IEquatable<ToggleSpec>
@@ -236,11 +230,6 @@ public static class MarkIcons
 		{
 			Name = this.Name;
 			Keys = this.Keys;
-		}
-
-		static ToggleSpec()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -365,7 +354,6 @@ public static class MarkIcons
 
 	static MarkIcons()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		W93HbgkX9f3 = new Spec[103]
 		{
 			new Spec("equation", "equation.png", "属性方程", "talent:59"),

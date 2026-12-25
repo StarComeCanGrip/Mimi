@@ -27,6 +27,55 @@ namespace MxClient.UI;
 
 public sealed partial class GameForm
 {
+	private AdviceSession? _adviceSession;
+	private AdviceConsole? _adviceConsole;
+	private bool _adviceInBattle;
+
+	private void ResetAdviceConsole()
+	{
+		StopAdviceLink("推荐模式已切换，联动停止");
+		_shownAdvice = null;
+		_adviceSession?.Update(null);
+		_adviceInBattle = false;
+		_adviceConsole?.Dispose();
+		_adviceConsole = null;
+		if (!ApplicationStartup.GetConfig().UseCodexAdvice) return;
+		_adviceConsole = new AdviceConsole(() =>
+		{
+			try { BeginInvoke(() => SetStatus("推荐窗口无法打开，技能上方仍显示建议")); }
+			catch (InvalidOperationException) { }
+		});
+	}
+
+	private void RefreshBattleAdvice()
+	{
+		if (!IsDisposed && !Disposing && !SnapshotMode && _lastBattleSnapshot != null && _battleRefreshPump?.HasPending != true)
+			UpdateFrostSwordSkillOverlay(_lastBattleSnapshot);
+	}
+
+	private BattleAdvice? GetBattleAdvice(BattleSnapshot snapshot, AppConfig config)
+	{
+		if (!config.ShowBattleAdvice || !config.UseCodexAdvice || _battleWatcher is not { ReplayActive: false })
+			_adviceSession?.Update(null);
+		if (!config.ShowBattleAdvice || !BattleAdvisor.CanChoose(snapshot))
+		{
+			_adviceSession?.Pause();
+			return null;
+		}
+		var catalog = _battleWatcher?.Catalog;
+		var forecast = BattleForecast.Build(snapshot.State, catalog);
+		var local = BattleAdvisor.Recommend(snapshot.State, catalog, forecast);
+		if (!config.UseCodexAdvice || _battleWatcher is not { InBattle: true, ReplayActive: false })
+		{
+			_adviceSession?.Pause();
+			return local;
+		}
+		_adviceInBattle = true;
+		_adviceSession ??= new AdviceSession(CodexBattleAdvisor.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
+			() => SetStatus("AI 推荐超时或不可用，仅使用本地判断"), report: message => _adviceConsole?.Write(message));
+		return _adviceSession.Update(AdviceBoard.Capture(snapshot.State, catalog, local, forecast)) ?? local;
+	}
+
 	private void ApplyBattleSnapshot(BattleSnapshot snapshot)
 	{
 		using (_uiWorkMeter?.Measure(UiWorkKind.SnapshotApply) ?? default)
@@ -87,6 +136,7 @@ public sealed partial class GameForm
 
 	private void UpdateFrostSwordSkillOverlay(BattleSnapshot snapshot)
 	{
+		_shownAdvice = null;
 		if (IsDisposed || Disposing || SnapshotMode) return;
 		try
 		{
@@ -97,14 +147,23 @@ public sealed partial class GameForm
 			bool showXiaoyu = BattleDisplayOptionCatalog.IsMarkEnabled(config, "xiaoyu");
 			bool showEnergy = BattleDisplayOptionCatalog.IsMarkEnabled(config, "lingya");
 			bool showDew = BattleDisplayOptionCatalog.IsMarkEnabled(config, "linglu");
-			bool longjingVisible = LongjingSkillDisplay.ShowMarks(state, showEnergy, showDew);
-			if (!snapshot.InBattle || host is not { IsDisposed: false, Disposing: false } ||
-				(!longjingVisible && !FrostSwordSkillDisplay.ShowMarks(state.MyActive) && !FrostSwordSkillDisplay.ShowMarks(state.RivalActive) &&
-				 !FrostDragonSkillDisplay.ShowMarks(state.MyActive) && !FrostDragonSkillDisplay.ShowMarks(state.RivalActive) &&
-				 !(showXiaoyu && XiaoyuSkillDisplay.ShowMarks(state.MyActive)) &&
-				 !(showXiaoyu && XiaoyuSkillDisplay.ShowMarks(state.RivalActive))) ||
-				(!longjingVisible && !BattleDisplayOptionCatalog.IsMarkEnabled(config, "frost_sword") &&
-				 !BattleDisplayOptionCatalog.IsMarkEnabled(config, "frost_dragon") && !showXiaoyu))
+			bool showSword = BattleDisplayOptionCatalog.IsMarkEnabled(config, "frost_sword");
+			bool showDragon = BattleDisplayOptionCatalog.IsMarkEnabled(config, "frost_dragon");
+			bool showMarks = LongjingSkillDisplay.ShowMarks(state, showEnergy, showDew) ||
+				(showSword && (FrostSwordSkillDisplay.ShowMarks(state.MyActive) || FrostSwordSkillDisplay.ShowMarks(state.RivalActive))) ||
+				(showDragon && (FrostDragonSkillDisplay.ShowMarks(state.MyActive) || FrostDragonSkillDisplay.ShowMarks(state.RivalActive))) ||
+				(showXiaoyu && (XiaoyuSkillDisplay.ShowMarks(state.MyActive) || XiaoyuSkillDisplay.ShowMarks(state.RivalActive)));
+			bool live = snapshot.InBattle && state.Finished == 0 && host is { IsDisposed: false, Disposing: false };
+			if (!snapshot.InBattle || state.Finished != 0)
+			{
+				StopAdviceLink("对战结束，本局联动已停止");
+				_adviceSession?.Update(null);
+				if (_adviceInBattle) _adviceConsole?.Write("本局推荐结束，等待下一场对战。");
+				_adviceInBattle = false;
+			}
+			else if (!live) _adviceSession?.Pause();
+			var advice = live ? GetBattleAdvice(snapshot, config) : null;
+			if (!live || (!showMarks && advice == null && (_frostSwordSkillOverlay == null || _frostSwordSkillOverlay.Host != host)))
 			{
 				_frostSwordSkillOverlay?.Dispose();
 				_frostSwordSkillOverlay = null;
@@ -115,10 +174,13 @@ public sealed partial class GameForm
 				_frostSwordSkillOverlay?.Dispose();
 				_frostSwordSkillOverlay = new MxClient.UI.Controls.BattleSkillEffectOverlay(host);
 			}
-			_frostSwordSkillOverlay.UpdateSkills(state, showXiaoyu, showEnergy, showDew);
+			_frostSwordSkillOverlay.UpdatePresentation(state, showXiaoyu, showEnergy, showDew, showSword, showDragon, advice);
+			if (advice != null && config.UseCodexAdvice) _shownAdvice = (snapshot, advice);
 		}
 		catch (Exception ex)
 		{
+			StopAdviceLink("推荐显示异常，联动停止");
+			_adviceSession?.Pause();
 			_frostSwordSkillOverlay?.Dispose();
 			_frostSwordSkillOverlay = null;
 			qtOILAAUid("frost overlay failed: " + ex.Message);

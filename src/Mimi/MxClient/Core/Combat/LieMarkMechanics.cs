@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -256,10 +255,5 @@ public sealed class LieMarkMechanics
 			tip += "\n诡步出手时≥8层可消费全部、净化束缚等异常，再烧伤自身；该恶魔技能结束后被动重新获得2层。";
 			spiritState.TalentDisplayMarks["lies/self"] = new TalentDisplayMark("lies", tip, null, HoverOnly: true, $"谎言{layers}/10");
 		}
-	}
-
-	static LieMarkMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

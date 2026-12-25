@@ -43,7 +43,7 @@ internal static class FrostSwordSkillDisplay
         {
             4002 => Conversion(intent, qi) + "\n净化 · 回血50%\n敌阵亡清气重置首招",
             4003 => Drain(opponent, enemies, intent, qi),
-            4004 => $"{(qi > 0 ? "必中" : "非必中")} · {(intent > 0 ? "强制清强" : "不清强")}\n" +
+            4004 => $"{(intent > 0 ? "必中 · 强制清强" : "非必中 · 不清强")}\n" +
                 $"首回单删本回合3PP\n回复{80 + 10 * intent}精力\n" +
                 $"{(qi > 0 ? $"固伤{Math.Min(150, 60 + 20 * qi)}" : "无追伤")} · {(pet.Stages[0] <= 1 ? "攻+1" : "不加攻")}\n" +
                 "敌≥12速连3回\n曙光4回 · 全PP+1\n" +

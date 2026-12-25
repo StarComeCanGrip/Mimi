@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.UI.Controls;
@@ -81,10 +80,5 @@ internal sealed class TransparentClickOverlay : Control
 	{
 		UqmDiuHP2W?.Invoke(this, EventArgs.Empty);
 		base.OnMouseDown(P_0);
-	}
-
-	static TransparentClickOverlay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

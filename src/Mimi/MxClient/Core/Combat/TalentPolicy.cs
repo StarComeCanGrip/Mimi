@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -16,11 +15,6 @@ public static class TalentPolicy
 
 		public CallbackScope5_0()
 		{
-		}
-
-		static CallbackScope5_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -113,10 +107,5 @@ public static class TalentPolicy
 			return name.Substring(0, 1);
 		}
 		return "血";
-	}
-
-	static TalentPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

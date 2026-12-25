@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using Mimi.Deobfuscation;
 using Microsoft.Win32;
 
 namespace MxClient.Interop;
@@ -21,10 +20,5 @@ internal static class LegacyBrowserFeatureControl
 		catch
 		{
 		}
-	}
-
-	static LegacyBrowserFeatureControl()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

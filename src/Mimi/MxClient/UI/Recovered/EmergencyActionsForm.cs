@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Pet.Recovered;
 using MxClient.UI.Controls;
 using MxClient.UI.Layout;
@@ -25,11 +24,6 @@ internal sealed class EmergencyActionsForm : ClientSurfaceForm
 		public Action ApxH2pBgIxy;
 
 		public Action Do7H2sh8mBt;
-
-		static CallbackScope29_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -49,44 +43,24 @@ internal sealed class EmergencyActionsForm : ClientSurfaceForm
 			}
 			return false;
 		}
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_1
 	{
 		public int n4oH9b7ADGR;
-
-		static CallbackScope39_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope40_0
 	{
 		public int TrrH9g73Cqa;
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope42_0
 	{
 		public int k6DH90FL1iN;
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -95,11 +69,6 @@ internal sealed class EmergencyActionsForm : ClientSurfaceForm
 		public int F8TH9u3RMPA;
 
 		public EmergencyActionsForm FQEH9Ka6FBU;
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -108,11 +77,6 @@ internal sealed class EmergencyActionsForm : ClientSurfaceForm
 		public int SYaH9GKoU3b;
 
 		public CallbackScope43_0 RK9H96xtVgP;
-
-		static CallbackScope43_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -125,22 +89,12 @@ internal sealed class EmergencyActionsForm : ClientSurfaceForm
 		public ushort pQlH9xaSA0a;
 
 		public EmergencyActionsForm zBVH9cHJB3v;
-
-		static CallbackScope43_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope44_0
 	{
 		public Action WeAH95EaPy3;
-
-		static CallbackScope44_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Color jG4d2Vk6b2;
@@ -743,7 +697,6 @@ internal sealed class EmergencyActionsForm : ClientSurfaceForm
 
 	static EmergencyActionsForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		jG4d2Vk6b2 = Color.FromArgb(36, 91, 154);
 		katd9eXkXj = Color.FromArgb(192, 57, 43);
 	}

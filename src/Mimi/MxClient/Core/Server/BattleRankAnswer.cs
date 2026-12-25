@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -68,10 +67,5 @@ internal sealed record BattleRankAnswer
 		ObservedAt = this.ObservedAt;
 		LadderObservedAt = this.LadderObservedAt;
 		ElementObservedAt = this.ElementObservedAt;
-	}
-
-	static BattleRankAnswer()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

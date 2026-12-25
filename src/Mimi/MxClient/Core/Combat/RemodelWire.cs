@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -175,10 +174,5 @@ public static class RemodelWire
 		}
 		BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(start), num2);
 		return 1;
-	}
-
-	static RemodelWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

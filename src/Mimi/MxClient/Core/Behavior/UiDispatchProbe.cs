@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -15,11 +14,6 @@ public sealed class UiDispatchProbe : IDisposable
 		public int SGmKowxiFnG;
 
 		public long WpMKoC7M5Ia;
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly Action<Action> TxUHj18ikol;
@@ -87,10 +81,5 @@ public sealed class UiDispatchProbe : IDisposable
 	public void Dispose()
 	{
 		Interlocked.Exchange(ref E6tHZyPvdAb, 1);
-	}
-
-	static UiDispatchProbe()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

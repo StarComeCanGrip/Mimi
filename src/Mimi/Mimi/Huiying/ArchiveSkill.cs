@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -73,10 +72,5 @@ public sealed record ArchiveSkill
 		Id = this.Id;
 		Name = this.Name;
 		Pp = this.Pp;
-	}
-
-	static ArchiveSkill()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

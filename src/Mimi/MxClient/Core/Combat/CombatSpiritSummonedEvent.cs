@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Text.Json.Nodes;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -33,10 +32,5 @@ public sealed class CombatSpiritSummonedEvent : CombatEventArgs
 			["canCombat"] = Spirit.CanCombat,
 			["buffs"] = jsonArray
 		};
-	}
-
-	static CombatSpiritSummonedEvent()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

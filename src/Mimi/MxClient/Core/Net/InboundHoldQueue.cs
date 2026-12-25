@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -92,11 +91,6 @@ public sealed class InboundHoldQueue : IDisposable
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public int WmZ0NqCB8LC;
@@ -107,11 +101,6 @@ public sealed class InboundHoldQueue : IDisposable
 
 		public CallbackScope21_0()
 		{
-		}
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -324,10 +313,5 @@ public sealed class InboundHoldQueue : IDisposable
 				brsgEMAWpRe();
 			}
 		}
-	}
-
-	static InboundHoldQueue()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

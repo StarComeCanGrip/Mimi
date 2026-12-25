@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core;
@@ -73,10 +72,5 @@ internal readonly record struct QueryLadder
 		WinNums = this.WinNums;
 		Nickname = this.Nickname;
 		RankLevel = this.RankLevel;
-	}
-
-	static QueryLadder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

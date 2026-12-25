@@ -11,7 +11,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 using MxClient.Core.Server;
 
@@ -39,22 +38,12 @@ public static class AutoUpdate
 				Shh0VcLx8u7.Report(new AutoUpdateProgress(P_0.Item1, P_0.Item2, (double)P_0.Item1 / num));
 			}
 		}
-
-		static DownloadProgressAdapter()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope9_0
 	{
 		public string HZ50VYWPpmu;
-
-		static CallbackScope9_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -252,11 +241,6 @@ public static class AutoUpdate
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static DownloadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -346,11 +330,6 @@ public static class AutoUpdate
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static FetchAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1168,10 +1147,5 @@ public static class AutoUpdate
 		catch
 		{
 		}
-	}
-
-	static AutoUpdate()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

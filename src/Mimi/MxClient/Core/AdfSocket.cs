@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -87,11 +86,6 @@ public sealed class AdfSocket : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ConnectAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -220,11 +214,6 @@ public sealed class AdfSocket : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReadLoopAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -383,10 +372,5 @@ public sealed class AdfSocket : IDisposable
 	{
 		fxIyIYx5LPH = new AdfStream();
 		this.Endpoint = "";
-	}
-
-	static AdfSocket()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

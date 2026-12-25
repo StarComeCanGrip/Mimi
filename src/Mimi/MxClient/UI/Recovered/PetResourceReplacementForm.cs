@@ -4,7 +4,6 @@ using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Controls;
 using MxClient.Core.Net;
 using MxClient.UI;
@@ -30,11 +29,6 @@ internal sealed class PetResourceReplacementForm : ClientSurfaceForm
 
 		public CallbackScope7_0()
 		{
-		}
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -214,7 +208,6 @@ internal sealed class PetResourceReplacementForm : ClientSurfaceForm
 
 	static PetResourceReplacementForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		aiXzU1w4jk = new(string, string, string)[4]
 		{
 			("战斗模型", "swf", "/res/combat/spirits/{0}-.swf"),

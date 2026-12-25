@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -157,10 +156,5 @@ public sealed class ServerLicenseResult : IEquatable<ServerLicenseResult>
 		Terminate = this.Terminate;
 		Blacklisted = this.Blacklisted;
 		KickEpoch = this.KickEpoch;
-	}
-
-	static ServerLicenseResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

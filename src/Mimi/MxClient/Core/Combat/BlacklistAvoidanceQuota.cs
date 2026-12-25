@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -96,10 +95,5 @@ public static class BlacklistAvoidanceQuota
 		}
 		usedAfter = num;
 		return false;
-	}
-
-	static BlacklistAvoidanceQuota()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

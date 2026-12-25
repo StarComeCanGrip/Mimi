@@ -4,12 +4,20 @@ using System.Collections.Generic;
 using System.Linq;
 using MxClient.Core;
 using MxClient.UI.Layout;
+using MxClient.UI.Theming;
 
 namespace MxClient.UI;
 
 public sealed partial class GameForm
 {
     private static IEnumerable<ToggleRegionLayout> AvailableAssistantTabs() => BuildAssistantTabs(false);
+
+    private string AssistantTabLabel(string name) => name switch
+    {
+        "AI推荐" when ApplicationStartup.GetConfig().UseCodexAdvice => "AI推荐 ✓",
+        "AI联动" when _linkedBattle != null => "停止联动",
+        _ => ClientAppearanceSettings.B0j6xLJZHg(name)
+    };
 
     private static IEnumerable<ToggleRegionLayout> BuildAssistantTabs(bool concise)
     {
@@ -20,6 +28,9 @@ public sealed partial class GameForm
             (ClientFeaturePolicy.ModelReplacementEnabled || tab.TabName != "改模助手"));
         return tabs.Append(new ToggleRegionLayout { TabName = "学习声明" })
             .Append(new ToggleRegionLayout { TabName = "致谢" })
+            .Append(new ToggleRegionLayout { TabName = "AI推荐" })
+            .Append(new ToggleRegionLayout { TabName = "AI联动" })
+            .Append(new ToggleRegionLayout { TabName = "执行推荐" })
             .Select((tab, index) => new ToggleRegionLayout
             {
                 TabName = tab.TabName,

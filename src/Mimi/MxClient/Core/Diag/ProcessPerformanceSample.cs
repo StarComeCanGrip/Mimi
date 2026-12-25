@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -158,10 +157,5 @@ internal sealed record ProcessPerformanceSample
 
 	public ProcessPerformanceSample()
 	{
-	}
-
-	static ProcessPerformanceSample()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

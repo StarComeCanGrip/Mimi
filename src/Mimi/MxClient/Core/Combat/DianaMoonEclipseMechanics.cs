@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -120,11 +119,6 @@ public sealed class DianaMoonEclipseMechanics
 			P_0 = MO4ElcOlsSE();
 			P_1 = BHjElLJGAuV();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public readonly struct Readout : IEquatable<Readout>
@@ -237,11 +231,6 @@ public sealed class DianaMoonEclipseMechanics
 			Min = this.Min;
 			Max = this.Max;
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -251,11 +240,6 @@ public sealed class DianaMoonEclipseMechanics
 
 		public CallbackScope29_0()
 		{
-		}
-
-		static CallbackScope29_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1095,10 +1079,5 @@ global::MxClient.Core.Combat.AttackResInfo attackResInfo = default;
 			}
 		}
 		return flag;
-	}
-
-	static DianaMoonEclipseMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

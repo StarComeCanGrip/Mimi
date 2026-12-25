@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 using MxClient.Core.Combat.Recovered;
 
@@ -209,11 +208,6 @@ public sealed class WuShengMechanics
 			P_4 = FDZuAQgMdPO();
 			P_5 = rfbuA9QfpWT();
 		}
-
-		static Counter()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class GlowGrant : IEquatable<GlowGrant>
@@ -387,11 +381,6 @@ public sealed class WuShengMechanics
 			P_2 = RFeu1onu7Cr();
 			P_3 = XFRu1xWc3LY();
 		}
-
-		static GlowGrant()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private  struct WanxiangEntry : IEquatable<WanxiangEntry>
@@ -503,11 +492,6 @@ public sealed class WuShengMechanics
 		{
 			P_0 = MExu1Y68BVZ();
 			P_1 = tIfu1i4Hwmm();
-		}
-
-		static WanxiangEntry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -621,11 +605,6 @@ public sealed class WuShengMechanics
 			Tip = this.Tip;
 			Summary = this.Summary;
 		}
-
-		static Readout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -636,11 +615,6 @@ public sealed class WuShengMechanics
 		public CallbackScope39_0()
 		{
 		}
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -650,11 +624,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope43_0()
 		{
-		}
-
-		static CallbackScope43_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -668,11 +637,6 @@ public sealed class WuShengMechanics
 		public CallbackScope43_1()
 		{
 		}
-
-		static CallbackScope43_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -684,11 +648,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope53_0()
 		{
-		}
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -731,11 +690,6 @@ public sealed class WuShengMechanics
 			}
 			return states.SelectMany((Counter s) => wbLHiWnVLjJ(s, yxfufmlY8jR, D7kuft98VD1, fBVufwOjiOc.myUHi2tHwUN.GetValueOrDefault(FB2ufCedP7o), UPAufh288wL, JxNufXUlAXe, pm0ufR1mVO4, rEJufQVUNVF, q0kufNlttuh, PeRuf2WxTl1));
 		}
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -745,11 +699,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope55_1()
 		{
-		}
-
-		static CallbackScope55_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -761,11 +710,6 @@ public sealed class WuShengMechanics
 		public CallbackScope55_2()
 		{
 		}
-
-		static CallbackScope55_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -776,11 +720,6 @@ public sealed class WuShengMechanics
 		public CallbackScope55_3()
 		{
 		}
-
-		static CallbackScope55_3()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -790,11 +729,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope55_4()
 		{
-		}
-
-		static CallbackScope55_4()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -807,11 +741,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope58_0()
 		{
-		}
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -851,11 +780,6 @@ public sealed class WuShengMechanics
 			}
 			return result;
 		}
-
-		static CallbackScope62_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -865,11 +789,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope62_1()
 		{
-		}
-
-		static CallbackScope62_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1187,11 +1106,6 @@ public sealed class WuShengMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<Counter>)this).GetEnumerator();
-		}
-
-		static ActiveOutcomeIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1740,11 +1654,6 @@ public sealed class WuShengMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<Counter>)this).GetEnumerator();
-		}
-
-		static ConsumeIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3247,10 +3156,5 @@ public sealed class WuShengMechanics
 		return PetSlotListFormatter.gKtgCpeKWUS(from n in Enumerable.Range(0, 2)
 			where (CS_0024_003C_003E8__locals2.Gm8uzKEEJsm & (1 << n)) != 0
 			select n);
-	}
-
-	static WuShengMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -69,10 +68,5 @@ public sealed record ArchivePet
 		Hp = this.Hp;
 		MaxHp = this.MaxHp;
 		Skills = this.Skills;
-	}
-
-	static ArchivePet()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

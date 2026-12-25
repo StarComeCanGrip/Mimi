@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class NightKingMechanics
 			P_0 = w1yugkAWQ7W();
 			P_1 = WOVugTgF6tY();
 		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal sealed class NightKingCandidateState
@@ -134,11 +128,6 @@ public sealed class NightKingMechanics
 		{
 			NbkuHyeBw5t = new HashSet<int> { 0 };
 			VtVuHHhyNsr = new HashSet<(uint, Pet)>();
-		}
-
-		static NightKingCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -171,22 +160,12 @@ public sealed class NightKingMechanics
 			iouuHMIrlbH = new HashSet<int>();
 			taDuHcs6H5w = new HashSet<string>(StringComparer.Ordinal);
 		}
-
-		static NightKingActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope33_0
 	{
 		public Pet SGZuHJxFW8k;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -202,11 +181,6 @@ public sealed class NightKingMechanics
 		public int DhGuHe5e838;
 
 		public bool JnNuHiRB3Xi;
-
-		static CallbackScope38_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -738,10 +712,5 @@ public sealed class NightKingMechanics
 		CS_0024_003C_003E8__locals4.JnNuHiRB3Xi = P_1;
 		return P_2.PeRuHYSX9l8.NbkuHyeBw5t.Select((int n) => 10 + Math.Min(5, n + CS_0024_003C_003E8__locals4.DhGuHe5e838) + (CS_0024_003C_003E8__locals4.JnNuHiRB3Xi ? 5 : 0)).Distinct().Order()
 			.ToArray();
-	}
-
-	static NightKingMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

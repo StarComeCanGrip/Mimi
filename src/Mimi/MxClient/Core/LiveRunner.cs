@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core;
@@ -49,11 +48,6 @@ public static class LiveRunner
 			{
 			}
 		}
-
-		static CallbackScope1_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -62,11 +56,6 @@ public static class LiveRunner
 		public bool gAp03YTDJEA;
 
 		public CallbackScope1_0 c0u0344Htk3;
-
-		static CallbackScope1_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -267,11 +256,6 @@ public static class LiveRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ProbeTokenAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -778,11 +762,6 @@ public static class LiveRunner
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static RunAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[AsyncStateMachine(typeof(ProbeTokenAsyncStateMachine))]
@@ -880,10 +859,5 @@ public static class LiveRunner
 			return "?";
 		}
 		return $"{s.Hp}/{s.MaxHp}";
-	}
-
-	static LiveRunner()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

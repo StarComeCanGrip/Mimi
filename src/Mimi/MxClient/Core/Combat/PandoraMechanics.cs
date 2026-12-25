@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -202,11 +201,6 @@ public sealed class PandoraMechanics
 			P_4 = yTQu0UVXfrC();
 			P_5 = vt5u0wEAg4T();
 		}
-
-		static ShadowCost()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class PandoraSettlementFlags
@@ -254,22 +248,12 @@ public sealed class PandoraMechanics
 			PQWuEPl32Tc = new int[2, 7];
 			lPJuEGD5d88 = new HashSet<ShadowCost>();
 		}
-
-		static PandoraSettlementFlags()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope33_0
 	{
 		public uint CpxuEL7qxXB;
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -280,11 +264,6 @@ public sealed class PandoraMechanics
 		public BattleState WGZuEdSBWxs;
 
 		public SpiritState VUBuEYHC0Mc;
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -316,11 +295,6 @@ public sealed class PandoraMechanics
 			}
 			return false;
 		}
-
-		static CallbackScope40_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -329,11 +303,6 @@ public sealed class PandoraMechanics
 		public SpiritState JhUuE7OFMmc;
 
 		public CallbackScope40_1 QQguEnCTCwo;
-
-		static CallbackScope40_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly PandoraCounterObservation[,] stUHHmR6ogY;
@@ -1123,10 +1092,5 @@ public sealed class PandoraMechanics
 		cAhHHTZjBic = new Dictionary<(uint, int), uint>();
 		bU2HHAJPcqE = new HashSet<(uint, int)>();
 		_currentActionKey = "";
-	}
-
-	static PandoraMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

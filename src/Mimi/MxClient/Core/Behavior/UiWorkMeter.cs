@@ -1,6 +1,5 @@
 using System;
 using System.Diagnostics;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -24,11 +23,6 @@ public sealed class UiWorkMeter
 		public void Dispose()
 		{
 			eNbKohdPMQt?.qRWHZxm8Pqs(O92KoXTDE5o, IZuKoREZxYL);
-		}
-
-		static Scope()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -87,10 +81,5 @@ public sealed class UiWorkMeter
 		Array.Clear(u5yHZ8woG3c);
 		Array.Clear(bT8HZOFRnnT);
 		return array;
-	}
-
-	static UiWorkMeter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

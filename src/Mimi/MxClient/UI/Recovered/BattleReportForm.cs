@@ -310,11 +310,6 @@ internal sealed class BattleReportForm : ClientSurfaceForm
 			}
 			return P_1.RFGKMcUZ6Q1.Right;
 		}
-
-		static ProgressMilestoneLabel()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ReportDecorationControl : Control
@@ -341,11 +336,6 @@ internal sealed class BattleReportForm : ClientSurfaceForm
 			graphics.DrawRectangle(pen, 3, 2, 9, 11);
 			graphics.DrawRectangle(pen, 6, 5, 9, 11);
 		}
-
-		static ReportDecorationControl()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -358,11 +348,6 @@ internal sealed class BattleReportForm : ClientSurfaceForm
 		public ToolStripItem dvsHNDy34Yf;
 
 		public ContextMenuStrip T5wHNJvjLVH;
-
-		static CallbackScope128_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly Color gvN8BrJbAp;
@@ -1679,7 +1664,6 @@ internal sealed class BattleReportForm : ClientSurfaceForm
 
 	static BattleReportForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		gvN8BrJbAp = Color.FromArgb(250, 250, 250);
 		gDWOOfZSpJ = Color.FromArgb(34, 34, 34);
 		EQoODpgCwV = Color.FromArgb(98, 104, 112);

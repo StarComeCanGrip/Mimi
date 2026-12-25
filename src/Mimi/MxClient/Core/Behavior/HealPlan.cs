@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -218,7 +217,6 @@ public struct HealPlan : IEquatable<HealPlan>
 
 	static HealPlan()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		None = new HealPlan(HealScope.None, HealPick.Static, BenchOnly: false);
 	}
 }

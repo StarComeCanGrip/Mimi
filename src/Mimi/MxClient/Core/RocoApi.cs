@@ -14,7 +14,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Server;
 
 namespace MxClient.Core;
@@ -148,11 +147,6 @@ public sealed class RocoApi
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ExchangeAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -317,7 +311,6 @@ public sealed class RocoApi
 
 	static RocoApi()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		X39yjXso0sM = new Regex("code=(?<code>[0-9A-F]+)", RegexOptions.IgnoreCase);
 		T6HyjR9gqfC = new Regex("angel_uin=(?<angel_uin>\\d+)&angel_key=(?<angel_key>[0-9A-F]+)&skey=(?<skey>[0-9A-F]+)&pskey=(?<pskey>[0-9A-F]+)", RegexOptions.IgnoreCase);
 	}

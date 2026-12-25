@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -134,11 +133,6 @@ public static class NewsBlocker
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ApplyAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly SemaphoreSlim y0NgPgGe1Ya;
@@ -186,7 +180,6 @@ public static class NewsBlocker
 
 	static NewsBlocker()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		y0NgPgGe1Ya = new SemaphoreSlim(1, 1);
 	}
 }

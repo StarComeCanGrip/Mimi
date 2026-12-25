@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -199,10 +198,5 @@ public readonly struct CacheEntry : IEquatable<CacheEntry>
 		Size = this.Size;
 		ExpireFileTime = this.ExpireFileTime;
 		LocalFile = this.LocalFile;
-	}
-
-	static CacheEntry()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

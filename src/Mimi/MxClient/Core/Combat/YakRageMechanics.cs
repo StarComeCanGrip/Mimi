@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 
@@ -125,11 +124,6 @@ public sealed class YakRageMechanics
 		{
 			P_0 = uNjuzDkLDxb();
 			P_1 = P3BuzYl4Crd();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -263,11 +257,6 @@ public sealed class YakRageMechanics
 			P_0 = Vceuz3Mkw3u();
 			P_1 = x8yuzI2Rfdw();
 			P_2 = osQuzvu9sLk();
-		}
-
-		static Span()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -434,11 +423,6 @@ public sealed class YakRageMechanics
 			P_1 = fxJuz9I6Z4j();
 			P_2 = XFNuzsicmn5();
 		}
-
-		static HealingEvidence()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public sealed class DeductionReadout : IEquatable<DeductionReadout>
@@ -599,11 +583,6 @@ public sealed class YakRageMechanics
 			Cost = this.Cost;
 			After = this.After;
 		}
-
-		static DeductionReadout()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class RageRoundState
@@ -647,11 +626,6 @@ public sealed class YakRageMechanics
 			hSaKb5wQ0xR = "";
 			dF6KbLEugRh = "";
 		}
-
-		static RageRoundState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class RageCandidateState
@@ -683,11 +657,6 @@ public sealed class YakRageMechanics
 			kgYKbeU0Rt3 = new int[8];
 			cUgKbidCYDN = new HashSet<byte>();
 			sv6KbFXWGaP = new HashSet<string>(StringComparer.Ordinal);
-		}
-
-		static RageCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -738,11 +707,6 @@ public sealed class YakRageMechanics
 			LaqKb9tixOc = new List<(Pet, HpVar)>();
 			rLxKbkT3430 = new HashSet<string>(StringComparer.Ordinal);
 		}
-
-		static RageActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class RageSourceObservation
@@ -759,11 +723,6 @@ public sealed class YakRageMechanics
 
 		public RageSourceObservation()
 		{
-		}
-
-		static RageSourceObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1003,11 +962,6 @@ public sealed class YakRageMechanics
 			P_5 = QKOKy87Q1ED();
 			P_6 = RwEKyJvNxoy();
 		}
-
-		static MagicHit()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1017,11 +971,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope58_0()
 		{
-		}
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1033,11 +982,6 @@ public sealed class YakRageMechanics
 		public CallbackScope60_0()
 		{
 		}
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1048,11 +992,6 @@ public sealed class YakRageMechanics
 		public CallbackScope61_0()
 		{
 		}
-
-		static CallbackScope61_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1062,11 +1001,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope63_0()
 		{
-		}
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1080,11 +1014,6 @@ public sealed class YakRageMechanics
 		public CallbackScope64_0()
 		{
 		}
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1096,11 +1025,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope69_0()
 		{
-		}
-
-		static CallbackScope69_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1118,11 +1042,6 @@ public sealed class YakRageMechanics
 		public CallbackScope70_0()
 		{
 		}
-
-		static CallbackScope70_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1135,11 +1054,6 @@ public sealed class YakRageMechanics
 		public CallbackScope70_1()
 		{
 		}
-
-		static CallbackScope70_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1149,11 +1063,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope71_0()
 		{
-		}
-
-		static CallbackScope71_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1176,11 +1085,6 @@ public sealed class YakRageMechanics
 			}
 			return false;
 		}
-
-		static CallbackScope72_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1192,11 +1096,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope73_0()
 		{
-		}
-
-		static CallbackScope73_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1236,11 +1135,6 @@ public sealed class YakRageMechanics
 		public CallbackScope75_0()
 		{
 		}
-
-		static CallbackScope75_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1250,11 +1144,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope76_0()
 		{
-		}
-
-		static CallbackScope76_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1270,11 +1159,6 @@ public sealed class YakRageMechanics
 		public CallbackScope76_1()
 		{
 		}
-
-		static CallbackScope76_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1284,11 +1168,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope81_0()
 		{
-		}
-
-		static CallbackScope81_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1306,11 +1185,6 @@ public sealed class YakRageMechanics
 		public CallbackScope82_0()
 		{
 		}
-
-		static CallbackScope82_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1320,11 +1194,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope86_0()
 		{
-		}
-
-		static CallbackScope86_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1339,11 +1208,6 @@ public sealed class YakRageMechanics
 
 		public CallbackScope87_0()
 		{
-		}
-
-		static CallbackScope87_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -4896,10 +4760,5 @@ public sealed class YakRageMechanics
 		{
 			jRrH7g0c2eG(num, num3, P_2, ref P_3);
 		}
-	}
-
-	static YakRageMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

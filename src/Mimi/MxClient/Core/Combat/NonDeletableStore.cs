@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -271,7 +270,6 @@ public static class NonDeletableStore
 
 	static NonDeletableStore()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Skills = new HashSet<ushort>();
 		yNAHgTnP7hX = new HashSet<ushort>();
 		qm5HgAUxbVG = new HashSet<ushort>();

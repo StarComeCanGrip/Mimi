@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 
 namespace MxClient.Core.Behavior;
 
@@ -70,10 +68,5 @@ public sealed class FlashSessionRenewalTracker
 	public FlashSessionRenewalTracker()
 	{
 		VtuHW2TY1Wi = long.MinValue;
-	}
-
-	static FlashSessionRenewalTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 using MxClient.Core.Combat;
@@ -769,11 +768,6 @@ internal static class ImplicitContinuationCatalog
 			P_11 = BoXuUrt98D5();
 			P_12 = HGfuU8a0beG();
 		}
-
-		static Window()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -783,11 +777,6 @@ internal static class ImplicitContinuationCatalog
 
 		public CallbackScope15_0()
 		{
-		}
-
-		static CallbackScope15_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -801,11 +790,6 @@ internal static class ImplicitContinuationCatalog
 		public CallbackScope33_0()
 		{
 		}
-
-		static CallbackScope33_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -816,11 +800,6 @@ internal static class ImplicitContinuationCatalog
 		public CallbackScope63_0()
 		{
 		}
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -830,11 +809,6 @@ internal static class ImplicitContinuationCatalog
 
 		public CallbackScope64_0()
 		{
-		}
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -2634,7 +2608,6 @@ internal static class ImplicitContinuationCatalog
 
 	static ImplicitContinuationCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		h3nHDAfMQs7 = (from g in GuardKnowledgeCatalog.NS4gA5VsMbk
 			group g by g.Id).ToDictionary((IGrouping<uint, GuardKnowledgeDefinition> g) => g.Key, (IGrouping<uint, GuardKnowledgeDefinition> g) => g.Max((GuardKnowledgeDefinition v) => v.PFHgThvmiJA()));
 	}

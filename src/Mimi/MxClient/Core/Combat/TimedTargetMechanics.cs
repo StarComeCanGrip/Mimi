@@ -154,11 +154,6 @@ public sealed class TimedTargetMechanics
 			P_1 = Until;
 			P_2 = XrruNkoUMZ8();
 		}
-
-		static Electron()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private  struct Pet : IEquatable<Pet>
@@ -270,11 +265,6 @@ public sealed class TimedTargetMechanics
 		{
 			P_0 = z2hu2yR4qZD();
 			P_1 = iCyu20Ba5gZ();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -532,11 +522,6 @@ public sealed class TimedTargetMechanics
 			P_4 = HJsu24ctSyS();
 			P_5 = Unau2FFCMnt();
 		}
-
-		static Effect()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class TargetMark : IEquatable<TargetMark>
@@ -672,11 +657,6 @@ public sealed class TimedTargetMechanics
 			P_1 = Name;
 			P_2 = Effect;
 		}
-
-		static TargetMark()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -689,11 +669,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope111_0()
 		{
 		}
-
-		static CallbackScope111_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -703,11 +678,6 @@ public sealed class TimedTargetMechanics
 
 		public CallbackScope119_0()
 		{
-		}
-
-		static CallbackScope119_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -719,11 +689,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope120_0()
 		{
 		}
-
-		static CallbackScope120_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -734,11 +699,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope19_0()
 		{
 		}
-
-		static CallbackScope19_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -748,11 +708,6 @@ public sealed class TimedTargetMechanics
 
 		public CallbackScope22_0()
 		{
-		}
-
-		static CallbackScope22_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -770,11 +725,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope85_0()
 		{
 		}
-
-		static CallbackScope85_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 
@@ -786,11 +736,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope85_2()
 		{
 		}
-
-		static CallbackScope85_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -801,11 +746,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope87_0()
 		{
 		}
-
-		static CallbackScope87_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -815,11 +755,6 @@ public sealed class TimedTargetMechanics
 
 		public CallbackScope88_0()
 		{
-		}
-
-		static CallbackScope88_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -835,11 +770,6 @@ public sealed class TimedTargetMechanics
 		public CallbackScope90_0()
 		{
 		}
-
-		static CallbackScope90_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -853,11 +783,6 @@ public sealed class TimedTargetMechanics
 
 		public CallbackScope91_0()
 		{
-		}
-
-		static CallbackScope91_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -876,11 +801,6 @@ public sealed class TimedTargetMechanics
 		{
 			return string.Join('|', from p in LDluk8tbgcE.SruHdXflDpG().SelectMany((SpiritState s) => s.TalentDisplayMarks.Where<KeyValuePair<string, TalentDisplayMark>>((KeyValuePair<string, TalentDisplayMark> p) => p.Key.StartsWith("timed-target/", StringComparison.Ordinal)))
 				select p.Value.ToString());
-		}
-
-		static CallbackScope95_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -2910,7 +2830,6 @@ public sealed class TimedTargetMechanics
 
 	static TimedTargetMechanics()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Tx0HYq1TKxN = new TargetMark("fuying", "浮映", "浮光映月命中已标记的对手时强制重置其正面强化，追加40点固伤并回复施放者。已觉醒溺海秘法携带者主动使用威力技能时读取对手的浮映。");
 		MUvHYvKigcv = new Dictionary<uint, TargetMark>
 		{

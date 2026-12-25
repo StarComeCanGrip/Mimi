@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 
 
@@ -128,10 +127,5 @@ internal sealed class AbandonedBattleNoticeForm : ClientSurfaceForm
 		ckrLeC7XCG.Text = "可以了，点「确定」关闭。";
 		maJLiucVXe.Enabled = true;
 		maJLiucVXe.Focus();
-	}
-
-	static AbandonedBattleNoticeForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

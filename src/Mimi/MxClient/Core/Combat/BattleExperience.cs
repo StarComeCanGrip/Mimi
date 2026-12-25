@@ -1,0 +1,127 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using MxClient.Core.Behavior;
+
+namespace MxClient.Core.Combat;
+
+internal sealed record ExperienceBoard(int Weather, int WeatherLeft, bool MyBud, bool RivalBud,
+	AdvicePet[] Mine, AdvicePet[] Rival)
+{
+	internal static ExperienceBoard Capture(BattleState state) => new(state.WeatherId, state.WeatherLeft,
+		state.MyLingYa, state.RivalLingYa, Team(state.MySpirits, state.MyActiveIndex), Team(state.RivalSpirits, state.RivalActiveIndex));
+
+	private static AdvicePet[] Team(List<SpiritState> team, int active) => team
+		.Where(pet => pet.Id != 0 && pet.Index is >= 1 and <= 6).Take(6)
+		.Select(pet => AdviceBoard.Project(pet, pet.Index == active, null)).ToArray();
+}
+
+internal sealed record ExperienceAction(string Side, int Index, string Kind, byte Type, uint? Skill = null,
+	int? SwitchTo = null, bool Miss = false, bool Critical = false);
+
+internal sealed record ExperienceStep(uint Round, ExperienceBoard Before, ExperienceAction[] Actions, ExperienceBoard After);
+
+internal sealed record BattleExperience(int Version, DateTime EndedUtc, byte Mode, byte ResultCode,
+	string Outcome, string? Winner, ExperienceStep[] Steps);
+
+internal sealed class BattleExperienceSession
+{
+	private readonly List<ExperienceStep> _steps = [];
+	private ExperienceBoard? _decision;
+	private uint _decisionRound;
+	private bool _closed;
+
+	internal static BattleExperienceSession? Start(BattleState state, bool live, bool routine, bool enabled)
+	{
+		if (!enabled || !live || routine || state.CombatType is not (3 or 17 or 21 or 23) ||
+			state.MyUin == 0 || state.MyUin == state.RivalUin || !RecordPolicy.IsPlayer(state.CombatType, state.RivalUin))
+			return null;
+		return new BattleExperienceSession();
+	}
+
+	private static string? Side(BattleState state, uint owner) =>
+		owner == state.MyUin ? "Mine" : owner == state.RivalUin ? "Rival" : null;
+
+	internal void Ready(BattleState state)
+	{
+		uint round = state.Round + 1;
+		if (_decisionRound == round) return;
+		_decisionRound = round;
+		_decision = Before(state);
+	}
+
+	internal ExperienceBoard? Before(BattleState state, uint? round = null)
+	{
+		if (_closed) return null;
+		if (round == _decisionRound && _decision != null) return _decision;
+		try { return ExperienceBoard.Capture(state); }
+		catch (Exception error)
+		{
+			Fail(error);
+			return null;
+		}
+	}
+
+	internal void Switched(ExperienceBoard? before, BattleState state, ReplaceSpirit change)
+	{
+		if (_closed || before == null || change.OldIndex == change.NewIndex || change.NewIndex is < 1 or > 6 ||
+			Side(state, change.Id) is not string side) return;
+		try
+		{
+			var team = side == "Mine" ? before.Mine : before.Rival;
+			int active = side == "Mine" ? state.MyActiveIndex : state.RivalActiveIndex;
+			if (active != change.NewIndex || team.Any(pet => pet.Active && pet.Index == active)) return;
+			_decision = null;
+			var action = new ExperienceAction(side, change.OldIndex, "Switch", change.Type, SwitchTo: active);
+			_steps.Add(new(state.Round + 1, before, [action], ExperienceBoard.Capture(state)));
+		}
+		catch (Exception error) { Fail(error); }
+	}
+
+	internal void Settled(ExperienceBoard? before, BattleState state, FightResult result, ContinuationMechanics continuations)
+	{
+		if (_closed || before == null) return;
+		try
+		{
+			var actions = new List<ExperienceAction>();
+			int order = 0;
+			foreach (var block in result.Blocks)
+			{
+				if (block.Value is not AttackResInfo attack) continue;
+				order++;
+				if (Side(state, attack.OffenseId) is not string side) continue;
+				if (attack.SkillType == 2 && attack.SkillId is >= 1 and <= 6)
+				{
+					int target = (int)attack.SkillId;
+					if (_steps.AsEnumerable().Reverse().TakeWhile(step => step.Round == result.Round)
+						.Any(step => step.Actions.Any(action => action.Kind == "Switch" && action.Side == side && action.SwitchTo == target))) continue;
+					actions.Add(new(side, attack.OffenseIndex, "Switch", attack.SkillType, SwitchTo: target));
+					continue;
+				}
+				uint? skill = attack.SkillType is 1 or 5 && attack.SkillId is > 0 and <= ushort.MaxValue ? attack.SkillId : null;
+				string kind = skill == null ? "Other" : attack.SkillType == 5 ? "Effect" :
+					continuations.IsConfirmedContinuation(attack, order) ? "Continuation" : "Skill";
+				actions.Add(new(side, attack.OffenseIndex, kind, attack.SkillType, skill, Miss: attack.IsMiss, Critical: attack.IsShaut));
+			}
+			_steps.Add(new(result.Round, before, actions.ToArray(), ExperienceBoard.Capture(state)));
+			if (_decisionRound <= result.Round) _decision = null;
+		}
+		catch (Exception error) { Fail(error); }
+	}
+
+	internal BattleExperience? Finish(byte mode, byte result)
+	{
+		if (_closed || result == 0) return null;
+		_closed = true;
+		string outcome = result switch { 2 => "Win", 1 => "Loss", 3 => "Escape", _ => "Unknown" };
+		string? winner = result switch { 2 => "Mine", 1 => "Rival", _ => null };
+		return new(1, DateTime.UtcNow, mode, result, outcome, winner, _steps.ToArray());
+	}
+
+	private void Fail(Exception error)
+	{
+		_closed = true;
+		_steps.Clear();
+		System.Diagnostics.Trace.TraceWarning("对局经验提取失败：{0}", error.GetType().Name);
+	}
+}

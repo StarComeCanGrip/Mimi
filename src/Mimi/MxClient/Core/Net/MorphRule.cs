@@ -2,7 +2,6 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -114,10 +113,5 @@ public sealed class MorphRule
 			text = text.Substring(0, num);
 		}
 		return text.TrimEnd('/').ToLowerInvariant();
-	}
-
-	static MorphRule()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

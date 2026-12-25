@@ -1,5 +1,4 @@
 using System.Drawing;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -42,10 +41,5 @@ public static class FloatGrid
 		int num2 = index % 2;
 		int num3 = index / 2;
 		return new Rectangle(4 + num2 * 188, 22 + num3 * 156, 184, 152);
-	}
-
-	static FloatGrid()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

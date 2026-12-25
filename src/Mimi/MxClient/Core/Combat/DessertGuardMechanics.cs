@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -114,11 +113,6 @@ public sealed class DessertGuardMechanics
 		{
 			P_0 = XtFEaTqWTRf();
 			P_1 = OtyEafRSu9h();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -286,11 +280,6 @@ public sealed class DessertGuardMechanics
 			P_3 = SQaE3c72sw1();
 			P_4 = VgiE3LqnRFR();
 		}
-
-		static Plan()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Head : IEquatable<Head>
@@ -423,11 +412,6 @@ public sealed class DessertGuardMechanics
 			P_0 = Pet;
 			P_1 = Type;
 			P_2 = qGTE3VJwgGG();
-		}
-
-		static Head()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -569,11 +553,6 @@ public sealed class DessertGuardMechanics
 			P_0 = DgLE3w2Riji();
 			P_1 = Xq0E3X5Jym5();
 		}
-
-		static Entry()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class GuardSettlementFlags
@@ -589,11 +568,6 @@ public sealed class DessertGuardMechanics
 		public bool IEwE3AbDk17;
 
 		public int T3OE31ju6dX;
-
-		static GuardSettlementFlags()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct Choice : IEquatable<Choice>
@@ -748,11 +722,6 @@ public sealed class DessertGuardMechanics
 			P_2 = w5eEVum3C75();
 			P_3 = ubkEVGltMyl();
 		}
-
-		static Choice()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -778,44 +747,24 @@ public sealed class DessertGuardMechanics
 	private sealed class CallbackScope39_1
 	{
 		public AttackResInfo wLgEl06c87l;
-
-		static CallbackScope39_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_2
 	{
 		public GuardSettlementFlags SeyElKh9XlQ;
-
-		static CallbackScope39_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope40_0
 	{
 		public int[] mVcElGb1ymj;
-
-		static CallbackScope40_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope40_1
 	{
 		public int MSBElowEJVN;
-
-		static CallbackScope40_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public const uint Species = 3345u;
@@ -1739,10 +1688,5 @@ public sealed class DessertGuardMechanics
 				P_2.Xn4ElgXIsmb[P_0] = P_1;
 			}
 		}
-	}
-
-	static DessertGuardMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

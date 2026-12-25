@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 using MxClient.Core.Combat.Recovered;
 
@@ -44,10 +43,5 @@ public sealed class FightResult
 		this.Blocks = new List<FightBlock>();
 		this.Spirit0Base = new SpiritProps8(0, 0, 0, 0, 0, 0, 0, 0);
 		this.Spirit1Base = new SpiritProps8(0, 0, 0, 0, 0, 0, 0, 0);
-	}
-
-	static FightResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

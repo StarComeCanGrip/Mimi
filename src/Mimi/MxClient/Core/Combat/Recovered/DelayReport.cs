@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -172,10 +171,5 @@ internal sealed class DelayReport : IEquatable<DelayReport>
 		P_1 = Name;
 		P_2 = ODVgr9Ci6Io();
 		P_3 = ytCgrsbDIQZ();
-	}
-
-	static DelayReport()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

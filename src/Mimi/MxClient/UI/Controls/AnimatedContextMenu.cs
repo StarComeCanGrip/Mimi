@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -70,11 +69,6 @@ internal sealed class AnimatedContextMenu : ContextMenuStrip
 				base.OnRenderToolStripBorder(P_0);
 			}
 		}
-
-		static MenuRenderer()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class MenuColors : ProfessionalColorTable
@@ -108,11 +102,6 @@ internal sealed class AnimatedContextMenu : ContextMenuStrip
 
 		public MenuColors()
 		{
-		}
-
-		static MenuColors()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -194,7 +183,6 @@ internal sealed class AnimatedContextMenu : ContextMenuStrip
 
 	static AnimatedContextMenu()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Voby4Kp2uYr = new MenuRenderer();
 	}
 

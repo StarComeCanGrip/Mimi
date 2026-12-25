@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -61,7 +60,6 @@ public static class EquipCatalog
 
 	static EquipCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		w3kgNkjLrcn = new Dictionary<(int, int), string>
 		{
 			[(0, 1)] = "大葱",

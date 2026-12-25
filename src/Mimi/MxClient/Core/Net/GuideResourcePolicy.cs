@@ -8,7 +8,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -27,11 +26,6 @@ public static class GuideResourcePolicy
 		public CallbackScope11_0()
 		{
 		}
-
-		static CallbackScope11_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -45,11 +39,6 @@ public static class GuideResourcePolicy
 
 		public CallbackScope17_0()
 		{
-		}
-
-		static CallbackScope17_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -310,10 +299,5 @@ public static class GuideResourcePolicy
 			return text2 == "BADE3B69D56DA1EF4CEC7985C6072DF3861FFAEAAF3E61946A88C46DC3ED3933";
 		}
 		return text2 == "95BE115C133DC8F1F7788DA51BC357A6382F9B31BF6F8E4862457F00B584B126";
-	}
-
-	static GuideResourcePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

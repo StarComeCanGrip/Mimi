@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -35,11 +34,6 @@ internal sealed class ContinuationClosureTracker
 			OKEuJAkLuRH = P_3;
 			NavuJ1ktwoV = P_4;
 			AsvuJfGBrvj = 2;
-		}
-
-		static PendingContinuation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -187,11 +181,6 @@ internal sealed class ContinuationClosureTracker
 			P_2 = Kglud6ijC2k();
 			P_3 = CERudShFulL();
 		}
-
-		static Status()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	internal sealed class Closure : IEquatable<Closure>
@@ -332,11 +321,6 @@ internal sealed class ContinuationClosureTracker
 			P_0 = NZ4ude0ume1();
 			P_1 = JU1ud7Hy0Dj();
 		}
-
-		static Closure()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -345,33 +329,18 @@ internal sealed class ContinuationClosureTracker
 		public uint NkOudjFqGeF;
 
 		public PendingContinuation ntRudZ0eEYa;
-
-		static CallbackScope23_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope24_0
 	{
 		public AttackResInfo JsqudmyWE6T;
-
-		static CallbackScope24_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope26_0
 	{
 		public PendingContinuation cjWudwjSoCA;
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -701,10 +670,5 @@ internal sealed class ContinuationClosureTracker
 		}
 		jVWHxa3DPi7.Clear();
 		return closure;
-	}
-
-	static ContinuationClosureTracker()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

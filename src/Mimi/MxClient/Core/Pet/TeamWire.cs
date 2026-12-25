@@ -1,6 +1,5 @@
 using System;
 using System.Buffers.Binary;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet;
 
@@ -47,10 +46,5 @@ public static class TeamWire
 			return -1;
 		}
 		return body[8];
-	}
-
-	static TeamWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

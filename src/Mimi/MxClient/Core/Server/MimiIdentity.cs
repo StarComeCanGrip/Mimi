@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -96,10 +95,5 @@ public static class MimiIdentity
 		{
 			GameUin = uin.ToString(CultureInfo.InvariantCulture);
 		}
-	}
-
-	static MimiIdentity()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

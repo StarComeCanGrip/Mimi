@@ -7,7 +7,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Layout;
 using MxClient.UI.Rendering;
 using MxClient.UI.Theming;
@@ -37,11 +36,6 @@ internal sealed class ReorderableLineupControl : Control, IUiScalable
 			qas076eq4X1 = "";
 			j0907S8YJyI = 1f;
 			IyP07xm75qS = 1f;
-		}
-
-		static LineupDragItem()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -526,10 +520,5 @@ internal sealed class ReorderableLineupControl : Control, IUiScalable
 	private bool SwAyYWdUlLc(LineupDragItem P_0)
 	{
 		return P_0 != bJkyYhrd4bP;
-	}
-
-	static ReorderableLineupControl()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

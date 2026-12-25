@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -111,10 +110,5 @@ internal sealed class EmergencySkillOption : IEquatable<EmergencySkillOption>
 	{
 		P_0 = Id;
 		P_1 = Name;
-	}
-
-	static EmergencySkillOption()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

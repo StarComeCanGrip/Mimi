@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -29,10 +28,5 @@ public sealed class BuffAffect
 	{
 		this.HpVar = new HpVar(0, 0, 0);
 		this.ProVars = new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0);
-	}
-
-	static BuffAffect()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

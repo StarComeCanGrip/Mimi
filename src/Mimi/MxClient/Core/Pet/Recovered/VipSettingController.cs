@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Pet.Recovered;
@@ -148,11 +147,6 @@ internal sealed class VipSettingController
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PauseAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -245,11 +239,6 @@ internal sealed class VipSettingController
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReadStateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -390,11 +379,6 @@ internal sealed class VipSettingController
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static RestoreAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private bool P0iHe1roIAX;
@@ -461,10 +445,5 @@ internal sealed class VipSettingController
 			}
 		}
 		return null;
-	}
-
-	static VipSettingController()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

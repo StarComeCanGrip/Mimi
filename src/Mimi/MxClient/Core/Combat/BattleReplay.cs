@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -252,10 +251,5 @@ public sealed class BattleReplay
 			return combatSkill.PowerValue > 0;
 		}
 		return false;
-	}
-
-	static BattleReplay()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

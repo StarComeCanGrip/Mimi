@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -148,10 +147,5 @@ public sealed class SpiritTrainUseResult : IEquatable<SpiritTrainUseResult>
 		Attrs = this.Attrs;
 		Num = this.Num;
 		Raw = this.Raw;
-	}
-
-	static SpiritTrainUseResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

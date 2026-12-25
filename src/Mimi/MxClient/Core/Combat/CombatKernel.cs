@@ -1,5 +1,4 @@
 using System.IO;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -19,10 +18,5 @@ public static class CombatKernel
 
         CombatCatalog? catalog = GameData.Current;
         return catalog == null ? null : new CombatRuntime(catalog);
-    }
-
-    static CombatKernel()
-    {
-        MainObfuscationRuntime.y9vKDXS2hFZ();
     }
 }

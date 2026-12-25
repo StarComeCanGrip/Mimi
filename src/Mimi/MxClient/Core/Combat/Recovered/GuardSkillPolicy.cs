@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat.Recovered;
 
 internal static class GuardSkillPolicy
@@ -451,10 +449,5 @@ internal static class GuardSkillPolicy
 			break;
 		}
 		return 4;
-	}
-
-	static GuardSkillPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

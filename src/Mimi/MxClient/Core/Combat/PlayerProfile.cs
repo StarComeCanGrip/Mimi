@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -33,10 +32,5 @@ public sealed class PlayerProfile
 	{
 		this.Nickname = "";
 		this.Source = "";
-	}
-
-	static PlayerProfile()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

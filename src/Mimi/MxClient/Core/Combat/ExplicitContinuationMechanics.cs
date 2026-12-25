@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -113,11 +112,6 @@ public sealed class ExplicitContinuationMechanics
 		{
 			P_0 = LwHEWw111e2();
 			P_1 = XrnEWXSe167();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -280,11 +274,6 @@ public sealed class ExplicitContinuationMechanics
 			P_0 = GcAEW10I288();
 			P_1 = YKcEqb0Hrmu();
 			P_2 = gbnEqHjgD52();
-		}
-
-		static Cycle()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -477,33 +466,18 @@ public sealed class ExplicitContinuationMechanics
 			P_3 = kt6EqdPutpX();
 			P_4 = yWyEqeM2mr2();
 		}
-
-		static HolyEffect()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope23_0
 	{
 		public Pet OCyEqvukJPb;
-
-		static CallbackScope23_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope29_0
 	{
 		public uint OmYEqZDILXv;
-
-		static CallbackScope29_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -999,10 +973,5 @@ public sealed class ExplicitContinuationMechanics
 			};
 		}
 		return cast;
-	}
-
-	static ExplicitContinuationMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

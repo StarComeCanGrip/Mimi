@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -14,10 +13,5 @@ public sealed record SpiritTrainItem(
     int Type,
     int Index)
 {
-
-	static SpiritTrainItem()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
-	}
 }
 

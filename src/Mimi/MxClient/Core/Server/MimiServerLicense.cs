@@ -12,7 +12,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 
 namespace MxClient.Core.Server;
@@ -23,11 +22,6 @@ public static class MimiServerLicense
 	private sealed class CallbackScope53_0
 	{
 		public List<string> ch90jQ1nfaw;
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -118,11 +112,6 @@ public static class MimiServerLicense
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ActivateAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -232,11 +221,6 @@ public static class MimiServerLicense
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static EnsureOpenAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -338,11 +322,6 @@ public static class MimiServerLicense
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static HeartbeatAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -430,11 +409,6 @@ public static class MimiServerLicense
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static OpenAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -600,11 +574,6 @@ public static class MimiServerLicense
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PostAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -693,11 +662,6 @@ public static class MimiServerLicense
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static VerifyAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1465,7 +1429,6 @@ public static class MimiServerLicense
 
 	static MimiServerLicense()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		P9AykGv83uW = new object();
 		Wdcyk6yCUrd = new JsonSerializerOptions
 		{

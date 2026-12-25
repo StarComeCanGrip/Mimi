@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -149,10 +148,5 @@ public sealed class UpdateStatus : IEquatable<UpdateStatus>
 		Phase = this.Phase;
 		Text = this.Text;
 		Detail = this.Detail;
-	}
-
-	static UpdateStatus()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

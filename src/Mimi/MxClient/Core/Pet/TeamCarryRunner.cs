@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Pet;
@@ -29,22 +28,12 @@ public sealed class TeamCarryRunner
 			}
 			return false;
 		}
-
-		static CallbackScope21_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope26_0
 	{
 		public HashSet<(int, uint)> wHC0R6F6KEP;
-
-		static CallbackScope26_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -53,11 +42,6 @@ public sealed class TeamCarryRunner
 		public int YBK0RMYnE27;
 
 		public CallbackScope26_0 Xfv0RSZk6Fu;
-
-		static CallbackScope26_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -132,11 +116,6 @@ public sealed class TeamCarryRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static BagCountAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -358,11 +337,6 @@ public sealed class TeamCarryRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static CarryAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -685,11 +659,6 @@ public sealed class TeamCarryRunner
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static CarrySpeciesAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -804,11 +773,6 @@ public sealed class TeamCarryRunner
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ExchangeAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -988,11 +952,6 @@ public sealed class TeamCarryRunner
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ReorderAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -1164,11 +1123,6 @@ public sealed class TeamCarryRunner
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static StoreAllAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly ITeamLink a1rgbVEDQYp;
@@ -1300,10 +1254,5 @@ public sealed class TeamCarryRunner
 			}
 		}
 		return (Pets: list, MissingCatch: num);
-	}
-
-	static TeamCarryRunner()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

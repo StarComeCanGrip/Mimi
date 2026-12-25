@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -83,10 +82,5 @@ public static class GuideCacheRepair
 			num7 = 0;
 			num = 10;
 		}
-	}
-
-	static GuideCacheRepair()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

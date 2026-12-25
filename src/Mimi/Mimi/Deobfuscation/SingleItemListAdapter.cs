@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace Mimi.Deobfuscation;
@@ -42,11 +41,6 @@ internal sealed class SingleItemListAdapter<oYLAcMHZzbsq2iUtT79F> : IEnumerable,
 
 		void IDisposable.Dispose()
 		{
-		}
-
-		static SingleItemEnumerator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -214,10 +208,5 @@ internal sealed class SingleItemListAdapter<oYLAcMHZzbsq2iUtT79F> : IEnumerable,
 	void IList<oYLAcMHZzbsq2iUtT79F>.RemoveAt(int P_0)
 	{
 		throw new NotSupportedException();
-	}
-
-	static SingleItemListAdapter()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

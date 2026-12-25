@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -115,11 +114,6 @@ public sealed class SeaMomentumMechanics
 		{
 			P_0 = t1CudRqDLeq();
 			P_1 = AO5ud2NPFl5();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -367,11 +361,6 @@ public sealed class SeaMomentumMechanics
 			P_7 = E1EuY8yc3An();
 			P_8 = CjnuYJvr6PQ();
 		}
-
-		static Candidate()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private struct InkHeal(AttackAffect P_0, int P_1, int P_2, int P_3, int P_4) : IEquatable<InkHeal>
@@ -538,11 +527,6 @@ public sealed class SeaMomentumMechanics
 			P_3 = VFTuYCfeA7d();
 			P_4 = ID5uYRv46Wk();
 		}
-
-		static InkHeal()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class MomentumCandidateState
@@ -595,11 +579,6 @@ public sealed class SeaMomentumMechanics
 			Npju4xy8aAL = "";
 			ikJu4cZC2mL = "";
 		}
-
-		static MomentumCandidateState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class MomentumCounterObservation
@@ -613,11 +592,6 @@ public sealed class SeaMomentumMechanics
 		public byte? WNAu4O0qFCT;
 
 		public byte[]? z7fu4DtWPAq;
-
-		static MomentumCounterObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Reduction : IEquatable<Reduction>
@@ -773,11 +747,6 @@ public sealed class SeaMomentumMechanics
 			P_2 = MEuu43CoVGB();
 			P_3 = gb0u4IIjba7();
 		}
-
-		static Reduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -786,11 +755,6 @@ public sealed class SeaMomentumMechanics
 		public ushort[] RVkuiu3jyyj;
 
 		public MomentumCandidateState jHsuiKrrWA5;
-
-		static CallbackScope42_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -799,11 +763,6 @@ public sealed class SeaMomentumMechanics
 		public ushort kVOuiGHk8ZM;
 
 		public CallbackScope42_0 Djfui6QdxYb;
-
-		static CallbackScope42_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -814,11 +773,6 @@ public sealed class SeaMomentumMechanics
 		public SeaMomentumMechanics pRIuixl19pR;
 
 		public uint o5suicu3Bpw;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -827,33 +781,18 @@ public sealed class SeaMomentumMechanics
 		public SeaMomentumMechanics xXCui8xirCb;
 
 		public uint GVwuiORAnX2;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope53_0
 	{
 		public bool? oaVuid2oQc8;
-
-		static CallbackScope53_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope55_0
 	{
 		public Candidate wLPui4TBigE;
-
-		static CallbackScope55_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -862,11 +801,6 @@ public sealed class SeaMomentumMechanics
 		public Pet pDruiF5ilyC;
 
 		public AttackResInfo w2Xui7aqHwb;
-
-		static CallbackScope57_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -887,22 +821,12 @@ public sealed class SeaMomentumMechanics
 	private sealed class CallbackScope58_0
 	{
 		public Pet yZMuiVGusPN;
-
-		static CallbackScope58_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope60_0
 	{
 		public InkHeal T8kuiWu192a;
-
-		static CallbackScope60_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -922,44 +846,24 @@ public sealed class SeaMomentumMechanics
 			}
 			return false;
 		}
-
-		static CallbackScope61_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope62_0
 	{
 		public Pet uNuuiCklEuD;
-
-		static CallbackScope62_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope63_0
 	{
 		public Pet v9suiXcpVcn;
-
-		static CallbackScope63_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope64_0
 	{
 		public int zfXuiNHh5F9;
-
-		static CallbackScope64_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -970,11 +874,6 @@ public sealed class SeaMomentumMechanics
 		public SeaMomentumMechanics PtDuisE7xWX;
 
 		public uint YxVuiTZOvAv;
-
-		static CallbackScope67_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -2533,10 +2432,5 @@ public sealed class SeaMomentumMechanics
 	private bool jaqHcuhr15k(Reduction P_0)
 	{
 		return P_0.MEuu43CoVGB() > Math.Max(xGMHc8mOIwP, f5dHcOcyRBu);
-	}
-
-	static SeaMomentumMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

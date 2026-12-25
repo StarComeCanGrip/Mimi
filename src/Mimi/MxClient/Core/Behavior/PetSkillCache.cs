@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -90,11 +89,6 @@ public sealed class PetSkillCache : IDisposable
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static BackOffAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -411,11 +405,6 @@ public sealed class PetSkillCache : IDisposable
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static WorkAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly object gyXHBrjw14C;
@@ -668,10 +657,5 @@ public sealed class PetSkillCache : IDisposable
 			}
 		}
 		return dictionary;
-	}
-
-	static PetSkillCache()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

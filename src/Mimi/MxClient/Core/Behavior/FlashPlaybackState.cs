@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -125,11 +124,6 @@ public readonly record struct FlashPlaybackState(
 			num3++;
 		}
 		return false;
-	}
-
-	static FlashPlaybackState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

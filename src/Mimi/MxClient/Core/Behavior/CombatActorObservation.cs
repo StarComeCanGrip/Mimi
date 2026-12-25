@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -109,10 +108,5 @@ internal sealed record CombatActorObservation
 		ScannedChildren = this.ScannedChildren;
 		CapturedClips = this.CapturedClips;
 		Clips = this.Clips;
-	}
-
-	static CombatActorObservation()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

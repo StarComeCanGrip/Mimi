@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -82,10 +81,5 @@ internal sealed class RoutineBattleExecutionGuard
 		QBwHMcRC0oP = 0L;
 		MEeHMrpnOaT = 0u;
 		TmPHM5b3qhT = default(RoutineBattleStamp);
-	}
-
-	static RoutineBattleExecutionGuard()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

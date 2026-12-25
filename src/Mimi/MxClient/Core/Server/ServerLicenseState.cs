@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Server;
@@ -74,10 +73,5 @@ public sealed class ServerLicenseState
 		this.LastReason = "";
 		this.SeenNoticeIds = new List<string>();
 		this.Features = new List<string>();
-	}
-
-	static ServerLicenseState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

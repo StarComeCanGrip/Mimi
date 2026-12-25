@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -10,11 +9,6 @@ public sealed class AutoBattlePolicy
 	private sealed class CallbackScope16_0
 	{
 		public SpiritState XQBEbElhnVW;
-
-		static CallbackScope16_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	public CombatCatalog? Catalog { get; init; }
@@ -123,10 +117,5 @@ public sealed class AutoBattlePolicy
 	{
 		this.HpPotionPercent = 25;
 		this.HpPotionItemId = 16842754u;
-	}
-
-	static AutoBattlePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

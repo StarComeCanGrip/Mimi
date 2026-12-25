@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -298,10 +297,5 @@ public sealed class BattleState
 		this.RivalDanceHits = new Dictionary<int, int>();
 		this.MySpirits = new List<SpiritState>();
 		this.RivalSpirits = new List<SpiritState>();
-	}
-
-	static BattleState()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

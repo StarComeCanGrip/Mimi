@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -37,10 +36,5 @@ public static class SuppressTrace
 			}
 		}
 		return null;
-	}
-
-	static SuppressTrace()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

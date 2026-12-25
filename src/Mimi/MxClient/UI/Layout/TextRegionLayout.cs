@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 using MxClient.UI.Layout;
 
 namespace MxClient.UI.Layout;
@@ -13,10 +11,5 @@ internal sealed class TextRegionLayout
 	public TextRegionLayout()
 	{
 		GQ0yHukvZqL = "";
-	}
-
-	static TextRegionLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

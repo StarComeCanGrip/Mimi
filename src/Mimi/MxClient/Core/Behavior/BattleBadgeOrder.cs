@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Behavior;
 
 public static class BattleBadgeOrder
@@ -381,10 +379,5 @@ public static class BattleBadgeOrder
 			}
 		}
 		return 0;
-	}
-
-	static BattleBadgeOrder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

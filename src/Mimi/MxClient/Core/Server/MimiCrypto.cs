@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Server;
 
@@ -117,10 +116,5 @@ public static class MimiCrypto
 		}
 		stringBuilder.Append('"');
 		return stringBuilder.ToString();
-	}
-
-	static MimiCrypto()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

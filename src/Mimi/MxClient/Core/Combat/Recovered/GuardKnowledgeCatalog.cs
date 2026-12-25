@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 namespace MxClient.Core.Combat.Recovered;
 
 internal static class GuardKnowledgeCatalog
@@ -93,7 +91,6 @@ internal static class GuardKnowledgeCatalog
 
 	static GuardKnowledgeCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		NS4gA5VsMbk = new GuardKnowledgeDefinition[711]
 		{
 			new GuardKnowledgeDefinition(101u, "守护之力", 4, "protocol/lkb_skills.json#/103/formula_text:paragraph=1", "AllAbnormal"),

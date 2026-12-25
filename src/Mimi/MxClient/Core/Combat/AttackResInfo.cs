@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -134,10 +133,5 @@ public sealed class AttackResInfo
 		this.MySpState = new byte[6];
 		this.OtherSpState = new byte[6];
 		this.AttackAffects = new List<AttackAffect>();
-	}
-
-	static AttackResInfo()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

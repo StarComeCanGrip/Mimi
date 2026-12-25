@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 
 namespace MxClient.UI.Controls;
@@ -417,10 +416,5 @@ internal sealed class AnimatedTextInput : Control
 			Sd8yiYE0Z5Z = !Sd8yiYE0Z5Z;
 			Invalidate();
 		}
-	}
-
-	static AnimatedTextInput()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

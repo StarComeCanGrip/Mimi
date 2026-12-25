@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -130,10 +129,5 @@ public sealed class CombatAction : IEquatable<CombatAction>
 		SpiritIndex = this.SpiritIndex;
 		SkillId = this.SkillId;
 		Reason = this.Reason;
-	}
-
-	static CombatAction()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

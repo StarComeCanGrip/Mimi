@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior.Recovered;
 using MxClient.Core.Combat;
 using MxClient.Core.Diagnostics;
@@ -18,33 +17,18 @@ internal sealed class BattleEventRecorder
 		public byte JgD0saRIAnU;
 
 		public CombatModel Ik50s3obsKc;
-
-		static CallbackScope20_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope23_0
 	{
 		public ReplaceSpirit NTY0slBX2qP;
-
-		static CallbackScope23_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope28_0
 	{
 		public CombatModel GiI0sWiPYlR;
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -53,11 +37,6 @@ internal sealed class BattleEventRecorder
 		public int aNx0sBOC5OG;
 
 		public CallbackScope28_0 OLH0sjpi6kS;
-
-		static CallbackScope28_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static int t3GgStLmuTC;
@@ -530,10 +509,5 @@ internal sealed class BattleEventRecorder
 			return P_0.Crit != 0;
 		}
 		return true;
-	}
-
-	static BattleEventRecorder()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -95,10 +94,5 @@ internal sealed record PerformanceBattleContext
 		EndedElapsedMs = this.EndedElapsedMs;
 		Round = this.Round;
 		Interrupted = this.Interrupted;
-	}
-
-	static PerformanceBattleContext()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

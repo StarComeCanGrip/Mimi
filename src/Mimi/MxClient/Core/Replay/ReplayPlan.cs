@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Replay;
@@ -30,8 +29,6 @@ public sealed class ReplayPlan
 			Body = this.Body;
 			Uin = this.Uin;
 		}
-
-		static Step() => MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 
 	public const uint CmdStart = 720897u;
@@ -111,6 +108,4 @@ public sealed class ReplayPlan
 
 	public int DelayBefore(int index) => index <= 0 || index >= Steps.Count
 		? 0 : Math.Clamp(Steps[index].Ts - Steps[index - 1].Ts, 0, 3000);
-
-	static ReplayPlan() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

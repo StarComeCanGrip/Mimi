@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -45,11 +44,6 @@ public readonly record struct DancePartners(
 			return this;
 		}
 		return new DancePartners(0, Enemy, LatestIsAlly: false);
-	}
-
-	static DancePartners()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

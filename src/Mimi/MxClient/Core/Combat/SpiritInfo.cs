@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -32,10 +31,5 @@ public sealed class SpiritInfo
 	{
 		this.Skills = new List<SpiritSkillInfo>();
 		this.Equips = new List<EquipInfo>();
-	}
-
-	static SpiritInfo()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

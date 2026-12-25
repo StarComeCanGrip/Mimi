@@ -91,11 +91,6 @@ public static class SharedBlacklist
 			Reports = this.Reports;
 			Nickname = this.Nickname;
 		}
-
-		static Item()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed record Answer
@@ -141,11 +136,6 @@ public static class SharedBlacklist
 		public void Deconstruct(out Item[]? Items)
 		{
 			Items = this.Items;
-		}
-
-		static Answer()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -286,11 +276,6 @@ public static class SharedBlacklist
 		{
 			P_0 = PPU0j0BEboU();
 			P_1 = j7l0jKCdBw4();
-		}
-
-		static ReportAnswer()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -540,11 +525,6 @@ public static class SharedBlacklist
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static DownloadAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -643,11 +623,6 @@ public static class SharedBlacklist
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RefreshRosterAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -767,11 +742,6 @@ public static class SharedBlacklist
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ReportAbandonAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -889,11 +859,6 @@ public static class SharedBlacklist
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReportAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1052,11 +1017,6 @@ public static class SharedBlacklist
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static ReportDelayAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1269,7 +1229,6 @@ public static class SharedBlacklist
 
 	static SharedBlacklist()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		GkGyNYGXHcv = new object();
 		q9UyN4AK45Y = new object();
 		kA5yNe3hYgU = new SemaphoreSlim(1, 1);

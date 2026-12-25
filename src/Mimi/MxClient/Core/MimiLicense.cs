@@ -5,7 +5,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core;
 
@@ -177,10 +176,5 @@ public sealed class MimiLicense
 	{
 		this.Key = "";
 		this.Device = "";
-	}
-
-	static MimiLicense()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

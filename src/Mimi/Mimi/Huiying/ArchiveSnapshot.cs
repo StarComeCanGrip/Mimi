@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -121,10 +120,5 @@ public sealed record ArchiveSnapshot
 		Pokedex = this.Pokedex;
 		Profile = this.Profile;
 		CloudExpiresAt = this.CloudExpiresAt;
-	}
-
-	static ArchiveSnapshot()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

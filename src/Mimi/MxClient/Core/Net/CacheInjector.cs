@@ -4,7 +4,6 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -210,7 +209,6 @@ public static class CacheInjector
 
 	static CacheInjector()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		NNHggigxUIN = new object();
 		w7wggnjY4QQ = "";
 	}

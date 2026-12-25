@@ -4,7 +4,6 @@ using System.Drawing.Drawing2D;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Layout;
 using MxClient.UI.Recovered;
 using MxClient.UI.Rendering;
@@ -297,10 +296,5 @@ internal sealed class ThemedNumericInput : Control, IUiScalable
 			onWSZcta77(QHySjGwhs1() + ((P_0.Y < base.Height / 2) ? uFMS4NQKn7() : (-uFMS4NQKn7())));
 		}
 		base.OnMouseDown(P_0);
-	}
-
-	static ThemedNumericInput()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

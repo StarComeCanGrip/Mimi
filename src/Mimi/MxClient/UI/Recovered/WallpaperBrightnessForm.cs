@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI;
 
 using MxClient.UI.Controls;
@@ -25,11 +24,6 @@ internal sealed class WallpaperBrightnessForm : ClientSurfaceForm
 
 		public CallbackScope0_0()
 		{
-		}
-
-		static CallbackScope0_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -153,10 +147,5 @@ internal sealed class WallpaperBrightnessForm : ClientSurfaceForm
 		button.UseVisualStyleBackColor = false;
 		button.FlatAppearance.BorderColor = LauncherDrawingTheme.ebns2DCbOe();
 		return button;
-	}
-
-	static WallpaperBrightnessForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

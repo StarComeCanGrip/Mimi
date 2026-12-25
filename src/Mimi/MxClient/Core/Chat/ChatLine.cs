@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Chat;
 
@@ -173,10 +172,5 @@ internal sealed class ChatLine : IEquatable<ChatLine>
 		P_1 = yfsHneOf2i8();
 		P_2 = wL6Hn730IE8();
 		P_3 = DB4Hn3S2mcU();
-	}
-
-	static ChatLine()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

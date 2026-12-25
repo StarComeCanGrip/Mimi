@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -97,10 +96,5 @@ public sealed record UiWorkSample
 		TotalMs = this.TotalMs;
 		PeakMs = this.PeakMs;
 		SlowCalls = this.SlowCalls;
-	}
-
-	static UiWorkSample()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

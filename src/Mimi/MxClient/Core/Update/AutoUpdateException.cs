@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Update;
@@ -17,10 +16,5 @@ public sealed class AutoUpdateException : Exception
 		
 		this.Reason = reason;
 		this.DownloadUrl = downloadUrl;
-	}
-
-	static AutoUpdateException()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

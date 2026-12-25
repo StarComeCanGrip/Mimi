@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -135,10 +134,5 @@ public sealed class TalentInfo : IEquatable<TalentInfo>
 	{
 		Type = this.Type;
 		Level = this.Level;
-	}
-
-	static TalentInfo()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

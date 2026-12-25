@@ -12,7 +12,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Chat;
 using MxClient.Core.Privacy;
 
@@ -105,11 +104,6 @@ internal static class ChatApiClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static JoinAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -204,11 +198,6 @@ internal static class ChatApiClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static LeaveAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -289,11 +278,6 @@ internal static class ChatApiClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static PeerAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -400,11 +384,6 @@ internal static class ChatApiClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static PollAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -595,11 +574,6 @@ internal static class ChatApiClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static PostAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -681,11 +655,6 @@ internal static class ChatApiClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SendAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -857,7 +826,6 @@ internal static class ChatApiClient
 
 	static ChatApiClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		wZUy2KOjYUf = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

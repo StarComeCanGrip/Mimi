@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat.Recovered;
 
@@ -302,7 +301,6 @@ internal static class BattleDisplayOptionCatalog
 
 	static BattleDisplayOptionCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		Categories = new BattleDisplayCategory[4]
 		{
 			BattleDisplayCategory.Broadcast,

@@ -1,6 +1,5 @@
 using System.Drawing;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 using MxClient.Startup;
@@ -31,10 +30,5 @@ public sealed class FeaturesPanel : ClientSurfaceForm
 		Q5jYfngwSi.AppendText("场景码  : " + ApplicationStartup.GetConfig().BackgroundSceneCode + "\r\n");
 		Q5jYfngwSi.AppendText("主 SWF  : https://res.17roco.qq.com/main.swf\r\n");
 		Q5jYfngwSi.AppendText("ADF 帧头: [u16 len][u16 op][payload]\r\n");
-	}
-
-	static FeaturesPanel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

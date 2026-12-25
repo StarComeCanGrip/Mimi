@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Resources;
@@ -116,10 +115,5 @@ internal  struct ResourceResetResult : IEquatable<ResourceResetResult>
 	{
 		P_0 = s6NgKdbSn1A();
 		P_1 = aYtgKeOnUXj();
-	}
-
-	static ResourceResetResult()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

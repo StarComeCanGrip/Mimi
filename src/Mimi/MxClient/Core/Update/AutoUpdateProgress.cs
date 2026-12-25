@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -134,10 +133,5 @@ public sealed class AutoUpdateProgress : IEquatable<AutoUpdateProgress>
 		Done = this.Done;
 		Total = this.Total;
 		BytesPerSecond = this.BytesPerSecond;
-	}
-
-	static AutoUpdateProgress()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

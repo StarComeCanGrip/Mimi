@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace Mimi.Huiying;
 
@@ -58,10 +57,5 @@ public sealed record ArchiveDexEntry
 		Species = this.Species;
 		Name = this.Name;
 		State = this.State;
-	}
-
-	static ArchiveDexEntry()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

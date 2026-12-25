@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -139,10 +138,5 @@ public static class PlayerMarkCodec
 	private static string yviHKfjaNqW(CombatReader P_0, int P_1)
 	{
 		return CombatText.Decode(P_0.Bytes(P_1)).TrimEnd('\0');
-	}
-
-	static PlayerMarkCodec()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

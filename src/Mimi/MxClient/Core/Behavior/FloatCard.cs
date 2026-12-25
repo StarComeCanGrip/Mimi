@@ -1,6 +1,5 @@
 using System;
 using System.Drawing;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -64,10 +63,5 @@ public static class FloatCard
 	public static Rectangle MarksRule(Rectangle card)
 	{
 		return new Rectangle(card.X + 4, card.Y + 112 - 2, card.Width - 8, 1);
-	}
-
-	static FloatCard()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

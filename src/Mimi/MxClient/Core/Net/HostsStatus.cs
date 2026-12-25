@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Net;
 
@@ -150,10 +149,5 @@ public sealed class HostsStatus : IEquatable<HostsStatus>
 		Error = this.Error;
 		Path = this.Path;
 		Missing = this.Missing;
-	}
-
-	static HostsStatus()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -1,5 +1,3 @@
-using Mimi.Deobfuscation;
-
 using MxClient.UI.Layout;
 
 namespace MxClient.UI.Layout;
@@ -20,10 +18,5 @@ internal sealed class SkillRegionLayout
 	{
 		Hj2ygzDt4eB = "";
 		xweyHymdX5D = "";
-	}
-
-	static SkillRegionLayout()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

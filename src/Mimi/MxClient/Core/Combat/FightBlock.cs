@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -123,10 +122,5 @@ public sealed class FightBlock : IEquatable<FightBlock>
 		Tag = this.Tag;
 		Kind = this.Kind;
 		Value = this.Value;
-	}
-
-	static FightBlock()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

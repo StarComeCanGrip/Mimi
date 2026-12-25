@@ -6,7 +6,6 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet;
 
@@ -16,11 +15,6 @@ public sealed class TeamPlanStore
 	private sealed class CallbackScope12_0
 	{
 		public string u580XhUGrZ2;
-
-		static CallbackScope12_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -29,33 +23,18 @@ public sealed class TeamPlanStore
 		public string dgX0XQV2oMS;
 
 		public string yNP0XN9O2E0;
-
-		static CallbackScope13_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope14_0
 	{
 		public string RSh0X9BPYM8;
-
-		static CallbackScope14_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope8_0
 	{
 		public string XnV0Xpqef4U;
-
-		static CallbackScope8_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private readonly string aOlgb7YQ2Kr;
@@ -293,10 +272,5 @@ public sealed class TeamPlanStore
 		{
 			return "无文件写入权限，阵容保存失败。";
 		}
-	}
-
-	static TeamPlanStore()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

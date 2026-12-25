@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Data.Update;
@@ -687,7 +686,6 @@ public sealed class DataStore
 
 	static DataStore()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		DefaultLock = new object();
 	}
 }

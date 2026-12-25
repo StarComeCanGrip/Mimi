@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -74,10 +73,5 @@ public sealed record ArchiveLineupPet
 		Species = this.Species;
 		Name = this.Name;
 		Slot = this.Slot;
-	}
-
-	static ArchiveLineupPet()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

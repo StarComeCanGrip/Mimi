@@ -3,7 +3,6 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -17,11 +16,6 @@ public static class CustomPlanWire
 
 		public CallbackScope7_0()
 		{
-		}
-
-		static CallbackScope7_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -132,10 +126,5 @@ public static class CustomPlanWire
 			return BinaryPrimitives.ReadUInt32BigEndian(body.AsSpan(54)) == op.CatchTime;
 		}
 		return false;
-	}
-
-	static CustomPlanWire()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

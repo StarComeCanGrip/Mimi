@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -42,10 +41,5 @@ public sealed class ObjCombatInfo
 		this.Talents = new List<TalentInfo>();
 		this.Skins = new List<ushort>();
 		this.EquipSlots = new List<EquipSlotRef>();
-	}
-
-	static ObjCombatInfo()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -121,10 +120,5 @@ internal sealed class BattleSummaryCategory : IEquatable<BattleSummaryCategory>
 	{
 		P_0 = CNyHl1fuFbJ();
 		P_1 = Name;
-	}
-
-	static BattleSummaryCategory()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

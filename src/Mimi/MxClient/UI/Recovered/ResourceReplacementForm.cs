@@ -12,7 +12,6 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Net;
 using MxClient.Core.Net.Recovered;
@@ -134,11 +133,6 @@ internal sealed class ResourceReplacementForm : ClientSurfaceForm
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback9_15StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -227,11 +221,6 @@ internal sealed class ResourceReplacementForm : ClientSurfaceForm
 			{
 				SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public StringBuilder uIm08y8yh8O;
@@ -244,22 +233,12 @@ internal sealed class ResourceReplacementForm : ClientSurfaceForm
 		{
 			uIm08y8yh8O.AppendLine(s);
 		}
-
-		static CallbackScope24_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope27_0
 	{
 		public MorphRule[] hVf08EI9RFy;
-
-		static CallbackScope27_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -400,11 +379,6 @@ internal sealed class ResourceReplacementForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static RestoreDefaultsStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -615,11 +589,6 @@ internal sealed class ResourceReplacementForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SaveAllStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1290,7 +1259,6 @@ internal sealed class ResourceReplacementForm : ClientSurfaceForm
 
 	static ResourceReplacementForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		FyOybO02FvW = new int[4] { 176, 258, 96, 218 };
 	}
 

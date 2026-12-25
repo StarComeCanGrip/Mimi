@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.UI.Wallpaper;
 
@@ -60,10 +59,5 @@ internal static class WallpaperBrightnessStore
 		{
 			File.Delete(text);
 		}
-	}
-
-	static WallpaperBrightnessStore()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

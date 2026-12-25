@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using Mimi.Deobfuscation;
 using MxClient.Core;
 
 using MxClient.Core.Resources;
@@ -22,11 +21,6 @@ internal static class SceneBackgroundStore
 
 		public CallbackScope2_0()
 		{
-		}
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -165,10 +159,5 @@ internal static class SceneBackgroundStore
 			throw new InvalidDataException("图片已损坏，请重新选择");
 		}
 		return array;
-	}
-
-	static SceneBackgroundStore()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

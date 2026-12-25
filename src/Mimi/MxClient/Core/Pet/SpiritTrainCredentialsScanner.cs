@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Pet;
 
@@ -135,11 +134,6 @@ public static class SpiritTrainCredentialsScanner
 			Api = this.Api;
 			Credentials = this.Credentials;
 		}
-
-		static SpiritTrainUrlHit()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class CredentialCandidateSets
@@ -159,22 +153,12 @@ public static class SpiritTrainCredentialsScanner
 			Pqc0Xcxi99T = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			V6r0Xrxv7uA = new HashSet<string>(StringComparer.Ordinal);
 		}
-
-		static CredentialCandidateSets()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope28_0
 	{
 		public uint nhv0Xerq3j2;
-
-		static CallbackScope28_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -386,11 +370,6 @@ public static class SpiritTrainCredentialsScanner
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<Process>)this).GetEnumerator();
-		}
-
-		static CandidatesIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -971,7 +950,6 @@ public static class SpiritTrainCredentialsScanner
 
 	static SpiritTrainCredentialsScanner()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		XJEyzlcMmWF = new Regex("(?:spirit_train|vip_tab_state|privacy_agreement)\\?[^\\s\"'<>\\x00]{20,400}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 		rOfyzIA4AHU = new Regex("angel_key[\\s\"':=]+([0-9a-fA-F]{64})", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 		rBkyzWjADwB = new Regex("skey[\\s\"':=]+([A-Za-z0-9@_\\-\\.]{8,64})", RegexOptions.IgnoreCase | RegexOptions.Compiled);

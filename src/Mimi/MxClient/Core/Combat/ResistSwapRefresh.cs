@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -127,10 +126,5 @@ public sealed class ResistSwapRefresh
 		{
 			return false;
 		}
-	}
-
-	static ResistSwapRefresh()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

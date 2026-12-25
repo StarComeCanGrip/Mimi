@@ -12,7 +12,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Mimi.Deobfuscation;
 using MxClient.Core.Privacy;
 
 namespace MxClient.Core.Server.Recovered;
@@ -194,11 +193,6 @@ internal static class QueryAssistantClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static CollectAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -403,11 +397,6 @@ internal static class QueryAssistantClient
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static FreshAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -668,11 +657,6 @@ internal static class QueryAssistantClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static LookupAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -897,11 +881,6 @@ internal static class QueryAssistantClient
 		{
 			SetStateMachine(stateMachine);
 		}
-
-		static LookupBattleRankAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private static readonly HttpClient wPry2NTMZ7w;
@@ -988,7 +967,6 @@ internal static class QueryAssistantClient
 
 	static QueryAssistantClient()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		wPry2NTMZ7w = new OperatorServiceHttpClient(new HttpClientHandler
 		{
 			UseProxy = false

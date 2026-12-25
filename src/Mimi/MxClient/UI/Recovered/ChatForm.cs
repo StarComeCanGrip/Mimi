@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Chat;
 using MxClient.Interop;
 using MxClient.UI.Rendering;
@@ -114,11 +113,6 @@ internal sealed class ChatForm : ClientSurfaceForm
 		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
 		{
 			SetStateMachine(stateMachine);
-		}
-
-		static SendStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -478,7 +472,6 @@ internal sealed class ChatForm : ClientSurfaceForm
 
 	static ChatForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		HOZyeyAXvyD = Color.FromArgb(30, 34, 40);
 		SHAyegt5Xr3 = Color.FromArgb(58, 68, 82);
 		rNKyeHKhXwR = Color.FromArgb(37, 42, 50);

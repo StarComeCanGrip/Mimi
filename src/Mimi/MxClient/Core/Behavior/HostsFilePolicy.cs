@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -172,10 +171,5 @@ public static class HostsFilePolicy
 			return "\r";
 		}
 		return "\r\n";
-	}
-
-	static HostsFilePolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

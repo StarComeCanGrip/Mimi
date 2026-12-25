@@ -5,7 +5,6 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
-using Mimi.Deobfuscation;
 using MxClient.Core.Behavior;
 using MxClient.Core.Replay;
 
@@ -320,6 +319,13 @@ public sealed class AppConfig
 	public bool MarkZhanYe { get; set; }
 
 	public bool MarkXiaoyu { get; set; }
+
+	public bool ShowBattleAdvice { get; set; } = true;
+
+	public bool AutoExtractBattleExperience { get; set; } = true;
+
+	[JsonIgnore]
+	public bool UseCodexAdvice { get; set; }
 
 	public bool MarkStages { get; set; }
 
@@ -895,10 +901,5 @@ public sealed class AppConfig
 		ColorMilkName = "";
 		ToolbarHidden = string.Empty;
 		LastUin = "";
-	}
-
-	static AppConfig()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using MxClient.UI.Rendering;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 using MxClient.UI.Recovered;
 
@@ -26,11 +25,6 @@ public class ClientSurfaceForm : Form
 
 		public CallbackScope10_0()
 		{
-		}
-
-		static CallbackScope10_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -288,10 +282,5 @@ public class ClientSurfaceForm : Form
 		{
 			LjZDqcf36F();
 		}
-	}
-
-	static ClientSurfaceForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

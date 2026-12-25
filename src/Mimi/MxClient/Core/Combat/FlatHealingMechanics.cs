@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -114,11 +113,6 @@ public sealed class FlatHealingMechanics
 		{
 			P_0 = sCMEZrwJeOD();
 			P_1 = GcvEZ8ZTLwm();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -429,44 +423,24 @@ public sealed class FlatHealingMechanics
 			P_9 = dX4EZpNdMED();
 			P_10 = iavEZAbmPR5();
 		}
-
-		static Reduction()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope30_0
 	{
 		public AttackResInfo s9XEUh9UtmX;
-
-		static CallbackScope30_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope30_1
 	{
 		public AttackResInfo X3lEUQp7mLE;
-
-		static CallbackScope30_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope39_0
 	{
 		public Pet K9dEU20etsV;
-
-		static CallbackScope39_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -475,55 +449,30 @@ public sealed class FlatHealingMechanics
 		public Pet UskEUpUwq7P;
 
 		public FlatHealingMechanics zr3EUsncSq8;
-
-		static CallbackScope45_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_0
 	{
 		public Pet L14EUf3um6x;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope48_0
 	{
 		public Pet VGhEmbhrufU;
-
-		static CallbackScope48_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope49_0
 	{
 		public Pet kP5EmHjKvAT;
-
-		static CallbackScope49_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope52_0
 	{
 		public uint v6iEmuo9doo;
-
-		static CallbackScope52_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1554,10 +1503,5 @@ public sealed class FlatHealingMechanics
 			return wjFgkZQulgU.GetValueOrDefault(P_0.Value.Source) <= 0;
 		}
 		return false;
-	}
-
-	static FlatHealingMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

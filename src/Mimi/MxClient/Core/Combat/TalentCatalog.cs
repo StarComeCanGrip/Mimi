@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -56,10 +55,5 @@ public static class TalentCatalog
 	public static bool KnownNone(uint speciesId)
 	{
 		return SpeciesBloodlineCatalog.akDHO0owy7p.Contains(speciesId);
-	}
-
-	static TalentCatalog()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

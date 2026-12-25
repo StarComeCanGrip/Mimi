@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -115,11 +114,6 @@ public sealed class DawnGuardMechanics
 		{
 			P_0 = tUMEneqAWQR();
 			P_1 = T4xEn7DZ1Ix();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -254,11 +248,6 @@ public sealed class DawnGuardMechanics
 			P_1 = Type;
 			P_2 = C2UEnZgT3qb();
 		}
-
-		static ActionKey()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class GuardSlotState
@@ -270,11 +259,6 @@ public sealed class DawnGuardMechanics
 		public bool dDwEnQtFbst;
 
 		public bool ugYEnNqe3Xw;
-
-		static GuardSlotState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class GuardCountObservation
@@ -284,11 +268,6 @@ public sealed class DawnGuardMechanics
 		public int? TIYEnkwbHWf;
 
 		public uint Fh0EnpSD4RM;
-
-		static GuardCountObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class GuardActionObservation
@@ -308,11 +287,6 @@ public sealed class DawnGuardMechanics
 		public int? A0nEaytHvu0;
 
 		public uint LQlEagEHUMD;
-
-		static GuardActionObservation()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class Transition : IEquatable<Transition>
@@ -505,11 +479,6 @@ public sealed class DawnGuardMechanics
 			P_3 = HRhEa5gP3mK();
 			P_4 = WhfEaOxSQVL();
 		}
-
-		static Transition()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -520,22 +489,12 @@ public sealed class DawnGuardMechanics
 		public Pet PqEEaRmrc9h;
 
 		public int KleEaQV2198;
-
-		static CallbackScope45_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope47_0
 	{
 		public FightResult OXCEa2yLJkg;
-
-		static CallbackScope47_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -711,11 +670,6 @@ public sealed class DawnGuardMechanics
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-
-		static PetsIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -1412,10 +1366,5 @@ public sealed class DawnGuardMechanics
 			return null;
 		}
 		return 5;
-	}
-
-	static DawnGuardMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

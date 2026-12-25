@@ -238,7 +238,6 @@ internal sealed class ObfuscationConstantTable
 
 	static ObfuscationConstantTable()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		k6e97276fe46c42a5a60a1b228946dcd4();
 	}
 

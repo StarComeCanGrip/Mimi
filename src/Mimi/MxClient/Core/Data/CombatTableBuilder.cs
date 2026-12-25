@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Data;
 
@@ -400,7 +399,6 @@ public static class CombatTableBuilder
 
 	static CombatTableBuilder()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		SkillPattern = new Regex("<SpiritSkillDes\\b([^>]*)>", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 		SpiritPattern = new Regex("<SpiritDes\\b([^>]*)>", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 		TalentPattern = new Regex("<talentDes\\b([^>]*)>", RegexOptions.Compiled | RegexOptions.CultureInvariant);

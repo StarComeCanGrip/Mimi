@@ -5,7 +5,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.UI.Theming;
 
 namespace MxClient.UI.Recovered;
@@ -26,11 +25,6 @@ internal sealed class ReleaseNotesForm : ClientSurfaceForm
 			vBB0nvB0RiD.eWiy7ukhIr7 = Math.Clamp(PUI0nBpngr2, 0.0, 1.0);
 			vBB0nvB0RiD.xAny7KUivWn = yih0njx5N8f ?? "";
 			vBB0nvB0RiD.Invalidate();
-		}
-
-		static CallbackScope38_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -681,10 +675,5 @@ internal sealed class ReleaseNotesForm : ClientSurfaceForm
 			return true;
 		}
 		return base.ProcessDialogKey(P_0);
-	}
-
-	static ReleaseNotesForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat.Recovered;
 
 namespace MxClient.Core.Combat;
@@ -208,11 +207,6 @@ public sealed partial class CombatModel
 			P_4 = bNpEP5DPM2P();
 			P_5 = Target;
 		}
-
-		static ActionHead()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class CharmPresence : IEquatable<CharmPresence>
@@ -382,11 +376,6 @@ public sealed partial class CombatModel
 			P_2 = K0jEPBGx3D6();
 			P_3 = ACCEPUOI1JL();
 		}
-
-		static CharmPresence()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class ActiveCombatPairSnapshot
@@ -469,22 +458,12 @@ public sealed partial class CombatModel
 			iSsEP1DXBMX[P_1] -= num2;
 			return (short)(P_2 + num2);
 		}
-
-		static ActiveCombatPairSnapshot()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope169_0
 	{
 		public int rxEEG13W1Ks;
-
-		static CallbackScope169_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -510,22 +489,12 @@ public sealed partial class CombatModel
 				XwTE6HMLK3R[tuple] = hp.HpLeft;
 			}
 		}
-
-		static CallbackScope172_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope193_0
 	{
 		public AttackResInfo W2nE63mAyeM;
-
-		static CallbackScope193_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -541,11 +510,6 @@ public sealed partial class CombatModel
 		{
 			XLGgvbwYTK6(P_2.c7BE6vyj7dy, index, K0aE6WgVq1i?.IYgEP22rbhJ(P_2.c7BE6vyj7dy, index, delta, O1GE6q92fIq) ?? delta);
 		}
-
-		static CallbackScope196_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -559,11 +523,6 @@ public sealed partial class CombatModel
 	private sealed class CallbackScope196_2
 	{
 		public BuffInfo MLRE6jphlCP;
-
-		static CallbackScope196_2()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -576,11 +535,6 @@ public sealed partial class CombatModel
 		public int DDcE6tHj7D1;
 
 		public CombatModel derE6wRCMyv;
-
-		static CallbackScope199_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -589,22 +543,12 @@ public sealed partial class CombatModel
 		public uint GdlE6h7Xi5h;
 
 		public int Dw4E6XMt0F5;
-
-		static CallbackScope206_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope211_0
 	{
 		public BuffAffect eiCE6QfHjE8;
-
-		static CallbackScope211_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -613,22 +557,12 @@ public sealed partial class CombatModel
 		public SpiritState NfpE62VRKAj;
 
 		public uint Ru3E69N8Hrs;
-
-		static CallbackScope223_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
 	private sealed class CallbackScope231_0
 	{
 		public BuffInfo WA4E6saS5b6;
-
-		static CallbackScope231_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -752,11 +686,6 @@ public sealed partial class CombatModel
 		IEnumerator IEnumerable.GetEnumerator()
 		{
 			return ((IEnumerable<SpiritState>)this).GetEnumerator();
-		}
-
-		static AdjacentIterator()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -4182,11 +4111,6 @@ public sealed partial class CombatModel
 		P_0.ImmuneExpel = P_6 != 0;
 		P_0.FieldStatusKnown = true;
 		P_0.Shield = P_7;
-	}
-
-	static CombatModel()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }
 

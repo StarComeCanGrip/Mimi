@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -149,10 +148,5 @@ public sealed class BattleRefreshPump
 		}
 		HyTg4zF7MsP(cIbgeyDc2EU);
 		return true;
-	}
-
-	static BattleRefreshPump()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

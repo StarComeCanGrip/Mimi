@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat.Recovered;
@@ -14,7 +13,6 @@ internal static class SpeciesBloodlineCatalog
 
 	static SpeciesBloodlineCatalog()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		vIyHOgR4Ks6 = new Dictionary<uint, ushort>
 		{
 			[38u] = 7,

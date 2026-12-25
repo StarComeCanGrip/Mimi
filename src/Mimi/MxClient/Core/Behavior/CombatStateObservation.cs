@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Behavior;
 
@@ -278,10 +277,5 @@ internal sealed record CombatStateObservation
 		CombatStageAttached = this.CombatStageAttached;
 		Mine = this.Mine;
 		Rival = this.Rival;
-	}
-
-	static CombatStateObservation()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

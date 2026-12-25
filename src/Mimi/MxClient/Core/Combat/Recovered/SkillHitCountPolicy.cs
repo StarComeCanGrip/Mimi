@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 
@@ -19,11 +18,6 @@ internal static class SkillHitCountPolicy
 
 		public CallbackScope2_0()
 		{
-		}
-
-		static CallbackScope2_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -70,10 +64,5 @@ internal static class SkillHitCountPolicy
 			return b;
 		}
 		return null;
-	}
-
-	static SkillHitCountPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

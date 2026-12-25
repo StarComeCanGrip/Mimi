@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Combat;
@@ -111,10 +110,5 @@ public sealed class RoutineNeeds
 		Hd7HMyeR0sU = new List<(int, uint)>();
 		P5cHMguVfOK = new List<(int, uint)>();
 		this.FleeSlots = new List<int>();
-	}
-
-	static RoutineNeeds()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

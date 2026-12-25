@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Server;
 using MxClient.UI;
 
@@ -85,11 +84,6 @@ internal sealed class PlayerBlockListForm : ClientSurfaceForm
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
 		}
-
-		static ConstructorCallback11_2StateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -160,11 +154,6 @@ internal sealed class PlayerBlockListForm : ClientSurfaceForm
 				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 				this.SetStateMachine(P_0);
 			}
-
-			static AsyncCallbackStateMachine()
-			{
-				MainObfuscationRuntime.y9vKDXS2hFZ();
-			}
 		}
 
 		public ColumnHeader coBHNiFonjV;
@@ -175,11 +164,6 @@ internal sealed class PlayerBlockListForm : ClientSurfaceForm
 
 		public CallbackScope11_0()
 		{
-		}
-
-		static CallbackScope11_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -298,11 +282,6 @@ internal sealed class PlayerBlockListForm : ClientSurfaceForm
 		{
 			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
 			this.SetStateMachine(stateMachine);
-		}
-
-		static RefreshAsyncStateMachine()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -642,10 +621,5 @@ internal sealed class PlayerBlockListForm : ClientSurfaceForm
 		{
 			uBSOtRNFcU(true);
 		}
-	}
-
-	static PlayerBlockListForm()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

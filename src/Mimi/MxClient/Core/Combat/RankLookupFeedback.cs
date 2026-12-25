@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -55,10 +54,5 @@ public static class RankLookupFeedback
 			RankLookupMiss.Unauthorized => "·共享授权失效", 
 			_ => "·暂无共享记录", 
 		};
-	}
-
-	static RankLookupFeedback()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

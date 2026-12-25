@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -117,10 +116,5 @@ public sealed class PlanStep : IEquatable<PlanStep>
 		Kind = this.Kind;
 		Detail = this.Detail;
 		Operation = this.Operation;
-	}
-
-	static PlanStep()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.Core.Net;
@@ -156,10 +155,5 @@ public readonly struct RelayDecision : IEquatable<RelayDecision>
 		Forward = this.Forward;
 		ToClient = this.ToClient;
 		ToServer = this.ToServer;
-	}
-
-	static RelayDecision()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

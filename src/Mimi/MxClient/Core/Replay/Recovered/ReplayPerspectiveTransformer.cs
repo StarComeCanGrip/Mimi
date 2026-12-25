@@ -1,7 +1,6 @@
 using System;
 using System.Buffers.Binary;
 using System.Linq;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Replay.Recovered;
@@ -99,6 +98,4 @@ internal static class ReplayPerspectiveTransformer
 			right = savedLeft;
 		}
 	}
-
-	static ReplayPerspectiveTransformer() => MainObfuscationRuntime.y9vKDXS2hFZ();
 }

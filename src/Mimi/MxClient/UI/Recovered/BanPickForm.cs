@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using Mimi.Deobfuscation;
 using MxClient.Core.Combat;
 using MxClient.UI.Layout;
 using MxClient.UI.Rendering;
@@ -143,11 +142,6 @@ internal sealed class BanPickForm : ClientSurfaceForm
 			P_1 = Name;
 			P_2 = Y2e04LYu94p();
 		}
-
-		static BanPickPetOption()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -170,11 +164,6 @@ internal sealed class BanPickForm : ClientSurfaceForm
 				return true;
 			}
 			return false;
-		}
-
-		static CallbackScope50_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -844,7 +833,6 @@ internal sealed class BanPickForm : ClientSurfaceForm
 
 	static BanPickForm()
 	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 		jAryciyqR0N = Color.FromArgb(192, 57, 43);
 		lgbycFiZIql = Color.FromArgb(44, 111, 175);
 	}

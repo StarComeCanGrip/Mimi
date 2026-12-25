@@ -1,5 +1,4 @@
 using System;
-using Mimi.Deobfuscation;
 
 namespace MxClient.Core.Combat;
 
@@ -54,10 +53,5 @@ public static class GangQiPolicy
 			return "罡气" + b + "/" + cap;
 		}
 		return "";
-	}
-
-	static GangQiPolicy()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

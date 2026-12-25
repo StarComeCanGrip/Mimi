@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 
@@ -223,10 +222,5 @@ public sealed class SwapFixView : IEquatable<SwapFixView>
 		Connection = this.Connection;
 		BattleStartedAt = this.BattleStartedAt;
 		Generation = this.Generation;
-	}
-
-	static SwapFixView()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

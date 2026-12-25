@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
-using Mimi.Deobfuscation;
 
 
 
@@ -121,11 +120,6 @@ public sealed class HealingBlockMechanics
 		{
 			P_0 = YYfEQXi7VsX();
 			P_1 = KS9EQNwuMrq();
-		}
-
-		static Pet()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -408,11 +402,6 @@ public sealed class HealingBlockMechanics
 			P_7 = E4cENDM0H33();
 			P_8 = ORUENYSshW6();
 		}
-
-		static Effect()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	private sealed class HealingBlockObservationState
@@ -431,11 +420,6 @@ public sealed class HealingBlockMechanics
 		{
 			GGAENZ8s84F = new HashSet<int>();
 		}
-
-		static HealingBlockObservationState()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -446,11 +430,6 @@ public sealed class HealingBlockMechanics
 		public CallbackScope51_0()
 		{
 		}
-
-		static CallbackScope51_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -460,11 +439,6 @@ public sealed class HealingBlockMechanics
 
 		public CallbackScope62_0()
 		{
-		}
-
-		static CallbackScope62_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -478,11 +452,6 @@ public sealed class HealingBlockMechanics
 		public CallbackScope67_0()
 		{
 		}
-
-		static CallbackScope67_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -492,11 +461,6 @@ public sealed class HealingBlockMechanics
 
 		public CallbackScope68_0()
 		{
-		}
-
-		static CallbackScope68_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -512,11 +476,6 @@ public sealed class HealingBlockMechanics
 		public CallbackScope70_0()
 		{
 		}
-
-		static CallbackScope70_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -529,11 +488,6 @@ public sealed class HealingBlockMechanics
 		public CallbackScope70_1()
 		{
 		}
-
-		static CallbackScope70_1()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -545,11 +499,6 @@ public sealed class HealingBlockMechanics
 
 		public CallbackScope71_0()
 		{
-		}
-
-		static CallbackScope71_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -567,11 +516,6 @@ public sealed class HealingBlockMechanics
 		public CallbackScope72_0()
 		{
 		}
-
-		static CallbackScope72_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
-		}
 	}
 
 	[CompilerGenerated]
@@ -581,11 +525,6 @@ public sealed class HealingBlockMechanics
 
 		public CallbackScope80_0()
 		{
-		}
-
-		static CallbackScope80_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -598,11 +537,6 @@ public sealed class HealingBlockMechanics
 
 		public CallbackScope81_0()
 		{
-		}
-
-		static CallbackScope81_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -621,11 +555,6 @@ public sealed class HealingBlockMechanics
 		{
 			return string.Join('|', from x in zerE9SH1ydG.E81g1pNmFcO.MySpirits.Concat(zerE9SH1ydG.E81g1pNmFcO.RivalSpirits).SelectMany((SpiritState s) => s.TalentDisplayMarks.Where<KeyValuePair<string, TalentDisplayMark>>((KeyValuePair<string, TalentDisplayMark> x) => x.Key.StartsWith("healing-block/", StringComparison.Ordinal)))
 				select x.Value.ToString());
-		}
-
-		static CallbackScope83_0()
-		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 		}
 	}
 
@@ -3206,10 +3135,5 @@ global::MxClient.Core.Combat.AttackResInfo attackResInfo = default;
 			}
 		}
 		return text != CS_0024_003C_003E8__locals9.HYFE9oExbJp();
-	}
-
-	static HealingBlockMechanics()
-	{
-		MainObfuscationRuntime.y9vKDXS2hFZ();
 	}
 }

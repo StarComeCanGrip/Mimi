@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Text;
-using Mimi.Deobfuscation;
 
 
 namespace MxClient.UI.Theming;
@@ -221,7 +220,6 @@ internal static class ParchmentDrawingTheme
 		int num = 14;
 		while (true)
 		{
-			MainObfuscationRuntime.y9vKDXS2hFZ();
 			while (true)
 			{
 				IL_027b:
