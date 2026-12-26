@@ -1280,7 +1280,7 @@ internal sealed class FightSettlementContext
 		if (j7ZgU9wMmhN.HasValue)
 		{
 			Death valueOrDefault = j7ZgU9wMmhN.GetValueOrDefault();
-			FightResult fightResult = P_0.VyBgWfSvfdb();
+			FightResult fightResult = P_0.CopyWithoutBlocks();
 			fightResult.Blocks.AddRange(P_0.Blocks.Take(valueOrDefault.N8bEcFP0wlm()));
 			fightResult.Blocks.AddRange(from b in P_0.Blocks.Skip(valueOrDefault.N8bEcFP0wlm())
 				where b.Value is AttackResInfo attackResInfo && attackResInfo.SkillType == 2

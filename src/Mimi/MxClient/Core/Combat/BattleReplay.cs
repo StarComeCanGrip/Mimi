@@ -172,7 +172,7 @@ public sealed class BattleReplay
 					FightResult fightResult = CombatCodec.DecodeFightResult(P_1);
 					if (!Rules.WnIgj0KIDWu(fightResult.Round, P_1))
 					{
-						if (!CombatRound.f3hgBfBRxt0(Model, Rules, Broadcast, fightResult, Catalog, Trace, Clock()))
+						if (!CombatRound.ReceiveReport(Model, Rules, Broadcast, fightResult, Catalog, Trace, Clock()))
 						{
 							return false;
 						}

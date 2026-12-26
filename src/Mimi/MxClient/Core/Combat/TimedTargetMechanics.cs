@@ -856,7 +856,7 @@ public sealed class TimedTargetMechanics
 
 	private readonly Dictionary<Pet, int> or4HYVrdiWj;
 
-	private readonly FightBlockOccurrenceTracker kENHYlcP0qS;
+	private readonly FightBlockOccurrenceTracker _blockOccurrences;
 
 	private bool avBHYIKii00;
 
@@ -1367,7 +1367,7 @@ public sealed class TimedTargetMechanics
 		VqEHYnS9WYt = new HashSet<uint>();
 		YQEHY3lTgVb = new Dictionary<Pet, uint>();
 		or4HYVrdiWj = new Dictionary<Pet, int>();
-		kENHYlcP0qS = new FightBlockOccurrenceTracker();
+		_blockOccurrences = new FightBlockOccurrenceTracker();
 		mcPHYWBYMQP = new HashSet<(Pet, Pet, uint)>();
 		mDUHYBxjnNA = new Dictionary<(uint, byte, uint), uint>();
 		fKfHYj7b9CT = new HashSet<(uint, byte, uint, byte, uint, byte)>();
@@ -1512,7 +1512,7 @@ public sealed class TimedTargetMechanics
 		f1xHYt2qrvK.Clear();
 		YQEHY3lTgVb.Clear();
 		or4HYVrdiWj.Clear();
-		kENHYlcP0qS.EjiHbK1rPca();
+		_blockOccurrences.Reset();
 		avBHYIKii00 = false;
 		bFCHYw0eF9H = (NfSHYCBVJiv = 0u);
 	}
@@ -1665,7 +1665,7 @@ public sealed class TimedTargetMechanics
 		{
 			b2uHdNTPniC();
 		}
-		object obj = ((avBHYIKii00 || nDXHY9eAT9Z) ? (from item in kENHYlcP0qS.jhIHbPSdaYp(result)
+		object obj = ((avBHYIKii00 || nDXHY9eAT9Z) ? (from item in _blockOccurrences.Read(result)
 			select item.Item1).ToHashSet(ReferenceEqualityComparer.Instance) : null);
 		HashSet<object> hashSet = (HashSet<object>)obj;
 		byte value = 0;

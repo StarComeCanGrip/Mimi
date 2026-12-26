@@ -6007,7 +6007,7 @@ public sealed partial class BattleWatcher : IDisposable
 					long num7 = _socketTap.WPJyhqy5fih();
 					long tickCount2 = Environment.TickCount64;
 					bool active = dKpywoERfBn.Delay.Snapshot.Active;
-					if (!CombatRound.f3hgBfBRxt0(jSnywPdjHxo, dKpywoERfBn, Broadcast, fightResult, Catalog, Log, (num7 > 0) ? new long?(tickCount2 - num7) : ((long?)null)))
+					if (!CombatRound.ReceiveReport(jSnywPdjHxo, dKpywoERfBn, Broadcast, fightResult, Catalog, Log, (num7 > 0) ? new long?(tickCount2 - num7) : ((long?)null)))
 					{
 						return;
 					}

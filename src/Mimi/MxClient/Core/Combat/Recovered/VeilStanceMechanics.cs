@@ -52,7 +52,7 @@ internal sealed class VeilStanceMechanics
 	[CompilerGenerated]
 	private CombatModel H6THeql7vYv;
 
-	private readonly FightBlockOccurrenceTracker NIdHeve6868;
+	private readonly FightBlockOccurrenceTracker _blockOccurrences;
 
 	private readonly Dictionary<uint, TrackedStanceState> k13HeBhllU8;
 
@@ -61,7 +61,7 @@ internal sealed class VeilStanceMechanics
 	public VeilStanceMechanics(CombatModel P_0)
 	{
 		H6THeql7vYv = P_0;
-		NIdHeve6868 = new FightBlockOccurrenceTracker();
+		_blockOccurrences = new FightBlockOccurrenceTracker();
 		k13HeBhllU8 = new Dictionary<uint, TrackedStanceState>();
 	}
 
@@ -83,7 +83,7 @@ internal sealed class VeilStanceMechanics
 			E7uHeFfdL6g(value);
 		}
 		k13HeBhllU8.Clear();
-		NIdHeve6868.EjiHbK1rPca();
+		_blockOccurrences.Reset();
 		XWqHejTrVY1 = false;
 	}
 
@@ -132,7 +132,7 @@ internal sealed class VeilStanceMechanics
 		{
 			return;
 		}
-		foreach (var item in NIdHeve6868.jhIHbPSdaYp(P_0))
+		foreach (var item in _blockOccurrences.Read(P_0))
 		{
 			if (!(item.Item1.Value is AttackResInfo attackResInfo))
 			{

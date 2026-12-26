@@ -30,7 +30,7 @@ public sealed class FightResult
 
 	public int Trailing { get; set; }
 
-	internal FightResult VyBgWfSvfdb()
+	internal FightResult CopyWithoutBlocks()
 	{
 		FightResult obj = (FightResult)MemberwiseClone();
 		obj.Blocks = new List<FightBlock>();

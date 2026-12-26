@@ -297,7 +297,7 @@ internal sealed class RedJadeEnergyMechanics
 	[CompilerGenerated]
 	private CombatModel wIxHGjcSSX6;
 
-	private readonly FightBlockOccurrenceTracker g3THGZkte9e;
+	private readonly FightBlockOccurrenceTracker _blockOccurrences;
 
 	private readonly Dictionary<uint, byte> WqbHGUKWvKU;
 
@@ -316,7 +316,7 @@ internal sealed class RedJadeEnergyMechanics
 	public RedJadeEnergyMechanics(CombatModel P_0)
 	{
 		wIxHGjcSSX6 = P_0;
-		g3THGZkte9e = new FightBlockOccurrenceTracker();
+		_blockOccurrences = new FightBlockOccurrenceTracker();
 		WqbHGUKWvKU = new Dictionary<uint, byte>();
 		PqSHGmIC6pt = new Dictionary<uint, EnergyObservationState>();
 		s9RHGtg6lns = new Dictionary<(uint, byte), ushort>();
@@ -343,7 +343,7 @@ internal sealed class RedJadeEnergyMechanics
 		{
 			value.IMNurLXiwM6().TalentDisplayMarks.Remove("red_jade_energy");
 		}
-		g3THGZkte9e.EjiHbK1rPca();
+		_blockOccurrences.Reset();
 		WqbHGUKWvKU.Clear();
 		PqSHGmIC6pt.Clear();
 		s9RHGtg6lns.Clear();
@@ -428,7 +428,7 @@ internal sealed class RedJadeEnergyMechanics
 			WGNHGwFM4FL.Clear();
 			CdDHGhe2MdB = false;
 		}
-		foreach (var (fightBlock, p_2) in g3THGZkte9e.jhIHbPSdaYp(P_0))
+		foreach (var (fightBlock, p_2) in _blockOccurrences.Read(P_0))
 		{
 			if (fightBlock.Value is AttackResInfo p_3)
 			{

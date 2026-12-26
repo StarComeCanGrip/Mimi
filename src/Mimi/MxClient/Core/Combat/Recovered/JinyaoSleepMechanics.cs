@@ -48,7 +48,7 @@ internal sealed class JinyaoSleepMechanics
 	[CompilerGenerated]
 	private CombatModel FmpgzisxIB0;
 
-	private readonly FightBlockOccurrenceTracker gMpgzFolEN8;
+	private readonly FightBlockOccurrenceTracker _blockOccurrences;
 
 	private readonly Dictionary<(uint, int), int?> A0lgz7ieM5E;
 
@@ -61,7 +61,7 @@ internal sealed class JinyaoSleepMechanics
 	public JinyaoSleepMechanics(CombatModel P_0)
 	{
 		FmpgzisxIB0 = P_0;
-		gMpgzFolEN8 = new FightBlockOccurrenceTracker();
+		_blockOccurrences = new FightBlockOccurrenceTracker();
 		A0lgz7ieM5E = new Dictionary<(uint, int), int?>();
 		JhVgzn4XS1f = new Dictionary<uint, SleepObservationState>();
 	}
@@ -74,7 +74,7 @@ internal sealed class JinyaoSleepMechanics
 		}
 		JhVgzn4XS1f.Clear();
 		A0lgz7ieM5E.Clear();
-		gMpgzFolEN8.EjiHbK1rPca();
+		_blockOccurrences.Reset();
 		RnZgzaRI8oL = false;
 		h8Rgz3OynMJ = 0u;
 	}
@@ -162,7 +162,7 @@ internal sealed class JinyaoSleepMechanics
 			}
 		}
 		h8Rgz3OynMJ = P_0.Round;
-		using IEnumerator<(FightBlock, int)> enumerator2 = gMpgzFolEN8.jhIHbPSdaYp(P_0).GetEnumerator();
+		using IEnumerator<(FightBlock, int)> enumerator2 = _blockOccurrences.Read(P_0).GetEnumerator();
 		while (enumerator2.MoveNext())
 		{
 			var (fightBlock, arg) = enumerator2.Current;

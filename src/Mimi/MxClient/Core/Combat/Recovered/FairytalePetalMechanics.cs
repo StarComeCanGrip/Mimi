@@ -75,7 +75,7 @@ internal sealed class FairytalePetalMechanics
 	[CompilerGenerated]
 	private CombatModel GgCg9u6b71w;
 
-	private readonly FightBlockOccurrenceTracker FbPg9Kyn3aB;
+	private readonly FightBlockOccurrenceTracker _blockOccurrences;
 
 	private readonly Dictionary<uint, byte> XlEg9Pv4kfQ;
 
@@ -86,7 +86,7 @@ internal sealed class FairytalePetalMechanics
 	public FairytalePetalMechanics(CombatModel P_0)
 	{
 		GgCg9u6b71w = P_0;
-		FbPg9Kyn3aB = new FightBlockOccurrenceTracker();
+		_blockOccurrences = new FightBlockOccurrenceTracker();
 		XlEg9Pv4kfQ = new Dictionary<uint, byte>();
 		cM6g9G5yJTh = new Dictionary<uint, PetalObservationState>();
 	}
@@ -108,7 +108,7 @@ internal sealed class FairytalePetalMechanics
 		}
 		XlEg9Pv4kfQ.Clear();
 		cM6g9G5yJTh.Clear();
-		FbPg9Kyn3aB.EjiHbK1rPca();
+		_blockOccurrences.Reset();
 		uUFg96AMDNV = false;
 	}
 
@@ -164,7 +164,7 @@ internal sealed class FairytalePetalMechanics
 		{
 			return;
 		}
-		foreach (var (fightBlock, _) in FbPg9Kyn3aB.jhIHbPSdaYp(P_0))
+		foreach (var (fightBlock, _) in _blockOccurrences.Read(P_0))
 		{
 			if (fightBlock.Value is BuffAffect buffAffect)
 			{

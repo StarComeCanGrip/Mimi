@@ -430,138 +430,7 @@ public static class CombatRound
 		}
 	}
 
-	private sealed class PendingFight : IEquatable<PendingFight>
-	{
-
-		[CompilerGenerated]
-		private Type cyhEMbgmLUQ
-		{
-			[CompilerGenerated]
-			get
-			{
-				return typeof(PendingFight);
-			}
-		}
-
-		public FightResult Frame { get; set; }
-
-		public Action<string>? vgIEMEgquKN { get; init; }
-
-		[CompilerGenerated]
-		private long? yi9EMoqdYPY;
-
-		public PendingFight(FightResult P_0, Action<string>? Trace, long? P_2)
-		{
-			this.Frame = P_0;
-			this.vgIEMEgquKN = Trace;
-			yi9EMoqdYPY = P_2;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public long? x8pEMu8d7tE()
-		{
-			return yi9EMoqdYPY;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void qnCEMKuDPNy(long? P_0)
-		{
-			yi9EMoqdYPY = P_0;
-		}
-
-		[CompilerGenerated]
-		public override string ToString()
-		{
-			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append("PendingFight");
-			stringBuilder.Append(" { ");
-			if (qVpEoAxApRc(stringBuilder))
-			{
-				stringBuilder.Append(' ');
-			}
-			stringBuilder.Append('}');
-			return stringBuilder.ToString();
-		}
-
-		[CompilerGenerated]
-		private bool qVpEoAxApRc(StringBuilder P_0)
-		{
-			RuntimeHelpers.EnsureSufficientExecutionStack();
-			P_0.Append("Frame = ");
-			P_0.Append(Frame);
-			P_0.Append(", Trace = ");
-			P_0.Append(vgIEMEgquKN);
-			P_0.Append(", Time = ");
-			P_0.Append(x8pEMu8d7tE().ToString());
-			return true;
-		}
-
-		[CompilerGenerated]
-		public static bool operator !=(PendingFight? P_0, PendingFight? P_1)
-		{
-			return !(P_0 == P_1);
-		}
-
-		[CompilerGenerated]
-		public static bool operator ==(PendingFight? P_0, PendingFight? P_1)
-		{
-			if ((object)P_0 != P_1)
-			{
-				return P_0?.Equals(P_1) ?? false;
-			}
-			return true;
-		}
-
-		[CompilerGenerated]
-		public override int GetHashCode()
-		{
-			return ((EqualityComparer<Type>.Default.GetHashCode(cyhEMbgmLUQ) * -1521134295 + EqualityComparer<FightResult>.Default.GetHashCode(this.Frame)) * -1521134295 + EqualityComparer<Action<string>>.Default.GetHashCode(this.vgIEMEgquKN)) * -1521134295 + EqualityComparer<long?>.Default.GetHashCode(yi9EMoqdYPY);
-		}
-
-		[CompilerGenerated]
-		public override bool Equals(object? P_0)
-		{
-			return Equals(P_0 as PendingFight);
-		}
-
-		[CompilerGenerated]
-		public bool Equals(PendingFight? P_0)
-		{
-			if ((object)this != P_0)
-			{
-				if ((object)P_0 != null && cyhEMbgmLUQ == P_0.cyhEMbgmLUQ && EqualityComparer<FightResult>.Default.Equals(this.Frame, P_0.Frame) && EqualityComparer<Action<string>>.Default.Equals(this.vgIEMEgquKN, P_0.vgIEMEgquKN))
-				{
-					return EqualityComparer<long?>.Default.Equals(yi9EMoqdYPY, P_0.yi9EMoqdYPY);
-				}
-				return false;
-			}
-			return true;
-		}
-
-		[CompilerGenerated]
-		public PendingFight N5dEo1Ua4L4()
-		{
-			return new PendingFight(this);
-		}
-
-		[CompilerGenerated]
-		private PendingFight(PendingFight P_0)
-		{
-			this.Frame = P_0.Frame;
-			this.vgIEMEgquKN = P_0.vgIEMEgquKN;
-			yi9EMoqdYPY = P_0.yi9EMoqdYPY;
-		}
-
-		[CompilerGenerated]
-		public void u4REofO3ygY(out FightResult P_0, out Action<string>? Trace, out long? P_2)
-		{
-			P_0 = Frame;
-			Trace = vgIEMEgquKN;
-			P_2 = x8pEMu8d7tE();
-		}
-	}
+	private sealed record PendingFight(FightResult Frame, Action<string>? Trace, long ReceivedAtMs);
 
 	[CompilerGenerated]
 	private sealed class CallbackScope15_0
@@ -1054,7 +923,7 @@ public static class CombatRound
 
 	private static readonly ConditionalWeakTable<BattleBroadcast, RoundEntryAccumulator> XgvgjgFT0nk;
 
-	private static readonly ConditionalWeakTable<BattleBroadcast, PendingFight> HY0gjHciowr;
+	private static readonly ConditionalWeakTable<BattleBroadcast, PendingFight> PendingReports;
 
 	private static SkillActivationKind IZAgBso7Ybj(AttackResInfo P_0, int P_1)
 	{
@@ -1093,7 +962,7 @@ public static class CombatRound
 
 	public static void Start(CombatModel model, CombatRules rules, BattleBroadcast broadcast, StartResponse start, CombatCatalog? catalog = null)
 	{
-		HY0gjHciowr.Remove(broadcast);
+		PendingReports.Remove(broadcast);
 		XgvgjgFT0nk.Remove(broadcast);
 		model.ApplyStart(start);
 		broadcast.Begin(start);
@@ -1149,7 +1018,7 @@ public static class CombatRound
 
 	public static bool Ready(CombatModel model, CombatRules rules, BattleBroadcast broadcast, CombatCatalog? cat, long now)
 	{
-		bool flag = YgZgB16ouoB(model, rules, broadcast, cat);
+		bool flag = FlushPending(model, rules, broadcast, cat);
 		broadcast.zf2gDRIFr24(model.State, cat);
 		rules.Delay.Ready(now);
 		bool flag2 = aHngBAIXjAe(model, rules, broadcast, cat);
@@ -1172,7 +1041,7 @@ public static class CombatRound
 		CallbackScope9_0 CS_0024_003C_003E8__locals52 = new CallbackScope9_0();
 		CS_0024_003C_003E8__locals52.hDhESz1HqdK = model;
 		CS_0024_003C_003E8__locals52.HhLExbnHAUa = cs;
-		YgZgB16ouoB(CS_0024_003C_003E8__locals52.hDhESz1HqdK, rules, broadcast, cat);
+		FlushPending(CS_0024_003C_003E8__locals52.hDhESz1HqdK, rules, broadcast, cat);
 		var beforeSwitch = rules.Experience?.Before(model.State);
 		if (CS_0024_003C_003E8__locals52.HhLExbnHAUa.OldIndex != CS_0024_003C_003E8__locals52.HhLExbnHAUa.NewIndex && rules.LAdgj8I7Zf6().HpyHxiMFSIn(CS_0024_003C_003E8__locals52.hDhESz1HqdK.Round))
 		{
@@ -1244,69 +1113,60 @@ public static class CombatRound
 		rules.Experience?.Switched(beforeSwitch, model.State, cs);
 	}
 
-	private static bool YgZgB16ouoB(CombatModel P_0, CombatRules P_1, BattleBroadcast P_2, CombatCatalog? cat)
+	private static bool FlushPending(CombatModel model, CombatRules rules, BattleBroadcast broadcast, CombatCatalog? catalog)
 	{
-		if (!HY0gjHciowr.TryGetValue(P_2, out var value))
-		{
-			return false;
-		}
-		HY0gjHciowr.Remove(P_2);
-		return Settle(P_0, P_1, P_2, value.Frame, cat, value.vgIEMEgquKN, value.x8pEMu8d7tE());
+		if (!PendingReports.TryGetValue(broadcast, out var pending)) return false;
+		PendingReports.Remove(broadcast);
+		return Settle(model, rules, broadcast, pending.Frame, catalog, pending.Trace, pending.ReceivedAtMs);
 	}
 
-	internal static bool f3hgBfBRxt0(CombatModel P_0, CombatRules P_1, BattleBroadcast P_2, FightResult P_3, CombatCatalog? cat, Action<string>? trace, long? P_6 = null)
+	internal static bool ReceiveReport(CombatModel model, CombatRules rules, BattleBroadcast broadcast,
+		FightResult report, CombatCatalog? catalog, Action<string>? trace, long? receivedAtMs = null)
 	{
-		if (P_3.Round < P_0.Round)
+		if (report.Round < model.Round) return false;
+		if (PendingReports.TryGetValue(broadcast, out var pending))
 		{
-			return false;
-		}
-		if (HY0gjHciowr.TryGetValue(P_2, out var value))
-		{
-			if (P_3.Round < value.Frame.Round)
+			if (report.Round < pending.Frame.Round) return false;
+			if (report.Round == pending.Frame.Round)
 			{
-				return false;
-			}
-			if (P_3.Round == value.Frame.Round)
-			{
-				HY0gjHciowr.Remove(P_2);
-				P_3 = odogBzOw9vt(value.Frame, P_3);
-				if (P_3.CombatResInfo == null)
+				var merged = MergeFragments(pending.Frame, report);
+				if (merged.CombatResInfo == null)
 				{
-					ConditionalWeakTable<BattleBroadcast, PendingFight> hY0gjHciowr = HY0gjHciowr;
-					PendingFight pendingFight = value.N5dEo1Ua4L4();
-					pendingFight.Frame = P_3;
-					hY0gjHciowr.Add(P_2, pendingFight);
+					PendingReports.AddOrUpdate(broadcast, pending with { Frame = merged });
 					return true;
 				}
-				return Settle(P_0, P_1, P_2, P_3, cat, trace, value.x8pEMu8d7tE());
+				PendingReports.Remove(broadcast);
+				return Settle(model, rules, broadcast, merged, catalog, trace, pending.ReceivedAtMs);
 			}
-			YgZgB16ouoB(P_0, P_1, P_2, cat);
+			FlushPending(model, rules, broadcast, catalog);
 		}
-		if (P_3.CombatResInfo == null)
+
+		if (report.CombatResInfo == null)
 		{
-			FightSettlementContext fightSettlementContext = FightSettlementContext.QhagUBJr0RH(P_0.State, P_3, P_0);
-			if (fightSettlementContext.ghFgUQqgkFF() || (P_2.ShowExtras && fightSettlementContext.xmKgUmDnQNx().Count != 0))
+			var context = FightSettlementContext.QhagUBJr0RH(model.State, report, model);
+			if (context.ghFgUQqgkFF() || (broadcast.ShowExtras && context.xmKgUmDnQNx().Count != 0))
 			{
-				HY0gjHciowr.Add(P_2, new PendingFight(P_3, trace, P_6 ?? Environment.TickCount64));
+				PendingReports.Add(broadcast, new PendingFight(report, trace, receivedAtMs ?? Environment.TickCount64));
 				return true;
 			}
 		}
-		return Settle(P_0, P_1, P_2, P_3, cat, trace, P_6, P_3.CombatResInfo == null);
+		return Settle(model, rules, broadcast, report, catalog, trace, receivedAtMs, partialReport: report.CombatResInfo == null);
 	}
 
-	private static FightResult odogBzOw9vt(FightResult P_0, FightResult P_1)
+	private static FightResult MergeFragments(FightResult earlier, FightResult later)
 	{
-		string[] array = P_0.Blocks.Select((FightBlock value) => JsonSerializer.Serialize(value)).ToArray();
-		string[] array2 = P_1.Blocks.Select((FightBlock value) => JsonSerializer.Serialize(value)).ToArray();
-		int num = Math.Min(array.Length, array2.Length);
-		while (num > 0 && !array.AsSpan(array.Length - num).SequenceEqual(array2.AsSpan(0, num)))
+		int overlap = Math.Min(earlier.Blocks.Count, later.Blocks.Count);
+		if (overlap > 0)
 		{
-			num--;
+			var tail = earlier.Blocks.TakeLast(overlap).Select(block => JsonSerializer.Serialize(block)).ToArray();
+			var head = later.Blocks.Take(overlap).Select(block => JsonSerializer.Serialize(block)).ToArray();
+			while (overlap > 0 && !tail.AsSpan(tail.Length - overlap).SequenceEqual(head.AsSpan(0, overlap)))
+				overlap--;
 		}
-		FightResult fightResult = P_1.VyBgWfSvfdb();
-		fightResult.Blocks.AddRange(P_0.Blocks.Take(array.Length - num));
-		fightResult.Blocks.AddRange(P_1.Blocks);
-		return fightResult;
+		var merged = later.CopyWithoutBlocks();
+		merged.Blocks.AddRange(earlier.Blocks.Take(earlier.Blocks.Count - overlap));
+		merged.Blocks.AddRange(later.Blocks);
+		return merged;
 	}
 
 	public static bool Settle(CombatModel model, CombatRules rules, BattleBroadcast broadcast, FightResult result, CombatCatalog? cat, Action<string>? trace, long? receivedAtMs = null, bool partialReport = false)
@@ -2381,7 +2241,7 @@ public static class CombatRound
 	static CombatRound()
 	{
 		XgvgjgFT0nk = new ConditionalWeakTable<BattleBroadcast, RoundEntryAccumulator>();
-		HY0gjHciowr = new ConditionalWeakTable<BattleBroadcast, PendingFight>();
+		PendingReports = new ConditionalWeakTable<BattleBroadcast, PendingFight>();
 	}
 
 	[CompilerGenerated]
