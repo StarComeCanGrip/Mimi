@@ -6,6 +6,8 @@
 
 ## 源码导航
 
+重构前先看[业务需求与验收清单](docs/business-requirements.md)和[模块依赖、迁移顺序与本地对照方法](docs/migration-architecture.md)。
+
 | 目录 | 用途 |
 | --- | --- |
 | `src/Mimi` | Windows Forms 主程序、战斗模型、战报和界面 |
