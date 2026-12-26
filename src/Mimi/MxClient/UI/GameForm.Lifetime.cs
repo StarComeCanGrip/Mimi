@@ -39,7 +39,7 @@ public sealed partial class GameForm
                 _trayIcon.Dispose();
             }
         });
-        TryReleaseWindowResource(() => { ml4m30IKQ6.Stop(); ml4m30IKQ6.Dispose(); });
+        TryReleaseWindowResource(() => { _battleRefreshTimer.Stop(); _battleRefreshTimer.Dispose(); });
         TryReleaseWindowResource(() =>
         {
             _maintenanceTimer.Stop();
@@ -48,7 +48,7 @@ public sealed partial class GameForm
         TryReleaseWindowResource(() => { fkBmojuccv.Stop(); fkBmojuccv.Dispose(); });
         TryReleaseWindowResource(() => { _screenshotOverlay?.Close(); _screenshotOverlay?.Dispose(); });
         TryReleaseWindowResource(() => _screenshotBitmap?.Dispose());
-        TryReleaseWindowResource(() => _memoryOptimizer?.Dispose());
+        TryReleaseWindowResource(() => _windowRuntime?.Dispose());
         TryReleaseWindowResource(() => { _teamOverviewWindow?.Close(); _teamOverviewWindow?.Dispose(); });
         TryReleaseWindowResource(() => _battleReportWindow?.Dispose());
         TryReleaseWindowResource(() => _mergedSidebar?.Dispose());

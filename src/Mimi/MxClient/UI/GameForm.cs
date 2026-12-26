@@ -9216,9 +9216,9 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 			_petCardRenderer.Cards = (BattlePetCardViewModel[]?)sscyluvttJe;
 			Kp40uivhkbA.uMvneftCi7();
 			CS_0024_003C_003E8__locals5.Jqf0unW7cup = new Rectangle(0, 612, 959, 153);
-			if (Kp40uivhkbA._memoryOptimizer != null)
+			if (Kp40uivhkbA._windowRuntime != null)
 			{
-				Kp40uivhkbA._memoryOptimizer.JQRyJvgwYrA(delegate
+				Kp40uivhkbA._windowRuntime.RequestRepaint(delegate
 				{
 					CS_0024_003C_003E8__locals5.Ulg0uaxCYr7.Kp40uivhkbA.c0v7airI71(CS_0024_003C_003E8__locals5.Jqf0unW7cup);
 				});
@@ -26093,9 +26093,9 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private readonly System.Windows.Forms.Timer _maintenanceTimer;
 
-	private long diXmKeQk7x;
+	private long _lastMaintenanceTrace;
 
-	private MemoryOptimizationController? _memoryOptimizer;
+	private WindowRuntime? _windowRuntime;
 
 	private TeamBattleOverviewForm? _teamOverviewWindow;
 
@@ -26143,9 +26143,9 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private BattleRefreshPump? _battleRefreshPump;
 
-	private readonly System.Windows.Forms.Timer ml4m30IKQ6;
+	private readonly System.Windows.Forms.Timer _battleRefreshTimer;
 
-	private int FlSmVXYT5x;
+	private int _refreshRequests;
 
 	private int zNSmlJWb8V;
 
@@ -26169,7 +26169,7 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private (int, long)? DO9mtq1ach;
 
-	private bool SJbmwHRuUY;
+	private bool _flashBattleLocked;
 
 	private FlashPlaybackResourceSession? _playbackResources;
 
@@ -26675,7 +26675,7 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private BattleWatcher.RivalVisualRepairTarget? Tj2XKjcxs6;
 
-	private long GJkXPMnJdW;
+	private long _lastFlashBattleAt;
 
 	private readonly AdaptiveFlashQualityController EA7XGGDGjV;
 
@@ -26967,7 +26967,7 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 	{
 		get
 		{
-			if (!SJbmwHRuUY)
+			if (!_flashBattleLocked)
 			{
 				return TU0mqVXT13;
 			}
@@ -28103,7 +28103,7 @@ bool flag = default;
 		evvmM37TRj = new Stopwatch();
 		_myBattleReportSummary = "";
 		_rivalBattleReportSummary = "";
-		ml4m30IKQ6 = new System.Windows.Forms.Timer();
+		_battleRefreshTimer = new System.Windows.Forms.Timer();
 		TU0mqVXT13 = 1.00m;
 		_pendingPlaybackCleanup = Task.CompletedTask;
 		OMSm2024iC = "";
@@ -28526,7 +28526,7 @@ bool flag = default;
 																																																							case 90:
 																																																								goto IL_08d8;
 																																																							case 180:
-																																																								e43a0bYYWs();
+																																																								UpdateBattleRefreshRate();
 																																																								goto case 115;
 																																																							case 161:
 																																																								goto case 51;
@@ -28612,7 +28612,7 @@ bool flag = default;
 																																																							case 167:
 																																																								goto IL_0a7d;
 																																																							case 23:
-																																																								_battleRefreshPump = new BattleRefreshPump(ApplyBattleSnapshot, () => _memoryOptimizer?.P10yJwmfnYW() ?? Environment.TickCount64);
+																																																								_battleRefreshPump = new BattleRefreshPump(ApplyBattleSnapshot, () => _windowRuntime?.ElapsedMilliseconds ?? Environment.TickCount64);
 																																																								goto case 180;
 																																																							case 48:
 																																																								goto IL_0ac4;
@@ -28628,27 +28628,7 @@ bool flag = default;
 																																																							case 57:
 																																																								goto IL_0b1c;
 																																																							case 115:
-																																																								ml4m30IKQ6.Tick += delegate
-																																																								{
-																																																									if (base.IsDisposed || _battleRefreshPump == null)
-																																																									{
-																																																										ml4m30IKQ6.Stop();
-																																																									}
-																																																									else
-																																																									{
-																																																										if (_battleRefreshPump.TryFlush())
-																																																										{
-																																																											vTJag1AnQo();
-																																																										}
-																																																										if (_battleRefreshPump.HasPending)
-																																																										{
-																																																										}
-																																																										else
-																																																										{
-																																																											ml4m30IKQ6.Stop();
-																																																										}
-																																																									}
-																																																								};
+																																																								_battleRefreshTimer.Tick += OnBattleRefreshTick;
 																																																								goto case 128;
 																																																							case 133:
 																																																								goto end_IL_073b;
@@ -28666,7 +28646,7 @@ bool flag = default;
 																																																							case 91:
 																																																								goto IL_0be7;
 																																																							case 2:
-																																																								_memoryOptimizer = new MemoryOptimizationController(ApplicationStartup.GetConfig(), SetStatus);
+																																																								_windowRuntime = new WindowRuntime(ApplicationStartup.GetConfig(), SetStatus);
 																																																								goto case 32;
 																																																							case 77:
 																																																							case 89:
@@ -28707,7 +28687,7 @@ bool flag = default;
 																																																								_battleFileReader.pAvya6QNexB += dQuaGYQZJm;
 																																																								goto case 166;
 																																																							case 18:
-																																																								_battleWatcher.SnapshotChanged += WKQabwEwht;
+																																																								_battleWatcher.SnapshotChanged += QueueBattleRefresh;
 																																																								goto case 154;
 																																																							case 3:
 																																																								rQSUAayTSL.Controls.Add(Vj9U14bgJf);
@@ -29571,7 +29551,7 @@ bool flag = default;
 				qtOILAAUid("flash-call bridge unavailable: " + _gameFlashHost.AF54Zolt99());
 			}
 			R76m9X4pid = P_0;
-			SJbmwHRuUY = false;
+			_flashBattleLocked = false;
 			Vj9U14bgJf.r1TMrcO819(false, false);
 			if (!CombatPlaybackPatch.PrepareCached())
 			{
@@ -29974,7 +29954,7 @@ bool flag = default;
 		if (!ApplicationStartup.GetConfig().ReplayOnly || C6SUb93R86())
 		{
 			decimal? fkhmjdk7Wg;
-			if (SJbmwHRuUY)
+			if (_flashBattleLocked)
 			{
 				fkhmjdk7Wg = Fkhmjdk7Wg;
 				if (fkhmjdk7Wg.HasValue)
@@ -30023,13 +30003,13 @@ bool flag = default;
 		obj = ((b4xPqZgH3UsIeq6SpCiN2 != null && b4xPqZgH3UsIeq6SpCiN2.ROGgHmRlpN6()) ? _gameFlashHost?.rkZ4o4WOV2() : ((bool?)null));
 		goto IL_0137;
 		IL_0137:
-		SJbmwHRuUY = obj ?? _battleWatcher?.InBattle ?? false;
-		if (SJbmwHRuUY)
+		_flashBattleLocked = obj ?? _battleWatcher?.InBattle ?? false;
+		if (_flashBattleLocked)
 		{
-			GJkXPMnJdW = Environment.TickCount64;
+			_lastFlashBattleAt = Environment.TickCount64;
 		}
 		GeneralSettingsPanel vj9U14bgJf = Vj9U14bgJf;
-		bool sJbmwHRuUY = SJbmwHRuUY;
+		bool sJbmwHRuUY = _flashBattleLocked;
 		flashPlaybackState = uFJmZ9s2Bw;
 		vj9U14bgJf.r1TMrcO819(sJbmwHRuUY, flashPlaybackState.HasValue && flashPlaybackState.GetValueOrDefault().BattleState == 1);
 	}
@@ -30083,7 +30063,7 @@ bool flag = default;
 		}
 		string text2 = text;
 		long tickCount = Environment.TickCount64;
-		if (!(Sq6mUDjmQx == text2) || (SJbmwHRuUY && tickCount - FrcmmBs16L >= 5000))
+		if (!(Sq6mUDjmQx == text2) || (_flashBattleLocked && tickCount - FrcmmBs16L >= 5000))
 		{
 			Sq6mUDjmQx = text2;
 			FrcmmBs16L = tickCount;
@@ -30208,8 +30188,8 @@ bool flag = default;
 			zrp7kR6vE6(e7l7pNdnh9());
 		}
 		_gameFlashHost?.VSe40MR9nt("ScaleMode", TheaterPolicy.FlashScaleMode(appConfig.Scale));
-		_memoryOptimizer?.qYjyJqiNoXY(playbackPreset);
-		e43a0bYYWs();
+		_windowRuntime?.ApplyPlaybackPreset(playbackPreset);
+		UpdateBattleRefreshRate();
 		SetSpeed((appConfig.ReplayOnly && !C6SUb93R86()) ? 1m : appConfig.SpeedFactor);
 	}
 
@@ -30447,7 +30427,7 @@ bool flag = default;
 	protected override void OnHandleCreated(EventArgs e)
 	{
 		base.OnHandleCreated(e);
-		_memoryOptimizer?.qnfyJZDlhP7(base.Handle);
+		_windowRuntime?.AttachWindow(base.Handle);
 	}
 
 	protected override void WndProc(ref Message m)
@@ -31037,7 +31017,7 @@ bool flag = default;
 		{
 		}
 		mus71SD3kf();
-		_memoryOptimizer?.Gs3yJm8yWEk();
+		_windowRuntime?.RefreshSettings();
 		uMvneftCi7();
 		wiaIfwkecu();
 		if (flag)
@@ -31057,9 +31037,9 @@ bool flag = default;
 
 	private void edRnM6WTFp()
 	{
-		if (_memoryOptimizer != null && ApplicationStartup.GetConfig().WindowSnap && base.WindowState == FormWindowState.Normal)
+		if (_windowRuntime != null && ApplicationStartup.GetConfig().WindowSnap && base.WindowState == FormWindowState.Normal)
 		{
-			SnapResult snapResult = _memoryOptimizer.Qt3yJjGFK0S(base.Bounds);
+			SnapResult snapResult = SnapPolicy.Evaluate(Bounds, Screen.FromRectangle(Bounds).WorkingArea);
 			if (snapResult.Snapped)
 			{
 				base.Location = snapResult.Location;
@@ -31497,7 +31477,7 @@ bool flag = default;
 						}
 						goto IL_0153;
 						IL_0239:
-						L4xaHQDtff();
+						ScheduleBattleRefresh();
 						QueueFirstRunHelp();
 						JB5IOAUE0J();
 						return;
@@ -32486,171 +32466,6 @@ bool flag = default;
 		}
 	}
 
-	private void WKQabwEwht(BattleSnapshot P_0)
-	{
-		if (base.IsDisposed || SnapshotMode)
-		{
-			return;
-		}
-		BattleRefreshPump? f3JmasIMql = _battleRefreshPump;
-		if (f3JmasIMql == null)
-		{
-		}
-		else
-		{
-			f3JmasIMql.Post(P_0);
-		}
-		if (!base.IsHandleCreated)
-		{
-			return;
-		}
-		int value = ((!P_0.Urgent && !AreWindowsMerged()) ? 1 : 2);
-		if (Interlocked.Or(ref FlSmVXYT5x, value) != 0)
-		{
-			return;
-		}
-		try
-		{
-			BeginInvoke(delegate
-			{
-				if ((Interlocked.Exchange(ref FlSmVXYT5x, 0) & 2) != 0 || AreWindowsMerged())
-				{
-					M7yayenQ7O();
-				}
-				else
-				{
-					L4xaHQDtff();
-				}
-			});
-		}
-		catch (InvalidOperationException)
-		{
-			Interlocked.Exchange(ref FlSmVXYT5x, 0);
-		}
-	}
-
-	private void M7yayenQ7O()
-	{
-		if (!base.IsDisposed && _battleRefreshPump != null && base.IsHandleCreated)
-		{
-			if (_battleRefreshPump.FlushNow())
-			{
-				vTJag1AnQo();
-			}
-		}
-	}
-
-	private void vTJag1AnQo()
-	{
-		int num = 3;
-		BattleSnapshot battleSnapshot = default(BattleSnapshot);
-		while (true)
-		{
-			switch (num)
-			{
-			case 991:
-				continue;
-			case 0:
-				return;
-			default:
-				try
-				{
-					using (_uiWorkMeter?.Measure(UiWorkKind.BattlePaint) ?? default(UiWorkMeter.Scope))
-					{
-						rQSUAayTSL?.Update();
-						FPMhhTaG9A?.Update();
-						XtNIkVsITL();
-						TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = _embeddedOverview ?? _teamOverviewWindow;
-						if (hXsd774kIpOnCGpiK8W != null && !hXsd774kIpOnCGpiK8W.IsDisposed && hXsd774kIpOnCGpiK8W.Visible)
-						{
-							hXsd774kIpOnCGpiK8W.Update();
-						}
-						BattleReportForm? rRsCQYf2L = _embeddedReport;
-						if (rRsCQYf2L == null)
-						{
-							rRsCQYf2L = _battleReportWindow;
-						}
-						BattleReportForm hUn7ZyLnkmaeHu2lBNT = rRsCQYf2L;
-						if (hUn7ZyLnkmaeHu2lBNT != null && !hUn7ZyLnkmaeHu2lBNT.IsDisposed && hUn7ZyLnkmaeHu2lBNT.Visible)
-						{
-							hUn7ZyLnkmaeHu2lBNT.R1gLAcQ4Pw();
-						}
-						EiVV4mJ5GN();
-						if (hXsd774kIpOnCGpiK8W != null)
-						{
-							if (!hXsd774kIpOnCGpiK8W.IsDisposed)
-							{
-								if (hXsd774kIpOnCGpiK8W.Visible)
-								{
-									hXsd774kIpOnCGpiK8W.Sh0eu7ngDG();
-								}
-							}
-							else
-							{
-							}
-						}
-						if (wRCjAOrmVC())
-						{
-							Control control = _tooltipController.nSDMyUv1bS();
-							if (control != null && !control.IsDisposed && control.Visible)
-							{
-								_tooltipController.JSWoAUWs1t(control, _petCardRenderer.cYlyVtpjeRU(mJD7nEKuUy(control.PointToClient(System.Windows.Forms.Cursor.Position))), n8MUvkLxHJ);
-							}
-						}
-					}
-				}
-				catch
-				{
-				}
-				goto case 2;
-			case 1:
-				break;
-			case 2:
-				battleSnapshot = _lastBattleSnapshot;
-				if (battleSnapshot == null)
-				{
-					return;
-				}
-				break;
-			}
-			break;
-		}
-		_ = battleSnapshot.Version;
-		_ = _displayedSnapshotVersion;
-	}
-
-	private void L4xaHQDtff()
-	{
-		if (base.IsDisposed || _battleRefreshPump == null || !_battleRefreshPump.HasPending || !base.IsHandleCreated)
-		{
-			return;
-		}
-		if (!AreWindowsMerged())
-		{
-			ml4m30IKQ6.Interval = Math.Clamp(_battleRefreshPump.ThrottleMs, 10, 40);
-			if (!ml4m30IKQ6.Enabled)
-			{
-				ml4m30IKQ6.Start();
-			}
-		}
-		else
-		{
-			M7yayenQ7O();
-		}
-	}
-
-	private void e43a0bYYWs()
-	{
-		if (_battleRefreshPump != null)
-		{
-			_battleRefreshPump.ThrottleMs = _memoryOptimizer?.lbeyJAWhdD6() ?? 33;
-			if (_battleRefreshPump.HasPending)
-			{
-				L4xaHQDtff();
-			}
-		}
-	}
-
 	private void r2xaEwDaOt()
 	{
 		int num = 1;
@@ -32765,7 +32580,7 @@ bool flag = default;
 			{
 				_battleRefreshPump?.Post(battleSnapshot);
 			}
-			M7yayenQ7O();
+			FlushBattleRefresh();
 		}
 		else
 		{
@@ -32841,9 +32656,9 @@ bool flag = default;
 					wMsanVyVVsVlSBXKFxKT.Cards = (BattlePetCardViewModel[]?)sscyluvttJe;
 					CS_0024_003C_003E8__locals21.Kp40uivhkbA.uMvneftCi7();
 					CS_0024_003C_003E8__locals24.Jqf0unW7cup = new Rectangle(0, 612, 959, 153);
-					if (CS_0024_003C_003E8__locals21.Kp40uivhkbA._memoryOptimizer != null)
+					if (CS_0024_003C_003E8__locals21.Kp40uivhkbA._windowRuntime != null)
 					{
-						CS_0024_003C_003E8__locals21.Kp40uivhkbA._memoryOptimizer.JQRyJvgwYrA(delegate
+						CS_0024_003C_003E8__locals21.Kp40uivhkbA._windowRuntime.RequestRepaint(delegate
 						{
 							CS_0024_003C_003E8__locals24.Ulg0uaxCYr7.Kp40uivhkbA.c0v7airI71(CS_0024_003C_003E8__locals24.Jqf0unW7cup);
 						});
@@ -35784,7 +35599,7 @@ int num3 = default;
 								}
 								if (text == "优化内存")
 								{
-									_memoryOptimizer?.TDjyJVD7SK1(true);
+									if (_windowRuntime != null) SetStatus(MemoryPolicy.Describe(_windowRuntime.Memory.OptimizeNow()));
 									return;
 								}
 								break;
@@ -42241,95 +42056,6 @@ int num3 = default;
 		}
 	}
 
-	private bool nRGWuYib35()
-	{
-		int num = 1;
-		while (true)
-		{
-			BattleWatcher battleWatcher = _battleWatcher;
-			while (true)
-			{
-				IL_007e:
-				long lastBattleAt = Math.Max(GJkXPMnJdW, Math.Max(battleWatcher?.BattleEndedAt ?? 0, battleWatcher?.ServerBattleClosedAt ?? 0));
-				while (true)
-				{
-					IL_005c:
-					if (!PgnZfNd3rn())
-					{
-						while (!C6SUb93R86() && !SJbmwHRuUY)
-						{
-							if (IsRoutineRunning())
-							{
-								num = 13;
-								while (true)
-								{
-									switch (num)
-									{
-									case 994:
-										break;
-									case 4:
-										goto end_IL_0005;
-									case 6:
-										goto IL_0066;
-									case 1:
-										goto end_IL_005c;
-									default:
-										goto IL_0074;
-									case 0:
-										goto IL_007e;
-									case 2:
-										goto IL_00ab;
-									case 5:
-									case 13:
-										goto end_IL_0074;
-									}
-									continue;
-									end_IL_0005:
-									break;
-								}
-								goto IL_005c;
-							}
-							goto IL_0066;
-							IL_0066:
-							if (battleWatcher != null && battleWatcher.InBattle)
-							{
-								break;
-							}
-							goto IL_00ab;
-							IL_00ab:
-							return MemoryPolicy.HoldForBattleTransition(Environment.TickCount64, lastBattleAt, battleWatcher?.MatchRequestAt ?? 0);
-							end_IL_0074:
-							break;
-							IL_0074:;
-						}
-					}
-					return true;
-					end_IL_005c:
-					break;
-				}
-				break;
-			}
-		}
-	}
-
-	[SpecialName]
-	private bool PgnZfNd3rn()
-	{
-		if (!SnapshotMode && !base.IsDisposed && base.Visible && base.WindowState != FormWindowState.Minimized && !i2PUUPwuH8)
-		{
-			BattleWatcher? battleWatcher = _battleWatcher;
-			if (battleWatcher != null && battleWatcher.SceneReady)
-			{
-				FlashActiveXHost e1aUhQLht = _gameFlashHost;
-				if (e1aUhQLht != null && !e1aUhQLht.IsDisposed && e1aUhQLht.IsHandleCreated && e1aUhQLht.Visible)
-				{
-					return RifeDisplaySurfaceForm.gDwHTzNry1X() == base.Handle;
-				}
-			}
-		}
-		return false;
-	}
-
 	private void R58WKMnm2d()
 	{
 		CallbackScope964_0 CS_0024_003C_003E8__locals24 = new CallbackScope964_0();
@@ -42408,7 +42134,7 @@ int num3 = default;
 
 	private bool mNOWP5T5fT(long P_0)
 	{
-		bool flag = PgnZfNd3rn();
+		bool flag = IsGameInForeground();
 		if (flag != K53hp0HV5G || Onnh1lZNaM != _gameFlashHost)
 		{
 			X3mhzA6Vp0?.ResetWindow();
@@ -42634,12 +42360,12 @@ int num3 = default;
 												ExceptionDiagnostics.weXgxlJrGLB(new PerformanceSample
 												{
 													Active = k53hp0HV5G,
-													InBattle = (SJbmwHRuUY || REBw4ghyvM || (_battleWatcher?.InBattle ?? false)),
+													InBattle = (_flashBattleLocked || REBw4ghyvM || (_battleWatcher?.InBattle ?? false)),
 													VideoRecordingEnabled = ApplicationStartup.GetConfig().RecordVideo,
 													VideoRecordingActive = (vYtQbDHZlg?.Running ?? false),
 													MemoryAutoEnabled = ApplicationStartup.GetConfig().IsAutoManagement,
-													MemoryTrimCount = _memoryOptimizer?.CmwyJhNnVBp(),
-													MemoryTrimmedBytes = _memoryOptimizer?.k8nyJQNCnak(),
+													MemoryTrimCount = _windowRuntime?.Memory.TrimCount,
+													MemoryTrimmedBytes = _windowRuntime?.Memory.TrimmedBytes,
 													GameViewWidth = (_gameFlashHost?.ClientSize.Width ?? 0),
 													GameViewHeight = (_gameFlashHost?.ClientSize.Height ?? 0),
 													PresentationActive = (HH7Xto7CQo != IntPtr.Zero && !lNgX29Z5ra && (BtFXmYRTvm?.Visible ?? false)),
@@ -43267,7 +42993,7 @@ int num3 = default;
 			obj2[11] = ("snapshotRound", battleWatcher.Snapshot?.State.Round);
 			obj2[12] = ("modelInBattle", battleWatcher.InBattle);
 			obj2[13] = ("presenceInBattle", REBw4ghyvM);
-			obj2[14] = ("flashBattleLocked", SJbmwHRuUY);
+			obj2[14] = ("flashBattleLocked", _flashBattleLocked);
 			obj2[15] = ("nativePresentationProtected", battleWatcher.NativeBattlePresentationProtected);
 			obj2[16] = ("replaying", C6SUb93R86() || battleWatcher.ReplayActive);
 			obj2[17] = ("routineLease", battleWatcher.RoutineBattleLease);
@@ -45199,7 +44925,7 @@ int num3 = default;
 												num = 223;
 												goto IL_0452;
 												IL_0452:
-												if (!SJbmwHRuUY)
+												if (!_flashBattleLocked)
 												{
 													goto IL_0b11;
 												}
@@ -49353,128 +49079,6 @@ bool flag = default;
 	}
 
 	[CompilerGenerated]
-	private long iTLvq1Rsgk()
-	{
-		return _memoryOptimizer?.P10yJwmfnYW() ?? Environment.TickCount64;
-	}
-
-	[CompilerGenerated]
-	private void y31vvZHYge(object? _, EventArgs P_1)
-	{
-		if (base.IsDisposed || _battleRefreshPump == null)
-		{
-			ml4m30IKQ6.Stop();
-			return;
-		}
-		if (_battleRefreshPump.TryFlush())
-		{
-			vTJag1AnQo();
-		}
-		if (_battleRefreshPump.HasPending)
-		{
-		}
-		else
-		{
-			ml4m30IKQ6.Stop();
-		}
-	}
-
-
-	private void RefreshIdleBattleData()
-	{
-		var watcher = _battleWatcher;
-		if (watcher == null || watcher.InBattle)
-			return;
-
-		if (!IsRoutineRunning())
-		{
-			if (_intimacyCancellation == null)
-			{
-				watcher.RefreshTeamSpeedsIfNeeded();
-				_ = watcher.RefreshOwnElementRankAsync();
-				_ = watcher.RefreshSettledRankAsync();
-			}
-			_ = watcher.PrewarmLadderAsync();
-			_ = watcher.BackfillRivalRanksAsync();
-		}
-		watcher.GetQueryObservations().nxuyQjKEcrQ();
-	}
-
-	private void OnMaintenanceTick(object? sender, EventArgs e)
-	{
-		using (_uiWorkMeter?.Measure(UiWorkKind.MaintenanceTick) ?? default(UiWorkMeter.Scope))
-		{
-			hAinmwglIi();
-			R0M3XHv3hO();
-			DRv3R8ORFH();
-			uv5VaC4u8p();
-			gcdqrBQwEn();
-			ubXl2wGnVY();
-			_battleAssistantPanel.RefreshPreparationStatus();
-			if (JSLWA2fwNd(Environment.TickCount64))
-			{
-				nUwWf49GUM();
-			}
-			RefreshFlashPlayback();
-			if (!base.IsDisposed)
-			{
-				RefreshRankDisplay();
-			}
-			F45Vtgvt3h();
-			MemoryPlan p = _memoryOptimizer.uv8yJ3fjuoX(nRGWuYib35());
-			if (p.Trim)
-			{
-				SetStatus(MemoryPolicy.Describe(p) + "（内存自动优化）");
-			}
-			if (!C6SUb93R86())
-			{
-				KUD3OC0lmA();
-				q31Ff19by8();
-				BattleWatcher battleWatcher = _battleWatcher;
-				if (battleWatcher != null && battleWatcher.TryTakeThreadNotice(out string notice))
-				{
-					SetStatus(notice);
-				}
-				MnZ3L5qfx8();
-				_battleWatcher?.rRkyUkX9J6L();
-				NTF3506Nh5();
-				YHeapRJLOQ();
-				if (Environment.TickCount64 - diXmKeQk7x >= 10000)
-				{
-					diXmKeQk7x = Environment.TickCount64;
-					try
-					{
-						DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(49, 8);
-						defaultInterpolatedStringHandler.AppendFormatted(DateTime.Now, "HH:mm:ss.fff");
-						defaultInterpolatedStringHandler.AppendLiteral(" battle=");
-						defaultInterpolatedStringHandler.AppendFormatted((_battleWatcher == null) ? "null" : "ok");
-						defaultInterpolatedStringHandler.AppendLiteral(" ");
-						defaultInterpolatedStringHandler.AppendLiteral("inBattle=");
-						defaultInterpolatedStringHandler.AppendFormatted(_battleWatcher?.InBattle);
-						defaultInterpolatedStringHandler.AppendLiteral(" replay=");
-						defaultInterpolatedStringHandler.AppendFormatted(C6SUb93R86());
-						defaultInterpolatedStringHandler.AppendLiteral(" routine=");
-						defaultInterpolatedStringHandler.AppendFormatted(IsRoutineRunning());
-						defaultInterpolatedStringHandler.AppendLiteral(" ");
-						defaultInterpolatedStringHandler.AppendLiteral("scene=");
-						defaultInterpolatedStringHandler.AppendFormatted(_battleWatcher?.Scene);
-						defaultInterpolatedStringHandler.AppendLiteral(" ready=");
-						defaultInterpolatedStringHandler.AppendFormatted(_battleWatcher?.SceneReady);
-						defaultInterpolatedStringHandler.AppendFormatted(Environment.NewLine);
-						ClientTraceLogs.bCogxsfAeOh(defaultInterpolatedStringHandler.ToStringAndClear());
-					}
-					catch
-					{
-					}
-				}
-				RefreshIdleBattleData();
-			}
-			WfsqzPjlUT();
-			SessionMute.MuteGame();
-		}
-	}
-
-	[CompilerGenerated]
 	private void tOuvjyZMKm(object? _, EventArgs P_1)
 	{
 		RB5nLFi1gf();
@@ -49729,17 +49333,6 @@ bool flag = default;
 	private void XQyvz2LWMJ(object? _, EventArgs P_1)
 	{
 		gVu3iEG1Zl();
-	}
-
-	[CompilerGenerated]
-	private void D16BHNviN8()
-	{
-		if ((Interlocked.Exchange(ref FlSmVXYT5x, 0) & 2) != 0 || AreWindowsMerged())
-		{
-			M7yayenQ7O();
-			return;
-		}
-		L4xaHQDtff();
 	}
 
 	[CompilerGenerated]
