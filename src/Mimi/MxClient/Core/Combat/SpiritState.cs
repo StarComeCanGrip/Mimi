@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using MxClient.Core.Combat.Recovered;
+using MxClient.Core.Combat.State;
 
 namespace MxClient.Core.Combat;
 
@@ -33,23 +34,14 @@ public sealed class SpiritState
 
 	public bool IsOpeningEntry { get; set; }
 
-	public byte[] Pps { get; }
+	private readonly SkillPpState _pp = new();
 
-	private byte _knownPpMask;
-
-	private byte?[]? _estimatedPp;
-
-	private int _pendingSkillSlot;
+	public byte[] Pps => _pp.Reported;
 
 	public bool PpKnown
 	{
-		get => _knownPpMask == 0b1111;
-		set
-		{
-			_knownPpMask = value ? (byte)0b1111 : (byte)0;
-			_estimatedPp = null;
-			ClearPpPreview();
-		}
+		get => _pp.AllConfirmed;
+		set => _pp.AllConfirmed = value;
 	}
 
 	public GuardState Guard { get; }
@@ -323,63 +315,14 @@ public sealed class SpiritState
 		}
 	}
 
-	public byte? KnownPpAt(int slot)
-	{
-		if ((uint)slot >= (uint)Pps.Length || (_knownPpMask & (1 << slot)) == 0)
-		{
-			return null;
-		}
-		return Pps[slot];
-	}
-
-	private byte? KnownOrEstimatedPp(int slot) => KnownPpAt(slot) ?? _estimatedPp?[slot];
-
-	internal byte? DisplayPpAt(int slot)
-	{
-		if ((uint)slot >= (uint)Pps.Length) return null;
-		byte? remaining = KnownOrEstimatedPp(slot);
-		if (slot == _pendingSkillSlot && remaining is > 0)
-			return (byte)(remaining.Value - 1);
-		return remaining;
-	}
-
-	internal void PreviewSkillUse(int slot) => _pendingSkillSlot = slot;
-	internal void ClearPpPreview() => _pendingSkillSlot = -1;
-
-	internal void SetKnownPp(int slot, byte remaining)
-	{
-		Pps[slot] = remaining;
-		_knownPpMask |= (byte)(1 << slot);
-		if (_estimatedPp != null) _estimatedPp[slot] = null;
-		if (_pendingSkillSlot == slot) ClearPpPreview();
-	}
-
-	internal void IncreasePpEstimate(int slot, int amount, int maximum)
-	{
-		if (KnownOrEstimatedPp(slot) is not byte remaining || remaining >= maximum) return;
-		_knownPpMask &= (byte)~(1 << slot);
-		(_estimatedPp ??= new byte?[Pps.Length])[slot] = (byte)Math.Min(maximum, remaining + amount);
-	}
-
-	internal bool DecreasePpEstimate(int slot, int amount)
-	{
-		if (amount <= 0 || (uint)slot >= (uint)Pps.Length) return false;
-		byte? remaining = DisplayPpAt(slot);
-		if (!remaining.HasValue) return false;
-		_knownPpMask &= (byte)~(1 << slot);
-		(_estimatedPp ??= new byte?[Pps.Length])[slot] = (byte)Math.Max(0, remaining.Value - amount);
-		if (_pendingSkillSlot == slot) ClearPpPreview();
-		return true;
-	}
-
-	internal void RetainPpEstimate(int slot, bool includePreview)
-	{
-		byte? remaining = includePreview ? DisplayPpAt(slot) : KnownOrEstimatedPp(slot);
-		_knownPpMask &= (byte)~(1 << slot);
-		if (remaining.HasValue)
-			(_estimatedPp ??= new byte?[Pps.Length])[slot] = remaining;
-		if (includePreview && _pendingSkillSlot == slot) ClearPpPreview();
-	}
+	public byte? KnownPpAt(int slot) => _pp.Confirmed(slot);
+	internal byte? DisplayPpAt(int slot) => _pp.Display(slot);
+	internal void PreviewSkillUse(int slot) => _pp.Preview(slot);
+	internal void ClearPpPreview() => _pp.ClearPreview();
+	internal void SetKnownPp(int slot, byte remaining) => _pp.Confirm(slot, remaining);
+	internal void IncreasePpEstimate(int slot, int amount, int maximum) => _pp.Refund(slot, amount, maximum);
+	internal bool DecreasePpEstimate(int slot, int amount) => _pp.Deduct(slot, amount);
+	internal void RetainPpEstimate(int slot, bool includePreview) => _pp.Retain(slot, includePreview);
 
 	[SpecialName]
 	[CompilerGenerated]
@@ -579,9 +522,6 @@ public sealed class SpiritState
 			Hp = Hp,
 			MaxHp = MaxHp,
 			IsOpeningEntry = IsOpeningEntry,
-			_knownPpMask = _knownPpMask,
-			_estimatedPp = _estimatedPp?.ToArray(),
-			_pendingSkillSlot = _pendingSkillSlot,
 			Proxy = Proxy,
 			Yang = Yang,
 			Yin = Yin,
@@ -683,7 +623,7 @@ public sealed class SpiritState
 		spiritState.StageLockSourceIndex = StageLockSourceIndex;
 		spiritState.StageLockUntilTargetLeaves = StageLockUntilTargetLeaves;
 		SpiritState spiritState2 = spiritState;
-		Array.Copy(Pps, spiritState2.Pps, Math.Min(Pps.Length, spiritState2.Pps.Length));
+		_pp.CopyTo(spiritState2._pp);
 		Array.Copy(SkillIds, spiritState2.SkillIds, Math.Min(SkillIds.Length, spiritState2.SkillIds.Length));
 		foreach (KeyValuePair<uint, int> item in BlindUsesBySkill)
 		{
@@ -710,8 +650,6 @@ public sealed class SpiritState
 
 	public SpiritState()
 	{
-		this.Pps = new byte[4];
-		_pendingSkillSlot = -1;
 		this.Guard = new GuardState();
 		this.GuardEffects = new Dictionary<uint, GuardState>();
 		YhAgFalWoDZ = Array.Empty<SummaryGuardReceipt>();
