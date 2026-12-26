@@ -47,9 +47,9 @@ internal static class BattleAdvisor
 			{
 				(3362, _) when skill != null => SalemAdvice.Evaluate(state, catalog!, pet, rival, skill),
 				(3447, 3997) or (3448, 4002) or (3431, 3983) when hurt => (120, "低血净化，回复50%"),
-				(3447, 4000) when pet.FrostPact > 12 && !pet.ExtraPp => (105, "消耗溢出，首格回PP"),
-				(3447, 3998) when slot == 0 && pet.FrostDragonIceFrost && pet.FrostPact == 12 && !pet.ExtraPp &&
-					pet.SkillIds.Contains((ushort)3997) && pet.SkillIds.Contains((ushort)4000) => (100, "留冰霜，叠契接10速"),
+				(3447, 4000) when FrostDragonRules.HasOverflow(pet.FrostPact) && !pet.ExtraPp => (105, "消耗溢出，首格回PP"),
+				(3447, 3998) when slot == 0 && pet.FrostDragonIceFrost && pet.FrostPact == FrostDragonRules.OverflowThreshold &&
+					!pet.ExtraPp && FrostDragonRules.HasJadeLoopSkills(pet) => (100, "留冰霜，叠契接10速"),
 				(3447, 3998) when !pet.FrostDragonIceFrost => (83, "获取冰霜，保留下次霜契"),
 				(3447, 4000) when pet.FrostPact >= 6 => (79, "霜契达标，追加固伤"),
 				(3448, 4003) when state.RivalSpirits.Any(enemy => enemy.Died && enemy.FrostSwordQi > 0) => (98, "转移阵亡剑气，追加固伤"),

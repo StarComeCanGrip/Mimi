@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MxClient.Core.Combat;
+using MxClient.Core.Combat.Rules;
 using static MxClient.UI.BattleAssistant.SkillCondition;
 
 namespace MxClient.UI.BattleAssistant;
@@ -16,7 +17,7 @@ internal static class FrostDragonSkillDisplay
 	{
 		if (pet.Id != 3447 || skillId is < 3997 or > 4001) return "";
 		int iceBench = ownTeam.Count(item => item.Hp > 0 && item.Index != pet.Index && item.Id != 3447);
-		bool inMirror = pet.FrostDragonComboStart > 0 && round + 1 < pet.FrostDragonComboStart + pet.FrostDragonComboLength;
+		bool inMirror = FrostDragonRules.InMirror(pet, round + 1);
 		string label = skillId switch
 		{
 			3997 => string.Join('\n',
@@ -56,6 +57,7 @@ internal static class FrostDragonSkillDisplay
 	private static string MountainLabel(int pact, SpiritState opponent, bool inMirror)
 	{
 		int reduced = opponent.Stages.Sum(stage => Math.Max(0, stage - 1));
+		bool overflow = FrostDragonRules.HasOverflow(pact);
 		return string.Join('\n',
 			$"10速·霜契{pact}/15",
 			Line(pact > 0, $"威力+{Math.Min(120, pact * 10)}"),
@@ -64,18 +66,14 @@ internal static class FrostDragonSkillDisplay
 			Line(!inMirror, "该技后3次必失"),
 			Line(reduced > 0, reduced > 0 ? $"压强至1，霜契+{reduced}" : "正强＞1时压强叠契"),
 			Line(pact >= 6, pact >= 6 ? $"≥6层：固伤{Math.Min(150, 30 + pact * 10)}" : "≥6层：追加固伤"),
-			Line(pact > 12, pact > 12 ? $"霜契{pact}→12" : "＞12层：消耗溢出"),
-			Line(pact > 12, "额外单删本回合1PP"),
-			Line(pact > 12, "首格回1PP"));
+			Line(overflow, overflow ? $"霜契{pact}→12" : "＞12层：消耗溢出"),
+			Line(overflow, "额外单删本回合1PP"),
+			Line(overflow, "首格回1PP"));
 	}
 
 	internal static string LoopHint(SpiritState pet, bool active)
 	{
-		if (pet.Id != 3447 || pet.Died || pet.SkillIds[0] != 3998 || !pet.SkillIds.Contains((ushort)4000) ||
-			!pet.SkillIds.Contains((ushort)3997) || pet.KnownPpAt(0) == 0 || pet.ExtraPp) return "";
-		int pact = pet.FrostPact + (pet.Hp is > 0 and <= 200 ? 2 : 0);
-		bool now = active && pact + (pet.FrostDragonIceFrost ? 1 : 0) > 12;
-		bool next = pet.FrostDragonIceFrost && pact > 12;
+		var (now, next) = FrostDragonRules.PreviewLoop(pet, active);
 		if (now && next) return "当前及下次8→10永动✓";
 		if (now) return "当前8→10永动✓";
 		return next ? "下次上场8→10永动✓" : "";

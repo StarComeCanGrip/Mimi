@@ -43,7 +43,7 @@
 | 1 | B05 | `SkillPpState` 统一四槽确认掩码、估算、预扣、修正和深拷贝。保留 `Pps` 数组兼容直接写入。`PpMigrationChecks` 比较两版；不改 B06 的技能特例和回包优先级。 |
 | 2 | B08 | `FieldWeather` 统一有效期与 `ActiveId`、`DisplayId`。状态保留原始字段和复制行为，内部评分仍可见有效的 100，展示与 AI 投影隐藏。`WeatherMigrationChecks` 分别验证两版。 |
 | 3 | B01–B04、B06 | 已切换 `CombatRound.ReceiveReport` 分片入口、`FightBlockOccurrenceTracker` 按次去重和 `PpSettlementLedger` 对账。现有 `SettleCore`、换宠、隐式续招与各专属消耗公式仍保留，后续分开迁移。 |
-| 4 | B07、B09–B15 | 按机制单独迁移。先做霜刺、冰龙、小玉、泷景，覆盖双方、下场、死亡、续段和重复消息，再扩展到其他规则。核对 `GuardFormulaChecks`、`LingYaChecks`、`YinYangChecks`。 |
+| 4 | B07、B09–B15 | 已将霜刺与冰龙资源规则拆至 `Core/Combat/Rules`，`CombatModel` 负责阵营、出招资格和数据目录适配。下一组为小玉、泷景。其他专属规则和通用防控仍按机制逐项迁移。 |
 | 5 | V01–V03、A01–A04 | 先迁移卡片、摘要和建议投影，再切换 UI。对比技能槽、换宠合法性、建议时效、显示开关与事件次数；用模拟回复，不在回归中调用在线模型或点击游戏。另做窗口缩放、帧耗与 Flash 稳定性实测。 |
 | 6 | D、P、R、H、X | 数据、队伍、回放、录像、外壳按独立提交迁移。核对 `ProtocolAndUpdateChecks`、`RecordingLibraryChecks`、`ReplayCoreChecks`、`ReplayVideoChecks`、`PrivacyChecks` 和人工登录/关窗清单。禁用项不恢复。 |
 
@@ -59,6 +59,8 @@ dotnet run --project tests/WeatherMigrationChecks -c Release -- $new $records
 foreach ($assembly in $old, $new) {
     dotnet run --project tests/RoundMigrationChecks -c Release -- $assembly
     dotnet run --project tests/PpSettlementChecks -c Release -- $assembly
+    dotnet run --project tests/FrostSwordChecks -c Release -- $assembly
+    dotnet run --project tests/FrostDragonChecks -c Release -- $assembly
 }
 ```
 
@@ -66,5 +68,7 @@ foreach ($assembly in $old, $new) {
 - 天气检查从剩余回合重建结束回合，核对状态、无资料显示和推荐输入。合成用例额外区分过期、零、非战斗和编号 100。它不验证上游技能是否应该召唤天气。
 - 分片检查覆盖迟到、击倒挂起、最长尾首重叠、重复次数、部分枚举、就绪及重开。另用相同数据运行两版 `ContinuationRecoveryChecks` 和 `CombatHpChecks`，分别逐字节比较输出，核对换宠、续招、事件顺序和血量。
 - 对账检查覆盖分槽回报、确认、预扣、未知 PP、霜刺首段和续招。整局重置所有证据；新回合只清阵营行动记录。同回合非技能行动也会占用本方对账机会，但不扣技能 PP；无效类型不占用。单次报告的首动作与整回合的对账机会分别记录。
+- 霜刺通过双方的真实回合入口检查首招、全队上限、阵亡转移、双向转换与续段奖励。预览剑气不得扣除来源层数；减伤预测和战斗提示使用相同的剑意公式。
+- 冰龙检查需要各版程序集旁的 `data` 目录，使用相同图鉴。登场先取档再消耗；8 速先按已有冰霜加层，再按实际回复的队友扣契，最后计算低血加层；10 速先结算无天气增量再检查溢出。有明确槽位回报时不另加估算。循环提示仅按快照判断，不保证对方干扰后的结果。
 - 快照缺少完整动作确认、分片、伤害来源和所有中间状态，不能替代原始事件回放。若版本结果不同，先保留最小合成反例并确认需求，再决定是否修正旧行为。
 - 每批只提交通过测试的源码、测试及文档；本地记录、目录和二进制不入库。异常时回退对应迁移提交并重建；不改持久化格式，不要求用户删除配置或对局记录。

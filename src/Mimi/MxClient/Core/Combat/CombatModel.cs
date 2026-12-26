@@ -1394,8 +1394,8 @@ public sealed partial class CombatModel
 		Round = CS_0024_003C_003E8__locals40.XsSE6g407k1.Round;
 		FrostSwordRules.TrackCombo(result, P_1, MyActive, MyUin, RivalUin);
 		FrostSwordRules.TrackCombo(result, P_1, RivalActive, RivalUin, MyUin);
-		TrackFrostDragonCombo(result, MyActive, MyUin);
-		TrackFrostDragonCombo(result, RivalActive, RivalUin);
+		FrostDragonRules.TrackCombo(result, MyActive, MyUin);
+		FrostDragonRules.TrackCombo(result, RivalActive, RivalUin);
 		int num3;
 		if (!flag && !CS_0024_003C_003E8__locals40.XsSE6g407k1.Blocks.Any(delegate(FightBlock block)
 		{
@@ -3448,7 +3448,7 @@ public sealed partial class CombatModel
 		if (P_1 && P_0 != null && RuleBook.Is(P_0, PassiveKind.FrostSword))
 			FrostSwordRules.ResetEntry(P_0);
 		if (P_1 && P_0 != null && RuleBook.Is(P_0, PassiveKind.FrostDragon))
-			ApplyFrostDragonEntry(P_0);
+			FrostDragonRules.Enter(P_0);
 		if (P_1 && P_3 != null && P_3.Id != 0 && P_3.Hp > 0 && !P_3.Died && BloodRules.HasAwakenedTalent(P_0, 114))
 		{
 			P_0.Rq8gFbwagFs(P_3.Index);
@@ -3474,8 +3474,7 @@ public sealed partial class CombatModel
 			CS_0024_003C_003E8__locals36.NfpE62VRKAj.IsOpeningEntry = false;
 			P_0.XiaoyuHatThroughRound = 0;
 			FrostSwordRules.ResetEntry(P_0);
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostDragonComboStart = 0;
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostDragonComboLength = 0;
+			FrostDragonRules.ResetCombo(P_0);
 		}
 		if (P_1)
 		{

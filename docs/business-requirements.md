@@ -40,9 +40,9 @@
 | B07 | 强化、锁强、异常、免疫、驱逐、技能盲、登场保护、永久与限时防控分别计时。换下、倒下、重登场及下一决策验证到期边界。 | `GuardLifecycleMechanics`、`SkillBlindMechanics`、`GuardConditionalRules`、`CombatRules` |
 | B08 | 区分攻击块天气、回合初天气、当前场地。非零场地且结束回合大于当前回合才有剩余；编号 100 不向提示和 AI 局面展示。资料缺失显示编号。 | `BattleState`、`CombatWeather`、`AdviceBoard` |
 | B09 | 血脉是否觉醒、是否已公开和当前资源分开。己方/敌方及标记来源不能混淆；关闭显示只改视图，不清状态。 | `BloodRules`、`SpeciesBloodlineCatalog`、`BloodlineDisclosurePolicy`、`TalentDisplayMark` |
-| B10 | 霜刺 3448：每次登场首招先按 `1 + 对手正强化级数之和` 分配剑气或剑意；剑气敌方合计上限 6，已满时转移存活替补各一层。剑意上限 6，换下清除。 | `CombatModel.FrostSword`、`FrostSwordSkillDisplay` |
-| B11 | 霜刺 12 速由自身剑意判必中，首段单删本回合 3 PP；两段或三段要区分，第三段奖励只结一次。15 速区分转换与阵亡重置，11 速区分场下阵亡印记转移与全队伤害。 | `TrackFrostSwordCombo`、`ObserveFrostSwordConversion`、`OnFrostSwordFaint` |
-| B12 | 碎镜冰龙王 3447：首发加 6 霜契，场下冰系威力技可积累；8 速保留已有冰霜并再积累，下次登场才消耗冰霜。10 速超过 12 层时回首格，提示核对 8→10 而非强制插入 15。 | `CombatModel.FrostDragon`、`FrostDragonSkillDisplay` |
+| B10 | 霜刺 3448：每次登场首招先按 `1 + 对手正强化级数之和` 分配剑气或剑意；剑气敌方合计上限 6，已满时转移存活替补各一层。剑意上限 6，换下清除。 | `FrostSwordRules`、`FrostSwordSkillDisplay` |
+| B11 | 霜刺 12 速由自身剑意判必中，首段单删本回合 3 PP；两段或三段要区分，第三段奖励只结一次。15 速区分转换与阵亡重置，11 速区分场下阵亡印记转移与全队伤害。 | `FrostSwordRules.TrackCombo`、`ObserveFrostSwordConversion`、`OnFrostSwordFaint`、`CombatModel.Pp` |
+| B12 | 碎镜冰龙王 3447：首发加 6 霜契，场下冰系威力技可积累；8 速保留已有冰霜并再积累，下次登场才消耗冰霜。10 速超过 12 层时回首格，提示核对 8→10 而非强制插入 15。 | `FrostDragonRules`、`FrostDragonSkillDisplay` |
 | B13 | 帽兜小玉 3431：帽、衣、鞋跟随实际持有方，技能条件、删 PP 与续航对应显示；泷景 3380：灵能、灵露、驱逐次数、免驱逐、可替补和回 PP 分开判断。 | `XiaoyuSkillDisplay`、`LongjingSkillDisplay`、`PetBattleMarks` |
 | B14 | 阴阳 2/2 保留至匹配主动技能；灵芽全队授予与灵露上限、数据演算及加鲁鲁耗弹需要覆盖重复回包、零资源和结算超时。 | `YinYangChecks`、`LingYaChecks`、`DataComputationMechanics`、`GaruruMissileMechanics` |
 | B15 | 其他专属规则按机制逐项迁移，不凭显示名合并。包括共鸣、怒火、折射、回溯、望月、双生冰、魂链、守护、印记归属与场地资源。完整实现索引见下方。 | `RuleBook`、`CombatRules`、`Core/Combat/Recovered` |
