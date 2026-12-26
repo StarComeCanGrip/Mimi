@@ -10,13 +10,13 @@ public sealed class CombatWeather
 
     internal static string DescribeField(BattleSnapshot snapshot, CombatCatalog? catalog)
     {
-        var state = snapshot.State;
-        if (!snapshot.InBattle || state.WeatherLeft <= 0 || state.WeatherId == 100)
-            return "";
-        string? name = catalog?.Weather(state.WeatherId)?.Tooltip.Split('：', ':')[0].Trim();
+        if (!snapshot.InBattle) return "";
+        var weather = snapshot.State.Weather;
+        if (weather.DisplayId == 0) return "";
+        string? name = catalog?.Weather(weather.DisplayId)?.Tooltip.Split('：', ':')[0].Trim();
         if (string.IsNullOrEmpty(name))
-            name = $"场地#{state.WeatherId}";
-        return $"{name} · 剩{state.WeatherLeft}回合";
+            name = $"场地#{weather.DisplayId}";
+        return $"{name} · 剩{weather.Remaining}回合";
     }
 
     public CombatWeather()

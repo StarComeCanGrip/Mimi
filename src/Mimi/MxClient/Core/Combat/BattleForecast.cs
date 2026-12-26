@@ -16,7 +16,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 	{
 		var mine = state.MyActive!;
 		var rival = state.RivalActive!;
-		int field = state.WeatherLeft > 0 ? state.WeatherId : 0;
+		int field = state.Weather.ActiveId;
 		var control = AdviceControl.Evaluate(state, catalog);
 		int health = mine.Hp + Math.Max(0, mine.Shield);
 		int enemyHealth = rival.Hp + Math.Max(0, rival.Shield);

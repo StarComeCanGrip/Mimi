@@ -30,7 +30,7 @@ internal static class BattleMatchup
 	internal static (int Score, string Reason) Attack(BattleState state, CombatCatalog catalog, SpiritState pet,
 		SpiritState rival, CombatSkill skill)
 	{
-		int field = state.WeatherLeft > 0 ? state.WeatherId : 0;
+		int field = state.Weather.ActiveId;
 		int element = skill.Property;
 		int relation = Relation(element, catalog.Spirit(rival.Id), field, BloodRules.HasAwakenedTalent(pet, 118));
 		if (relation > 0 && pet.Charmed && BloodRules.HasAwakenedTalent(rival, 119)) relation = 0;

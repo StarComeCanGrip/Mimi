@@ -8,7 +8,7 @@ internal static class SalemAdvice
 	internal static (int Score, string Reason) Evaluate(BattleState state, CombatCatalog catalog,
 		SpiritState pet, SpiritState rival, CombatSkill skill)
 	{
-		int field = state.WeatherLeft > 0 ? state.WeatherId : 0;
+		int field = state.Weather.ActiveId;
 		bool aria = BloodRules.HasAwakenedTalent(pet, 118);
 		bool recitative = BloodRules.HasAwakenedTalent(pet, 119);
 		bool environment = BloodRules.IsEnvironment(field, catalog);

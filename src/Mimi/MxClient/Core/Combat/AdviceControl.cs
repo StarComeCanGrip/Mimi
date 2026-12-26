@@ -14,7 +14,7 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 	internal static AdviceControl? Evaluate(BattleState state, CombatCatalog? catalog)
 	{
 		if (catalog == null || state.MyActive is not { Died: false } pet || state.RivalActive is not { } rival) return null;
-		int field = state.WeatherLeft > 0 ? state.WeatherId : 0;
+		int field = state.Weather.ActiveId;
 		var threats = new List<Threat>();
 		var notes = new List<string>();
 		for (int slot = 0; slot < 4; slot++)

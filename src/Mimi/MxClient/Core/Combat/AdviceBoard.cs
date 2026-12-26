@@ -69,8 +69,9 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 		var active = state.MyActive!;
 		var slots = !active.Died && state.Bar.CanAttack ? Enumerable.Range(1, 4).Where(slot => BattleAdvisor.Available(active, slot - 1)).ToArray() : [];
 		var mine = Team(state.MySpirits, active);
-		int field = state.WeatherLeft > 0 && state.WeatherId != 100 ? state.WeatherId : 0;
-		return new AdviceBoard(state.StartedAt, state.Round, field, field == 0 ? 0 : state.WeatherLeft,
+		var weather = state.Weather;
+		int field = weather.DisplayId;
+		return new AdviceBoard(state.StartedAt, state.Round, field, field == 0 ? 0 : weather.Remaining,
 			field == 0 ? null : catalog?.Weather(field)?.Tooltip, state.LastRivalSkillId,
 			state.MyLingYa, state.RivalLingYa, mine, Team(state.RivalSpirits, state.RivalActive!), slots, local)
 		{

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-
+using MxClient.Core.Combat.State;
 
 namespace MxClient.Core.Combat;
 
@@ -84,17 +84,9 @@ public sealed class BattleState
 
 	public uint WeatherEndRound { get; set; }
 
-	public int WeatherLeft
-	{
-		get
-		{
-			if (WeatherId != 0 && WeatherEndRound > Round)
-			{
-				return (int)(WeatherEndRound - Round);
-			}
-			return 0;
-		}
-	}
+	internal FieldWeather Weather => FieldWeather.At(WeatherId, WeatherEndRound, Round);
+
+	public int WeatherLeft => Weather.Remaining;
 
 	public uint FirstActorSkillId { get; set; }
 
