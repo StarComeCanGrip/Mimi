@@ -3,15 +3,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using System.Text.Json;
 using System.Threading;
 using MxClient.Core.Combat;
 
 namespace MxClient.Core.Data.Update;
 
-public sealed class DataStore
+public sealed partial class DataStore
 {
 	private static readonly object DefaultLock;
 
@@ -51,162 +49,6 @@ public sealed class DataStore
 		writeLock = new object();
 		ArgumentException.ThrowIfNullOrWhiteSpace(root, "root");
 		this.Root = Path.GetFullPath(root);
-	}
-
-	public static bool IsDataDirComplete(string? dir, out string? error)
-	{
-		error = null;
-		if (string.IsNullOrWhiteSpace(dir))
-		{
-			error = "数据目录为空";
-			return false;
-		}
-		bool result = false;
-		try
-		{
-			if (Directory.Exists(dir))
-			{
-				foreach (string dataFileName in DataFileNames)
-				{
-					string text = Path.Combine(dir, dataFileName);
-					if (File.Exists(text))
-					{
-						if (new FileInfo(text).Length != 0)
-						{
-							continue;
-						}
-						error = dataFileName + " 为空";
-						result = false;
-					}
-					else
-					{
-						error = "缺少 " + dataFileName;
-						result = false;
-					}
-					goto end_IL_0022;
-				}
-				result = true;
-			}
-			else
-			{
-				error = "数据目录不存在: " + dir;
-				result = false;
-			}
-			end_IL_0022:;
-		}
-		catch (Exception ex)
-		{
-			error = "数据目录不可读: " + ex.Message;
-			result = false;
-		}
-		return result;
-	}
-
-	public static bool ValidateJsonFiles(string? dir, out string? error)
-	{
-		if (IsDataDirComplete(dir, out error))
-		{
-			bool result;
-			try
-			{
-				string[] array = new string[4] { "spirit_skills.json", "spirits.json", "items.json", "weathers.json" };
-				int num = 0;
-				while (true)
-				{
-					if (num >= array.Length)
-					{
-						array = new string[2] { "skill_desc.json", "talents.json" };
-						num = 0;
-						while (true)
-						{
-							if (num >= array.Length)
-							{
-								result = true;
-								break;
-							}
-							string text = array[num];
-							using (JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(dir, text))))
-							{
-								if (jsonDocument.RootElement.ValueKind != JsonValueKind.Object)
-								{
-									error = text + " 不是对象";
-									result = false;
-									break;
-								}
-							}
-							num++;
-						}
-						break;
-					}
-					string text2 = array[num];
-					using (JsonDocument jsonDocument2 = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(dir, text2))))
-					{
-						if (jsonDocument2.RootElement.ValueKind != JsonValueKind.Array)
-						{
-							error = text2 + " 不是数组";
-							result = false;
-							break;
-						}
-					}
-					num++;
-				}
-			}
-			catch (Exception ex)
-			{
-				error = "JSON 不可读: " + ex.Message;
-				result = false;
-			}
-			return result;
-		}
-		return false;
-	}
-
-	public static bool ValidateCodexFiles(string? dir, out string? error)
-	{
-		error = null;
-		if (!string.IsNullOrWhiteSpace(dir))
-		{
-			bool result;
-			try
-			{
-				string[] array = new string[2] { "skill_desc.json", "talents.json" };
-				int num = 0;
-				while (true)
-				{
-					if (num >= array.Length)
-					{
-						result = true;
-						break;
-					}
-					string text = array[num];
-					string path = Path.Combine(dir, text);
-					if (!File.Exists(path))
-					{
-						error = "缺少 " + text;
-						result = false;
-						break;
-					}
-					using (JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllBytes(path)))
-					{
-						if (jsonDocument.RootElement.ValueKind != JsonValueKind.Object)
-						{
-							error = text + " 不是对象";
-							result = false;
-							break;
-						}
-					}
-					num++;
-				}
-			}
-			catch (Exception ex)
-			{
-				error = "图鉴 JSON 不可读: " + ex.Message;
-				result = false;
-			}
-			return result;
-		}
-		error = "数据目录为空";
-		return false;
 	}
 
 	public static string Sha256File(string path)
@@ -268,84 +110,6 @@ public sealed class DataStore
 			return "请更新奶龙";
 		}
 		return "数据待重启";
-	}
-
-	public static ManifestCounts? TryCountsForDirectory(string dir)
-	{
-		if (Directory.Exists(dir))
-		{
-			string error;
-			object obj = DataManifest.TryRead(dir, out error)?.Counts;
-			ManifestCounts manifestCounts = (ManifestCounts)obj;
-			if (manifestCounts != null && !manifestCounts.IsEmpty)
-			{
-				return manifestCounts;
-			}
-			try
-			{
-				int P_;
-				int skills = CountArrayRows(Path.Combine(dir, "spirit_skills.json"), out P_);
-				int P_2;
-				int spirits = CountArrayRows(Path.Combine(dir, "spirits.json"), out P_2);
-				int P_3;
-				int items = CountArrayRows(Path.Combine(dir, "items.json"), out P_3);
-				int weathers = CountArrayRows(Path.Combine(dir, "weathers.json"), out P_3);
-				return new ManifestCounts
-				{
-					Skills = skills,
-					SkillIds = P_,
-					Spirits = spirits,
-					SpiritIds = P_2,
-					Items = items,
-					Weathers = weathers,
-					SkillDesc = CountObjectEntries(Path.Combine(dir, "skill_desc.json")),
-					Talents = CountObjectEntries(Path.Combine(dir, "talents.json"))
-				};
-			}
-			catch
-			{
-				return null;
-			}
-		}
-		return null;
-	}
-
-	private static int CountArrayRows(string P_0, out int P_1)
-	{
-		P_1 = 0;
-		using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllBytes(P_0));
-		if (jsonDocument.RootElement.ValueKind != JsonValueKind.Array)
-		{
-			throw new InvalidDataException(Path.GetFileName(P_0) + " 不是数组");
-		}
-		HashSet<string> hashSet = new HashSet<string>(StringComparer.Ordinal);
-		int num = 0;
-		foreach (JsonElement item in jsonDocument.RootElement.EnumerateArray())
-		{
-			num++;
-			if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty("id", out var value))
-			{
-				hashSet.Add(value.GetRawText());
-			}
-		}
-		P_1 = hashSet.Count;
-		return num;
-	}
-
-	private static int CountObjectEntries(string P_0)
-	{
-		using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllBytes(P_0));
-		if (jsonDocument.RootElement.ValueKind == JsonValueKind.Object)
-		{
-			int num = 0;
-			foreach (JsonProperty item in jsonDocument.RootElement.EnumerateObject())
-			{
-				_ = item;
-				num++;
-			}
-			return num;
-		}
-		throw new InvalidDataException(Path.GetFileName(P_0) + " 不是对象");
 	}
 
     private static bool VerifyFileHashes(string directory, DataManifest manifest, out string? error)
@@ -444,37 +208,51 @@ public sealed class DataStore
 
     internal static string? ReplaceDirectory(string directory, CombatTables tables, DataManifest manifest, CancellationToken cancellation)
     {
+        cancellation.ThrowIfCancellationRequested();
         string stage = Path.Combine(Path.GetDirectoryName(directory)!, ".data-update-" + Guid.NewGuid().ToString("N"));
-        string? backup = null;
         try
         {
             Directory.CreateDirectory(stage);
-            if (Directory.Exists(directory))
-                foreach (string file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
-                {
-                    string destination = Path.Combine(stage, Path.GetRelativePath(directory, file));
-                    Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-                    File.Copy(file, destination);
-                }
+            if (Directory.Exists(directory)) CopyExistingFiles(directory, stage, cancellation);
+            cancellation.ThrowIfCancellationRequested();
             WriteValidatedDirectory(stage, tables, manifest);
             cancellation.ThrowIfCancellationRequested();
-            if (Directory.Exists(directory))
-            {
-                backup = directory + "-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..8];
-                Directory.Move(directory, backup);
-            }
-            // Finish the directory swap once it has begun, even if cancellation arrives now.
-            try { Directory.Move(stage, directory); }
-            catch
-            {
-                if (backup != null) Directory.Move(backup, directory);
-                throw;
-            }
-            return backup;
+            return CommitDirectory(stage, directory);
         }
         finally
         {
             if (Directory.Exists(stage)) Directory.Delete(stage, recursive: true);
+        }
+    }
+
+    private static void CopyExistingFiles(string directory, string stage, CancellationToken cancellation)
+    {
+        foreach (string file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
+        {
+            cancellation.ThrowIfCancellationRequested();
+            string destination = Path.Combine(stage, Path.GetRelativePath(directory, file));
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+            File.Copy(file, destination);
+        }
+    }
+
+    private static string? CommitDirectory(string stage, string directory)
+    {
+        string? backup = null;
+        if (Directory.Exists(directory))
+        {
+            backup = directory + "-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..8];
+            Directory.Move(directory, backup);
+        }
+        try
+        {
+            Directory.Move(stage, directory);
+            return backup;
+        }
+        catch
+        {
+            if (backup != null) Directory.Move(backup, directory);
+            throw;
         }
     }
 
