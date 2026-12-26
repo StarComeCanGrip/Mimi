@@ -139,11 +139,11 @@ internal sealed class BattleWatcherFileReader : IDisposable
 					while (num2 < 4);
 					int num3 = zIvyabwYlAK(item, "id");
 					string p_ = GameData.Current?.Spirit((uint)num3)?.IconSrc;
-					battlePetCardViewModel.PortraitPath = ((num3 > 0) ? PetIconCache.mivya8iJl1c(num3, p_, A6QynApYxn8) : null);
+					battlePetCardViewModel.PortraitPath = ((num3 > 0) ? PetIconCache.Shared.GetOrRequestPath(num3, p_, A6QynApYxn8) : null);
 					int num4 = zIvyabwYlAK(item, "skinNumber");
 					if (num3 > 0 && num4 > 0 && num4 <= 65535)
 					{
-						battlePetCardViewModel.SkinIconKey = PetIconCache.FinyaLJsUI3((uint)num3, (ushort)num4, A6QynApYxn8);
+						battlePetCardViewModel.SkinIconKey = PetIconCache.Shared.RequestSkinIcon((uint)num3, (ushort)num4, A6QynApYxn8);
 					}
 					battleWatcherDisplayState.rfMynkZ70xm.Add(battlePetCardViewModel);
 					continue;

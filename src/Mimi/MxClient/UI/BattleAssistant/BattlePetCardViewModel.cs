@@ -120,8 +120,8 @@ internal sealed class BattlePetCardViewModel
 
 	public string? PortraitPath
 	{
-		get => (SkinIconKey == null ? null : PetIconCache.Ao9ya5kULOO(SkinIconKey))
-			?? (BaseIconKey == null ? _fallbackPortrait : PetIconCache.Ao9ya5kULOO(BaseIconKey));
+		get => (SkinIconKey == null ? null : PetIconCache.Shared.GetCachedPath(SkinIconKey))
+			?? (BaseIconKey == null ? _fallbackPortrait : PetIconCache.Shared.GetCachedPath(BaseIconKey));
 		set => _fallbackPortrait = value;
 	}
 

@@ -35851,7 +35851,7 @@ int num3 = default;
 
 	internal string? Fl2VPfSFrS(int P_0, bool P_1)
 	{
-		return PetIconCache.mivya8iJl1c(P_0, _battleWatcher?.Catalog?.Spirit((uint)P_0)?.IconSrc, delegate
+		return PetIconCache.Shared.GetOrRequestPath(P_0, _battleWatcher?.Catalog?.Spirit((uint)P_0)?.IconSrc, delegate
 		{
 		}, P_1);
 	}
@@ -43555,7 +43555,7 @@ int num3 = default;
 			return;
 		}
 		JqWXxcwivu = CS_0024_003C_003E8__locals46.qPq0cZQg6W1;
-		CS_0024_003C_003E8__locals46.OSf0cmx7C5f = new BanPickForm(pool, CS_0024_003C_003E8__locals46.xIk0cU25vHh, P_2, P_4, (int id, Action ready) => PetIconCache.mivya8iJl1c(id, CS_0024_003C_003E8__locals46.Hmg0cj4CECV._battleWatcher?.Catalog?.Spirit((uint)id)?.IconSrc, ready), P_5);
+		CS_0024_003C_003E8__locals46.OSf0cmx7C5f = new BanPickForm(pool, CS_0024_003C_003E8__locals46.xIk0cU25vHh, P_2, P_4, (int id, Action ready) => PetIconCache.Shared.GetOrRequestPath(id, CS_0024_003C_003E8__locals46.Hmg0cj4CECV._battleWatcher?.Catalog?.Spirit((uint)id)?.IconSrc, ready), P_5);
 		if (!CS_0024_003C_003E8__locals46.xIk0cU25vHh)
 		{
 			CS_0024_003C_003E8__locals46.OSf0cmx7C5f.I9Yyc20Zgiq = (RecruitMsg k, int id) => CS_0024_003C_003E8__locals46.Hmg0cj4CECV.ScaWdnvsHH(CS_0024_003C_003E8__locals46.qPq0cZQg6W1, k, id);
@@ -47165,7 +47165,7 @@ int num3 = default;
 
 	private (string, string?) CfqqeE9Ypg(int P_0)
 	{
-		return (WQwq4ZUFe6(P_0), PetIconCache.mivya8iJl1c(P_0, _battleWatcher?.Catalog?.Spirit((uint)P_0)?.IconSrc, qCuqiQqlji));
+		return (WQwq4ZUFe6(P_0), PetIconCache.Shared.GetOrRequestPath(P_0, _battleWatcher?.Catalog?.Spirit((uint)P_0)?.IconSrc, qCuqiQqlji));
 	}
 
 	private void qCuqiQqlji()

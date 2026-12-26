@@ -115,8 +115,8 @@ public sealed partial class GameForm
 				KnownNoTalent = knownNoTalent,
 				TalentDisclosure = disclosure,
 				ShowTalentPlaceholder = BloodlineDisclosurePolicy.bLrHIOHg69R(disclosure),
-				BaseIconKey = (activeOnly ? null : PetIconCache.EZ1yardAM8f((int)pet.Id, species?.IconSrc, owner.r2xaEwDaOt)),
-				SkinIconKey = (activeOnly ? null : PetIconCache.FinyaLJsUI3(pet.Id, pet.SkinNumber, owner.r2xaEwDaOt)),
+				BaseIconKey = (activeOnly ? null : PetIconCache.Shared.RequestBaseIcon((int)pet.Id, species?.IconSrc, owner.r2xaEwDaOt)),
+				SkinIconKey = (activeOnly ? null : PetIconCache.Shared.RequestSkinIcon(pet.Id, pet.SkinNumber, owner.r2xaEwDaOt)),
 				IsHighlighted = (!pet.Died && (pet.Index == activeIndex || (state.HighlightUin != 0 && pet.Index == state.HighlightIndex && (mine ? state.MyUin : state.RivalUin) == state.HighlightUin)))
 			};
 			for (int equipSlot = 0; equipSlot < 3 && equipSlot < pet.Equips.Count; equipSlot++)
