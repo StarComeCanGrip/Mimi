@@ -45,6 +45,10 @@ def main():
             print(f'Matched {name}', flush=True)
 
         compare('DesktopRuntimeChecks', [run('DesktopRuntimeChecks', path, capture=True) for path in assemblies])
+        for name in ('GameDataChecks', 'DataDirectoryChecks', 'BitmapCacheChecks'):
+            compare(name, [run(name, path, capture=True) for path in assemblies])
+        run('GameDataChecks', '--reload', assemblies[1])
+        run('IconPathChecks', assemblies[1])
         for name in ('ReplayCoreChecks', 'ReplayAssemblyChecks', 'CombatHpChecks', 'ProtocolAndUpdateChecks'):
             reports = []
             for index, folder in enumerate(builds):
