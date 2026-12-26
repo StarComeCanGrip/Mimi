@@ -13,24 +13,6 @@ namespace MxClient.Core.Pet;
 public sealed class TeamCarryRunner
 {
 	[CompilerGenerated]
-	private sealed class CallbackScope21_0
-	{
-		public int HCf0RPEyVxq;
-
-		public (int, uint)[] mbP0RG5yadA;
-
-		internal bool Ns30RKTF1N8(byte[]? response)
-		{
-			if (response != null)
-			{
-				return (from p in TeamSnapshotCodec.Parse(response)
-					select (Species: p.Species, CatchTime: p.CatchTime)).SequenceEqual(mbP0RG5yadA);
-			}
-			return false;
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope26_0
 	{
 		public HashSet<(int, uint)> wHC0R6F6KEP;
@@ -223,7 +205,7 @@ public sealed class TeamCarryRunner
 								break;
 							}
 							_003Cp_003E5__6 = _003C_003E7__wrap4.Current;
-							string text = teamCarryRunner.TCsgba2hpKd();
+							string text = teamCarryRunner.CheckBagAccess();
 							if (text != null)
 							{
 								result = (_003Ccarried_003E5__2, text);
@@ -450,7 +432,7 @@ public sealed class TeamCarryRunner
 								_003C_003E8__2 = new CallbackScope26_1();
 								_003C_003E8__2.Xfv0RSZk6Fu = _003C_003E8__1;
 								_003C_003E8__2.YBK0RMYnE27 = _003C_003E7__wrap5.Current;
-								string text = teamCarryRunner.TCsgba2hpKd();
+								string text = teamCarryRunner.CheckBagAccess();
 								if (text != null)
 								{
 									result = (_003Ccarried_003E5__3, text);
@@ -588,7 +570,7 @@ public sealed class TeamCarryRunner
 						result = (0, result3);
 						break;
 					}
-					text2 = teamCarryRunner.TCsgba2hpKd();
+					text2 = teamCarryRunner.CheckBagAccess();
 					if (text2 != null)
 					{
 						result = (0, text2);
@@ -706,7 +688,7 @@ public sealed class TeamCarryRunner
 						TaskAwaiter<byte[]> awaiter;
 						if (num != 0)
 						{
-							if (teamCarryRunner.TCsgba2hpKd() != null || !teamCarryRunner.a1rgbVEDQYp.Send(cmd, body, 0u))
+							if (teamCarryRunner.CheckBagAccess() != null || !teamCarryRunner.a1rgbVEDQYp.Send(cmd, body, 0u))
 							{
 								array = null;
 								goto IL_0133;
@@ -778,184 +760,6 @@ public sealed class TeamCarryRunner
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct ReorderAsyncStateMachine : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncTaskMethodBuilder<string> _003C_003Et__builder;
-
-		public TeamCarryRunner _003C_003E4__this;
-
-		public IReadOnlyList<TeamPet> displayed;
-
-		public IReadOnlyList<int> order;
-
-		public CancellationToken ct;
-
-		private CallbackScope21_0 _003C_003E8__1;
-
-		private (int Species, uint CatchTime)[] _003Ctarget_003E5__2;
-
-		private TaskAwaiter<byte[]?> _003C_003Eu__1;
-
-		private int _003Cslot_003E5__3;
-
-		private void MoveNext()
-		{
-			int num = _003C_003E1__state;
-			TeamCarryRunner teamCarryRunner = _003C_003E4__this;
-			string result;
-			try
-			{
-				TaskAwaiter<byte[]> awaiter;
-				if (num == 0)
-				{
-					awaiter = _003C_003Eu__1;
-					_003C_003Eu__1 = default(TaskAwaiter<byte[]>);
-					_003C_003E1__state = -1;
-					goto IL_04a7;
-				}
-				if (num == 1)
-				{
-					awaiter = _003C_003Eu__1;
-					_003C_003Eu__1 = default(TaskAwaiter<byte[]>);
-					_003C_003E1__state = -1;
-					goto IL_0475;
-				}
-				_003C_003E8__1 = new CallbackScope21_0();
-				string text = teamCarryRunner.TCsgba2hpKd();
-				if (text == null)
-				{
-					_003C_003E8__1.HCf0RPEyVxq = displayed.Count;
-					bool flag = ((_003C_003E8__1.HCf0RPEyVxq < 2 || _003C_003E8__1.HCf0RPEyVxq > 6) ? true : false);
-					ReorderAsyncStateMachine callbackState1 = this;
-					if (!flag && order.Count == _003C_003E8__1.HCf0RPEyVxq && order.Distinct().Count() == _003C_003E8__1.HCf0RPEyVxq && !order.Any((int index) => index < 0 || index >= callbackState1._003C_003E8__1.HCf0RPEyVxq))
-					{
-						_003C_003E8__1.mbP0RG5yadA = displayed.Select((TeamPet p) => (Species: p.Species, CatchTime: p.CatchTime)).ToArray();
-						if (!_003C_003E8__1.mbP0RG5yadA.Any(((int Species, uint CatchTime) p) => p.CatchTime == 0) && _003C_003E8__1.mbP0RG5yadA.Distinct().Count() == _003C_003E8__1.HCf0RPEyVxq)
-						{
-							ReorderAsyncStateMachine callbackState2 = this;
-							_003Ctarget_003E5__2 = order.Select((int index) => callbackState2._003C_003E8__1.mbP0RG5yadA[index]).ToArray();
-							if (!_003C_003E8__1.mbP0RG5yadA.SequenceEqual<(int, uint)>(_003Ctarget_003E5__2))
-							{
-								awaiter = teamCarryRunner.erMgb3fQPOd(722458u, TeamWire.BagBody(), ct).GetAwaiter();
-								if (!awaiter.IsCompleted)
-								{
-									_003C_003E1__state = 0;
-									_003C_003Eu__1 = awaiter;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-									return;
-								}
-								goto IL_04a7;
-							}
-							result = null;
-						}
-						else
-						{
-							result = "暂时无法确认每只宠物，请刷新背包后重试。";
-						}
-					}
-					else
-					{
-						result = "背包已变化，请刷新后重试。";
-					}
-				}
-				else
-				{
-					result = text;
-				}
-				goto end_IL_0014;
-				IL_04a7:
-				byte[] result2 = awaiter.GetResult();
-				if (_003C_003E8__1.Ns30RKTF1N8(result2))
-				{
-					_003Cslot_003E5__3 = 0;
-					goto IL_02bf;
-				}
-				result = teamCarryRunner.TCsgba2hpKd() ?? "背包状态有变化或未能确认，请刷新后重试。";
-				goto end_IL_0014;
-				IL_0461:
-				_003Cslot_003E5__3++;
-				goto IL_02bf;
-				IL_02bf:
-				if (_003Cslot_003E5__3 < _003C_003E8__1.HCf0RPEyVxq)
-				{
-					(int, uint) tuple = _003C_003E8__1.mbP0RG5yadA[_003Cslot_003E5__3];
-					(int, uint) tuple2 = _003Ctarget_003E5__2[_003Cslot_003E5__3];
-					if (tuple.Item1 == tuple2.Item1 && tuple.Item2 == tuple2.Item2)
-					{
-						goto IL_0461;
-					}
-					string text2 = teamCarryRunner.TCsgba2hpKd();
-					if (text2 == null)
-					{
-						int num2 = Array.IndexOf<(int, uint)>(_003C_003E8__1.mbP0RG5yadA, _003Ctarget_003E5__2[_003Cslot_003E5__3], _003Cslot_003E5__3 + 1);
-						ref(int, uint) reference = ref _003C_003E8__1.mbP0RG5yadA[_003Cslot_003E5__3];
-						ref(int, uint) reference2 = ref _003C_003E8__1.mbP0RG5yadA[num2];
-						tuple2 = _003C_003E8__1.mbP0RG5yadA[num2];
-						tuple = _003C_003E8__1.mbP0RG5yadA[_003Cslot_003E5__3];
-						reference = tuple2;
-						reference2 = tuple;
-						byte[] p_ = CombatCodec.EncodeSwapSpirits((byte)num2, (byte)_003Cslot_003E5__3);
-						awaiter = teamCarryRunner.erMgb3fQPOd(720908u, p_, ct).GetAwaiter();
-						if (awaiter.IsCompleted)
-						{
-							goto IL_0475;
-						}
-						_003C_003E1__state = 1;
-						_003C_003Eu__1 = awaiter;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-						return;
-					}
-					result = text2;
-				}
-				else
-				{
-					result = null;
-				}
-				goto end_IL_0014;
-				IL_0475:
-				byte[] result3 = awaiter.GetResult();
-				if (_003C_003E8__1.Ns30RKTF1N8(result3))
-				{
-					goto IL_0461;
-				}
-				result = teamCarryRunner.TCsgba2hpKd() ?? "出战顺序未能确认，已停止调整。";
-				end_IL_0014:;
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003E8__1 = null;
-				_003Ctarget_003E5__2 = null;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003E8__1 = null;
-			_003Ctarget_003E5__2 = null;
-			_003C_003Et__builder.SetResult(result);
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
 	private struct StoreAllAsyncStateMachine : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -999,7 +803,7 @@ public sealed class TeamCarryRunner
 					goto IL_0249;
 				default:
 				{
-					string text = teamCarryRunner.TCsgba2hpKd();
+					string text = teamCarryRunner.CheckBagAccess();
 					if (text == null)
 					{
 						awaiter2 = teamCarryRunner.BagCountAsync(ct).GetAwaiter();
@@ -1048,7 +852,7 @@ public sealed class TeamCarryRunner
 						result = text2;
 						break;
 					}
-					text3 = teamCarryRunner.TCsgba2hpKd();
+					text3 = teamCarryRunner.CheckBagAccess();
 					if (text3 != null)
 					{
 						result = text3;
@@ -1147,7 +951,7 @@ public sealed class TeamCarryRunner
 		QTegblKF72x = log;
 	}
 
-	private string? TCsgba2hpKd()
+	private string? CheckBagAccess()
 	{
 		if (!a1rgbVEDQYp.InBattle)
 		{
@@ -1160,22 +964,31 @@ public sealed class TeamCarryRunner
 		return "检测到当前处于对局中，不可操作。";
 	}
 
-	[AsyncStateMachine(typeof(ReorderAsyncStateMachine))]
-	public Task<string?> ReorderAsync(IReadOnlyList<TeamPet> displayed, IReadOnlyList<int> order, CancellationToken ct)
+	public async Task<string?> ReorderAsync(IReadOnlyList<TeamPet> displayed, IReadOnlyList<int> order, CancellationToken ct)
 	{
-		ReorderAsyncStateMachine stateMachine = default(ReorderAsyncStateMachine);
-		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder<string>.Create();
-		stateMachine._003C_003E4__this = this;
-		stateMachine.displayed = displayed;
-		stateMachine.order = order;
-		stateMachine.ct = ct;
-		stateMachine._003C_003E1__state = -1;
-		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-		return stateMachine._003C_003Et__builder.Task;
+		string? blocked = CheckBagAccess();
+		if (blocked != null) return blocked;
+		string? error = TeamOrderPlan.Create(displayed, order, out var plan);
+		if (plan == null || !plan.HasChanges) return error;
+
+		byte[]? snapshot = await ExchangeAsync(722458u, TeamWire.BagBody(), ct);
+		if (snapshot == null || !plan.Matches(TeamSnapshotCodec.Parse(snapshot)))
+			return CheckBagAccess() ?? "背包状态有变化或未能确认，请刷新后重试。";
+
+		while (plan.TryAdvance(out int from, out int to))
+		{
+			blocked = CheckBagAccess();
+			if (blocked != null) return blocked;
+			byte[] swap = CombatCodec.EncodeSwapSpirits((byte)from, (byte)to);
+			snapshot = await ExchangeAsync(720908u, swap, ct);
+			if (snapshot == null || !plan.Matches(TeamSnapshotCodec.Parse(snapshot)))
+				return CheckBagAccess() ?? "出战顺序未能确认，已停止调整。";
+		}
+		return null;
 	}
 
 	[AsyncStateMachine(typeof(ExchangeAsyncStateMachine))]
-	private Task<byte[]?> erMgb3fQPOd(uint P_0, byte[] P_1, CancellationToken P_2)
+	private Task<byte[]?> ExchangeAsync(uint P_0, byte[] P_1, CancellationToken P_2)
 	{
 		ExchangeAsyncStateMachine stateMachine = default(ExchangeAsyncStateMachine);
 		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder<byte[]>.Create();
