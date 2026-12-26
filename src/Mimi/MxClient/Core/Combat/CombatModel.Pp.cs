@@ -1,12 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
+using MxClient.Core.Combat.Settlement;
 
 namespace MxClient.Core.Combat;
 
 public sealed partial class CombatModel
 {
-	private readonly HashSet<(uint Round, bool Mine, byte Index, int Slot)> _frostThornPpEstimates = new();
+	private readonly PpSettlementLedger _ppLedger = new();
+	private (SpiritState Pet, int Slot, uint Round)? _pendingPpUse;
+
 	internal bool HasSubmittedSkill => _pendingPpUse is { } pending && pending.Round > Round && pending.Pet.Index == MyActiveIndex;
 
 	public void NoteSkillSent(uint skillId, byte spiritIndex = 0, bool playbackClick = false)
@@ -20,8 +22,7 @@ public sealed partial class CombatModel
 		uint nextRound = Math.Max(Round + 1, _decisionRound);
 		GetActionRequestTracker().RecordSkillRequest(nextRound, (byte)pet.Index, slot, skillId);
 		ClearPendingPpUse();
-		if (_lastAckRoundBySlot.GetValueOrDefault(((byte)pet.Index, slot)) >= nextRound) return;
-		if (pet.Index is >= 1 and <= 6 && _lastPpReportRound[0, pet.Index, slot] == nextRound) return;
+		if (_ppLedger.HasAck((byte)pet.Index, slot, nextRound) || _ppLedger.HasReport(true, pet.Index, slot, nextRound)) return;
 
 		_pendingPpUse = (pet, slot, nextRound);
 		pet.PreviewSkillUse(slot);
@@ -42,7 +43,7 @@ public sealed partial class CombatModel
 		if (pet == null || slot is < 0 or >= 4) return false;
 		uint skill = pet.SkillIds[slot];
 		tracker.RecordActionAck(Round, nextRound, reqType, spiritIndex, slot, skill);
-		_lastAckRoundBySlot[(spiritIndex, slot)] = tracker.HasMatchingAck(Round, spiritIndex, skill) ? Round : nextRound;
+		_ppLedger.RecordAck(spiritIndex, slot, tracker.HasMatchingAck(Round, spiritIndex, skill) ? Round : nextRound);
 		pet.SetKnownPp(slot, ppLeft);
 		PpTrace?.Invoke($"ack id=0x{pet.Id:X} idx={pet.Index} ackSlot={skillIndex} slot={slot} ppLeft={ppLeft}");
 		return true;
@@ -61,8 +62,7 @@ public sealed partial class CombatModel
 		for (int slot = 0; slot < Math.Min(pet.Pps.Length, effect.PpVar.Length); slot++)
 		{
 			pet.SetKnownPp(slot, effect.PpVar[slot]);
-			if (effect.Index is >= 1 and <= 6)
-				_lastPpReportRound[effect.Id == MyUin ? 0 : 1, effect.Index, slot] = Round;
+			_ppLedger.RecordReport(effect.Id == MyUin, effect.Index, slot, Round);
 		}
 
 		if (newRound)
@@ -88,6 +88,33 @@ public sealed partial class CombatModel
 		PpTrace?.Invoke($"round={Round} id=0x{pet.Id:X} idx={pet.Index} skills=[{string.Join(",", pet.SkillIds.Select(id => $"0x{id:X}"))}] {previous} -> {string.Join(",", pet.Pps)}");
 	}
 
+	private void ObservePpAction(AttackResInfo attack, FightResult result, int order, bool newRound,
+		int openingRivalIndex, bool openingExtraCost, Func<AttackResInfo, int, bool>? ppNeutralContinuation,
+		Func<AttackResInfo, int, bool>? confirmedContinuation)
+	{
+		if (attack.SkillType == 1)
+		{
+			if (attack.OffenseId == MyUin && !attack.IsMiss &&
+				(attack.AttackAffects.Count == 0 || t4ggvr3bS3v(attack))) return;
+			if (ppNeutralContinuation?.Invoke(attack, order) == true) return;
+		}
+
+		if (!_ppLedger.TryClaimAction(attack.OffenseId) || attack.SkillType != 1) return;
+		bool? rivalHadExtraCost = null;
+		if (newRound && attack.OffenseId == RivalUin && confirmedContinuation?.Invoke(attack, order) != true)
+			rivalHadExtraCost = attack.OffenseIndex == openingRivalIndex && openingExtraCost;
+		ReconcileSkillPp(attack, result, newRound && order == 1, rivalHadExtraCost);
+	}
+
+	private static bool ReportsPp(FightResult result, AttackResInfo attack, int slot) =>
+		result.Blocks.Any(block => block.Value is AttackResInfo action && action.AttackAffects.Any(effect =>
+			effect.IsPp && AffectsAttacker(attack, effect) && slot < effect.PpVar.Length));
+
+	private bool HasFrostThornDeletion(FightResult result, bool mine) =>
+		result.Blocks.Any(block => block.Value is AttackResInfo { SkillId: 4004, SkillType: 1 } action &&
+			action.OffenseId == (mine ? RivalUin : MyUin) &&
+			Find(mine ? RivalSpirits : MySpirits, action.OffenseIndex)?.FrostSwordComboStart == result.Round);
+
 	private void ReconcileSkillPp(AttackResInfo attack, FightResult result, bool firstBlockOfNewRound, bool? rivalHadExtraCost)
 	{
 		if (attack.OffenseId == 0 || attack.SkillId is 0 or 2434 or 3268 or > ushort.MaxValue) return;
@@ -98,18 +125,13 @@ public sealed partial class CombatModel
 		if (slot < 0) return;
 		byte? known = pet.KnownPpAt(slot);
 		if (known == 0 || (!mine && known == null)) return;
-		if (mine && _lastAckRoundBySlot.GetValueOrDefault((attack.OffenseIndex, slot)) >= result.Round) return;
+		if (mine && _ppLedger.HasAck(attack.OffenseIndex, slot, result.Round)) return;
 
 		// 同一结算内后续动作也可能报告 PP，整轮检查完再决定是否推算。
-		if (result.Blocks.Any(block => block.Value is AttackResInfo action && action.AttackAffects.Any(effect =>
-			effect.IsPp && effect.Id == attack.OffenseId && effect.Index == attack.OffenseIndex && slot < effect.PpVar.Length)))
-			return;
+		if (ReportsPp(result, attack, slot)) return;
 
-		bool frostThornDeletion = attack.OffenseIndex == (mine ? MyActiveIndex : RivalActiveIndex) &&
-			result.Blocks.Any(block => block.Value is AttackResInfo action && action.SkillId == 4004 && action.SkillType == 1 &&
-				action.OffenseId == (mine ? RivalUin : MyUin) &&
-				Find(mine ? RivalSpirits : MySpirits, action.OffenseIndex)?.FrostSwordComboStart == result.Round);
-		if (frostThornDeletion && _frostThornPpEstimates.Add((result.Round, mine, attack.OffenseIndex, slot)))
+		bool active = attack.OffenseIndex == (mine ? MyActiveIndex : RivalActiveIndex);
+		if (active && HasFrostThornDeletion(result, mine) && _ppLedger.TryClaimFrostThorn(result.Round, mine, attack.OffenseIndex, slot))
 		{
 			if (known.HasValue)
 			{
@@ -120,14 +142,12 @@ public sealed partial class CombatModel
 			return;
 		}
 
-		bool active = attack.OffenseIndex == (mine ? MyActiveIndex : RivalActiveIndex);
 		int cost = active ? InferSkillPpCost(pet, attack, firstBlockOfNewRound) : 0;
 		if (cost == 0 && !mine && active && rivalHadExtraCost.HasValue)
 			cost = InferRivalPpCost(pet, attack, firstBlockOfNewRound, rivalHadExtraCost.Value);
 
 		bool includePreview = _pendingPpUse == (pet, slot, result.Round);
-		if ((mine || cost > 0) && result.Round != 0 && attack.OffenseIndex is >= 1 and <= 6 &&
-			_lastPpReportRound[mine ? 0 : 1, attack.OffenseIndex, slot] == result.Round)
+		if ((mine || cost > 0) && result.Round != 0 && _ppLedger.HasReport(mine, attack.OffenseIndex, slot, result.Round))
 		{
 			if (mine) pet.RetainPpEstimate(slot, includePreview);
 			return;

@@ -1074,14 +1074,6 @@ public sealed partial class CombatModel
 
 	private uint lkBgBIUAbCr;
 
-	private readonly Dictionary<(byte, int), uint> _lastAckRoundBySlot;
-
-	private (SpiritState Pet, int Slot, uint Round)? _pendingPpUse;
-
-	private readonly uint[,,] _lastPpReportRound;
-
-	private readonly HashSet<uint> OiFgBBglWpH;
-
 	private readonly Dictionary<uint, (AttackResInfo, int)> t1rgBjH1dof;
 
 	private readonly Dictionary<(uint, int), (uint, uint)> gIMgBZRUE4B;
@@ -1153,8 +1145,7 @@ public sealed partial class CombatModel
 	public void ApplyStart(StartResponse start)
 	{
 		GetActionRequestTracker().Reset();
-		_lastAckRoundBySlot.Clear();
-		_frostThornPpEstimates.Clear();
+		_ppLedger.Reset();
 		_pendingPpUse = null;
 		StartedAt = DateTime.Now;
 		Round = 0u;
@@ -1197,8 +1188,6 @@ public sealed partial class CombatModel
 		MUkgBV59ErZ.Clear();
 		_decisionRound = 0u;
 		lkBgBIUAbCr = 0u;
-		Array.Clear(_lastPpReportRound);
-		OiFgBBglWpH.Clear();
 		t1rgBjH1dof.Clear();
 		gIMgBZRUE4B.Clear();
 		cPUgBUWp31w.Clear();
@@ -1382,7 +1371,7 @@ public sealed partial class CombatModel
 			lkBgBIUAbCr = CS_0024_003C_003E8__locals40.XsSE6g407k1.Round;
 			t1rgBjH1dof.Clear();
 			cPUgBUWp31w.Clear();
-			OiFgBBglWpH.Clear();
+			_ppLedger.BeginRound();
 			O4BgBmPL5DE.Clear();
 			xZlgBtfb9r7.Clear();
 			foreach (SpiritState item3 in MySpirits.Where((SpiritState p) => p.SealTurns > 0))
@@ -1400,9 +1389,7 @@ public sealed partial class CombatModel
 		}
 		int myActiveIndex = MyActiveIndex;
 		int rivalActiveIndex = RivalActiveIndex;
-		SpiritState rivalActive = RivalActive;
-		int num2 = ((rivalActive != null) ? (rivalActive.ExtraPp ? 1 : 0) : 0);
-		bool flag3 = (byte)num2 != 0;
+		bool rivalHadExtraCost = RivalActive?.ExtraPp == true;
 		Round = CS_0024_003C_003E8__locals40.XsSE6g407k1.Round;
 		TrackFrostSwordCombo(result, P_1, MyActive, MyUin, RivalUin);
 		TrackFrostSwordCombo(result, P_1, RivalActive, RivalUin, MyUin);
@@ -1433,7 +1420,7 @@ public sealed partial class CombatModel
 			SecondActorSkillId = 0u;
 			num3 = 0;
 		}
-		HashSet<uint> hashSet = new HashSet<uint>();
+		var frameActors = new HashSet<uint>();
 		CS_0024_003C_003E8__locals40.Ms6E60fS0Ds = new HashSet<(uint, int)>();
 		CS_0024_003C_003E8__locals40.XwTE6HMLK3R = new Dictionary<(uint, int), int>();
 		foreach (SpiritState mySpirit2 in MySpirits)
@@ -1464,70 +1451,35 @@ public sealed partial class CombatModel
 						faintedOnField.Add((num3, RivalUin, rivalActive2.Index));
 					}
 				}
-				int num4;
-				if (attackResInfo.OffenseId == MyUin || attackResInfo.OffenseId == RivalUin)
+				bool knownSide = attackResInfo.OffenseId == MyUin || attackResInfo.OffenseId == RivalUin;
+				bool playerAction = knownSide && attackResInfo.SkillType is >= 1 and <= 4;
+				if (playerAction)
 				{
-					byte skillType = attackResInfo.SkillType;
-					if (skillType >= 1)
-					{
-						num4 = ((skillType <= 4) ? 1 : 0);
-						if (num4 != 0)
-						{
-							t1rgBjH1dof.TryAdd(attackResInfo.OffenseId, (attackResInfo, t1rgBjH1dof.Count));
-							bool flag4 = attackResInfo.SkillType == 1;
-							if ((!flag4 || attackResInfo.OffenseId != MyUin || attackResInfo.IsMiss || (attackResInfo.AttackAffects.Count != 0 && !t4ggvr3bS3v(attackResInfo))) && (!flag4 || ppNeutralContinuation == null || !ppNeutralContinuation(attackResInfo, num3)) && OiFgBBglWpH.Add(attackResInfo.OffenseId) && flag4)
-							{
-								ReconcileSkillPp(attackResInfo, CS_0024_003C_003E8__locals40.XsSE6g407k1, flag && num3 == 1, (flag && attackResInfo.OffenseId == RivalUin && (confirmedContinuation == null || !confirmedContinuation(attackResInfo, num3))) ? new bool?(attackResInfo.OffenseIndex == rivalActiveIndex && flag3) : ((bool?)null));
-							}
-						}
-					}
-					else
-					{
-						num4 = 0;
-					}
+					t1rgBjH1dof.TryAdd(attackResInfo.OffenseId, (attackResInfo, t1rgBjH1dof.Count));
+					ObservePpAction(attackResInfo, result, num3, flag, rivalActiveIndex, rivalHadExtraCost,
+						ppNeutralContinuation, confirmedContinuation);
 				}
-				else
-				{
-					num4 = 0;
-				}
-				if (attackResInfo.OffenseId == MyUin || attackResInfo.OffenseId == RivalUin)
+				if (knownSide)
 				{
 					byte skillType = attackResInfo.SkillType;
 					if ((skillType >= 2 && skillType <= 4) || bHCgvPCja4V(attackResInfo))
 					{
 						cPUgBUWp31w.TryAdd(attackResInfo.OffenseId, (attackResInfo.OffenseIndex, attackResInfo.SkillId, attackResInfo.SkillType));
 					}
-				}
-				if (attackResInfo.OffenseId == MyUin || attackResInfo.OffenseId == RivalUin)
-				{
 					list.Add(new SkillTraits.Act(attackResInfo.OffenseId == MyUin, attackResInfo.OffenseIndex, attackResInfo.SkillId));
 				}
-				int num5 = ((num4 != 0 && hashSet.Add(attackResInfo.OffenseId) && attackResInfo.SkillType == 1) ? ((attackResInfo.SkillId != 0) ? 1 : 0) : 0);
-				bool flag5 = (byte)num5 != 0;
-				PandoraMechanics pandoraMechanics = _pandoraMechanics;
-				BattleState state = State;
-				uint round = CS_0024_003C_003E8__locals40.XsSE6g407k1.Round;
-				int num6;
-				if (!cPUgBUWp31w.TryGetValue(attackResInfo.OffenseId, out var value2))
-				{
-					num6 = (flag5 ? 1 : 0);
-				}
-				else
-				{
-					(byte, uint, byte) tuple = value2;
-					byte skillType = tuple.Item1;
-					uint item = tuple.Item2;
-					byte item2 = tuple.Item3;
-					byte offenseIndex = attackResInfo.OffenseIndex;
-					uint skillId = attackResInfo.SkillId;
-					byte skillType2 = attackResInfo.SkillType;
-					num6 = ((skillType == offenseIndex && item == skillId && item2 == skillType2) ? 1 : 0);
-				}
-				pandoraMechanics.BeforeAttack(state, attackResInfo, round, (byte)num6 != 0, IsPowerSkill, pgCgvcQMYPb(attackResInfo, MyUin, MyActiveIndex), pgCgvcQMYPb(attackResInfo, RivalUin, RivalActiveIndex), isPandoraFollowup, num3);
+				bool firstActionIsSkill = playerAction && frameActors.Add(attackResInfo.OffenseId) &&
+					attackResInfo.SkillType == 1 && attackResInfo.SkillId != 0;
+				bool matchesAction = cPUgBUWp31w.TryGetValue(attackResInfo.OffenseId, out var action)
+					? action == (attackResInfo.OffenseIndex, attackResInfo.SkillId, attackResInfo.SkillType)
+					: firstActionIsSkill;
+				_pandoraMechanics.BeforeAttack(State, attackResInfo, result.Round, matchesAction, IsPowerSkill,
+					pgCgvcQMYPb(attackResInfo, MyUin, MyActiveIndex), pgCgvcQMYPb(attackResInfo, RivalUin, RivalActiveIndex),
+					isPandoraFollowup, num3);
 				bool completed = false;
 				try
 				{
-					ApplyAttackResult(attackResInfo, num3 == 1, flag, flag2 && flag5, CS_0024_003C_003E8__locals40.Ms6E60fS0Ds.Contains((attackResInfo.OffenseId, attackResInfo.OffenseIndex)), flag2, P_1, P_2?.Invoke(num3) ?? false);
+					ApplyAttackResult(attackResInfo, num3 == 1, flag, flag2 && firstActionIsSkill, CS_0024_003C_003E8__locals40.Ms6E60fS0Ds.Contains((attackResInfo.OffenseId, attackResInfo.OffenseIndex)), flag2, P_1, P_2?.Invoke(num3) ?? false);
 					completed = true;
 				}
 				finally
@@ -1602,20 +1554,11 @@ public sealed partial class CombatModel
 		{
 			ag8gvBmVrsr(Round);
 		}
-		if (_pendingPpUse is { } pending && pending.Round <= result.Round)
+		if (_pendingPpUse is { } pending && pending.Round <= result.Round &&
+			(_ppLedger.HasActed(MyUin) || result.CombatResInfo?.Finished > 0))
 		{
-			if (!OiFgBBglWpH.Contains(MyUin))
-			{
-				CombatResultInfo combatResInfo = CS_0024_003C_003E8__locals40.XsSE6g407k1.CombatResInfo;
-				if (combatResInfo == null || combatResInfo.Finished <= 0)
-				{
-					goto IL_0c24;
-				}
-			}
 			ClearPendingPpUse();
 		}
-		goto IL_0c24;
-		IL_0c24:
 		SkillTraits.ApplyRound(list, (bool mine, int idx) => Find(mine ? CS_0024_003C_003E8__locals40.TLiE6E9ODq1.MySpirits : CS_0024_003C_003E8__locals40.TLiE6E9ODq1.RivalSpirits, idx), (uint id) => CS_0024_003C_003E8__locals40.TLiE6E9ODq1.IsPowerSkill?.Invoke(id) ?? false);
 	}
 
@@ -4073,9 +4016,6 @@ public sealed partial class CombatModel
 		this.State = new BattleState();
 		this.HasEnemyBenchDamage = BenchDamageSourceCatalog.fSPgagldZUx;
 		MUkgBV59ErZ = new Dictionary<bool, CharmPresence>();
-		_lastAckRoundBySlot = new Dictionary<(byte, int), uint>();
-		_lastPpReportRound = new uint[2, 7, 4];
-		OiFgBBglWpH = new HashSet<uint>();
 		t1rgBjH1dof = new Dictionary<uint, (AttackResInfo, int)>();
 		gIMgBZRUE4B = new Dictionary<(uint, int), (uint, uint)>();
 		cPUgBUWp31w = new Dictionary<uint, (byte, uint, byte)>();
