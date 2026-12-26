@@ -31,14 +31,18 @@ internal static class HoverAnimationPainter
 
 	public static void Attach(Control control)
 	{
-		if (!SupportsHoverAnimation(control) || States.TryGetValue(control, out _))
+		if (!SupportsHoverAnimation(control) || control.IsDisposed || control.Disposing || States.TryGetValue(control, out _))
 			return;
 
 		States.Add(control, new AnimationState());
 		control.MouseEnter += (_, _) => SetTargetOpacity(control, 1f);
 		control.MouseLeave += (_, _) => SetTargetOpacity(control, 0f);
 		control.MouseDown += (_, _) => SetTargetOpacity(control, 0.35f);
-		control.MouseUp += (_, _) => SetTargetOpacity(control, IsPointerInside(control) ? 1f : 0f);
+		control.MouseUp += (_, mouse) =>
+		{
+			if (HasLiveHandle(control))
+				SetTargetOpacity(control, control.ClientRectangle.Contains(mouse.Location) ? 1f : 0f);
+		};
 		control.GotFocus += (_, _) => SetTargetOpacity(control, 1f);
 		control.LostFocus += (_, _) => SetTargetOpacity(control, 0f);
 		control.VisibleChanged += (_, _) =>
@@ -51,7 +55,8 @@ internal static class HoverAnimationPainter
 			if (!control.Enabled)
 				StopAnimation(control);
 		};
-		control.Disposed += (_, _) => StopAnimation(control);
+		control.HandleDestroyed += (_, _) => StopAnimation(control);
+		control.Disposed += (_, _) => States.Remove(control);
 
 		if (control is not OutlinedActionButton)
 			control.Paint += (_, eventArgs) => Paint(control, eventArgs.Graphics);
@@ -87,18 +92,18 @@ internal static class HoverAnimationPainter
 		control is Button or CheckBox or RadioButton or ComboBox or TabControl or
 			ThemedNumericInput or SegmentedChoiceControl;
 
+	private static bool HasLiveHandle(Control control) =>
+		!control.IsDisposed && !control.Disposing && control.IsHandleCreated;
+
 	private static bool CanAnimate(Control control)
 	{
-		if (!ClientSkinPalette.HasSkin || ClientSkinPalette.MotionDuration <= 0 ||
-			!control.Visible || !control.Enabled || control.IsDisposed)
+		if (!HasLiveHandle(control) || !ClientSkinPalette.HasSkin || ClientSkinPalette.MotionDuration <= 0 ||
+			!control.Visible || !control.Enabled)
 			return false;
 
 		Form? form = control.FindForm();
 		return form != null && form.WindowState != FormWindowState.Minimized;
 	}
-
-	private static bool IsPointerInside(Control control) =>
-		control.ClientRectangle.Contains(control.PointToClient(Control.MousePosition));
 
 	private static void SetTargetOpacity(Control control, float targetOpacity)
 	{
@@ -161,9 +166,9 @@ internal static class HoverAnimationPainter
 			state.Opacity = state.StartOpacity +
 				(state.TargetOpacity - state.StartOpacity) * easedProgress;
 
-			control.Invalidate();
 			if (progress >= 1f)
 				ActiveControls.RemoveAt(index);
+			control.Invalidate();
 		}
 
 		if (ActiveControls.Count == 0)
@@ -183,7 +188,7 @@ internal static class HoverAnimationPainter
 			state.TargetOpacity = 0f;
 		}
 
-		if (!control.IsDisposed)
+		if (HasLiveHandle(control))
 			control.Invalidate();
 
 		if (ActiveControls.Count == 0)
