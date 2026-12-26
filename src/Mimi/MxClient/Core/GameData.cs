@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using MxClient.Core.Combat;
@@ -6,124 +8,111 @@ using MxClient.Core.Data.Update;
 
 namespace MxClient.Core;
 
-/// <summary>以内置资料为默认数据库，优先读取 EXE 旁 data 中的同名表。</summary>
 public static class GameData
 {
-    private static readonly object SyncRoot;
-    private static DataStore _store;
+    private sealed record Snapshot(CombatCatalog? Catalog, Codex.Descriptions Descriptions, DataStore Store,
+        string Directory, string Status, string Summary, string? Note = null)
+    {
+        internal string ShortStatus => Note == null ? Summary : Summary + " · " + Note;
+    }
 
-    public static CombatCatalog? Current { get; private set; }
+    private static readonly object LoadGate = new();
+    private static readonly object StateGate = new();
+    private static volatile Snapshot _state = new(null,
+        new Codex.Descriptions(new Dictionary<string, Codex.SkillInfo>(), new Dictionary<string, Codex.TalentInfo>()),
+        DataStore.Default, "", "未加载", "数据库未加载");
+
+    public static CombatCatalog? Current => _state.Catalog;
     public static bool Ready => Current != null;
-
-    // 单文件程序的程序集会解包到临时目录；用户编辑的 data 必须跟随实际 EXE。
     public static string DefaultDataDirectory => Path.Combine(Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory, "data");
-    public static string SourceDir { get; private set; }
-    public static string StatusText { get; private set; }
-    public static string StatusShort { get; private set; }
-    public static string BaseShort { get; private set; }
-    public static string? UpdateNote { get; private set; }
+    public static string SourceDir => _state.Directory;
+    public static string StatusText => _state.Status;
+    public static string StatusShort => _state.ShortStatus;
+    public static string BaseShort => _state.Summary;
+    public static string? UpdateNote => _state.Note;
     public static event Action? Changed;
+
+    internal static Codex.Descriptions Descriptions => _state.Descriptions;
+
+    internal static void ReplaceDescriptions(Codex.Descriptions descriptions)
+    {
+        lock (StateGate) _state = _state with { Descriptions = descriptions };
+    }
 
     public static bool EnsureInitialized() => Ready || Initialize();
 
     public static bool Initialize(string? dataDir = null, bool force = false, DataStore? store = null)
     {
-        lock (SyncRoot)
+        bool loaded;
+        lock (LoadGate)
         {
-            if (Ready && !force)
-                return true;
-
-            _store = store ?? DataStore.Default;
-            string directory = Path.GetFullPath(dataDir ?? DefaultDataDirectory);
+            if (Ready && !force) return true;
+            store ??= DataStore.Default;
+            string directory = dataDir ?? DefaultDataDirectory;
             try
             {
-                CombatCatalog catalog = CombatCatalog.Load(directory);
-                if (catalog.SkillCount == 0 || catalog.SpiritCount == 0)
-                    throw new InvalidDataException("技能表或精灵表为空");
-
-                Codex.Load(directory);
-                Current = catalog;
-                SourceDir = directory;
-                bool previousGeneration = dataDir == null
-                    && !IsSameDirectory(directory, _store.CurrentDir)
-                    && IsSameDirectory(directory, _store.PrevDir);
-                BaseShort = previousGeneration
-                    ? $"已加载 · 上一代 {catalog.SkillRows:N0} 技能"
-                    : $"已加载 · {catalog.SkillRows:N0} 技能";
-                bool hasOverrides = CombatTableWriter.FileNames.Any(name => File.Exists(Path.Combine(directory, name)));
-                StatusText = BaseShort + $" / {catalog.SpiritRows:N0} 精灵 · "
-                    + (hasOverrides ? "外部资料优先：" + directory : "内置数据库");
-                UpdateNote = null;
-                StatusShort = BaseShort;
-                Changed?.Invoke();
-                return true;
+                directory = Path.GetFullPath(directory);
+                var next = LoadSnapshot(directory, store, dataDir == null);
+                lock (StateGate) _state = next;
+                loaded = true;
             }
-            catch (Exception ex)
+            catch (Exception error)
             {
-                // 文件系统、JSON 和图鉴加载错误统一转换为启动界面可显示的状态。
-                Current = null;
-                SourceDir = directory;
-                StatusText = "加载失败: " + Path.GetFileName(directory.TrimEnd(Path.DirectorySeparatorChar)) + ": " + ex.Message;
-                StatusShort = "数据库加载失败";
-                UpdateNote = null;
-                BaseShort = StatusShort;
+                string message = $"加载失败: {Path.GetFileName(Path.TrimEndingDirectorySeparator(directory))}: {error.Message}";
+                lock (StateGate)
+                {
+                    _state = Ready
+                        ? _state with { Status = message, Note = "重新加载失败，沿用原资料" }
+                        : new Snapshot(null, Descriptions, store, directory, message, "数据库加载失败");
+                }
+                loaded = false;
             }
-            Changed?.Invoke();
-            return false;
         }
+        NotifyChanged();
+        return loaded;
+    }
+
+    private static Snapshot LoadSnapshot(string directory, DataStore store, bool useDefault)
+    {
+        var catalog = CombatCatalog.Load(directory);
+        if (catalog.SkillCount == 0 || catalog.SpiritCount == 0)
+            throw new InvalidDataException("技能表或精灵表为空");
+        var descriptions = Codex.Read(directory);
+        bool previous = useDefault && !IsSameDirectory(directory, store.CurrentDir) && IsSameDirectory(directory, store.PrevDir);
+        string summary = previous ? $"已加载 · 上一代 {catalog.SkillRows:N0} 技能" : $"已加载 · {catalog.SkillRows:N0} 技能";
+        bool hasOverrides = CombatTableWriter.FileNames.Any(name => File.Exists(Path.Combine(directory, name)));
+        string status = summary + $" / {catalog.SpiritRows:N0} 精灵 · " + (hasOverrides ? "外部资料优先：" + directory : "内置数据库");
+        return new Snapshot(catalog, descriptions, store, directory, status, summary);
     }
 
     public static void SetUpdateNote(string? note)
     {
-        lock (SyncRoot)
+        lock (StateGate)
         {
-            // 旧更新状态仅用于兼容显示，不参与外置数据库的目录选择。
-            string? pendingNote = GetPendingUpdateNote();
-            string? displayNote = string.IsNullOrWhiteSpace(note) ? pendingNote : note;
-            if (string.IsNullOrWhiteSpace(displayNote))
-                displayNote = GetSchemaCompatibilityNote();
-            if (!string.IsNullOrEmpty(pendingNote) && !string.Equals(displayNote, pendingNote, StringComparison.Ordinal))
-                displayNote += " · " + pendingNote;
-
-            UpdateNote = string.IsNullOrWhiteSpace(displayNote) ? null : displayNote;
-            StatusShort = UpdateNote == null ? BaseShort : BaseShort + " · " + UpdateNote;
+            var current = _state;
+            string? pending = string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("TIANJI_DATA_DIR"))
+                ? current.Store.PendingNote() : null;
+            string? display = string.IsNullOrWhiteSpace(note) ? pending : note;
+            if (string.IsNullOrWhiteSpace(display) && IsSameDirectory(current.Directory, current.Store.CurrentDir)
+                && current.Store.ReadCurrentManifest(out _) is { SchemaVersion: not 1 })
+                display = "请更新奶龙";
+            if (!string.IsNullOrEmpty(pending) && display != pending) display += " · " + pending;
+            _state = current with { Note = string.IsNullOrWhiteSpace(display) ? null : display };
         }
-        Changed?.Invoke();
+        NotifyChanged();
     }
 
-    private static string? GetPendingUpdateNote()
+    private static void NotifyChanged()
     {
-        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("TIANJI_DATA_DIR")))
-            return null;
-        return _store.PendingNote();
-    }
-
-    private static string? GetSchemaCompatibilityNote()
-    {
-        if (!IsSameDirectory(SourceDir, _store.CurrentDir))
-            return null;
-        DataManifest manifest = _store.ReadCurrentManifest(out _);
-        return manifest != null && manifest.SchemaVersion != 1 ? "请更新奶龙" : null;
-    }
-
-    private static bool IsSameDirectory(string first, string second)
-    {
-        try
+        var subscribers = Changed;
+        if (subscribers == null) return;
+        foreach (Action subscriber in subscribers.GetInvocationList())
         {
-            return string.Equals(Path.GetFullPath(first), Path.GetFullPath(second), StringComparison.OrdinalIgnoreCase);
-        }
-        catch
-        {
-            return false;
+            try { subscriber(); }
+            catch (Exception error) { Trace.WriteLine(error.Message); }
         }
     }
 
-    static GameData()
-    {
-        SyncRoot = new object();
-        _store = DataStore.Default;
-        SourceDir = "";
-        StatusText = "未加载";
-        BaseShort = StatusShort = "数据库未加载";
-    }
+    private static bool IsSameDirectory(string first, string second) =>
+        string.Equals(first, second, StringComparison.OrdinalIgnoreCase);
 }
