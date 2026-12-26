@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using MxClient.Core.Combat.Recovered;
+using MxClient.Core.Combat.Rules;
 
 namespace MxClient.Core.Combat;
 
@@ -1391,8 +1392,8 @@ public sealed partial class CombatModel
 		int rivalActiveIndex = RivalActiveIndex;
 		bool rivalHadExtraCost = RivalActive?.ExtraPp == true;
 		Round = CS_0024_003C_003E8__locals40.XsSE6g407k1.Round;
-		TrackFrostSwordCombo(result, P_1, MyActive, MyUin, RivalUin);
-		TrackFrostSwordCombo(result, P_1, RivalActive, RivalUin, MyUin);
+		FrostSwordRules.TrackCombo(result, P_1, MyActive, MyUin, RivalUin);
+		FrostSwordRules.TrackCombo(result, P_1, RivalActive, RivalUin, MyUin);
 		TrackFrostDragonCombo(result, MyActive, MyUin);
 		TrackFrostDragonCombo(result, RivalActive, RivalUin);
 		int num3;
@@ -3445,12 +3446,7 @@ public sealed partial class CombatModel
 	private void K5dgvq5iltH(SpiritState? P_0, bool P_1 = true, uint? P_2 = null, SpiritState? P_3 = null, SpiritState? P_4 = null)
 	{
 		if (P_1 && P_0 != null && RuleBook.Is(P_0, PassiveKind.FrostSword))
-		{
-			P_0.FrostSwordIntent = 0;
-			P_0.FrostSwordEntrySkillId = 0;
-			P_0.FrostSwordComboStart = 0;
-			P_0.FrostSwordComboRewardRound = 0;
-		}
+			FrostSwordRules.ResetEntry(P_0);
 		if (P_1 && P_0 != null && RuleBook.Is(P_0, PassiveKind.FrostDragon))
 			ApplyFrostDragonEntry(P_0);
 		if (P_1 && P_3 != null && P_3.Id != 0 && P_3.Hp > 0 && !P_3.Died && BloodRules.HasAwakenedTalent(P_0, 114))
@@ -3477,10 +3473,7 @@ public sealed partial class CombatModel
 		{
 			CS_0024_003C_003E8__locals36.NfpE62VRKAj.IsOpeningEntry = false;
 			P_0.XiaoyuHatThroughRound = 0;
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostSwordIntent = 0;
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostSwordEntrySkillId = 0;
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostSwordComboStart = 0;
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostSwordComboRewardRound = 0;
+			FrostSwordRules.ResetEntry(P_0);
 			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostDragonComboStart = 0;
 			CS_0024_003C_003E8__locals36.NfpE62VRKAj.FrostDragonComboLength = 0;
 		}

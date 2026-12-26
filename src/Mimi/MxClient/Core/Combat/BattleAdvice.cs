@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using MxClient.Core.Combat.Rules;
 
 namespace MxClient.Core.Combat;
 
@@ -83,7 +84,7 @@ internal static class BattleAdvisor
 
 	private static (int, string) EntryAttack(BattleState state, SpiritState rival)
 	{
-		int gain = CombatModel.FrostSwordQiGain(state.RivalSpirits, rival, CombatModel.FrostSwordEntryLayers(rival));
+		int gain = FrostSwordRules.QiGain(state.RivalSpirits, rival, FrostSwordRules.EntryLayers(rival));
 		return (85, gain > 0 ? $"首招剑气+{gain}，再结算" : "首回单删本回合3PP");
 	}
 

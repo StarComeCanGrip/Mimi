@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MxClient.Core.Combat;
+using MxClient.Core.Combat.Rules;
 
 namespace MxClient.UI.BattleAssistant;
 
@@ -19,22 +20,22 @@ internal static class FrostSwordSkillDisplay
         string entry = "";
         if (entryMove)
         {
-            int layers = CombatModel.FrostSwordEntryLayers(opponent);
+            int layers = FrostSwordRules.EntryLayers(opponent);
             if (power)
             {
-                int gain = CombatModel.FrostSwordQiGain(enemies, opponent, layers);
+                int gain = FrostSwordRules.QiGain(enemies, opponent, layers);
                 entry = $"首招敌气+{gain}";
                 qi += gain;
             }
             else
             {
-                int gain = Math.Min(6 - intent, layers);
+                int gain = FrostSwordRules.IntentGain(intent, layers);
                 entry = $"首招剑意+{gain}";
                 intent += gain;
             }
         }
         if (pet.FrostSwordEntrySkillId == skillId || entry.Length > 0)
-            entry = (entry.Length > 0 ? "\n" + entry : "") + $"\n免异减伤{Math.Min(50, 30 + intent * 5)}% · 5回合";
+            entry = (entry.Length > 0 ? "\n" + entry : "") + $"\n免异减伤{FrostSwordRules.DamageReduction(intent)}% · 5回合";
 
         string blood = power
             ? qi > 0 ? $"威力+{20 + 10 * qi} · 物攻+1" : "无威力和物攻加成"
@@ -47,7 +48,7 @@ internal static class FrostSwordSkillDisplay
                 $"首回单删本回合3PP\n回复{80 + 10 * intent}精力\n" +
                 $"{(qi > 0 ? $"固伤{Math.Min(150, 60 + 20 * qi)}" : "无追伤")} · {(pet.Stages[0] <= 1 ? "攻+1" : "不加攻")}\n" +
                 "敌≥12速连3回\n曙光4回 · 全PP+1\n" +
-                (intent <= qi ? intent == 6 ? "第3回合剑意已满" : "第3回合剑意+1" : $"第3回合敌气+{CombatModel.FrostSwordQiGain(enemies, opponent, 1)}"),
+                (FrostSwordRules.RewardsIntent(intent, qi) ? intent == 6 ? "第3回合剑意已满" : "第3回合剑意+1" : $"第3回合敌气+{FrostSwordRules.QiGain(enemies, opponent, 1)}"),
             4005 => (qi >= intent ? "清除场上环境" : "回血 · 闪避1回合") + "\n" +
                 (intent > 0 && qi > 0 ? "额外群删+物攻固伤" : "无额外群删和固伤") + "\n恐惧 · 吸全技能PP",
             _ => ""

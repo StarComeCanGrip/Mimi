@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
+using MxClient.Core.Combat.Rules;
 
 namespace MxClient.Core.Combat;
 
@@ -127,7 +128,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 				}
 				if (target.Id == 3448 && target.FrostSwordEntrySkillId > 0 && Protected(target, target.FrostSwordEntrySkillId))
 				{
-					int reduction = Math.Min(50, 30 + 5 * target.FrostSwordIntent);
+					int reduction = FrostSwordRules.DamageReduction(target.FrostSwordIntent);
 					multiplier *= 1 - reduction / 100d;
 					effects += $"剑意-{reduction}%";
 				}
