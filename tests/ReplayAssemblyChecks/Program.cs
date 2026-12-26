@@ -27,13 +27,20 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
-        string output=Path.GetFullPath(args[0]);
+        bool deleteManyOnly = args.Length == 2 && args[0] == "--delete-many";
+        string output=Path.GetFullPath(args[deleteManyOnly ? 1 : 0]);
         AssemblyLoadContext.Default.Resolving+=(_,name)=>
         {
             string file=Path.Combine(output,name.Name+".dll");
             return File.Exists(file)?AssemblyLoadContext.Default.LoadFromAssemblyPath(file):null;
         };
         app=Assembly.LoadFrom(Path.Combine(output,"Mimi.dll"));
+        if (deleteManyOnly)
+        {
+            CheckBatchDeletion();
+            Console.WriteLine($"Passed {observations.Count} DeleteMany checks.");
+            return;
+        }
         string root=Path.Combine(Path.GetTempPath(),"Mimi-ReplayChecks-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
@@ -49,6 +56,70 @@ internal static class Program
             // Only the unique temporary tree created above is removed.
             foreach(string file in Directory.EnumerateFiles(root,"*",SearchOption.AllDirectories))File.SetAttributes(file,FileAttributes.Normal);
             Directory.Delete(root,true);
+        }
+    }
+
+    private static void CheckBatchDeletion()
+    {
+        var storage = app.GetType("MxClient.Core.Replay.Recovered.ReplayAccountStorage", true)!;
+        var method = storage.GetMethod("DeleteMany", All, null,
+            [typeof(string), typeof(uint), typeof(IEnumerable<string>), typeof(Func<string?>)], null)
+            ?? throw new MissingMethodException(storage.FullName, "DeleteMany");
+        var deleteMany = method.CreateDelegate<Func<string, uint, IEnumerable<string>, Func<string?>, int>>();
+
+        string temporary = Directory.CreateTempSubdirectory("Mimi-DeleteMany-").FullName;
+        string root = Path.Combine(temporary, "library");
+        try
+        {
+            const string content = "{\"fixture\":true}\n";
+            string Make(string relative)
+            {
+                string path = Path.GetFullPath(Path.Combine(temporary, relative));
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                File.WriteAllText(path, content);
+                File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddMinutes(-10));
+                return path;
+            }
+
+            string owned = Make("library/accounts/11/20261130/owned.jsonl");
+            string imported = Make("library/accounts/11/imported/copied.JSONL");
+            string foreign = Make("library/accounts/22/20261130/foreign.jsonl");
+            string outside = Make("library-outside/20261130/outside.jsonl");
+            string wrongExtension = Make("library/accounts/11/20261130/notes.txt");
+            string unidentifiedLegacy = Make("library/20261130/unknown.jsonl");
+            string locked = Make("library/accounts/11/20261130/locked.jsonl");
+            string firstActive = Make("library/accounts/11/20261130/active-1.jsonl");
+            string secondActive = Make("library/accounts/11/20261130/active-2.jsonl");
+            string missing = Path.Combine(Path.GetDirectoryName(owned)!, "missing.jsonl");
+            string[] paths =
+                [firstActive, secondActive, locked, missing, foreign, outside, wrongExtension, unidentifiedLegacy, owned, owned, imported];
+
+            Check("empty-batch", deleteMany(root, 11u, [], () => throw new InvalidOperationException("Empty batch queried active path.")), 0);
+            Check("zero-account", deleteMany(root, 0u, [owned], () => null), 0);
+            Check("zero-account-preserved", File.ReadAllText(owned), content);
+
+            int activeQueries = 0;
+            int removed;
+            using (File.Open(locked, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                removed = deleteMany(root, 11u, paths, () => (++activeQueries) switch
+                {
+                    1 => firstActive.Replace(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                    _ => Path.Combine(Path.GetDirectoryName(secondActive)!, ".", Path.GetFileName(secondActive))
+                });
+            }
+
+            Check("active-path-queries", activeQueries, paths.Length);
+            foreach (string path in new[] { firstActive, secondActive, locked, foreign, outside, wrongExtension, unidentifiedLegacy })
+                Check(Path.GetFileName(path) + ":preserved", File.Exists(path) ? File.ReadAllText(path) : null, content);
+            Check("owned-deleted", File.Exists(owned), false);
+            Check("imported-deleted", File.Exists(imported), false);
+            Check("missing-still-absent", File.Exists(missing), false);
+            Check("mixed-batch-removed", removed, 2);
+        }
+        finally
+        {
+            Directory.Delete(temporary, recursive: true);
         }
     }
 

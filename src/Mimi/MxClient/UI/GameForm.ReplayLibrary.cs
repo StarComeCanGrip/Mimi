@@ -1,7 +1,6 @@
 using MxClient.UI.Theming;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -171,22 +170,7 @@ public sealed partial class GameForm
 			&& RecordingStorage.SameFolder(Root, BattleRecorder.RootDir)
 			&& RecordingStorage.SameFolder(Root, Owner._replayRoot);
 
-		internal int DeleteFiles()
-		{
-			int removed = 0;
-			foreach (string path in Paths)
-			{
-				try
-				{
-					if (ReplayAccountStorage.TryDelete(Root, SelectedAccount, path, BattleRecorder.CurrentPath, DateTime.Now))
-						removed++;
-				}
-				catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception)
-				{
-					// A locked or inaccessible file does not prevent deleting the remaining selection.
-				}
-			}
-			return removed;
-		}
+		internal int DeleteFiles() =>
+			ReplayAccountStorage.DeleteMany(Root, SelectedAccount, Paths, static () => BattleRecorder.CurrentPath);
 	}
 }

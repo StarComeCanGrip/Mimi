@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Collections;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
@@ -447,12 +448,63 @@ internal static class Program
             Observe("null-buffer", () => Call(Feed, "Fill", feed, IntPtr.Zero, 512));
         }
         File.WriteAllText(file, Row(int.MaxValue, 720900, Result()));
+        CheckFirstBattle(file, -1, "no opening");
         feed = Call(Feed, "Load", null, file)!;
         nint pendingBuffer = Marshal.AllocHGlobal(512);
         try { Same(Call(Feed, "Fill", feed, pendingBuffer, 512), 0, "future frame waits"); }
         finally { Marshal.FreeHGlobal(pendingBuffer); }
         File.WriteAllText(file, ""); feed = Call(Feed, "Load", null, file)!;
+        CheckFirstBattle(file, -1, "empty recording");
         Same(Get(feed, "DurationMs"), 0, "empty duration"); Same(Get(feed, "PositionMs"), 0, "empty position");
         Observe("missing-feed", () => Call(Feed, "Load", null, Path.Combine(root, "missing.jsonl")));
+
+        File.WriteAllLines(file,
+        [
+            Row(0, 720897, [0, 0, 0, 1]),
+            Row(10, 720898, []),
+            Row(20, 720897, Start()),
+            Row(30, 720900, Result(1))
+        ]);
+        CheckFirstBattle(file, 1, "opening after lead-in");
+    }
+
+    private static void CheckFirstBattle(string file, int expectedStart, string scenario)
+    {
+        object legacyPlan = Call(Plan, "Load", null, file)!;
+        int legacyStart = (int)Call(Plan, "FirstStart", legacyPlan)!;
+        MethodInfo? load = Plan.GetMethod("LoadFirstBattle", All);
+        object plan = legacyPlan;
+        int start = legacyStart;
+        if (load != null)
+        {
+            Check(load.IsStatic && load.ReturnType == typeof(ValueTuple<,>).MakeGenericType(Plan, typeof(int)),
+                "LoadFirstBattle returns (ReplayPlan, int)");
+            var loaded = (ITuple)Invoke(load, null, [file])!;
+            plan = loaded[0]!;
+            start = (int)loaded[1]!;
+        }
+        Same(start, legacyStart, scenario + ": opening matches legacy");
+        Same(start, expectedStart, scenario + ": expected opening index");
+        Same(plan, legacyPlan, scenario + ": loaded frames match legacy");
+
+        MethodInfo? perspective = Plan.GetMethod("WithPerspective", All);
+        if (perspective != null)
+            Check(!perspective.IsStatic && perspective.ReturnType == Plan, "WithPerspective returns ReplayPlan");
+
+        object? original = Snapshot(plan);
+        object normal = perspective == null ? plan : Invoke(perspective, plan, [start, false])!;
+        Same(Snapshot(normal), original, scenario + ": normal perspective preserves frames");
+        Same(Snapshot(plan), original, scenario + ": normal perspective leaves source intact");
+        if (start < 0)
+            return;
+
+        object expectedMirror = Call(Perspective, "MirrorBattle", null, legacyPlan, legacyStart)!;
+        object mirrored = perspective == null
+            ? expectedMirror
+            : Invoke(perspective, plan, [start, true])!;
+        Same(mirrored, expectedMirror, scenario + ": mirrored frames match legacy");
+        Check(JsonSerializer.Serialize(Snapshot(mirrored)) != JsonSerializer.Serialize(original),
+            scenario + ": mirror changes the asymmetric fixture");
+        Same(Snapshot(plan), original, scenario + ": mirroring leaves source frames and payloads intact");
     }
 }

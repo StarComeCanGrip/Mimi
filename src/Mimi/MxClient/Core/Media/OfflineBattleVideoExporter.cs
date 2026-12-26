@@ -23,8 +23,7 @@ public static class OfflineBattleVideoExporter
     public static BattleVideoExportResult Export(string recording, string destination, CombatCatalog catalog,
         string iconDirectory, CancellationToken cancellation, Action<int>? progress = null)
     {
-        var plan = ReplayPlan.Load(recording);
-        int start = plan.FirstStart();
+        var (plan, start) = ReplayPlan.LoadFirstBattle(recording);
         if (start < 0) throw new InvalidDataException("录像缺少开场数据");
         var replay = new BattleReplay { Catalog = catalog };
         long clock = 0;

@@ -259,6 +259,13 @@ internal sealed class ReplayPlan
     internal static ReplayPlan Load(string file)
     {Probe.Hit("load:"+file);if(Probe.Case.Option=="load-error")throw new IOException("load");return Probe.Plan;}
     internal int FirstStart()=>Steps.FindIndex(step=>step.Cmd==720897);
+    internal static (ReplayPlan Plan, int Start) LoadFirstBattle(string file)
+    {
+        var plan = Load(file);
+        return (plan, plan.FirstStart());
+    }
+    internal ReplayPlan WithPerspective(int start, bool mirror) =>
+        mirror ? ReplayPerspectiveTransformer.vF9yTB4Cenb(this, start) : this;
     internal ReplayPlan NuoyTmkCNuN(int start){Probe.Hit("slice:"+start);return new(){Steps=Steps.Skip(start).ToList()};}
     internal int DelayBefore(int position)=>Probe.Case.Option=="delays"?250:0;
     internal int sRryTthl6Wp(Step? last){Probe.Hit("resume-index");return last.HasValue?Steps.FindIndex(s=>s.Equals(last.Value))+1:0;}
@@ -313,6 +320,22 @@ internal static class RecordingStorage { internal static bool SameFolder(string 
 internal static class BattleRecorder { internal static string RootDir="root";internal static string? CurrentPath; }
 internal static class ReplayAccountStorage
 {
+    internal static int DeleteMany(string root, uint account, IEnumerable<string> paths, Func<string?> activeFile)
+    {
+        int removed = 0;
+        foreach (string path in paths)
+        {
+            try
+            {
+                if (rSFyT7n5HaZ(root, account, path, activeFile(), Clock.Now)) removed++;
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or Win32Exception)
+            {
+                continue;
+            }
+        }
+        return removed;
+    }
     internal static bool rSFyT7n5HaZ(string root,uint account,string file,string? active,DateTime now)
     {
         Probe.Hit($"delete:{root}:{account}:{file}:{active}");Probe.Deletes++;

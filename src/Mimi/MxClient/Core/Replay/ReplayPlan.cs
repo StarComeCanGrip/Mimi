@@ -2,6 +2,7 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using MxClient.Core.Combat;
+using MxClient.Core.Replay.Recovered;
 
 namespace MxClient.Core.Replay;
 
@@ -52,6 +53,15 @@ public sealed class ReplayPlan
 		}
 		return new ReplayPlan(steps);
 	}
+
+	internal static (ReplayPlan Plan, int Start) LoadFirstBattle(string file)
+	{
+		var plan = Load(file);
+		return (plan, plan.FirstStart());
+	}
+
+	internal ReplayPlan WithPerspective(int start, bool mirror) =>
+		mirror ? ReplayPerspectiveTransformer.MirrorBattle(this, start) : this;
 
 	public int FirstStart() => FindCommand(CmdStart, 0);
 

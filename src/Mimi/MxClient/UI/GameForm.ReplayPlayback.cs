@@ -36,33 +36,30 @@ public sealed partial class GameForm
 		if (_replayCancellation != null)
 			return;
 		ReplayPlan plan;
+		int start;
 		try
 		{
-			plan = ReplayPlan.Load(file);
+			(plan, start) = ReplayPlan.LoadFirstBattle(file);
 		}
 		catch (Exception ex)
 		{
 			SetStatus("回放助手：读取失败（" + ex.Message + "）");
 			return;
 		}
-		int start = plan.FirstStart();
 		if (start < 0)
 		{
 			SetStatus("回放助手：这份录制里没有开战帧，无法回放");
 			return;
 		}
 		int displayMode = ApplicationStartup.GetConfig().CombatModeData;
-		if (mirror)
+		try
 		{
-			try
-			{
-				plan = ReplayPerspectiveTransformer.MirrorBattle(plan, start);
-			}
-			catch (CombatDecodeException ex)
-			{
-				SetStatus("回放助手：镜像失败（" + ex.Message + "）");
-				return;
-			}
+			plan = plan.WithPerspective(start, mirror);
+		}
+		catch (CombatDecodeException ex)
+		{
+			SetStatus("回放助手：镜像失败（" + ex.Message + "）");
+			return;
 		}
 		try
 		{

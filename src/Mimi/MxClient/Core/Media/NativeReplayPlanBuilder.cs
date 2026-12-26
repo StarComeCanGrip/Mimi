@@ -7,7 +7,6 @@ using System.Threading;
 using MxClient.Core.Combat;
 using MxClient.Core.Data;
 using MxClient.Core.Replay;
-using MxClient.Core.Replay.Recovered;
 
 namespace MxClient.Core.Media;
 
@@ -16,10 +15,9 @@ internal static class NativeReplayPlanBuilder
     // This JSON is the boundary shared with the native ActionScript player.
     internal static string Build(string recording, string dataDirectory, bool mirror, CancellationToken cancellation)
     {
-        var source = ReplayPlan.Load(recording);
-        int start = source.FirstStart();
+        var (source, start) = ReplayPlan.LoadFirstBattle(recording);
         if (start < 0) throw new InvalidDataException("录像缺少开场数据");
-        if (mirror) source = ReplayPerspectiveTransformer.MirrorBattle(source, start);
+        source = source.WithPerspective(start, mirror);
         var opening = CombatCodec.DecodeStartResponse(source.Steps[start].Body);
         var catalog = CombatCatalog.Load(dataDirectory);
         using var spiritTable = GameDataFiles.Read<JsonDocument>(dataDirectory, "spirits.json");

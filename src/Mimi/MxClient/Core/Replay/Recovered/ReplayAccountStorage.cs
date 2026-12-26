@@ -95,7 +95,7 @@ internal static class ReplayAccountStorage
 				{
 					if (!IsAutomaticRecordingName(Path.GetFileNameWithoutExtension(file)))
 						continue;
-					if (StringComparer.OrdinalIgnoreCase.Equals(file, activeFile))
+					if (IsActiveFile(file, activeFile))
 					{
 						complete = false;
 						continue;
@@ -196,13 +196,33 @@ internal static class ReplayAccountStorage
 		return null;
 	}
 
-	private static bool IsInactiveLegacyFile(FileInfo file, string? activeFile, DateTime now) => !StringComparer.OrdinalIgnoreCase.Equals(file.FullName, activeFile)
+	private static bool IsActiveFile(string file, string? activeFile) => !string.IsNullOrEmpty(activeFile)
+		&& StringComparer.OrdinalIgnoreCase.Equals(Path.GetFullPath(file), Path.GetFullPath(activeFile));
+
+	private static bool IsInactiveLegacyFile(FileInfo file, string? activeFile, DateTime now) => !IsActiveFile(file.FullName, activeFile)
 		&& now - file.LastWriteTime >= TimeSpan.FromMinutes(3);
+
+	internal static int DeleteMany(string root, uint account, IEnumerable<string> paths, Func<string?> activeFile)
+	{
+		int removed = 0;
+		foreach (string path in paths)
+		{
+			try
+			{
+				if (TryDelete(root, account, path, activeFile(), DateTime.Now)) removed++;
+			}
+			catch (Exception error) when (error is IOException or UnauthorizedAccessException or Win32Exception)
+			{
+				continue;
+			}
+		}
+		return removed;
+	}
 
 	internal static bool TryDelete(string root, uint account, string file, string? activeFile, DateTime now)
 	{
 		var info = new FileInfo(file);
-		if (account == 0 || !info.Extension.Equals(".jsonl", StringComparison.OrdinalIgnoreCase) || StringComparer.OrdinalIgnoreCase.Equals(info.FullName, activeFile))
+		if (account == 0 || !info.Extension.Equals(".jsonl", StringComparison.OrdinalIgnoreCase) || IsActiveFile(info.FullName, activeFile))
 			return false;
 		bool owned = IsAccountFile(root, account, info.FullName);
 		if (!owned)
