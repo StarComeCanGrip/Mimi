@@ -50,8 +50,8 @@ internal static class BattleAdviceChecks
         try
         {
             var choice = CodexBattleAdvisor.DecideAsync(board, timeout.Token).GetAwaiter().GetResult();
-            Check(choice != null && (followUp || choice.Plan != null) && board.Allows(choice.Slot), "未收到合法的模型响应");
-            Console.WriteLine($"虚构6对6，{(followUp ? "普通回合" : "开局含计划")}首个合法响应耗时 {watch.Elapsed.TotalSeconds:F2} 秒。");
+            Check(choice != null && board.Allows(choice.Slot), "未收到合法的模型响应");
+            Console.WriteLine($"虚构6对6，{(followUp ? "普通回合" : "开局实时")}首个合法响应耗时 {watch.Elapsed.TotalSeconds:F2} 秒。");
         }
         catch (Exception error)
         {
@@ -222,11 +222,13 @@ internal static class BattleAdviceChecks
         Console.WriteLine(CodexBattleAdvisor.Prompt(board));
     }
 
-    private static BattleState RestorePosition(ExperienceStep step)
+    internal static BattleState RestorePosition(ExperienceStep step)
     {
         var state = new CombatModel().State;
         state.Bar = CombatBar.From(17);
         state.Round = step.Round - 1;
+        state.MyLingYa = step.Before.MyBud;
+        state.RivalLingYa = step.Before.RivalBud;
         state.WeatherId = step.Before.Weather;
         state.WeatherEndRound = state.Round + (uint)Math.Max(0, step.Before.WeatherLeft);
         state.MyActiveIndex = step.Before.Mine.Single(pet => pet.Active).Index;
@@ -267,6 +269,12 @@ internal static class BattleAdviceChecks
             Level = (byte)pet.Level, TalentId = pet.TalentId, TalentLevel = pet.TalentLevel,
             ImmuneStatus = pet.ImmuneStatus, FieldStatusKnown = pet.ImmuneStatus != 0, OwnPanelSpeed = pet.PanelSpeed,
             PowerBonus = pet.PowerBonus, HealingRate = pet.HealingRate, ExtraPp = pet.ExtraPp,
+            ImmuneDebuff = pet.ImmuneDebuff, ImmuneExpel = pet.ImmuneExpel, SealTurns = pet.SealTurns,
+            StageLockTurns = pet.StageLockTurns, Chorus = pet.Chorus, Melody = pet.Melody, Charmed = pet.Charmed,
+            FrostSwordQi = pet.SwordQi, FrostSwordIntent = pet.SwordIntent, FrostSwordEntrySkillId = pet.EntryMove,
+            FrostPact = pet.FrostPact, FrostDragonIceFrost = pet.IceFrost, FrostDragonEntryTier = pet.EntryTier,
+            XiaoyuHat = pet.Hat, XiaoyuClothes = pet.Clothes, XiaoyuShoes = pet.Shoes, LingNeng = pet.Energy,
+            LingNengCount = pet.EnergyCount, LingLu = pet.Dew, DaiShanExpelUsed = pet.ExpelUsed,
             ControlledFaintRound = pet.ControlledFaintRound
         };
         foreach (string mark in (pet.Growth ?? "").Split('，', StringSplitOptions.TrimEntries))
@@ -465,6 +473,7 @@ internal static class BattleAdviceChecks
         CheckControl(catalog);
         CheckTradeAndGuards(catalog, overlay);
         AdviceStrategyChecks.Run(catalog);
+        PetDuel.Check(catalog);
         AdviceSessionLifecycleChecks.Run(catalog);
         var model = new CombatModel();
         var state = model.State;
@@ -562,18 +571,18 @@ internal static class BattleAdviceChecks
             string marker = $"（{skill}，通用";
             string shared = CodexBattleAdvisor.Prompt(empty with { Mine = [carrier], Rival = [plain, carrier] });
             Check(shared.Split(marker).Length == 2 && !shared.Contains("# 冥铠战士") && !shared.Contains("# 微笑柴可"), "通用技能按槽去重，不捆绑宠物");
-            Check(CodexBattleAdvisor.Prompt(empty with { Rival = [plain, carrier] }).Contains(marker), "仅对手场下携带也能匹配通用技");
+            Check(CodexBattleAdvisor.Prompt(empty with { Rival = [plain, carrier] }, strategy: true).Contains(marker), "仅对手场下携带也能匹配通用技");
         }
         (uint Species, string Heading)[] guides = [(3004, "# 阿努拉尼（3004）"), (3446, "# 幽烬巨魔（3446）"),
             (3300, "# 超强水晶巨人（3300）"), (2908, "# 史小韵（2908）"), (3244, "# 俄尔普斯（3244）"),
             (2579, "# 火云邪神（2579）"), (3338, "# 墨菲斯（3338）"), (3147, "# 冥铠战士（3147）"),
-            (2661, "# 凯路斯（2661）"), (3443, "# 微笑柴可（3443）")];
+            (2661, "# 凯路斯（2661）"), (3443, "# 微笑柴可（3443）"), (3447, "# 碎镜冰龙王（3447）")];
         Check(guides.All(guide => !prompt.Contains(guide.Heading)), "阵容无对应宠物时不附详细规则");
         foreach (var guide in guides)
         {
             var opponent = board.Rival[1] with { Species = guide.Species };
             var match = board with { Rival = [board.Rival[0], opponent] };
-            string details = CodexBattleAdvisor.Prompt(match);
+            string details = CodexBattleAdvisor.Prompt(match, strategy: true);
             Check(guides.All(other => details.Contains(other.Heading) == (other.Species == guide.Species)), "对手场下宠物只加载对应规则");
             var turn = match with { OpeningPlan = "按对位调整" };
             Check(!CodexBattleAdvisor.Prompt(turn).Contains(guide.Heading), "普通回合省略场下长篇详解");
@@ -620,10 +629,14 @@ internal static class BattleAdviceChecks
             Slot1 = new AdviceMove(first, 1, null, null, null, null, null, null, null, null),
             Slot2 = new AdviceMove(second, 1, null, null, null, null, null, null, null, null)
         };
-        string[] Plans(AdviceBoard board)
+        System.Text.Json.JsonDocument Context(AdviceBoard board)
         {
             var prompt = CodexBattleAdvisor.Prompt(board);
-            using var data = System.Text.Json.JsonDocument.Parse(prompt[(prompt.LastIndexOf('\n') + 1)..]);
+            return System.Text.Json.JsonDocument.Parse(prompt[(prompt.LastIndexOf('\n') + 1)..]);
+        }
+        string[] Plans(AdviceBoard board)
+        {
+            using var data = Context(board);
             return data.RootElement.TryGetProperty("Combos", out var combos) ? combos.EnumerateArray()
                 .Select(item => item.GetProperty("Side").GetString() + ":" + item.GetProperty("Plan").GetString()).ToArray() : [];
         }
@@ -647,7 +660,46 @@ internal static class BattleAdviceChecks
         var reserve = Lead(3244, 3452, 3455) with { Index = 2, Active = false, TalentId = 95, TalentLevel = 1 };
         var anu = Lead(3004, 2796, 2797) with { Index = 6, ExtraPp = true };
         var relay = empty with { Mine = [giant, reserve], Rival = [anu], AllowedSwitches = [2], OpeningPlan = "水晶先压场" };
+        var benchAnu = Lead(3004, 2798, 2799) with { Index = 3, Active = false };
+        var anuRelay = relay with { Mine = [giant, reserve, benchAnu], AllowedSwitches = [2, 3] };
+        int[] Entries(AdviceBoard board)
+        {
+            using var data = Context(board);
+            return data.RootElement.TryGetProperty("SwitchLines", out var lines)
+                ? lines.EnumerateArray().Select(item => item.GetProperty("Mine").GetInt32()).Order().ToArray() : [];
+        }
+        (uint Species, int Mine, int Rival)[] Pairs(AdviceBoard board)
+        {
+            using var data = Context(board);
+            return data.RootElement.TryGetProperty("MirrorPairs", out var pairs) ? pairs.EnumerateArray()
+                .Select(p => (p.GetProperty("Species").GetUInt32(), p.GetProperty("Mine").GetInt32(), p.GetProperty("Rival").GetInt32()))
+                .ToArray() : [];
+        }
+        var plain = empty.Mine[0] with { Species = 108, Index = 5, Active = false, Hp = 200 };
+        var other = plain with { Index = 1 };
+        var future = relay with { Mine = [giant, plain], Rival = [anu, other], AllowedSwitches = [] };
+        Check(Pairs(future).SequenceEqual([(108u, 5, 1)]) && Entries(future).Length == 0,
+            "无专精无配招且双方都在后排时仍保留内战对位，禁换时不推接场");
+        var now = future with { Rival = [other with { Active = true }], AllowedSwitches = [5] };
+        Check(Pairs(now).SequenceEqual([(108u, 5, 1)]) &&
+            Pairs(now with { Mine = [giant with { Hp = 0 }, plain] }).SequenceEqual([(108u, 5, 1)]) &&
+            Pairs(anuRelay).SequenceEqual([(3004u, 3, 6)]), "普通换入、阵亡补位、不同配招均按种族配对");
+        Check(Pairs(now with { Mine = [giant, plain with { Hp = 0 }] }).Length == 0 &&
+            Pairs(now with { Rival = [other with { Hp = 0 }] }).Length == 0 &&
+            Pairs(now with { Mine = [plain with { Species = 0 }], Rival = [other with { Species = 0 }] }).Length == 0,
+            "阵亡或种族未知不产生内战对位");
+        Check(Entries(anuRelay).SequenceEqual([2, 3]) && Plans(anuRelay).SequenceEqual(Plans(relay)),
+            "阿努内战和俄尔外战可同时候选，后排阿努不触发前台连招");
+        Check(Entries(anuRelay with { AllowedSwitches = [2] }).SequenceEqual([2]) &&
+            Entries(anuRelay with { Mine = [giant, reserve, benchAnu with { Slot2 = benchAnu.Slot2! with { Pp = 0 } }] }).SequenceEqual([2]) &&
+            Entries(anuRelay with { Rival = [giant] }).Length == 0,
+            "禁换、镰刀耗空或敌方离场时撤下依赖典籍和镰刀的内战路线");
         string entry = CodexBattleAdvisor.Prompt(relay);
+        var otherTarget = relay with { Rival = [Lead(2661, 2206, 2207) with { Index = 5 }] };
+        Check(CodexBattleAdvisor.Prompt(otherTarget).Contains("俄尔普斯在我方可换后排") &&
+            !CodexBattleAdvisor.Prompt(otherTarget with { AllowedSwitches = [] }).Contains("俄尔普斯在我方可换后排") &&
+            !CodexBattleAdvisor.Prompt(otherTarget with { OpeningPlan = null }, strategy: true).Contains("俄尔普斯在我方可换后排"),
+            "后排俄尔对任意目标提示按原阵位判断，禁换或已展开专精时省略");
         using var relayData = System.Text.Json.JsonDocument.Parse(entry[(entry.LastIndexOf('\n') + 1)..]);
         var line = relayData.RootElement.GetProperty("SwitchLines").EnumerateArray().Single();
         Check(line.GetProperty("Mine").GetInt32() == 2 && line.GetProperty("Rival").GetInt32() == 6 &&
@@ -740,11 +792,11 @@ internal static class BattleAdviceChecks
         AdviceBoard Capture() => AdviceBoard.Capture(state, catalog, Local());
         (int Score, string Reason) Evaluate(uint id) => SalemAdvice.Evaluate(state, catalog, pet, rival, catalog.Skill(id)!);
         var first = Capture();
-        var prompt = CodexBattleAdvisor.Prompt(first);
+        var prompt = CodexBattleAdvisor.Prompt(first, strategy: true);
         Check(prompt.Contains("场上天气被替换时获得1段旋律") && prompt.Contains("记录对手本回合使用技能") && prompt.Contains("MineVsRival"), "开局使用对方场下血脉、技能和双向克制");
         Check(AdviceSummary.Describe(first).Contains("咏叹调") && AdviceSummary.Describe(first).Contains("血脉未知"), "控制台区分未知血脉与确认血脉");
         bench.TalentLevel = 0;
-        Check(!first.SameDecision(Capture()) && !CodexBattleAdvisor.Prompt(Capture()).Contains("场上天气被替换时获得1段旋律"), "未觉醒不套用对方血脉");
+        Check(!first.SameDecision(Capture()) && !CodexBattleAdvisor.Prompt(Capture(), strategy: true).Contains("场上天气被替换时获得1段旋律"), "未觉醒不套用对方血脉");
         Check(Local()?.Slot == 2 && Evaluate(3814).Reason.Contains("被抵抗"), "大尾鱼抵抗冰系，不盲选高威力首格");
         var neutral = Evaluate(3813);
         var resisted = Evaluate(3814);
@@ -780,8 +832,10 @@ internal static class BattleAdviceChecks
         Check(Local()?.Slot == 4, "首格枯竭优先回补");
         pet.Hp = 100;
         Check(Local()?.Slot == 3, "低血优先防控");
-        Check(CodexBattleAdvisor.Parse("""{"slot":2,"reason":"首回必中","plan":"先清强，若换宠则保留回补技能"}""", first.AllowedSlots, true)?.Plan != null, "解析合法开局策略");
-        Check(CodexBattleAdvisor.Parse("""{"slot":2,"reason":"首回必中","plan":"非法\n换行"}""", first.AllowedSlots, true) == null, "拒绝控制字符");
+        Check(CodexBattleAdvisor.ParsePlan("""{"plan":"先清强，若换宠则保留回补技能"}""") != null, "解析合法全局策略");
+        Check(CodexBattleAdvisor.ParsePlan("""{"plan":"非法\n换行"}""") == null, "拒绝控制字符");
+        const string mixed = """{"slot":2,"reason":"首回必中","plan":"越权"}""";
+        Check(CodexBattleAdvisor.ParsePlan(mixed) == null && CodexBattleAdvisor.Parse(mixed, first.AllowedSlots) == null, "拒绝跨角色输出");
     }
 
     private static void CheckForecast(CombatCatalog catalog, BattleSkillEffectOverlay overlay)
@@ -844,8 +898,8 @@ internal static class BattleAdviceChecks
         overlay.UpdatePresentation(state, false, false, false, false, false, board.Local);
         Check(!Capture().HasActions && SwitchLabel().Length == 0, "禁止换宠时清空换宠建议");
         var line = System.Text.Json.JsonSerializer.Serialize(new { type = "item.completed", item = new { type = "agent_message", text = """{"slot":-2,"reason":"规避克制"}""" } });
-        Check(CodexBattleAdvisor.ReadEvent(line, [1, -2], false)?.Slot == -2, "收到有效答复即显示，不等进程退出");
-        Check(CodexBattleAdvisor.ReadEvent(line, [1], false) == null && CodexBattleAdvisor.ReadEvent(line.Replace("agent_message", "error"), [1, -2], false) == null, "无效换宠与非答案事件必须忽略");
+        Check(CodexBattleAdvisor.Parse(CodexBattleAdvisor.ReadEvent(line)!, [1, -2])?.Slot == -2, "收到有效答复即显示，不等进程退出");
+        Check(CodexBattleAdvisor.Parse(CodexBattleAdvisor.ReadEvent(line)!, [1]) == null && CodexBattleAdvisor.ReadEvent(line.Replace("agent_message", "error")) == null, "无效换宠与非答案事件必须忽略");
     }
 
     private static void CheckTradeAndGuards(CombatCatalog catalog, BattleSkillEffectOverlay overlay)
@@ -1012,7 +1066,7 @@ internal static class BattleAdviceChecks
         using var session = new AdviceSession((input, token) =>
         {
             if (Interlocked.Increment(ref calls) == 1) { firstToken = token; return delayed.Task; }
-            return Task.FromResult<BattleAdvice?>(new BattleAdvice(3, "新对局建议", Plan: "先清强再续航"));
+            return Task.FromResult<BattleAdvice?>(new BattleAdvice(3, "新对局建议"));
         }, Post, () => { refreshThread = Environment.CurrentManagedThreadId; refreshes++; }, report: messages.Add);
         session.Update(board);
         WaitUntil(() => Volatile.Read(ref calls) == 1);
@@ -1053,12 +1107,12 @@ internal static class BattleAdviceChecks
         using var planner = new AdviceSession((input, token) =>
         {
             plans.Add(input.OpeningPlan);
-            return Task.FromResult<BattleAdvice?>(new BattleAdvice(2, "控场", Plan: "先清强再续航"));
-        }, Post, () => completed++);
+            return Task.FromResult<BattleAdvice?>(new BattleAdvice(2, "控场"));
+        }, Post, () => completed++, plan: (_, _) => Task.FromResult<string?>("先清强再续航"), debounceMs: 0);
         planner.Update(board);
-        WaitUntil(() => completed == 1);
-        planner.Update(null);
-        planner.Update(switched with { Round = board.Round + 1 });
+        WaitUntil(() => completed == 1 && !planner.Planning);
+        planner.Pause();
+        planner.Update(board with { Round = board.Round + 1 });
         WaitUntil(() => completed == 2);
         planner.Update(board with { BattleStart = board.BattleStart.AddMinutes(1) });
         WaitUntil(() => completed == 3);

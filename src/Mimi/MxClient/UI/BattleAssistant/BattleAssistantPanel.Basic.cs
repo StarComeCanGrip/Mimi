@@ -34,19 +34,21 @@ internal sealed partial class BattleAssistantPanel
 	{
 		var config = ApplicationStartup.GetConfig();
 		if (mode == AdviceMode(config)) return;
+		AdviceProviders? providers = null;
 		if (mode == 2)
 		{
 			_advicePicker.SelectedIndex = AdviceMode(config);
-			if (!System.IO.File.Exists(CodexBattleAdvisor.Executable))
+			try { providers = AdviceProviders.Load(AdviceProviders.ConfigPath); }
+			catch (AdviceFailure failure)
 			{
-				MessageBox.Show(owner, "未找到 npm 安装的 Windows x64 Codex CLI，请先安装并登录。", "实时选招推荐");
+				MessageBox.Show(owner, failure.Message, "实时选招推荐");
 				return;
 			}
-			if (MessageBox.Show(owner, "仅本次启动启用：微端调用本机 Codex，使用你配置的模型服务（可能为第三方），向该服务发送本局双方宠物、技能、PP、血量、战斗状态和估伤，可能消耗额度。不会附带账号、昵称或战斗日志。\n\n控制台显示局面、进度和建议。关闭窗口不影响推荐。超时保留本地判断，不自动出招或换宠。确认信任当前模型服务并启用？",
-				"启用 Codex 推荐", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+			if (MessageBox.Show(owner, providers.Description + "\n\n仅本次启动启用。上述程序以当前用户权限运行，可调用第三方模型。微端提供双方宠物、技能、PP、血量、战斗状态和估伤，不附带账号、昵称或战斗日志。全局分析会额外请求模型，可能消耗额度。\n\n默认仅建议，超时保留本地判断。确认信任上述程序及其模型服务并启用？",
+				"启用 AI 推荐", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 		}
 		config.ShowBattleAdvice = mode != 0;
-		config.UseCodexAdvice = mode == 2;
+		config.AdviceProviders = providers;
 		_advicePicker.SelectedIndex = mode;
 		config.Save();
 		_setStatus?.Invoke(mode switch { 2 => "AI推荐已开启（仅本次启动）", 1 => "已切换到本地推荐", _ => "已关闭选招推荐" });

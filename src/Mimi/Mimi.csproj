@@ -25,6 +25,7 @@
   <ItemGroup>
     <EmbeddedResource Include="../../docs/使用说明.txt" LogicalName="Mimi.HelpText" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/SKILL.md" LogicalName="Mimi.BattleTurnSkill" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/strategy.md" LogicalName="Mimi.BattleTurnSkill.strategy" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/anulani.md" LogicalName="Mimi.BattleTurnSkill.3004" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/youjin-jumo.md" LogicalName="Mimi.BattleTurnSkill.3446" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/crystal-giant.md" LogicalName="Mimi.BattleTurnSkill.3300" />

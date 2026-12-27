@@ -34,8 +34,8 @@ internal static class CodexBattleAdvisor
 		if (!content.Contains($"name: {SkillName}", StringComparison.Ordinal)) throw new AdviceFailure("实时选招 Skill 标识不符");
 		return content;
 	});
-	private const string OpeningSchema = """
-		{"type":"object","properties":{"slot":{"type":"integer","enum":[1,2,3,4]},"reason":{"type":"string"},"plan":{"type":"string"}},"required":["slot","reason","plan"],"additionalProperties":false}
+	private const string PlanSchema = """
+		{"type":"object","properties":{"plan":{"type":"string"}},"required":["plan"],"additionalProperties":false}
 		""";
 	private const string Schema = """
 		{"type":"object","properties":{"slot":{"type":"integer","enum":[1,2,3,4]},"reason":{"type":"string"}},"required":["slot","reason"],"additionalProperties":false}
@@ -56,11 +56,12 @@ internal static class CodexBattleAdvisor
 		return reader.ReadToEnd().Trim();
 	}
 
-	internal static string Prompt(AdviceBoard board)
+	internal static string Prompt(AdviceBoard board, bool strategy = false, bool envelope = false)
 	{
-		AdvicePet[] pets = board.OpeningPlan == null || board.Mine[0].Hp == 0 || board.Rival[0].Hp == 0
+		AdvicePet[] pets = strategy || board.Mine[0].Hp == 0 || board.Rival[0].Hp == 0
 			? board.Mine.Concat(board.Rival).ToArray() : [board.Mine[0], board.Rival[0]];
 		var rules = new StringBuilder(TurnSkill.Value);
+		if (strategy) rules.AppendLine().AppendLine(Reference("strategy") ?? throw new AdviceFailure("未打包全局规则"));
 		var expanded = pets.Select(pet => pet.Species).Distinct().ToArray();
 		foreach (uint species in expanded)
 			if (Reference(species.ToString()) is { } guide) rules.AppendLine().AppendLine(guide);
@@ -90,17 +91,27 @@ internal static class CodexBattleAdvisor
 			from pet in board.Mine
 			where board.AllowedSwitches.Contains(pet.Index) && combo.Matches(pet, board.Rival[0], entering: true)
 			select new { Mine = pet.Index, Rival = board.Rival[0].Index, combo.Entry }).ToArray();
+		// Keep future matchups visible even when neither pet is active or has a guide.
+		var mirrorPairs = (from mine in board.Mine
+			where mine.Hp > 0 && mine.Species != 0
+			from rival in board.Rival
+			where rival.Hp > 0 && rival.Species == mine.Species
+			select new { mine.Species, Mine = mine.Index, Rival = rival.Index }).ToArray();
 		var context = new
 		{
 			Battle = board with { Local = null }, SkillRules = skillsById, TalentRules = talents,
 			Combos = combos.Length == 0 ? null : combos,
 			SwitchLines = switchLines.Length == 0 ? null : switchLines,
+			MirrorPairs = mirrorPairs.Length == 0 ? null : mirrorPairs,
 			MineVsRival = Matchups(board.Mine, board.Rival), RivalVsMine = Matchups(board.Rival, board.Mine)
 		};
-		string goal = board.OpeningPlan == null
-		? "另给plan，用不超过36字中文写本局目标、后续衔接及遇到什么情况改招，未知信息要用条件句。"
-			: "OpeningPlan仅为早先策略，以当前局面为准。场下未展开的技能与血脉不等于没有，换入后按新对位复核。";
-		return $"使用随附的 ${SkillName}，无需读取本机文件。\n{rules}\n{goal}\n对位表按面板技能属性计算，实际结算先应用 SkillRules 中的条件效果。\n" + JsonSerializer.Serialize(context, Options);
+		string goal = strategy ? "本次是全局模式。只输出 plan。"
+			: "本次是实时模式。只输出 slot 和 reason。场下未展开的技能与血脉不等于没有，换入后按新对位复核。";
+		string instructions = $"使用随附的 ${SkillName}，无需读取本机文件。\n{rules}\n{goal}\n对位表按面板技能属性计算，实际结算先应用 SkillRules 中的条件效果。";
+		if (envelope)
+			return JsonSerializer.Serialize(new { version = 1, role = strategy ? "strategy" : "turn",
+				instructions, context, schema = JsonSerializer.Deserialize<JsonElement>(OutputSchema(board, strategy)) }, Options);
+		return instructions + "\n" + JsonSerializer.Serialize(context, Options);
 
 		object Matchups(AdvicePet[] team, AdvicePet[] opponents) => team.SelectMany(pet => pet.Moves()
 			.Where(move => move.Element > 0 && move.DamageType is 1 or 2).Select(move => move.Element!.Value).Distinct()
@@ -113,27 +124,20 @@ internal static class CodexBattleAdvisor
 			}));
 	}
 
-	internal static BattleAdvice? Parse(string output, int[] allowed, bool opening = false)
+	internal static BattleAdvice? Parse(string output, int[] allowed)
 	{
 		if (output.Length is 0 or > 1024) return null;
 		try
 		{
 			using var json = JsonDocument.Parse(output);
 			var root = json.RootElement;
-			if (root.ValueKind != JsonValueKind.Object || root.EnumerateObject().Count() != (opening ? 3 : 2) ||
+			if (root.ValueKind != JsonValueKind.Object || root.EnumerateObject().Count() != 2 ||
 				!root.TryGetProperty("slot", out var slot) || slot.ValueKind != JsonValueKind.Number ||
 				!slot.TryGetInt32(out int position) || !allowed.Contains(position) ||
 				!root.TryGetProperty("reason", out var reason) || reason.ValueKind != JsonValueKind.String) return null;
 			string text = reason.GetString()!.Trim();
 			if (!ValidText(text, 24)) return null;
-			string? plan = null;
-			if (opening && root.TryGetProperty("plan", out var strategy) && strategy.ValueKind == JsonValueKind.String)
-			{
-				plan = strategy.GetString()!.Trim();
-				if (!ValidText(plan, 72)) return null;
-			}
-			else if (opening) return null;
-			return new BattleAdvice(position, text, true, plan);
+			return new BattleAdvice(position, text, true);
 		}
 		catch (JsonException) { return null; }
 	}
@@ -141,16 +145,50 @@ internal static class CodexBattleAdvisor
 	private static bool ValidText(string value, int limit) => value.Length > 0 && value.Length <= limit &&
 		value.All(character => char.IsLetterOrDigit(character) || "，。、：；%％＋+-→≤≥（）·！？,.:; /".Contains(character));
 
-	internal static async Task<BattleAdvice?> DecideAsync(AdviceBoard board, CancellationToken token)
+	internal static string? ParsePlan(string output)
 	{
-		if (!File.Exists(Executable)) return null;
+		if (output.Length is 0 or > 1024) return null;
+		try
+		{
+			using var json = JsonDocument.Parse(output);
+			var root = json.RootElement;
+			if (root.ValueKind != JsonValueKind.Object || root.EnumerateObject().Count() != 1 ||
+				!root.TryGetProperty("plan", out var plan) || plan.ValueKind != JsonValueKind.String) return null;
+			string value = plan.GetString()!.Trim();
+			return ValidText(value, 120) ? value : null;
+		}
+		catch (JsonException) { return null; }
+	}
+
+	private static int[] Actions(AdviceBoard board) =>
+		board.AllowedSlots.Concat(board.AllowedSwitches.Select(index => -index)).ToArray();
+
+	private static string OutputSchema(AdviceBoard board, bool strategy) => strategy ? PlanSchema :
+		Schema.Replace("[1,2,3,4]", JsonSerializer.Serialize(Actions(board)));
+
+	internal static async Task<BattleAdvice?> DecideAsync(AdviceBoard board, CancellationToken token, AdviceTerminal? terminal = null)
+	{
+		string output = await RequestAsync(board, false, terminal, token).ConfigureAwait(false);
+		return Parse(output, Actions(board));
+	}
+
+	internal static async Task<string?> PlanAsync(AdviceBoard board, CancellationToken token, AdviceTerminal? terminal = null)
+	{
+		string output = await RequestAsync(board with { OpeningPlan = null }, true, terminal, token).ConfigureAwait(false);
+		return ParsePlan(output);
+	}
+
+	private static async Task<string> RequestAsync(AdviceBoard board, bool strategy, AdviceTerminal? terminal, CancellationToken token)
+	{
+		token.ThrowIfCancellationRequested();
+		string prompt = Prompt(board, strategy, terminal?.Format == "json");
+		if (terminal != null) return await terminal.RunAsync(prompt, token).ConfigureAwait(false);
+		if (!File.Exists(Executable)) throw new AdviceFailure("未找到 Codex CLI");
 		var directory = Directory.CreateTempSubdirectory("MimiAdvice-");
 		string schemaPath = Path.Combine(directory.FullName, "answer.json");
 		try
 		{
-			bool opening = board.OpeningPlan == null;
-			var actions = board.AllowedSlots.Concat(board.AllowedSwitches.Select(index => -index)).ToArray();
-			var schema = (opening ? OpeningSchema : Schema).Replace("[1,2,3,4]", JsonSerializer.Serialize(actions));
+			string schema = OutputSchema(board, strategy);
 			await File.WriteAllTextAsync(schemaPath, schema, token).ConfigureAwait(false);
 			var start = new ProcessStartInfo(Executable)
 			{
@@ -161,19 +199,20 @@ internal static class CodexBattleAdvisor
 			foreach (string argument in new[] { "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral",
 				"--json", "-c", "mcp_servers={}", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
 				"--disable", "plugins", "--disable", "hooks", "--disable", "multi_agent", "--enable", "skip_host_skill_discovery",
-				"-c", "web_search=\"disabled\"", "-c", "model_reasoning_effort=\"low\"", "--color", "never", "--output-schema", schemaPath, "-" })
+				"-c", "web_search=\"disabled\"", "-c", strategy ? "model_reasoning_effort=\"medium\"" : "model_reasoning_effort=\"low\"", "--color", "never", "--output-schema", schemaPath, "-" })
 				start.ArgumentList.Add(argument);
 			token.ThrowIfCancellationRequested();
 			using var process = Process.Start(start) ?? throw new InvalidOperationException();
 			try
 			{
 				_ = process.StandardError.BaseStream.CopyToAsync(Stream.Null, token);
-				await process.StandardInput.WriteAsync(Prompt(board).AsMemory(), token).ConfigureAwait(false);
+				await process.StandardInput.WriteAsync(prompt.AsMemory(), token).ConfigureAwait(false);
 				process.StandardInput.Close();
 				while (await process.StandardOutput.ReadLineAsync(token).ConfigureAwait(false) is string line)
 				{
-					var answer = ReadEvent(line, actions, opening);
-					if (answer != null) return answer;
+					var answer = ReadEvent(line);
+					if (answer != null && (strategy ? ParsePlan(answer) != null : Parse(answer, Actions(board)) != null))
+						return answer;
 				}
 				throw new AdviceFailure("进程未返回可用结果，请检查本机模型配置");
 			}
@@ -193,7 +232,7 @@ internal static class CodexBattleAdvisor
 		}
 	}
 
-	internal static BattleAdvice? ReadEvent(string line, int[] actions, bool opening)
+	internal static string? ReadEvent(string line)
 	{
 		if (line.Length is 0 or > 32768) return null;
 		try
@@ -206,7 +245,7 @@ internal static class CodexBattleAdvisor
 			if (!type.ValueEquals("item.completed") || !root.TryGetProperty("item", out var item) ||
 				!item.TryGetProperty("type", out var kind) || !kind.ValueEquals("agent_message") ||
 				!item.TryGetProperty("text", out var text) || text.ValueKind != JsonValueKind.String) return null;
-			return Parse(text.GetString()!, actions, opening);
+			return text.GetString();
 		}
 		catch (JsonException) { return null; }
 	}

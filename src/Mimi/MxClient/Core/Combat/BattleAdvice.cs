@@ -4,7 +4,7 @@ using MxClient.Core.Combat.Rules;
 
 namespace MxClient.Core.Combat;
 
-internal sealed record BattleAdvice(int Slot, string Reason, bool FromCodex = false, string? Plan = null, string? SwitchName = null);
+internal sealed record BattleAdvice(int Slot, string Reason, bool FromCodex = false, string? SwitchName = null);
 
 internal static class BattleAdvisor
 {

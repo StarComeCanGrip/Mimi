@@ -10,7 +10,8 @@
 
 - 通用选招规则在 [SKILL.md](.agents/skills/mimi-battle-turn/SKILL.md)。宠物、天气和技能的专项说明可从[资料索引](.agents/skills/mimi-battle-turn/references/index.md)查找，连招条件在 [combos.json](.agents/skills/mimi-battle-turn/references/combos.json)。
 - 主程序在编译时嵌入规则。修改后需重新构建主程序并重启微端。新增宠物资料时，还要在 [Mimi.csproj](src/Mimi/Mimi.csproj) 中登记对应的资源名。
-- 使用 AI 推荐需在本机安装并登录 Windows x64 版 Codex CLI（npm 安装）。请求会把选招规则和当局数据发给配置的模型服务，可能消耗额度。详见[使用说明](docs/使用说明.txt)。
+- [离线对线测试](tests/CombatRecoveryChecks/对线测试.md) 可比较俄尔对不同原阵位的协奏进度，以及阿努内战的先后手、四槽 PP 和反制路线。
+- 实时选招和后台全局分析可分别接入其他终端。默认使用 npm 安装的 Windows x64 Codex CLI。启用后会把选招规则和当局数据发给配置的模型服务，可能消耗额度。见 [AI 终端接入与离线回放](docs/AI终端接入.md) 和 [使用说明](docs/使用说明.txt)。
 
 ## 源码导航
 

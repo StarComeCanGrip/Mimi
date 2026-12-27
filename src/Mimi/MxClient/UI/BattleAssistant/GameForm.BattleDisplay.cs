@@ -35,7 +35,8 @@ public sealed partial class GameForm
 	{
 		StopAdviceLink("推荐模式已切换，联动停止");
 		_shownAdvice = null;
-		_adviceSession?.Update(null);
+		_adviceSession?.Dispose();
+		_adviceSession = null;
 		_adviceInBattle = false;
 		_adviceConsole?.Dispose();
 		_adviceConsole = null;
@@ -75,11 +76,13 @@ public sealed partial class GameForm
 		if (_linkedBattle != null && snapshot.State.MyActive is { Died: true } && local is { Slot: < 0 } &&
 			!snapshot.State.MySpirits.Any(pet => pet.Index != -local.Slot && BattleAdvisor.CanEnter(snapshot.State, pet)))
 		{
-			_adviceSession?.Update(null);
+			_adviceSession?.Pause();
 			return local;
 		}
-		_adviceSession ??= new AdviceSession(CodexBattleAdvisor.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
-			() => { SetStatus("AI 推荐超时或不可用，仅使用本地判断"); RefreshBattleAdvice(); }, report: message => _adviceConsole?.Write(message));
+		var providers = config.AdviceProviders!;
+		_adviceSession ??= new AdviceSession(providers.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
+			() => { SetStatus("AI 推荐超时或不可用，仅使用本地判断"); RefreshBattleAdvice(); },
+			report: message => _adviceConsole?.Write(message), plan: providers.PlanAsync);
 		var answer = _adviceSession.Update(AdviceBoard.Capture(snapshot.State, catalog, local, forecast), snapshot.PreviewOnly);
 		return snapshot.PreviewOnly ? null : answer ?? local;
 	}

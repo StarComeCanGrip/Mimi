@@ -10,6 +10,21 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        try { RunChecks(args); }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine(error);
+            Environment.ExitCode = 1;
+        }
+    }
+
+    private static void RunChecks(string[] args)
+    {
+        if (args[0] == "--terminal-test")
+        {
+            DualAdviceChecks.Terminal(args[1]);
+            return;
+        }
         string directory = Path.GetFullPath(args[0]);
         AssemblyLoadContext.Default.Resolving += (_, name) =>
         {
@@ -17,6 +32,16 @@ internal static class Program
             return File.Exists(path) ? AssemblyLoadContext.Default.LoadFromAssemblyPath(path) : null;
         };
         AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directory, "Mimi.dll"));
+        if (args[1] == "--advice-replay")
+        {
+            AdviceReplay.Run(directory, args.ElementAtOrDefault(2));
+            return;
+        }
+        if (args[1] == "--duel")
+        {
+            PetDuel.Run(directory, args[2..]);
+            return;
+        }
         if (args[1] == "--advice-live-synthetic")
         {
             BattleAdviceChecks.CheckLiveSynthetic(directory, args.Contains("--turn"));

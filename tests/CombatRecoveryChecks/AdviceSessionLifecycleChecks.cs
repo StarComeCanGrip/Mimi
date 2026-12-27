@@ -25,6 +25,7 @@ internal static class AdviceSessionLifecycleChecks
         CheckPauseAndResume(board);
         CheckTimeout(board);
         CheckStalledRequest(board);
+        DualAdviceChecks.Run(board);
     }
 
     private static void CheckStalledRequest(AdviceBoard board)
@@ -58,7 +59,7 @@ internal static class AdviceSessionLifecycleChecks
 
         Check(session.Update(board, preview: true) == null, "动画中只推理，不展示可点击的动作");
         var early = Take(requests);
-        early.Reply.SetResult(new BattleAdvice(2, "动画期先算", Plan: "先保留防控"));
+        early.Reply.SetResult(new BattleAdvice(2, "动画期先算"));
         Take(callbacks)();
         Check(session.Update(board, preview: true) == null && refreshes == 0, "预推理完成不触发点选");
         var opened = board with { AllowedSlots = [2], Local = new BattleAdvice(2, "本地显示更新") };
@@ -68,8 +69,8 @@ internal static class AdviceSessionLifecycleChecks
         var next = board with { Round = board.Round + 1 };
         session.Update(next, preview: true);
         var pending = Take(requests);
-        Check(pending.Board.OpeningPlan == "先保留防控" && session.Update(next) == null && !pending.Token.IsCancellationRequested,
-            "开栏不打断同局面在途请求，保留已复核的策略");
+        Check(pending.Board.OpeningPlan == null && session.Update(next) == null && !pending.Token.IsCancellationRequested,
+            "开栏不打断同局面在途请求，无全局端时独立选招");
         pending.Reply.SetResult(new BattleAdvice(2, "开栏后返回"));
         Take(callbacks)();
         Check(refreshes == 1 && session.Update(next)?.Slot == 2, "推理跨过动画仍正常显示");
@@ -132,22 +133,23 @@ internal static class AdviceSessionLifecycleChecks
             var request = new Request(input, token);
             requests.Add(request);
             return request.Reply.Task.WaitAsync(token);
-        }, callbacks.Add, () => throw new InvalidOperationException("加载时不能发布建议"));
+        }, callbacks.Add, () => throw new InvalidOperationException("加载时不能发布建议"),
+            plan: (_, _) => Task.FromResult<string?>("优先防控"), debounceMs: 0);
         var opening = AdviceBoard.Capture(loading.State, catalog, null);
         Check(session.Update(opening, loading.PreviewOnly) == null, "开战数据到达即请求首招");
         var early = Take(requests);
         Check(early.Board.Round == 0 && early.Board.OpeningPlan == null && early.Board.Allows(1) &&
             early.Board.Mine[0].Slot1?.Pp == 5 && early.Board.Rival[0].Hp == 420, "加载请求包含首发和真实技能PP");
-        var choice = new BattleAdvice(1, "首招", Plan: "优先防控");
+        var choice = new BattleAdvice(1, "首招");
         early.Reply.SetResult(choice);
-        Take(callbacks)();
+        while (session.WaitingForModel || session.Planning) Take(callbacks)();
         Check(session.Update(opening, loading.PreviewOnly) == null, "加载期重复快照不显示缓存动作");
         var gate = new AdviceActionGate();
         gate.TryClick(loading, choice, false, 10, _ => throw new InvalidOperationException("加载期禁止点击"));
         var ready = open();
         var board = AdviceBoard.Capture(ready.State, catalog, null);
         Check(BattleAdvisor.CanChoose(ready) && ready.DecisionOpenedAtMs == 100 &&
-            session.Update(board, ready.PreviewOnly) is { Slot: 1, FromCodex: true, Plan: "优先防控" } && requests.Count == 0,
+            session.Update(board, ready.PreviewOnly) is { Slot: 1, FromCodex: true } && requests.Count == 0,
             "开栏复核加载期的首招和计划，不重复调用");
         session.Update(board with { Round = 1 }, preview: true);
         var next = Take(requests);
@@ -276,7 +278,6 @@ internal static class AdviceSessionLifecycleChecks
 
     private static void CheckLifecycle(AdviceBoard board)
     {
-        const string openingPlan = "先观察再进攻";
         using var callbacks = new BlockingCollection<Action>();
         using var requests = new BlockingCollection<Request>();
         int refreshes = 0;
@@ -295,7 +296,7 @@ internal static class AdviceSessionLifecycleChecks
         var changed = board with { Rival = changedRival };
         Check(session.Update(changed) == null && !opening.Token.IsCancellationRequested && changed.Allows(2),
             "同回合对手免疫变化保留在途请求，选招格仍开放");
-        opening.Reply.SetResult(new BattleAdvice(2, "旧免疫条件", Plan: "过期计划"));
+        opening.Reply.SetResult(new BattleAdvice(2, "旧免疫条件"));
         Take(callbacks)();
         Check(refreshes == 1 && failures == 0 && session.Update(changed) == null && requests.Count == 0,
             "回调按最新免疫条件拒绝仍在允许列表中的旧建议，并刷新本地判断");
@@ -304,13 +305,13 @@ internal static class AdviceSessionLifecycleChecks
         session.Update(next);
         var accepted = Take(requests);
         Check(accepted.Board.OpeningPlan == null, "失效回复里的计划不能进入下一回合");
-        accepted.Reply.SetResult(new BattleAdvice(2, "有效计划", Plan: openingPlan));
+        accepted.Reply.SetResult(new BattleAdvice(2, "有效计划"));
         Take(callbacks)();
 
         var third = next with { Round = next.Round + 1 };
         session.Update(third);
         var queued = Take(requests);
-        Check(queued.Board.OpeningPlan == openingPlan, "同局连续更新沿用已接受的计划");
+        Check(queued.Board.OpeningPlan == null, "实时端无权改写全局计划");
         queued.Reply.SetResult(new BattleAdvice(1, "上一局排队回调"));
         var lateCallback = Take(callbacks);
 

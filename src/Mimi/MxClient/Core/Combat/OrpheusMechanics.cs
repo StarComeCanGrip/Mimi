@@ -184,13 +184,6 @@ public sealed class OrpheusMechanics
 		public AttackResInfo gB6u06tUJK6;
 	}
 
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	internal struct CallbackScope29_0
-	{
-		public ushort qifu0o5SO5J;
-	}
-
 	[CompilerGenerated]
 	private sealed class CallbackScope31_0
 	{
@@ -433,26 +426,11 @@ public sealed class OrpheusMechanics
 								AttackResInfo value5;
 								bool flag10 = dictionary.TryGetValue(key3, out value5);
 								CombatSkill combatSkill2 = ((!flag10 || value5.SkillType != 1) ? null : catalog?.Skill(value5.SkillId));
-								int? num3;
-								if (flag10 && value5.SkillType != 1)
-								{
-									num3 = 0;
-								}
-								else
-								{
-									int? num4 = ((combatSkill == null || combatSkill2 == null) ? ((int?)null) : new int?(Math.Abs(combatSkill.Speed - combatSkill2.Speed) switch
-									{
-										0 => 2, 
-										1 => 1, 
-										_ => 0, 
-									}));
-									int? num5 = num4;
-									num3 = num5;
-								}
-								num2 = num3;
+								if (flag10 && value5.SkillType != 1) num2 = 0;
+								else num2 = combatSkill == null || combatSkill2 == null ? null : ScaleBonus(combatSkill.Speed, combatSkill2.Speed);
 							}
 							ushort orpheusStates = spiritState2.OrpheusStates;
-							spiritState2.OrpheusStates = WIQHHSnKjlf(orpheusStates, spiritState2.Index, flag8, num2, flag9, attackResInfo2.IsMiss);
+							spiritState2.OrpheusStates = AdvanceScales(orpheusStates, spiritState2.Index, flag8, num2, flag9, attackResInfo2.IsMiss);
 							if (flag8 && flag7)
 							{
 								spiritState2.OrpheusTalentAssumed = true;
@@ -696,65 +674,33 @@ public sealed class OrpheusMechanics
 		return P_0.OffenseIndex;
 	}
 
-	private static int VB9HHMlQwfX(int P_0, int P_1)
-	{
-		if (P_0 >= 8)
-		{
-			return 8;
-		}
-		P_0++;
-		if (P_0 > 5 || P_1 > 5)
-		{
-			return P_0;
-		}
-		return P_0 + 1;
-	}
+	internal static int ScaleBonus(int speed, int otherSpeed) => Math.Max(0, 2 - Math.Abs(speed - otherSpeed));
 
-	private static ushort WIQHHSnKjlf(ushort P_0, int P_1, bool P_2, int? P_3, bool P_4, bool P_5)
+	// Bit n represents a possible stack count. Bit 8 persists across switches.
+	internal static ushort AdvanceScales(ushort states, int targetIndex, bool talent, int? bonus, bool flow, bool miss)
 	{
-		P_0 &= 0x1FF;
-		if (P_0 == 0)
+		states &= 0x1FF;
+		if (states == 0) states = 1;
+		ushort next = 0;
+		void Include(int level) => next |= (ushort)(1 << Math.Clamp(level, 0, 8));
+		for (int current = 0; current <= 8; current++)
 		{
-			P_0 = 1;
-		}
-		CallbackScope29_0 P_6 = new CallbackScope29_0
-		{
-			qifu0o5SO5J = 0
-		};
-		int num = 0;
-		do
-		{
-			if ((P_0 & (1 << num)) != 0)
+			if ((states & (1 << current)) == 0) continue;
+			if (current == 8)
 			{
-				if (num == 8)
-				{
-					A7iHHrRMiAQ(8, ref P_6);
-				}
-				else
-				{
-					for (int i = P_3.GetValueOrDefault(); i <= (P_3 ?? 2); i++)
-					{
-						int num2 = ((P_2 && num == 0) ? P_1 : 0);
-						int num3 = P_2 ? (num == 0 ? num2 : i) : 0;
-						if (!P_4 || P_5)
-						{
-							A7iHHrRMiAQ(num + num3, ref P_6);
-						}
-						if (P_4)
-						{
-							A7iHHrRMiAQ(VB9HHMlQwfX(num, num2) + num3, ref P_6);
-						}
-					}
-				}
+				Include(8);
+				continue;
 			}
-			num++;
+			int opening = talent && current == 0 ? targetIndex : 0;
+			int flowGain = current < 5 && opening <= 5 ? 2 : 1;
+			for (int gain = bonus ?? 0; gain <= (bonus ?? 2); gain++)
+			{
+				int add = !talent ? 0 : current == 0 ? opening : gain;
+				if (!flow || miss) Include(current + add);
+				if (flow) Include(current + add + flowGain);
+			}
 		}
-		while (num <= 8);
-		if (P_6.qifu0o5SO5J != 1)
-		{
-			return P_6.qifu0o5SO5J;
-		}
-		return 0;
+		return next == 1 ? (ushort)0 : next;
 	}
 
 	public static Readout? Describe(SpiritState spirit)
@@ -810,11 +756,5 @@ public sealed class OrpheusMechanics
 		{
 			P_3.qJyu0EcWNeU[(P_0, P_1)] = P_2.HpLeft;
 		}
-	}
-
-	[CompilerGenerated]
-	internal static void A7iHHrRMiAQ(int P_0, ref CallbackScope29_0 P_1)
-	{
-		P_1.qifu0o5SO5J |= (ushort)(1 << Math.Clamp(P_0, 0, 8));
 	}
 }

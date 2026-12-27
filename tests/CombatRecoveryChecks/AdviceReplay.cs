@@ -1,0 +1,131 @@
+using System.Collections.Concurrent;
+using System.Text.Json;
+using MxClient.Core.Combat;
+
+internal static class AdviceReplay
+{
+    internal static void Run(string directory, string? path)
+    {
+        path ??= BattleExperienceStore.Root;
+        var data = Path.Combine(directory, "data");
+        var catalog = CombatCatalog.Load(data);
+        Codex.Load(data);
+        int battles = 0, steps = 0, turns = 0, plans = 0, reused = 0, rejected = 0, matches = 0;
+        int missing = 0, mirrors = 0, mirrorBattles = 0, replacements = 0, deferred = 0;
+        var events = new Dictionary<string, int>();
+        Console.WriteLine("历史对局离线回放，实时回复取本地建议，全局回复用版本标记。无模型调用，不执行操作。");
+        foreach (string file in Directory.EnumerateFiles(path, "*.json").Order(StringComparer.Ordinal))
+        {
+            using var stream = File.OpenRead(file);
+            var match = JsonSerializer.Deserialize<BattleExperience>(stream)!;
+            battles++;
+            steps += match.Steps.Length;
+            int startTurns = turns, startPlans = plans, startMirrors = mirrors;
+            using var callbacks = new BlockingCollection<Action>();
+            string? expected = null;
+            AdviceBoard? previous = null;
+            AdviceBoard? input = null;
+            int sent = 0;
+            using var session = new AdviceSession((board, _) =>
+            {
+                input = board;
+                Interlocked.Increment(ref sent);
+                var reply = board.Local == null ? null : CodexBattleAdvisor.Parse(
+                    JsonSerializer.Serialize(new { slot = board.Local.Slot, reason = "离线回放" }),
+                    board.AllowedSlots.Concat(board.AllowedSwitches.Select(i => -i)).ToArray());
+                return Task.FromResult(reply);
+            }, callbacks.Add, () => { }, plan: (board, _) =>
+            {
+                ValidatePrompt(board, true);
+                return Task.FromResult(CodexBattleAdvisor.ParsePlan(JsonSerializer.Serialize(new { plan = $"对局{battles}版本{++plans}" })));
+            }, debounceMs: 0);
+            uint lastRival = 0;
+            foreach (var step in match.Steps)
+            {
+                // Only replay observable decisions. A forced replacement can share a round with a regular action.
+                var action = step.Actions.FirstOrDefault(a => a.Side == "Mine" && a.Kind is "Skill" or "Switch");
+                uint priorSkill = lastRival;
+                lastRival = step.Actions.LastOrDefault(a => a.Side == "Rival" && a.Kind == "Skill")?.Skill ?? lastRival;
+                if (action == null) continue;
+                var state = BattleAdviceChecks.RestorePosition(step);
+                state.StartedAt = DateTime.UnixEpoch.AddDays(battles);
+                state.LastRivalSkillId = priorSkill;
+                if (state.MyActive!.Died) state.Bar = CombatBar.From(1);
+                if (!BattleAdvisor.CanPlan(new BattleSnapshot { InBattle = true, State = state }))
+                {
+                    missing++;
+                    continue;
+                }
+                var forecast = BattleForecast.Build(state, catalog);
+                var local = BattleAdvisor.Recommend(state, catalog, forecast);
+                var board = AdviceBoard.Capture(state, catalog, local, forecast);
+                if (!board.HasActions || local == null || !board.Allows(local.Slot))
+                {
+                    missing++;
+                    continue;
+                }
+                if (state.MyActive.Died) replacements++;
+                if (board.Mine[0].Hp > 0 && board.Mine[0].Species == board.Rival[0].Species) mirrors++;
+                var change = StrategySession.Change(previous, board);
+                if (change != null)
+                {
+                    expected = null;
+                    events[change] = events.GetValueOrDefault(change) + 1;
+                }
+                int priorCount = sent, priorPlans = plans;
+                input = null;
+                session.Update(board, preview: true);
+                bool started = session.Planning;
+                session.Update(board, preview: true);
+                while (session.WaitingForModel || session.Planning)
+                {
+                    if (!callbacks.TryTake(out var callback, 5000)) throw new TimeoutException("等待回放回调超时");
+                    callback();
+                }
+                if (input == null || sent != priorCount + 1 || input.OpeningPlan != expected ||
+                    plans != priorPlans + (started ? 1 : 0) || started && expected != null)
+                    throw new InvalidOperationException($"第{battles}局 R{step.Round} 重复请求、遗漏更新或误用计划");
+                ValidatePrompt(input, false);
+                if (expected != null) reused++;
+                else if (!started) deferred++;
+                previous = board;
+                if (started) expected = $"对局{battles}版本{plans}";
+                turns++;
+                var selected = session.Update(board);
+                if (selected == null)
+                {
+                    if (board.StillLegal(input, local.Slot)) throw new InvalidOperationException("丢失有效回复");
+                    rejected++;
+                }
+                else if (selected.Slot != local.Slot || !board.StillLegal(input, selected.Slot))
+                    throw new InvalidOperationException("非法回复被采纳");
+                if (local.Slot < 0 ? action.SwitchTo == -local.Slot : action.Skill == state.MyActive.SkillIds[local.Slot - 1]) matches++;
+                session.Pause();
+            }
+            if (mirrors != startMirrors) mirrorBattles++;
+            Console.WriteLine($"第{battles,2}局  步骤 {match.Steps.Length,2}  决策 {turns-startTurns,2}  全局 {plans-startPlans,2}  前台内战 {mirrors-startMirrors,2}");
+        }
+        if (turns == 0 || plans + reused + deferred != turns) throw new InvalidOperationException("回放无有效数据或计划计数错误");
+        Console.WriteLine($"{battles} 局 {steps} 步，回放 {turns} 次我方决策（含 {replacements} 次补位），无我方主动动作 {steps-turns-missing} 步，无法还原 {missing} 步。");
+        Console.WriteLine($"全局分析 {plans} 次，沿用有效计划 {reused} 次，合并等待期间独立决策 {deferred} 次。");
+        Console.WriteLine($"按每步最高优先级记录事件 {events.Values.Sum()} 次，{string.Join("，", events.Select(e => e.Key + e.Value))}。");
+        Console.WriteLine($"前台同种内战 {mirrorBattles} 局 {mirrors} 次。安全复核回退 {rejected} 次。本地建议与历史动作相同 {matches} 次。");
+        Console.WriteLine("回放按原历史继续，未模拟改招后的结果。计划假设在下一次决策前返回，以上数据不能推算模型延迟或胜率。");
+    }
+
+    private static void ValidatePrompt(AdviceBoard input, bool strategy)
+    {
+        using var payload = JsonDocument.Parse(CodexBattleAdvisor.Prompt(input, strategy, envelope: true));
+        var root = payload.RootElement;
+        var context = root.GetProperty("context");
+        var board = context.GetProperty("Battle");
+        if (root.GetProperty("role").GetString() != (strategy ? "strategy" : "turn") ||
+            board.TryGetProperty("Local", out _) || board.TryGetProperty("BattleStart", out _) ||
+            (board.TryGetProperty("OpeningPlan", out var plan) ? plan.GetString() : null) != input.OpeningPlan)
+            throw new InvalidOperationException("模型输入有误");
+        int pairs = input.Mine.Sum(p => p.Hp == 0 || p.Species == 0 ? 0 :
+            input.Rival.Count(q => q.Hp > 0 && q.Species == p.Species));
+        if ((context.TryGetProperty("MirrorPairs", out var list) ? list.GetArrayLength() : 0) != pairs)
+            throw new InvalidOperationException("同种对位不完整");
+    }
+}

@@ -74,7 +74,7 @@ internal sealed class AdviceConsole : IDisposable
 			using var input = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
 			if (!AllocConsole()) return 1;
 			DisableQuickEdit();
-			Console.Title = "Mimi · Codex 实时选招";
+			Console.Title = "Mimi · AI 实时选招";
 			using var output = File.OpenHandle(@"\\.\CONOUT$", FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
 			while (input.ReadLine() is string line)
 			{
