@@ -39,7 +39,7 @@ public sealed partial class GameForm
 			return;
 		}
 		var watcher = _battleWatcher;
-		if (MessageBox.Show(this, $"仅本局：自动点选推荐技能、主动换宠和阵亡补位。加载时推理首招，后续在战报结算后提前推理，开栏后最多再等{AdviceActionGate.ModelWaitMs / 1000}秒，超时采用本地建议。只剩一只可补位时直接换入；有多只时最多等模型2秒。估算PP仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」或本局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
+		if (MessageBox.Show(this, "仅本局：自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。当前决策仍有效时等待 AI，调用失败用本地建议。唯一替补直接换入。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」或本局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
 			"AI联动", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 		if (!CanLinkAdvice() || watcher != _battleWatcher || watcher.Snapshot is not { InBattle: true, State.Finished: 0 } current ||
 			current.BroadcastGeneration != snapshot.BroadcastGeneration || current.State.StartedAt != snapshot.State.StartedAt)

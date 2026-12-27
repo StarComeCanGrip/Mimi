@@ -29,9 +29,10 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
 			StandardInputEncoding = new UTF8Encoding(false), StandardOutputEncoding = Encoding.UTF8
 		};
 		foreach (string arg in Args ?? []) start.ArgumentList.Add(arg);
+		start.Environment["MIMI_REASONING_EFFORT"] = CodexBattleAdvisor.ReasoningEffort;
 		token.ThrowIfCancellationRequested();
 		using var process = Process.Start(start) ?? throw new AdviceFailure("终端启动失败");
-		using var stop = token.Register(() => ThreadPool.QueueUserWorkItem(_ => Kill(process)));
+		using var stop = StopOnCancellation(process, token);
 		try
 		{
 			_ = process.StandardError.BaseStream.CopyToAsync(Stream.Null, token);
@@ -54,7 +55,10 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
 		return new string(buffer, 0, length).Trim();
 	}
 
-	private static void Kill(Process process)
+	internal static CancellationTokenRegistration StopOnCancellation(Process process, CancellationToken token) =>
+		token.Register(() => ThreadPool.QueueUserWorkItem(_ => Kill(process)));
+
+	internal static void Kill(Process process)
 	{
 		try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
 		catch (InvalidOperationException) { }
@@ -91,7 +95,7 @@ internal sealed record AdviceProviders(AdviceTerminal? Turn = null, AdviceTermin
 	}
 
 	internal string Description => $"实时选招：{Label(Turn)}\n全局分析：{Label(Strategy)}";
-	private static string Label(AdviceTerminal? terminal) => terminal == null ? "Codex CLI" :
+	private static string Label(AdviceTerminal? terminal) => terminal == null ? $"Codex CLI（{CodexBattleAdvisor.ReasoningEffort}）" :
 		terminal.File + (terminal.Args is { Length: > 0 } ? " " + JsonSerializer.Serialize(terminal.Args) : "");
 
 	internal Task<BattleAdvice?> DecideAsync(AdviceBoard board, CancellationToken token) =>

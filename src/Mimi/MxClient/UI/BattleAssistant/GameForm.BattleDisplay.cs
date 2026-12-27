@@ -56,13 +56,13 @@ public sealed partial class GameForm
 
 	private BattleAdvice? GetBattleAdvice(BattleSnapshot snapshot, AppConfig config)
 	{
-		if (!config.ShowBattleAdvice || snapshot.HasSubmittedSkill || snapshot.Delay is { Active: true, AckAt: not null })
+		if (!config.ShowBattleAdvice)
 		{
-			_adviceSession?.Pause();
+			_adviceSession?.Update(null);
 			return null;
 		}
 		bool useModel = config.UseCodexAdvice && _battleWatcher is { InBattle: true, ReplayActive: false };
-		if (!useModel) _adviceSession?.Pause();
+		if (!useModel) _adviceSession?.Update(null);
 		if (!BattleAdvisor.CanPlan(snapshot) || snapshot.PreviewOnly && !useModel)
 		{
 			_adviceSession?.SuspendPresentation();
@@ -81,7 +81,7 @@ public sealed partial class GameForm
 		}
 		var providers = config.AdviceProviders!;
 		_adviceSession ??= new AdviceSession(providers.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
-			() => { SetStatus("AI 推荐超时或不可用，仅使用本地判断"); RefreshBattleAdvice(); },
+			() => { SetStatus("AI 推荐不可用，仅使用本地判断"); RefreshBattleAdvice(); },
 			report: message => _adviceConsole?.Write(message), plan: providers.PlanAsync);
 		var answer = _adviceSession.Update(AdviceBoard.Capture(snapshot.State, catalog, local, forecast), snapshot.PreviewOnly);
 		return snapshot.PreviewOnly ? null : answer ?? local;
@@ -169,10 +169,10 @@ public sealed partial class GameForm
 				(showDragon && (FrostDragonSkillDisplay.ShowMarks(state.MyActive) || FrostDragonSkillDisplay.ShowMarks(state.RivalActive))) ||
 				(showXiaoyu && (XiaoyuSkillDisplay.ShowMarks(state.MyActive) || XiaoyuSkillDisplay.ShowMarks(state.RivalActive)));
 			bool live = snapshot.InBattle && state.Finished == 0 && host is { IsDisposed: false, Disposing: false };
+			_adviceSession?.ObserveState(snapshot);
 			if (!snapshot.InBattle || state.Finished != 0)
 			{
 				StopAdviceLink("对战结束，本局联动已停止");
-				_adviceSession?.Update(null);
 				if (_adviceInBattle) _adviceConsole?.Write("本局推荐结束，等待下一场对战。");
 				_adviceInBattle = false;
 			}

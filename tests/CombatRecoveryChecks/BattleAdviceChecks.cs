@@ -88,10 +88,10 @@ internal static class BattleAdviceChecks
             actions.Add(action);
             return CombatBarClickResult.Clicked;
         }
-        for (int tick = 0; tick < 13000; tick += 250) gate.TryClick(snapshot, local, true, tick, Click);
-        Check(actions.Count == 0, "模型未超时不能抢先点本地建议");
-        gate.TryClick(snapshot, local, true, 13000, Click);
-        Check(actions.SequenceEqual([new AdviceAction(1, 4000, 0, 0)]), "超时按技能ID点选本地建议");
+        foreach (int tick in new[] { 0, 13000, 15000, 45000, 120000 }) gate.TryClick(snapshot, local, true, tick, Click);
+        Check(actions.Count == 0, "模型仍在推理时不因时间流逝抢点本地建议");
+        gate.TryClick(snapshot, local, false, 120001, Click);
+        Check(actions.SequenceEqual([new AdviceAction(1, 4000, 0, 0)]), "等待结束后按技能ID点选本地建议");
         gate.TryClick(snapshot, ai, false, 13100, Click);
         Check(actions.Count == 1, "迟到模型不能在同一回合再换宠");
         state.Round++;
@@ -122,7 +122,7 @@ internal static class BattleAdviceChecks
                 gate.TryClick(snapshot, local, false, tick, Click);
                 return CombatBarClickResult.Waiting;
             });
-        Check(tries == 60 && actions.Count == 2, "技能栏等待每250毫秒重试，15秒后停止，阻止重入");
+        Check(tries == 69 && actions.Count == 2, "技能栏等待期间限频且阻止重入");
         state.Round++;
         gate.TryClick(snapshot, local, false, 21000, action => CombatBarClickResult.ActionChosen);
         gate.TryClick(snapshot, local, false, 22000, Click);
@@ -151,7 +151,7 @@ internal static class BattleAdviceChecks
                     attempts++;
                     return CombatBarClickResult.Unavailable;
                 });
-            Check(attempts == 60, "持续不可用每250毫秒重试，15秒到期停止");
+            Check(attempts == 65, "持续不可用时按状态限频重试");
             state.Round++;
             gate.TryClick(snapshot, recommended, false, 0, action => CombatBarClickResult.Unavailable);
             gate.TryClick(snapshot, recommended, false, 250, action => CombatBarClickResult.Unknown);
@@ -189,7 +189,7 @@ internal static class BattleAdviceChecks
                 var gate = new AdviceActionGate();
                 var actions = new List<AdviceAction>();
                 for (int tick = 0; tick <= 15000; tick += 250)
-                    gate.TryClick(snapshot, choice, true, tick, action =>
+                    gate.TryClick(snapshot, choice, false, tick, action =>
                     {
                         if (tick < 12000) return CombatBarClickResult.SelectionBarClosed;
                         actions.Add(action);
@@ -369,10 +369,10 @@ internal static class BattleAdviceChecks
         state.Round++;
         other.Hp = 350;
         gate.TryClick(snapshot, change, true, 40, Click);
-        gate.TryClick(snapshot, change, true, 2039, Click);
-        Check(clicks.Count == 2, "有多个替补时给模型两秒");
-        gate.TryClick(snapshot, change, true, 2040, Click);
-        Check(clicks.Count == 3 && clicks.Last().Replacement, "超时按本地换宠建议补位");
+        gate.TryClick(snapshot, change, true, 60000, Click);
+        Check(clicks.Count == 2, "多个替补时持续等待，不抢点本地建议");
+        gate.TryClick(snapshot, change, false, 60001, Click);
+        Check(clicks.Count == 3 && clicks.Last().Replacement, "模型不可用时按本地换宠建议补位");
         state.Round++;
         gate.TryClick(snapshot, change, true, 3000, Click);
         gate.TryClick(snapshot, new BattleAdvice(-4, "模型补位", true), false, 3200, Click);
@@ -391,7 +391,7 @@ internal static class BattleAdviceChecks
         int retries = 0;
         for (int tick = 5000; tick < 30000; tick += 250)
             gate.TryClick(snapshot, change, false, tick, _ => { retries++; return CombatBarClickResult.Waiting; });
-        Check(retries == 28, "开栏后补位等待限频且有次数上限");
+        Check(retries == 50, "开栏后补位限频且不因固定次数丢失补位");
         var animation = new BattleSnapshot { State = state, InBattle = true, BroadcastGeneration = 3, Phase = DecisionPhase.Animation };
         state.Round++;
         for (int tick = 30000; tick < 42000; tick += 250)
@@ -404,10 +404,10 @@ internal static class BattleAdviceChecks
         int probes = 0;
         for (int tick = 44000; tick < 94000; tick += 250)
             gate.TryClick(animation, change, false, tick, _ => { probes++; return CombatBarClickResult.Waiting; });
-        Check(probes == 90, "动画卡住时停止轮询，不无限调用游戏窗口");
+        Check(probes == 100, "长动画期间补位限频且不按秒截断");
         gate.TryClick(snapshot, change, false, 94000, _ => CombatBarClickResult.Unavailable);
         gate.TryClick(snapshot, change, false, 94500, Click);
-        Check(clicks.Count == 7, "动画期次数耗尽不会封锁开栏后的补位");
+        Check(clicks.Count == 7, "长动画后仍可补位");
         state.Round++;
         gate.TryClick(animation, change, false, 95000, _ => CombatBarClickResult.ActionChosen);
         gate.TryClick(snapshot, change, false, 96000, Click);
@@ -1093,15 +1093,12 @@ internal static class BattleAdviceChecks
         Check(session.Update(switched with { Round = switched.Round + 1 }) == null, "新回合立即清空旧建议");
         session.Update(null);
         int failures = 0;
-        using var timeout = new AdviceSession(async (input, token) =>
-        {
-            await Task.Delay(Timeout.Infinite, token);
-            return null;
-        }, Post, () => refreshes++, () => failures++, timeoutMs: 150, report: messages.Add);
-        timeout.Update(board);
+        using var unavailable = new AdviceSession((_, _) => Task.FromException<BattleAdvice?>(new AdviceFailure("终端退出")),
+            Post, () => refreshes++, () => failures++, report: messages.Add);
+        unavailable.Update(board);
         WaitUntil(() => failures == 1);
-        Check(refreshes == 1 && timeout.Update(board) == null, "超时及结束不覆盖本地推荐");
-        Check(messages.Any(message => message.Contains("请求超时")), "超时显示本地回退");
+        Check(refreshes == 1 && unavailable.Update(board) == null, "终端失败时不覆盖本地推荐");
+        Check(messages.Any(message => message.Contains("终端退出")), "终端失败显示本地回退");
         var plans = new List<string?>();
         int completed = 0;
         using var planner = new AdviceSession((input, token) =>

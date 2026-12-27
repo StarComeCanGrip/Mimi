@@ -120,6 +120,7 @@ internal static class AdviceReplay
         var context = root.GetProperty("context");
         var board = context.GetProperty("Battle");
         if (root.GetProperty("role").GetString() != (strategy ? "strategy" : "turn") ||
+            root.GetProperty("reasoningEffort").GetString() != "high" ||
             board.TryGetProperty("Local", out _) || board.TryGetProperty("BattleStart", out _) ||
             (board.TryGetProperty("OpeningPlan", out var plan) ? plan.GetString() : null) != input.OpeningPlan)
             throw new InvalidOperationException("模型输入有误");

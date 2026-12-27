@@ -44,7 +44,7 @@ internal sealed partial class BattleAssistantPanel
 				MessageBox.Show(owner, failure.Message, "实时选招推荐");
 				return;
 			}
-			if (MessageBox.Show(owner, providers.Description + "\n\n仅本次启动启用。上述程序以当前用户权限运行，可调用第三方模型。微端提供双方宠物、技能、PP、血量、战斗状态和估伤，不附带账号、昵称或战斗日志。全局分析会额外请求模型，可能消耗额度。\n\n默认仅建议，超时保留本地判断。确认信任上述程序及其模型服务并启用？",
+			if (MessageBox.Show(owner, providers.Description + "\n\n仅本次启动启用。上述程序以当前用户权限运行，可调用第三方模型。微端提供双方宠物、技能、PP、血量、战斗状态和估伤，不附带账号、昵称或战斗日志。全局分析会额外请求模型，可能消耗额度。\n\n默认仅建议，调用失败保留本地判断。确认信任上述程序及其模型服务并启用？",
 				"启用 AI 推荐", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 		}
 		config.ShowBattleAdvice = mode != 0;

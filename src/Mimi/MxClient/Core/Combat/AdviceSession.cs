@@ -6,13 +6,12 @@ using System.Threading.Tasks;
 namespace MxClient.Core.Combat;
 
 internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<BattleAdvice?>> decide,
-	Action<Action> post, Action refresh, Action? failed = null, int timeoutMs = 15000,
+	Action<Action> post, Action refresh, Action? failed = null,
 	Action<string>? report = null, Func<AdviceBoard, CancellationToken, Task<string?>>? plan = null,
-	int strategyTimeoutMs = 35000, int debounceMs = 250) : IDisposable
+	int debounceMs = 250) : IDisposable
 {
-	private readonly StrategySession? _strategy = plan == null ? null : new(plan, post, report, strategyTimeoutMs, debounceMs);
+	private readonly StrategySession? _strategy = plan == null ? null : new(plan, post, report, debounceMs);
 	internal bool Planning => _strategy?.Pending == true;
-	private const int PreviewTimeoutMs = 45000;
 	private readonly SemaphoreSlim _gate = new(1, 1);
 	private CancellationTokenSource? _pending;
 	private AdviceBoard? _current;
@@ -23,6 +22,27 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 	internal bool WaitingForModel => _pending != null;
 
 	internal void SuspendPresentation() => _latest = null;
+
+	// Even when the overlay is hidden, a settled or submitted turn no longer owns a live request.
+	internal void ObserveState(BattleSnapshot snapshot)
+	{
+		var state = snapshot.State;
+		if (!snapshot.InBattle || state.Finished != 0 ||
+			(_current?.BattleStart ?? _strategy?.BattleStart) is DateTime start && start != state.StartedAt)
+		{
+			Update(null);
+			return;
+		}
+		if (snapshot.HasSubmittedSkill || snapshot.Delay is { Active: true, AckAt: not null } ||
+			snapshot.Phase == DecisionPhase.Resolving || _current is { } board &&
+			(board.Round != state.Round || Changed(board.Mine[0], state.MyActive) || Changed(board.Rival[0], state.RivalActive)))
+			Pause();
+
+		static bool Changed(AdvicePet previous, SpiritState? active) => active is { Id: > 0 } &&
+			(active.Index != previous.Index || active.Id != previous.Species ||
+			active.MaxHp > 0 && active.Died != (previous.Hp == 0 && previous.MaxHp > 0));
+	}
+
 	internal void Pause()
 	{
 		_latest = _current = null;
@@ -55,14 +75,13 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 			if (preview) return null;
 			if (openingWindow && _current.HasActions)
 			{
-				if (_pending != null && (_pending.IsCancellationRequested || !_current.SameBattleState(board))) CancelRequest();
+				if (_pending != null && !_current.SameBattleState(board)) CancelRequest();
 				if (_answer != null)
 				{
 					report?.Invoke($"第 {board.Round + 1} 回合已开放，直接使用预选：{AdviceSummary.Choice(board, _answer)}");
 				}
 				else if (_pending != null)
 				{
-					_pending.CancelAfter(timeoutMs);
 					report?.Invoke($"第 {board.Round + 1} 回合已开放，继续等待原请求，不重发。");
 				}
 				else report?.Invoke($"第 {board.Round + 1} 回合预选无效或不可用，直接转本地，不重发。");
@@ -93,7 +112,6 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 		var request = new CancellationTokenSource();
 		_pending = request;
 		var token = request.Token;
-		request.CancelAfter(_preview ? PreviewTimeoutMs : timeoutMs);
 		_ = Task.Run(() => RunAsync(input, request, token));
 	}
 
@@ -115,7 +133,7 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 			}
 			finally { _gate.Release(); }
 		}
-		catch (OperationCanceledException) { }
+		catch (OperationCanceledException) { failure = "请求已中止"; }
 		catch (AdviceFailure error) { failure = error.Message; }
 		catch (Exception) { failure = "本机调用失败"; }
 		try { post(() => Complete(request, board, answer, failure, elapsed.Elapsed)); }
@@ -136,14 +154,13 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 	{
 		if (!ReferenceEquals(_pending, request)) return;
 		_pending = null;
-		bool timedOut = request.IsCancellationRequested;
 		request.Dispose();
 		_current = board;
 		var current = _latest ?? board;
-		if (timedOut || answer == null || !board.Allows(answer.Slot))
+		if (answer == null || !board.Allows(answer.Slot))
 		{
 			if (_latest == null) return;
-			report?.Invoke($"AI {(timedOut ? "请求超时" : failure)}（{elapsed.TotalSeconds:F1}秒），保留本地判断");
+			report?.Invoke($"AI {failure}（{elapsed.TotalSeconds:F1}秒），保留本地判断");
 			if (!_preview) failed?.Invoke();
 			return;
 		}

@@ -20,10 +20,10 @@ internal static class AdviceSessionLifecycleChecks
         var board = AdviceBoard.Capture(state, catalog, new BattleAdvice(1, "本地选招"));
         CheckLifecycle(board);
         CheckAnimation(board);
-        CheckAnimationBudget(board);
+        CheckAnimationState(board);
         CheckSettlement(catalog);
         CheckPauseAndResume(board);
-        CheckTimeout(board);
+        CheckStateCancellation(board, state);
         CheckStalledRequest(board);
         DualAdviceChecks.Run(board);
     }
@@ -33,16 +33,21 @@ internal static class AdviceSessionLifecycleChecks
         using var callbacks = new BlockingCollection<Action>();
         var stalled = new TaskCompletionSource<BattleAdvice?>(TaskCreationOptions.RunContinuationsAsynchronously);
         int failures = 0;
-        using var session = new AdviceSession((input, _) => input.Round == board.Round ? stalled.Task :
-            Task.FromResult<BattleAdvice?>(new BattleAdvice(2, "新回合")), callbacks.Add, () => { }, () => failures++, timeoutMs: 250);
+        using var started = new BlockingCollection<CancellationToken>();
+        using var session = new AdviceSession((input, token) =>
+        {
+            started.Add(token);
+            return input.Round == board.Round ? stalled.Task : Task.FromResult<BattleAdvice?>(new BattleAdvice(2, "新回合"));
+        }, callbacks.Add, () => { }, () => failures++);
         session.Update(board);
-        Take(callbacks)();
-        Check(failures == 1 && !session.WaitingForModel, "模型不响应取消也能结束等待");
+        var pending = Take(started);
         var next = board with { Round = board.Round + 1 };
         session.Update(next);
+        Check(pending.IsCancellationRequested && !Take(started).IsCancellationRequested, "不响应取消的终端也不能拖住新回合");
+        Take(callbacks)();
         Take(callbacks)();
         stalled.SetResult(new BattleAdvice(1, "过期结果"));
-        Check(session.Update(next)?.Slot == 2 && failures == 1, "挂起请求不占用下一回合或覆盖新建议");
+        Check(session.Update(next)?.Slot == 2 && failures == 0, "挂起请求不占用下一回合或覆盖新建议");
     }
 
     private static void CheckAnimation(AdviceBoard board)
@@ -102,7 +107,7 @@ internal static class AdviceSessionLifecycleChecks
         Check(session.Update(newWeather) == null && requests.Count == 0 && refreshes == 1, "取消后回调不能覆盖本地选招");
     }
 
-    private static void CheckAnimationBudget(AdviceBoard board)
+    private static void CheckAnimationState(AdviceBoard board)
     {
         using var callbacks = new BlockingCollection<Action>();
         using var requests = new BlockingCollection<Request>();
@@ -111,15 +116,14 @@ internal static class AdviceSessionLifecycleChecks
             var request = new Request(input, token);
             requests.Add(request);
             return request.Reply.Task.WaitAsync(token);
-        }, callbacks.Add, () => { }, timeoutMs: 150);
+        }, callbacks.Add, () => { });
         session.Update(board, preview: true);
         var pending = Take(requests);
-        Check(!pending.Token.WaitHandle.WaitOne(300), "长动画不消耗开栏后的请求超时预算");
         Check(session.Update(board) == null && !pending.Token.IsCancellationRequested && requests.Count == 0,
-            "长动画后继续原请求，不重发");
-        Check(pending.Token.WaitHandle.WaitOne(2000), "开栏后才启动普通请求超时保护");
+            "开栏后继续动画期间的原请求，不重发");
+        pending.Reply.SetResult(new BattleAdvice(1, "继续原请求"));
         Take(callbacks)();
-        Check(!session.WaitingForModel && requests.Count == 0, "跨动画的请求只超时一次");
+        Check(!session.WaitingForModel && requests.Count == 0 && session.Update(board)?.Slot == 1, "开栏后可以使用有效答复");
     }
 
     private static void CheckLoading(CombatCatalog catalog, BattleSnapshot loading, Func<BattleSnapshot> open)
@@ -225,14 +229,14 @@ internal static class AdviceSessionLifecycleChecks
         Check(selected == 1 && calls == 1 && !session.WaitingForModel && logs.Count(line => line.StartsWith("正在请求")) == 1 &&
             logs.Any(line => line.Contains("直接使用预选")), "动画结算到重复开栏只请求一次、点一次");
         var fallback = new BattleAdvice(1, "本地兜底");
-        gate.TryClick(ready, fallback, true, 14000, _ => throw new InvalidOperationException("动画时间不应抵扣选招预算"));
+        gate.TryClick(ready, fallback, true, 14000, _ => throw new InvalidOperationException("动画后仍在推理"));
         gate.TryClick(ready, fallback, true, 25999, _ => throw new InvalidOperationException("开栏后应优先等模型"));
         int clicks = 0;
-        gate.TryClick(ready, choice, false, 25999, _ => { clicks++; return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked; });
-        Check(clicks == 1, "动画12秒加开栏近13秒，接近25秒返回的模型建议仍可执行");
+        gate.TryClick(ready, choice, false, 120000, _ => { clicks++; return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked; });
+        Check(clicks == 1, "开栏超过百秒，当前决策仍有效就可执行");
         var lateGate = new AdviceActionGate();
         lateGate.TryClick(ready, fallback, true, 26000, _ => { clicks++; return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked; });
-        Check(clicks == 2, "即便首次可点选检查延后，兜底也按实际开栏时刻计时");
+        Check(clicks == 1, "首次检查较晚也不能提前抢点本地建议");
         Check(CombatRound.ReceiveReport(model, rules, broadcast, new FightResult { Round = 2 }, catalog, null) &&
             !BattleAdvisor.CanPlan(Capture()), "分片未齐不得提前按旧局面推理");
     }
@@ -336,29 +340,45 @@ internal static class AdviceSessionLifecycleChecks
             "关闭后排队回调不得刷新、触发回退或重新开始请求");
     }
 
-    private static void CheckTimeout(AdviceBoard board)
+    private static void CheckStateCancellation(AdviceBoard board, BattleState state)
     {
         using var callbacks = new BlockingCollection<Action>();
-        var reports = new List<string>();
-        int calls = 0;
-        int refreshes = 0;
-        int failures = 0;
-        using var session = new AdviceSession(async (_, token) =>
+        using var requests = new BlockingCollection<Request>();
+        int failures = 0, refreshes = 0;
+        using var session = new AdviceSession((input, token) =>
         {
-            Interlocked.Increment(ref calls);
-            var reply = new TaskCompletionSource<BattleAdvice?>(TaskCreationOptions.RunContinuationsAsynchronously);
-            using var registration = token.Register(() => reply.SetResult(new BattleAdvice(2, "超时后才返回的合法建议")));
-            return await reply.Task.ConfigureAwait(false);
-        }, callbacks.Add, () => refreshes++, () => failures++, timeoutMs: 100, report: reports.Add);
-
-        session.Update(board);
-        Take(callbacks)();
-        Take(callbacks)();
-        var advice = session.Update(board);
-        Check(advice == null && (advice ?? board.Local)?.Slot == 1 && !session.WaitingForModel &&
-            Volatile.Read(ref calls) == 1 && failures == 1 && refreshes == 0 &&
-            reports.Count(message => message.Contains("请求超时") && message.Contains("保留本地判断")) == 1,
-            "超时后即使模拟请求返回合法格也只回退一次，并保留本地选招");
+            var request = new Request(input, token);
+            requests.Add(request);
+            return request.Reply.Task;
+        }, callbacks.Add, () => refreshes++, () => failures++);
+        var next = state.Copy();
+        next.Round++;
+        var switched = state.Copy();
+        switched.RivalActive!.Id++;
+        var ended = state.Copy();
+        ended.Finished = 1;
+        foreach (var stop in new[]
+        {
+            new BattleSnapshot { InBattle = true, State = state, HasSubmittedSkill = true },
+            new BattleSnapshot { InBattle = true, State = state, Delay = new(true, 1, 2, 0) },
+            new BattleSnapshot { InBattle = true, State = state, Phase = DecisionPhase.Resolving },
+            new BattleSnapshot { InBattle = true, State = next },
+            new BattleSnapshot { InBattle = true, State = switched },
+            new BattleSnapshot { InBattle = true, State = ended },
+            new BattleSnapshot { InBattle = false, State = state }
+        })
+        {
+            session.Update(board);
+            var pending = Take(requests);
+            session.SuspendPresentation();
+            session.ObserveState(new BattleSnapshot { InBattle = true, State = state, CapturedAtMs = 900000, DecisionOpenedAtMs = 1 });
+            Check(session.WaitingForModel && !pending.Token.IsCancellationRequested, "同一局面不因隐藏或时间变化停止");
+            session.ObserveState(stop);
+            Check(pending.Token.IsCancellationRequested && !session.WaitingForModel, "状态失效必须取消旧请求");
+            pending.Reply.SetResult(new BattleAdvice(2, "迟到回复"));
+            Take(callbacks)();
+            Check(failures == 0 && refreshes == 0, "正常取消不得误报失败或显示旧回复");
+        }
     }
 
     private sealed record Request(AdviceBoard Board, CancellationToken Token)

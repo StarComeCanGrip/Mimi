@@ -68,14 +68,19 @@ internal static class DualAdviceChecks
         last.Reply.SetResult("不能跨局");
         Take(callbacks)();
 
+        var stalled = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
         using var slow = new AdviceSession((_, _) => Task.FromResult<BattleAdvice?>(new(1, "先手")),
-            callbacks.Add, () => { }, plan: (_, _) => new TaskCompletionSource<string?>().Task,
-            strategyTimeoutMs: 100, debounceMs: 0);
+            callbacks.Add, () => { }, plan: (_, _) => stalled.Task, debounceMs: 0);
         slow.Update(board);
-        while (slow.Planning || slow.WaitingForModel) Take(callbacks)();
-        Check(slow.Update(board)?.Slot == 1 && !slow.Planning, "全局超时不影响已选动作");
+        while (slow.WaitingForModel) Take(callbacks)();
+        Check(slow.Update(board)?.Slot == 1 && slow.Planning, "全局持续推理不影响已选动作");
+        slow.Pause();
+        Check(slow.Planning, "提交后全局端继续工作");
+        slow.ObserveState(new BattleSnapshot { InBattle = false, State = new CombatModel().State });
+        Take(callbacks)();
+        Check(!slow.Planning, "结束对局时停止全局推理");
         CheckTerminal(board);
-        Console.WriteLine("双路并发、策略更新、迟到取消、超时及两种外部终端协议通过。");
+        Console.WriteLine("双路并发、策略更新、按状态取消、high 推理参数及两种外部终端协议通过。");
     }
 
     private static void CheckTerminal(AdviceBoard board)
@@ -106,6 +111,7 @@ internal static class DualAdviceChecks
     {
         Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
         string input = Console.In.ReadToEnd();
+        Check(Environment.GetEnvironmentVariable("MIMI_REASONING_EFFORT") == "high", "外部终端应收到 high");
         if (arg == "prompt")
         {
             Check(input.Contains("全局模式。只输出 plan") && input.Contains("MirrorPairs"), "全局文本模式");
@@ -115,6 +121,7 @@ internal static class DualAdviceChecks
         using var json = JsonDocument.Parse(input);
         var root = json.RootElement;
         Check(arg == "参数 含空格" && root.GetProperty("version").GetInt32() == 1 &&
+            root.GetProperty("reasoningEffort").GetString() == "high" &&
             root.GetProperty("role").GetString() == "turn" &&
             root.GetProperty("context").GetProperty("MirrorPairs").GetArrayLength() == 1 &&
             root.GetProperty("schema").GetProperty("properties").GetProperty("slot").GetProperty("enum")[0].GetInt32() == 1,

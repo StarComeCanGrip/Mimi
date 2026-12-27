@@ -9,21 +9,12 @@ internal readonly record struct AdviceAction(int Actor, ushort Skill, int Target
 
 internal sealed class AdviceActionGate
 {
-	internal const int ModelWaitMs = 13000;
-	private const int SelectionWindowMs = 15000;
 	private const int SelectionRetryMs = 250;
-	internal const int ReplacementWaitMs = 2000;
 	private const int ReplacementRetryMs = 500;
-	private const int AnimationProbeLimit = 45000 / ReplacementRetryMs;
-	private const int ReplacementRetryLimit = 14000 / ReplacementRetryMs;
 	private readonly record struct Turn(int Generation, DateTime Start, uint Round);
 	private sealed class Choice
 	{
-		internal (int Mine, int Rival) Leads;
-		internal long FirstChoiceAt;
 		internal long RetryAt;
-		internal int AnimationProbes;
-		internal int Attempts;
 		internal bool Done;
 	}
 
@@ -50,25 +41,10 @@ internal sealed class AdviceActionGate
 		if (!_choices.TryGetValue(phase, out var choice))
 			_choices[phase] = choice = new Choice();
 		if (choice.Done || now < choice.RetryAt) return null;
-		bool probingReplacement = actor.Died && snapshot.Phase == DecisionPhase.Animation;
-		if (probingReplacement && choice.AnimationProbes >= AnimationProbeLimit) return null;
-		if (choice.Leads != (state.MyActiveIndex, state.RivalActiveIndex))
-		{
-			choice.Leads = (state.MyActiveIndex, state.RivalActiveIndex);
-			choice.FirstChoiceAt = !actor.Died && snapshot.DecisionOpenedAtMs is long openedAt ? Math.Min(now, openedAt) : now;
-		}
-		if (!actor.Died && now - choice.FirstChoiceAt >= SelectionWindowMs)
-		{
-			choice.Done = true;
-			return CombatBarClickResult.SelectionBarClosed;
-		}
 		if (advice == null) return null;
-		if (waitingForModel && !advice.FromCodex)
-		{
-			int wait = actor.Died ? ReplacementWaitMs : ModelWaitMs;
-			if (now - choice.FirstChoiceAt < wait && (!actor.Died || state.MySpirits.Any(pet =>
-				pet.Index != -advice.Slot && BattleAdvisor.CanEnter(state, pet)))) return null;
-		}
+		// A forced replacement with only one legal target needs no model choice.
+		if (waitingForModel && !advice.FromCodex && (!actor.Died || state.MySpirits.Any(pet =>
+			pet.Index != -advice.Slot && BattleAdvisor.CanEnter(state, pet)))) return null;
 		AdviceAction action;
 		if (advice.Slot is >= 1 and <= 4)
 		{
@@ -88,29 +64,10 @@ internal sealed class AdviceActionGate
 		try
 		{
 			var result = click(action);
-			if (result == null)
+			if (result is null or CombatBarClickResult.Waiting or CombatBarClickResult.SelectionBarClosed or CombatBarClickResult.Unavailable)
 			{
-				choice.RetryAt = now + SelectionRetryMs;
-				return null;
-			}
-			if (result is CombatBarClickResult.Waiting or CombatBarClickResult.SelectionBarClosed or CombatBarClickResult.Unavailable)
-			{
-				if (!action.Replacement)
-				{
-					choice.RetryAt = now + SelectionRetryMs;
-					return CombatBarClickResult.Waiting;
-				}
-				if (probingReplacement)
-				{
-					choice.RetryAt = now + ReplacementRetryMs;
-					return ++choice.AnimationProbes < AnimationProbeLimit ? CombatBarClickResult.Waiting : CombatBarClickResult.Unavailable;
-				}
-				if (++choice.Attempts < ReplacementRetryLimit)
-				{
-					choice.RetryAt = now + ReplacementRetryMs;
-					return CombatBarClickResult.Waiting;
-				}
-				result = CombatBarClickResult.Unavailable;
+				choice.RetryAt = now + (action.Replacement ? ReplacementRetryMs : SelectionRetryMs);
+				return result == null ? null : CombatBarClickResult.Waiting;
 			}
 			choice.Done = true;
 			return result;

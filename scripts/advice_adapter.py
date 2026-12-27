@@ -1,5 +1,6 @@
 """Mimi v1 JSON adapter for a CLI that takes a UTF-8 prompt on stdin."""
 import json
+import os
 import subprocess
 import sys
 
@@ -17,8 +18,9 @@ def main():
         json.dumps(request["schema"], ensure_ascii=False),
         json.dumps(request["context"], ensure_ascii=False),
     ))
+    env = dict(os.environ, MIMI_REASONING_EFFORT=request.get("reasoningEffort", "high"))
     reply = subprocess.run(
-        sys.argv[1:], input=prompt.encode("utf-8"), stdout=subprocess.PIPE, check=True,
+        sys.argv[1:], input=prompt.encode("utf-8"), stdout=subprocess.PIPE, check=True, env=env,
     ).stdout.decode("utf-8-sig").replace("\r\n", "\n").strip()
     if reply.startswith(("```json\n", "```\n")) and reply.endswith("```"):
         reply = reply.split("\n", 1)[1][:-3]

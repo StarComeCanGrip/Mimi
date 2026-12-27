@@ -16,6 +16,7 @@ internal sealed class AdviceFailure(string message) : Exception(message);
 internal static class CodexBattleAdvisor
 {
 	internal const string SkillName = "mimi-battle-turn";
+	internal const string ReasoningEffort = "high";
 	private sealed record Combo(uint Species, ushort[] Moves, string Plan, uint Opponent = 0, string? Entry = null)
 	{
 		internal bool Matches(AdvicePet pet, AdvicePet target, bool entering = false) => pet.Active != entering && pet.Hp > 0 && pet.Species == Species &&
@@ -109,7 +110,7 @@ internal static class CodexBattleAdvisor
 			: "本次是实时模式。只输出 slot 和 reason。场下未展开的技能与血脉不等于没有，换入后按新对位复核。";
 		string instructions = $"使用随附的 ${SkillName}，无需读取本机文件。\n{rules}\n{goal}\n对位表按面板技能属性计算，实际结算先应用 SkillRules 中的条件效果。";
 		if (envelope)
-			return JsonSerializer.Serialize(new { version = 1, role = strategy ? "strategy" : "turn",
+			return JsonSerializer.Serialize(new { version = 1, role = strategy ? "strategy" : "turn", reasoningEffort = ReasoningEffort,
 				instructions, context, schema = JsonSerializer.Deserialize<JsonElement>(OutputSchema(board, strategy)) }, Options);
 		return instructions + "\n" + JsonSerializer.Serialize(context, Options);
 
@@ -199,10 +200,11 @@ internal static class CodexBattleAdvisor
 			foreach (string argument in new[] { "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral",
 				"--json", "-c", "mcp_servers={}", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
 				"--disable", "plugins", "--disable", "hooks", "--disable", "multi_agent", "--enable", "skip_host_skill_discovery",
-				"-c", "web_search=\"disabled\"", "-c", strategy ? "model_reasoning_effort=\"medium\"" : "model_reasoning_effort=\"low\"", "--color", "never", "--output-schema", schemaPath, "-" })
+				"-c", "web_search=\"disabled\"", "-c", $"model_reasoning_effort=\"{ReasoningEffort}\"", "--color", "never", "--output-schema", schemaPath, "-" })
 				start.ArgumentList.Add(argument);
 			token.ThrowIfCancellationRequested();
 			using var process = Process.Start(start) ?? throw new InvalidOperationException();
+			using var stop = AdviceTerminal.StopOnCancellation(process, token);
 			try
 			{
 				_ = process.StandardError.BaseStream.CopyToAsync(Stream.Null, token);
@@ -216,14 +218,7 @@ internal static class CodexBattleAdvisor
 				}
 				throw new AdviceFailure("进程未返回可用结果，请检查本机模型配置");
 			}
-			finally
-			{
-				if (!process.HasExited)
-				{
-					try { process.Kill(entireProcessTree: true); }
-					catch (InvalidOperationException) { }
-				}
-			}
+			finally { AdviceTerminal.Kill(process); }
 		}
 		finally
 		{
