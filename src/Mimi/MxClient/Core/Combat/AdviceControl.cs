@@ -10,6 +10,8 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 	internal string? PriorityThreat { get; init; }
 	internal int TiedGuardSlot { get; init; }
 	internal int TomeMissRisk { get; init; }
+	internal bool RiskBeforeSwitch { get; init; }
+	internal int ExposedOnEntry { get; init; }
 	private sealed record Threat(CombatSkill Skill, byte Status, string Name);
 	private const string StatusPattern = @"(?<effect>冰冻|睡眠|沉睡|催眠|恐惧|麻醉|混乱|迷惑|束缚|石化|眩晕)";
 	private const string Target = @"(?:对手|对方|对面|敌方|敌人|目标)";
@@ -90,6 +92,14 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 		}
 		int[] switches = state.MySpirits.Where(candidate => BattleAdvisor.CanEnter(state, candidate) &&
 			all.All(threat => Immune(candidate, threat.Status, field))).Select(candidate => candidate.Index).ToArray();
+		bool CanHitOld(Threat threat) => !pet.Died && (forcedFirst.HasValue ? !forcedFirst.Value :
+			field == 7 ? threat.Skill.Speed <= 8 : threat.Skill.Speed >= 8);
+		bool CanHitNew(Threat threat) => pet.Died || (forcedFirst.HasValue ? forcedFirst.Value :
+			field == 7 ? threat.Skill.Speed >= 8 : threat.Skill.Speed <= 8);
+		int exposedOnEntry = 0;
+		foreach (var candidate in state.MySpirits.Where(candidate => BattleAdvisor.CanEnter(state, candidate)))
+			if (all.Any(threat => CanHitNew(threat) && !Immune(candidate, threat.Status, field)))
+				exposedOnEntry |= 1 << candidate.Index;
 		if (risks.Count > 0) notes.Add($"第{string.Join('、', risks)}格可能先被控（含同速）");
 		if (guard != 0) notes.Add($"第{guard}格可尝试先开防控");
 		else if (tiedGuard != 0) notes.Add($"第{tiedGuard}格防控同先手，顺序未定");
@@ -97,6 +107,8 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 		return new AdviceControl(string.Join("；", notes), risks.ToArray(), guard, counter, switches)
 		{
 			PriorityThreat = priorityThreat,
+			RiskBeforeSwitch = threats.Any(CanHitOld),
+			ExposedOnEntry = exposedOnEntry,
 			TiedGuardSlot = tiedGuard,
 			TomeMissRisk = tomeMissRisk
 		};

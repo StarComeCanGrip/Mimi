@@ -114,6 +114,7 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 		report(AdviceSummary.Describe(board));
 		if (_preview) report(board.Round == 0 ? "已收到双方阵容，加载期间提前推理首招和本局策略。" :
 			"战报已结算，动画期间提前推理下一回合。");
+		if (board.OpeningPlan == null) report($"实时选招 Skill：{CodexBattleAdvisor.SkillName}（微端内置）");
 		report($"正在请求 Codex 决定第 {board.Round + 1} 回合行动{(board.OpeningPlan == null ? "并制定本局策略" : "")}…");
 	}
 

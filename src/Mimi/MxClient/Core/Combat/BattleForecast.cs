@@ -17,6 +17,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 	[JsonIgnore] internal int SafeRecovery { get; init; }
 	[JsonIgnore] internal int LethalBeforeMove { get; init; }
 	[JsonIgnore] internal bool CanContestTome { get; init; }
+	[JsonIgnore] internal bool PreferRelay { get; init; }
 	public string? ControlRisk => Control?.Summary;
 	private sealed record Hit(int Slot, int Priority, int Min, int Max, string Text, bool Uncertain, bool MissingDamage);
 
@@ -54,6 +55,13 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			string verdict = lowRoll ? "低值也够" : "需高伤";
 			race = $"第{hit.Slot}格{verdict}" + (danger != null ? $"；双方有击倒机会，{order}" : "");
 			if (control?.AtRisk.Contains(hit.Slot) == true) { race += "，可能先被控制"; continue; }
+			if (rival.Id == 3300 && rival.Hp < rival.MaxHp && !MineFirst(hit.Priority, 14) &&
+				Array.IndexOf(rival.SkillIds, (ushort)3650) is >= 0 and var charge && rival.KnownPpAt(charge) != 0 &&
+				hit.Min < enemyHealth + Math.Min(rival.MaxHp - rival.Hp, (rival.MaxHp + 1) / 2))
+			{
+				race += "，14电荷可先回，非稳杀";
+				continue;
+			}
 			if (!hit.Uncertain && lowRoll && (danger == null || MineFirst(hit.Priority, danger.Priority)))
 			{
 				finisher = new BattleAdvice(hit.Slot, danger == null ? "估伤低值够，尝试收尾" : $"先手较高，{verdict}，抢收尾");
@@ -91,10 +99,18 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 		var risks = new List<string>();
 		bool hitBeforeSwitch = !mine.Died && incoming.Any(hit => EnemyFirst(hit.Priority, 8) && hit.Max >= health);
 		if (hitBeforeSwitch) risks.Add("8速换宠前原宠可能先被击倒");
+		if (control?.RiskBeforeSwitch == true && state.Bar.CanChangeSpirit) risks.Add("8速换宠前原宠可能被控");
 		BattleAdvice? change = null;
 		double best = double.NegativeInfinity;
 		bool forced = mine.Died || !state.Bar.CanAttack || (mine.SkillIds.Any(id => id != 0) &&
 			Enumerable.Range(0, 4).All(slot => mine.SkillIds[slot] == 0 || mine.KnownPpAt(slot) == 0));
+		bool preferRelay = false;
+		bool canLeave = !forced && danger == null && control?.RiskBeforeSwitch != true && field != 7 && forcedFirst == null &&
+			!outgoing.Any(hit => hit.Max >= enemyHealth || hit.MissingDamage && mine.OrpheusEchoEndRound > state.Round);
+		bool preserveMirror = canLeave && mine.Id == 3244 && rival.Id == 3300 && strategy.Preserve(mine.Index) &&
+			incoming.Any(hit => rival.SkillIds[hit.Slot - 1] == 1768 && hit.Max > 0);
+		bool leaveConcert = canLeave && mine.Id == 3004 && rival.Id == 3244 && FixedDamageForecast.Concert(rival, mine) &&
+			incoming.Any(hit => rival.SkillIds[hit.Slot - 1] is 3454 or 3455);
 		foreach (var pet in state.MySpirits.Where(pet => BattleAdvisor.CanEnter(state, pet)))
 		{
 			var nextHits = Hits(rival, pet, false);
@@ -102,26 +118,43 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			int worst = threats.Max(hit => (int?)hit.Max) ?? 0;
 			int hp = pet.Hp + Math.Max(0, pet.Shield);
 			bool unknown = nextHits.Count == 0 || threats.Any(hit => hit.Uncertain || hit.MissingDamage || hit.Max == 0);
-			bool exposed = control != null && !control.ImmuneSwitches.Contains(pet.Index);
-			bool avoidsControl = control is { GuardSlot: 0, AtRisk.Length: > 0 } && !exposed;
-			bool unsafeEntry = exposed || worst >= hp || unknown || worst * 2 >= hp;
+			bool exposed = ((control?.ExposedOnEntry ?? 0) & (1 << pet.Index)) != 0;
+			bool vulnerable = control != null && !control.ImmuneSwitches.Contains(pet.Index);
+			bool avoidsControl = control is { GuardSlot: 0, AtRisk.Length: > 0, RiskBeforeSwitch: false } && !exposed;
+			bool unsafeEntry = exposed || (vulnerable && control?.RiskBeforeSwitch == true) || worst >= hp || unknown || worst * 2 >= hp;
 			if (unsafeEntry) unsafeSwitches |= 1 << pet.Index;
 			risks.Add($"{pet.Index}号" + (mine.Died ? "补位后下轮" : "换入后") + (worst == 0 ? unknown ? "承伤未知" : "对手估算攻击先动" : $"最高约{worst}/{hp}" + (unknown ? "另有未知" : "")) +
-				(exposed ? "可能被控" : "") + (worst >= hp ? "可能阵亡" : !unsafeEntry ? "可考虑接招" : "") +
+				(exposed ? "可能被控" : vulnerable ? "，下轮需防控" : "") + (worst >= hp ? "可能阵亡" : !unsafeEntry && !vulnerable ? "可考虑接招" : "") +
 				(strategy.Preserve(pet.Index) ? "需保留" : ""));
-			if (!forced && (unsafeEntry || danger == null && (!avoidsControl || mine.FrostSwordIntent > 0 || mine.Stages.Any(stage => stage >= 2)))) continue;
+			bool poemReady = (preserveMirror || leaveConcert) && pet.Id == 2908 &&
+				Array.IndexOf(pet.SkillIds, (ushort)2590) is >= 0 and var poem && pet.KnownPpAt(poem) > 0;
+			bool canRelieve = poemReady && preserveMirror && !unsafeEntry && pet.Hp * 2 > pet.MaxHp &&
+				nextHits.All(hit => hit.Priority < 13 && hit.Max < hp && !hit.MissingDamage);
+			bool breakLoop = poemReady && leaveConcert && !exposed && pet.OrpheusStates is 0 or 1 &&
+				pet.Index < mine.Index && worst < hp && threats.All(hit => !hit.MissingDamage) &&
+				!incoming.Any(hit => hit.MissingDamage) &&
+				nextHits.All(hit => hit.Priority < 13 || !hit.MissingDamage && worst + hit.Max < hp);
+			if (!forced && !canRelieve && !breakLoop && (unsafeEntry || danger == null && (!avoidsControl || mine.FrostSwordIntent > 0 || mine.Stages.Any(stage => stage >= 2)))) continue;
 			var reply = rival.Died ? [] : Hits(pet, rival, true);
 			if (!forced && !Enumerable.Range(0, 4).Any(slot => pet.SkillIds[slot] != 0 && pet.KnownPpAt(slot) > 0)) continue;
 			int nextWorst = nextHits.Max(hit => (int?)hit.Max) ?? 0;
+			bool rescue = mine.Died && AdviceMatchup.RescueBeforeMountain(state, pet) > 0 &&
+				nextHits.All(hit => hit.Priority < 11);
 			bool empty = pet.SkillIds.Any(id => id != 0) && Enumerable.Range(0, 4).All(slot => pet.SkillIds[slot] == 0 || pet.KnownPpAt(slot) == 0);
-			double score = (hp - worst) / (double)Math.Max(1, (int)pet.MaxHp) - (unknown ? 0.35 : 0) +
+			double score = (hp - (rescue ? 0 : worst)) / (double)Math.Max(1, (int)pet.MaxHp) - (unknown ? 0.35 : 0) +
 				Math.Min(1, (reply.Max(hit => (int?)hit.Max) ?? 0) / (double)Math.Max(1, enemyHealth)) * 0.4 -
 				(exposed ? 0.5 : 0) - (strategy.Preserve(pet.Index) ? 0.2 : 0) - (empty ? 2 : 0) -
 				(nextWorst >= hp ? 0.5 : 0) - (strategy.ReserveSupport(pet.Index) ? 0.65 : 0);
 			if (score <= best) continue;
 			best = score;
-			change = new BattleAdvice(-pet.Index, forced ? "比较剩余精力和反打能力" : hitBeforeSwitch ? "换宠有风险，原宠可能先倒" : avoidsControl ? "换入免控，预估承伤较低" : "规避击倒，换入承伤较低",
-				SwitchName: catalog?.Spirit(pet.Id)?.Name ?? $"宠物#{pet.Id}");
+			preferRelay = canRelieve || breakLoop;
+			string reason = rescue ? "11绝境抢在泰山前群删救队" :
+				forced ? "比较剩余精力和反打能力" :
+				canRelieve ? "趁能扛泰山转史妹，留俄尔内战" :
+				breakLoop ? "转未协奏史妹，仍防流徵抓换" :
+				hitBeforeSwitch ? "换宠有风险，原宠可能先倒" :
+				avoidsControl ? "换入免控，预估承伤较低" : "规避击倒，换入承伤较低";
+			change = new BattleAdvice(-pet.Index, reason, SwitchName: catalog?.Spirit(pet.Id)?.Name ?? $"宠物#{pet.Id}");
 		}
 		return new BattleForecast(Describe(outgoing), Describe(incoming), race, string.Join("，", risks), danger != null, finisher, change)
 		{
@@ -129,7 +162,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			Matchup = AdviceMatchup.Describe(state, catalog),
 			CanContestTome = forcedFirst != false && danger is { Priority: 10 } && field != 7 &&
 				!incoming.Any(hit => hit.Priority >= 10 && hit.Min >= health),
-			UnsafeSwitches = unsafeSwitches, LethalBeforeMove = late
+			UnsafeSwitches = unsafeSwitches, LethalBeforeMove = late, PreferRelay = preferRelay
 		};
 
 		List<Hit> Hits(SpiritState source, SpiritState target, bool own)

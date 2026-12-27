@@ -4,6 +4,14 @@
 
 **修改后的代码须开源。** 据维护者转述，这是原作者对修改版提出的要求。维护者的 MIT 许可只覆盖其有权许可的贡献，不是整个微端的统一许可证。详见[许可与来源说明](docs/许可与来源说明.md)。
 
+## 对战 Skill 需要自行调试
+
+仓库附带实时选招 Skill [mimi-battle-turn](.agents/skills/mimi-battle-turn/SKILL.md)。**请根据自己的阵容、配招和实战表现调整规则。** 建议先用本地推荐或手动选招核对几个关键回合，再决定是否启用联动。
+
+- 通用选招规则在 [SKILL.md](.agents/skills/mimi-battle-turn/SKILL.md)。宠物、天气和技能的专项说明可从[资料索引](.agents/skills/mimi-battle-turn/references/index.md)查找，连招条件在 [combos.json](.agents/skills/mimi-battle-turn/references/combos.json)。
+- 主程序在编译时嵌入规则。修改后需重新构建主程序并重启微端。新增宠物资料时，还要在 [Mimi.csproj](src/Mimi/Mimi.csproj) 中登记对应的资源名。
+- 使用 AI 推荐需在本机安装并登录 Windows x64 版 Codex CLI（npm 安装）。请求会把选招规则和当局数据发给配置的模型服务，可能消耗额度。详见[使用说明](docs/使用说明.txt)。
+
 ## 源码导航
 
 重构前先看[业务需求与验收清单](docs/business-requirements.md)和[模块依赖、迁移顺序与本地对照方法](docs/migration-architecture.md)。

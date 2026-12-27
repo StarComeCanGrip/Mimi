@@ -35,7 +35,7 @@ internal static class BattleAdviceChecks
         var board = AdviceBoard.Capture(state, catalog, BattleAdvisor.Recommend(state, catalog));
         if (followUp) board = board with { OpeningPlan = "巨魔先保免控，能安全出手就浴火压血；对位变化再调整", Round = 3 };
         var prompt = CodexBattleAdvisor.Prompt(board);
-        Check(prompt.Contains("MineVsRival") && prompt.Contains("RivalVsMine"), "测速局面必须包含双方对位");
+        Check(prompt.Contains("巨魔对柴可") && prompt.Contains("疾风回防"), "测速局面必须包含双方路线");
         var times = new double[100];
         for (int index = 0; index < times.Length; index++)
         {
@@ -217,6 +217,8 @@ internal static class BattleAdviceChecks
         var step = match.Steps[position - 1];
         var state = RestorePosition(step);
         var board = AdviceBoard.Capture(state, catalog, null);
+        var local = BattleAdvisor.Recommend(state, catalog, board.Forecast);
+        if (local != null) Console.Error.WriteLine($"R{step.Round} 本地：{AdviceSummary.Choice(board, local)}");
         Console.WriteLine(CodexBattleAdvisor.Prompt(board));
     }
 
@@ -544,10 +546,43 @@ internal static class BattleAdviceChecks
         var board = Capture();
         var prompt = CodexBattleAdvisor.Prompt(board);
         Check(prompt == CodexBattleAdvisor.Prompt(board with { Local = new BattleAdvice(1, "不应发送兜底建议") }) &&
-            prompt.Contains("SkillRules") && prompt.Contains("ControlRisk") == (board.Forecast?.ControlRisk != null),
+            prompt.Contains("最快控制") && prompt.Contains("ControlRisk") == (board.Forecast?.ControlRisk != null),
             "模型根据技能与战况独立决策，不预填本地选招");
-        Check(prompt.Contains("AllowedSwitches") && prompt.Contains("TalentRules"), "选招含可换位置及天赋");
+        Check(prompt.Contains("name: mimi-battle-turn") && prompt.Contains("逐槽结算") && prompt.Contains("AllowedSwitches"), "每次选招使用随程序打包的实时战术Skill和局面");
+        var plain = board.Mine[0] with { Species = 108, Slot1 = null, Slot2 = null, Slot3 = null, Slot4 = null };
+        var empty = board with { Mine = [plain], Rival = [plain], Weather = 0, WeatherLeft = 0, Forecast = null };
+        CheckCombos(empty, catalog);
         CheckOrpheusEcho(catalog);
+        string basic = CodexBattleAdvisor.Prompt(empty);
+        Check(!basic.Contains("血月（13") && !basic.Contains("天魔解体") && !basic.Contains("泰山压顶"), "常驻指令不携带无关技能或天气");
+        Check(CodexBattleAdvisor.Prompt(empty with { Weather = 13, WeatherLeft = 1 }).Contains("血月（13"), "无召唤技能也按场上天气加载血月");
+        foreach (ushort skill in new ushort[] { 1429, 1540, 1768, 3022 })
+        {
+            var carrier = plain with { Slot1 = new AdviceMove(skill, 1, null, null, null, null, null, null, null, null) };
+            string marker = $"（{skill}，通用";
+            string shared = CodexBattleAdvisor.Prompt(empty with { Mine = [carrier], Rival = [plain, carrier] });
+            Check(shared.Split(marker).Length == 2 && !shared.Contains("# 冥铠战士") && !shared.Contains("# 微笑柴可"), "通用技能按槽去重，不捆绑宠物");
+            Check(CodexBattleAdvisor.Prompt(empty with { Rival = [plain, carrier] }).Contains(marker), "仅对手场下携带也能匹配通用技");
+        }
+        (uint Species, string Heading)[] guides = [(3004, "# 阿努拉尼（3004）"), (3446, "# 幽烬巨魔（3446）"),
+            (3300, "# 超强水晶巨人（3300）"), (2908, "# 史小韵（2908）"), (3244, "# 俄尔普斯（3244）"),
+            (2579, "# 火云邪神（2579）"), (3338, "# 墨菲斯（3338）"), (3147, "# 冥铠战士（3147）"),
+            (2661, "# 凯路斯（2661）"), (3443, "# 微笑柴可（3443）")];
+        Check(guides.All(guide => !prompt.Contains(guide.Heading)), "阵容无对应宠物时不附详细规则");
+        foreach (var guide in guides)
+        {
+            var opponent = board.Rival[1] with { Species = guide.Species };
+            var match = board with { Rival = [board.Rival[0], opponent] };
+            string details = CodexBattleAdvisor.Prompt(match);
+            Check(guides.All(other => details.Contains(other.Heading) == (other.Species == guide.Species)), "对手场下宠物只加载对应规则");
+            var turn = match with { OpeningPlan = "按对位调整" };
+            Check(!CodexBattleAdvisor.Prompt(turn).Contains(guide.Heading), "普通回合省略场下长篇详解");
+            Check(CodexBattleAdvisor.Prompt(turn with { Rival = [opponent with { Active = true }] }).Contains(guide.Heading), "换入前台立即恢复详细规则");
+            Check(CodexBattleAdvisor.Prompt(turn with { Mine = [board.Mine[0] with { Hp = 0 }, opponent] }).Contains(guide.Heading), "阵亡补位恢复候选宠物资料");
+            var mirror = match with { Mine = [board.Mine[0] with { Species = guide.Species }] };
+            Check(CodexBattleAdvisor.Prompt(mirror).Split(guide.Heading).Length == 2, "双方同种只附一次规则");
+            Check(CodexBattleAdvisor.Prompt(mirror with { Rival = board.Rival }).Contains(guide.Heading), "仅我方携带也附规则");
+        }
         Check(!board.SameDecision(board with { BattleStart = board.BattleStart.AddSeconds(1) }), "同阵容新对局不复用旧建议");
         Check(board.Mine.Length == 6 && board.Rival.Length == 6 && board.Mine[0].Slot2?.Name?.Length > 0, "数据库按出战宠物和技能裁剪");
         Check(!new[] { "不要发送", "987654321", "876543210", "Uin", "BattleStart", "2026-12-24" }.Any(prompt.Contains), "身份信息不得进入提示");
@@ -575,6 +610,65 @@ internal static class BattleAdviceChecks
         Check(!Ready(), "结束停止推荐");
         CheckSession(board, switched, host);
         Console.WriteLine($"实时推荐 {count} 项检查通过；仅模拟模型回复。");
+    }
+
+    private static void CheckCombos(AdviceBoard empty, CombatCatalog catalog)
+    {
+        AdvicePet Lead(uint species, ushort first, ushort second) => empty.Mine[0] with
+        {
+            Species = species, Hp = 500, Active = true,
+            Slot1 = new AdviceMove(first, 1, null, null, null, null, null, null, null, null),
+            Slot2 = new AdviceMove(second, 1, null, null, null, null, null, null, null, null)
+        };
+        string[] Plans(AdviceBoard board)
+        {
+            var prompt = CodexBattleAdvisor.Prompt(board);
+            using var data = System.Text.Json.JsonDocument.Parse(prompt[(prompt.LastIndexOf('\n') + 1)..]);
+            return data.RootElement.TryGetProperty("Combos", out var combos) ? combos.EnumerateArray()
+                .Select(item => item.GetProperty("Side").GetString() + ":" + item.GetProperty("Plan").GetString()).ToArray() : [];
+        }
+        using var source = typeof(CodexBattleAdvisor).Assembly.GetManifestResourceStream("Mimi.BattleTurnSkill.combos")!;
+        using var library = System.Text.Json.JsonDocument.Parse(source);
+        foreach (var combo in library.RootElement.EnumerateArray())
+        {
+            uint species = combo.GetProperty("Species").GetUInt32();
+            var moves = combo.GetProperty("Moves").EnumerateArray().Select(move => move.GetUInt16()).ToArray();
+            Check(catalog.Spirit(species) != null && moves.Length == 2 && moves.Distinct().Count() == 2 && moves.All(id => catalog.Skill(id) != null), "连招宠物和技能编号有效");
+            var lead = Lead(species, moves[0], moves[1]);
+            var opponent = combo.TryGetProperty("Opponent", out var target) ? target.GetUInt32() : species;
+            var matched = Plans(empty with { Mine = [lead], Rival = [lead with { Species = opponent }] });
+            string plan = combo.GetProperty("Plan").GetString()!;
+            Check(matched.Count(text => text == (opponent == species ? "Both:" : "Mine:") + plan) == 1, "匹配连招只出现一次");
+            if (combo.TryGetProperty("Opponent", out _))
+                Check(!Plans(empty with { Mine = [lead] }).Any(text => text.EndsWith(plan)), "换掉对位目标立即撤下专用连招");
+        }
+        var mine = Lead(3244, 3455, 3456);
+        var giant = Lead(3300, 3651, 1768) with { Index = 4 };
+        var reserve = Lead(3244, 3452, 3455) with { Index = 2, Active = false, TalentId = 95, TalentLevel = 1 };
+        var anu = Lead(3004, 2796, 2797) with { Index = 6, ExtraPp = true };
+        var relay = empty with { Mine = [giant, reserve], Rival = [anu], AllowedSwitches = [2], OpeningPlan = "水晶先压场" };
+        string entry = CodexBattleAdvisor.Prompt(relay);
+        using var relayData = System.Text.Json.JsonDocument.Parse(entry[(entry.LastIndexOf('\n') + 1)..]);
+        var line = relayData.RootElement.GetProperty("SwitchLines").EnumerateArray().Single();
+        Check(line.GetProperty("Mine").GetInt32() == 2 && line.GetProperty("Rival").GetInt32() == 6 &&
+            line.GetProperty("Entry").GetString()!.Contains("刚换入没有刻角续段") &&
+            !entry.Contains("# 俄尔普斯") && !Plans(relay).Any(plan => plan.Contains("俄尔对阿努")),
+            "水晶对6号阿努时单列2号俄尔接场，不混入在场连招和后排长文");
+        foreach (var unavailable in new[]
+        {
+            relay with { AllowedSwitches = [] }, relay with { Rival = [anu with { Hp = 0 }] },
+            relay with { Rival = [Lead(2661, 2206, 2207), anu with { Active = false }] },
+            relay with { Mine = [giant, reserve with { Hp = 0 }] },
+            relay with { Mine = [giant, reserve with { Slot2 = reserve.Slot2! with { Pp = 0 } }] },
+            relay with { Mine = [giant, reserve with { Slot1 = reserve.Slot1! with { Pp = null, EstimatedPp = 3 } }] }
+        }) Check(!CodexBattleAdvisor.Prompt(unavailable).Contains("刚换入没有刻角续段"), "对位失效、不能换或关键PP未确认时不推接场路线");
+        var rival = Lead(3244, 3453, 3456);
+        var mirror = Plans(empty with { Mine = [mine], Rival = [rival] });
+        Check(mirror.Length == 2 && mirror.Any(plan => plan.StartsWith("Mine:俄尔·刻角")) && mirror.Any(plan => plan.StartsWith("Rival:俄尔·记录")), "内战不借用对方的引商记录路线");
+        Check(Plans(empty with { Mine = [mine with { Slot1 = null }, mine with { Active = false }], Rival = [rival with { Hp = 0 }] }).Length == 0,
+            "不拼接残缺配招，不附场下和阵亡宠连招");
+        Check(Plans(empty with { Rival = [Lead(3443, 3991, 3022) with { Slot1 = new AdviceMove(3991, 0, null, null, null, null, null, null, null, null) }] })
+            .Single().StartsWith("Rival:柴可·疾风回防"), "谜画空槽仍能识别花舞回补威胁");
     }
 
     private static void CheckOrpheusEcho(CombatCatalog catalog)
@@ -614,7 +708,7 @@ internal static class BattleAdviceChecks
         var board = AdviceBoard.Capture(state, catalog, null);
         Check(actor.Copy().OrpheusEchoEndRound == 28 && board.Mine[0].Growth?.Contains("刻角续段预计余2回合") == true &&
             board.Mine[0].Growth?.Contains("移调") == true && board.Rival[0].Growth?.Contains("协奏") == true &&
-            CodexBattleAdvisor.Prompt(board).Contains("刻角续段"), "后手刻角的续段、形态、协奏传入模型");
+            CodexBattleAdvisor.Prompt(board).Contains("14速吐羽带出刻角"), "后手刻角的续段、形态、协奏和抢杀路线传入模型");
         Settle(27, Cast(1, 3452), Cast(1, 3455));
         Check(ExperienceBoard.Capture(state).Mine[0].Growth?.Contains("刻角续段预计余1回合") == true,
             "吐羽带出刻角不算新开两回合");

@@ -24,6 +24,23 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../docs/使用说明.txt" LogicalName="Mimi.HelpText" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/SKILL.md" LogicalName="Mimi.BattleTurnSkill" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/anulani.md" LogicalName="Mimi.BattleTurnSkill.3004" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/youjin-jumo.md" LogicalName="Mimi.BattleTurnSkill.3446" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/crystal-giant.md" LogicalName="Mimi.BattleTurnSkill.3300" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/shi-xiaoyun.md" LogicalName="Mimi.BattleTurnSkill.2908" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/orpheus.md" LogicalName="Mimi.BattleTurnSkill.3244" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/fire-cloud.md" LogicalName="Mimi.BattleTurnSkill.2579" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/morpheus.md" LogicalName="Mimi.BattleTurnSkill.3338" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/mingkai.md" LogicalName="Mimi.BattleTurnSkill.3147" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/kailusi.md" LogicalName="Mimi.BattleTurnSkill.2661" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/chai-ke.md" LogicalName="Mimi.BattleTurnSkill.3443" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/salem.md" LogicalName="Mimi.BattleTurnSkill.3362" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/ice-dragon.md" LogicalName="Mimi.BattleTurnSkill.3447" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/frost-sword.md" LogicalName="Mimi.BattleTurnSkill.3448" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/weather-13.md" LogicalName="Mimi.BattleTurnSkill.weather-13" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/combos.json" LogicalName="Mimi.BattleTurnSkill.combos" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/move-*.md" LogicalName="Mimi.BattleTurnSkill.%(Filename)" />
     <EmbeddedResource Include="../../docs/致谢乘物游心.txt" LogicalName="Mimi.Acknowledgments" />
     <EmbeddedResource Include="../../docs/LICENSE.MIT.txt" LogicalName="Mimi.MitLicense" />
     <EmbeddedResource Include="../../docs/许可与来源说明.md" LogicalName="Mimi.LicenseNotice" />

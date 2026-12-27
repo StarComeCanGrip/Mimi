@@ -40,6 +40,7 @@ internal static class BattleAdvisor
 		if (pet.Died || !state.Bar.CanAttack) return forecast.Switch;
 		if (AdviceMatchup.ContractLine(state, forecast) is { } contract) return contract;
 		if (forecast.Finisher != null) return forecast.Finisher;
+		if (forecast.PreferRelay && forecast.Switch != null) return forecast.Switch;
 		if (forecast.Control is { PriorityThreat: { } threat } control && catalog != null)
 		{
 			if (control.GuardSlot > 0 && catalog.Skill(pet.SkillIds[control.GuardSlot - 1]) is { } move)
@@ -48,6 +49,12 @@ internal static class BattleAdvisor
 				return new(control.CounterSlot, $"防{threat}，尝试抢先反控");
 			if (forecast.Switch != null && control.ImmuneSwitches.Contains(-forecast.Switch.Slot)) return forecast.Switch;
 			if (control.TiedGuardSlot > 0) return new(control.TiedGuardSlot, "同先手尝试开防控，仍可能先被控");
+		}
+		if (AdviceMatchup.TomeFeedsConcert(pet, rival) && AdviceControl.Immune(pet, 8, state.Weather.ActiveId) &&
+			Array.IndexOf(pet.SkillIds, (ushort)2799) is >= 0 and var scythe && pet.KnownPpAt(scythe) > 0 &&
+			(forecast.LethalBeforeMove & (1 << (scythe + 1))) == 0 && forecast.Control?.AtRisk.Contains(scythe + 1) != true)
+		{
+			if (pet.OrpheusStates == 64) return new(scythe + 1, "六层避开典籍撞引商，镰刀回PP");
 		}
 		if (pet.Id == 3004 && rival.Stages.Any(stage => stage > 0) && catalog != null)
 		{
@@ -149,6 +156,10 @@ internal static class BattleAdvisor
 		bool hurt = pet.MaxHp > 0 && pet.Hp * 2 <= pet.MaxHp;
 		bool low = pet.MaxHp > 0 && pet.Hp * 3 <= pet.MaxHp;
 		bool urgent = forecast.InDanger || low;
+		if (pet.Id == 3147 && rival.Id == 3443 && hurt && forecast.InDanger && Ready(3208) is > 0 and var blood)
+			return new(blood, "焚血抢在谜画前回血，防换前倒下");
+		if (AdviceMatchup.RescueBeforeMountain(state, pet) > 0 && Ready(1401) is > 0 and var rescue)
+			return new(rescue, "绝境先群删救队，不先回满掉档");
 		if (AdviceMatchup.FragranceLine(state, forecast.InDanger) is { } line &&
 			(forecast.LethalBeforeMove & (1 << line.Slot)) == 0 && forecast.Control?.AtRisk.Contains(line.Slot) != true) return line;
 		if (pet.Id == 3338 && (!urgent || Ready(3744) == 0))

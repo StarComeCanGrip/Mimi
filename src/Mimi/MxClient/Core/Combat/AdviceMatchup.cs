@@ -113,11 +113,39 @@ internal static class AdviceMatchup
 		return $"[{index + 1}]{skill.Name}{pp}→{after}";
 	}
 
+	internal static bool TomeFeedsConcert(SpiritState mine, SpiritState rival) =>
+		mine.Id == 3004 && rival.Id == 3244 && BloodRules.HasAwakenedTalent(rival, OrpheusMechanics.Talent) &&
+		mine.OrpheusStates is 64 or 128 && !mine.OrpheusTalentAssumed && Ready(rival, 3453) > 0 && Ready(mine, 2798) > 0;
+
+	internal static int RescueBeforeMountain(BattleState state, SpiritState pet)
+	{
+		if (state.RivalActive is not { Id: 3300, Died: false } giant || Ready(giant, 1768) == 0 ||
+			state.ForcedMineFirst == false || state.Weather.ActiveId == 7 || pet.Hp == 0 || pet.Hp * 2 >= pet.MaxHp ||
+			!state.MySpirits.Any(ally => ally.Index != pet.Index && ally.Hp > 0 && ally.Hp < ally.MaxHp)) return 0;
+		return Ready(pet, 1401);
+	}
+
+	private static string? LastStand(BattleState state, SpiritState pet)
+	{
+		if (pet.Hp == 0 || pet.Hp * 2 >= pet.MaxHp || Ready(pet, 1401) == 0) return null;
+		bool critical = pet.Hp * 4 <= pet.MaxHp;
+		int heal = pet.MaxHp * (critical ? 2 : 1) / 5;
+		int recovery = state.MySpirits.Where(ally => ally.Hp > 0 && ally.MaxHp > ally.Hp)
+			.Sum(ally => Math.Min(heal, ally.MaxHp - ally.Hp));
+		return $"{pet.Index}号按当前血线11绝境群删{(critical ? 3 : 2)}、威力+{(critical ? 100 : 50)}，全体每只回约{heal}，按缺口合计约{recovery}（未计增减疗）；核对出手前血线、先控和反序";
+	}
+
 	internal static string? Describe(BattleState state, CombatCatalog? catalog)
 	{
 		if (catalog == null || state.RivalActive is not { Died: false } rival) return null;
 		var mine = state.MyActive!;
 		var notes = new List<string>();
+		if (mine.Died)
+		{
+			foreach (var candidate in state.MySpirits.Where(pet => BattleAdvisor.CanEnter(state, pet)))
+				if (LastStand(state, candidate) is { } reply) notes.Add("补位比较：" + reply);
+		}
+		else if (state.Bar.CanAttack && LastStand(state, mine) is { } activeReply) notes.Add(activeReply);
 		if (!mine.Died && mine.Id == 3244 && rival.Id == 3300 && Ready(rival, 1768) > 0)
 		{
 			int stages = rival.Stages.Sum(stage => Math.Max(0, stage));
@@ -129,7 +157,7 @@ internal static class AdviceMatchup
 		{
 			if (FixedDamageForecast.Concert(rival, mine))
 				notes.Add("阿努已被协奏，换下不解除；敌向主动招删回，不能收或断时优先换未协奏队友，防流徵打新宠");
-			else if (mine.OrpheusStates is 64 or 128 && !mine.OrpheusTalentAssumed && Ready(rival, 3453) > 0 && Ready(mine, 2798) > 0)
+			else if (TomeFeedsConcert(mine, rival))
 				notes.Add("典籍撞引商同速会叠满协奏，比较提前转场与断招，不为群删送满");
 		}
 		if (!mine.Died && mine.Buffs.Any(buff => buff.Id is 1 or 8))

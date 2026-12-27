@@ -16,6 +16,7 @@ internal static class AdviceStrategyChecks
         CheckOrpheusTiming(catalog);
         CheckMirrorPp(catalog);
         CheckFixedDamage(catalog);
+        CheckTeamCost(catalog);
         CheckSwitchTiming(catalog);
     }
 
@@ -41,6 +42,9 @@ internal static class AdviceStrategyChecks
         state.RivalActiveIndex = 4;
         anu.OrpheusStates = 1 << 6;
         Check(AdviceMatchup.Describe(state, catalog)!.Contains("典籍撞引商"), "六层预警同速进协奏");
+        anu.Guard.SkillId = 2796;
+        anu.Guard.Turns = 5;
+        Check(BattleAdvisor.Recommend(state, catalog)?.Slot == 4, "六层且无稳杀时避免典籍撞引商");
         anu.OrpheusStates |= OrpheusMechanics.ConcertoState;
         Check(AdviceMatchup.Describe(state, catalog) == null, "不把待定音阶视为协奏");
         anu.OrpheusStates = OrpheusMechanics.ConcertoState;
@@ -48,6 +52,14 @@ internal static class AdviceStrategyChecks
         enemy.SetKnownPp(3, 2);
         var withChord = BattleForecast.Build(state, catalog);
         Check(withChord.Incoming.Contains("引商记录未定，增威0～80"), "流徵纳入引商可能增威，不按零增威保命");
+        var poet = Pet(3, 2908, 500, 2590, 2592, 2591, 1401);
+        state.MySpirits.Add(poet);
+        Check(BattleAdvisor.Recommend(state, catalog)?.Slot == -3, "阿努已被协奏，转可接流徵且有千古的低位史妹");
+        poet.Hp = 1;
+        Check(!BattleForecast.Build(state, catalog).PreferRelay, "不能让流徵抓死残血接手者");
+        poet.Hp = 500;
+        poet.OrpheusStates = OrpheusMechanics.ConcertoState;
+        Check(!BattleForecast.Build(state, catalog).PreferRelay, "史妹也被协奏时不套用换位解法");
         enemy.SkillIds[0] = 3456;
         Check(!BattleForecast.Build(state, catalog).Incoming.Contains("引商记录未定"), "没带引商的流徵不借用记录");
     }
@@ -157,6 +169,57 @@ internal static class AdviceStrategyChecks
         Check(hit.Total.Min == 227 && hit.Total.Max == 227, "谜画限伤逐段计算：泰山175再加52固伤");
         Check(AdviceStrategy.IsSupport(Pet(2, 108, 500, 3850, 3852), catalog) &&
             !AdviceStrategy.IsSupport(Pet(2, 3004, 500, 2797), catalog), "非墨菲斯奶妈和单招附带群疗分开");
+    }
+
+    private static void CheckTeamCost(CombatCatalog catalog)
+    {
+        var state = NewBattle();
+        var giant = Pet(1, 3300, 646, 1768, 3650, 3651, 3652);
+        giant.MaxHp = 646;
+        var singer = Pet(1, 3244, 666, 3452, 3454, 3455, 3456);
+        singer.MaxHp = 666;
+        var poet = Pet(3, 2908, 622, 2591, 2590, 2592, 1401);
+        poet.MaxHp = 659;
+        state.MySpirits.AddRange([singer, poet, Pet(4, 3338, 21), Pet(5, 3300, 1), Pet(6, 3004, 0)]);
+        state.RivalSpirits.AddRange([giant, Pet(4, 3244, 666, 3453, 3455, 3452, 3454)]);
+        var attack = catalog.Skill(1768)!;
+        var damage = FixedDamageForecast.Estimate(state, catalog, giant, singer, attack, new(300, 400), false);
+        Check(damage.Total.Min == 390 && damage.Total.Max == 520 && damage.Details.Contains("后排2只合计约110～140"),
+            "泰山波及按威力段计，扣至1血，不重复加进前台估伤");
+        state.WeatherId = 9;
+        state.WeatherEndRound = state.Round + 2;
+        Check(!BattleForecast.Build(state, catalog).Incoming.Contains("另波及"), "沃土下泰山不计后排损失");
+        state.WeatherId = 0;
+        singer.Guard.SkillId = 3452;
+        singer.Guard.Turns = 3;
+        Check(BattleAdvisor.Recommend(state, catalog)?.Slot == -3, "无抢杀且能扛当前泰山，留内战俄尔换健康史妹");
+        poet.SetKnownPp(1, 0);
+        Check(BattleAdvisor.Recommend(state, catalog)?.Slot > 0, "史妹千古空槽不套接场路线");
+        poet.SetKnownPp(1, 3);
+        giant.Hp = 1;
+        Check(BattleForecast.Build(state, catalog).Finisher == null && BattleForecast.Build(state, catalog).Race.Contains("14电荷"),
+            "14电荷能在慢招前回到击倒线外，不报稳杀");
+        giant.SetKnownPp(1, 0);
+        Check(BattleForecast.Build(state, catalog).Finisher != null, "电荷已空，允许抢杀");
+        giant.Hp = 181;
+        giant.Stages[0] = giant.Stages[1] = giant.Stages[2] = giant.Stages[3] = 1;
+        singer.Hp = 0;
+        poet.Hp = 186;
+        Check(BattleAdvisor.Recommend(state, catalog)?.Slot == -3, "阵亡补位先比较11速绝境救队");
+        state.MyActiveIndex = 3;
+        Check(BattleAdvisor.Recommend(state, catalog)?.Slot == 4, "上场后在10速泰山前释放中档绝境");
+        state.MyActiveIndex = 1;
+        string Reply() => AdviceMatchup.Describe(state, catalog) ?? "";
+        Check(Reply().Contains("补位比较：3号") && Reply().Contains("绝境群删2") && Reply().Contains("合计约393"),
+            "补位显示绝境中档和存活队友有效回复");
+        poet.MaxHp = 660;
+        poet.Hp = 165;
+        Check(Reply().Contains("绝境群删3"), "四分之一血进入绝境最高档");
+        poet.Hp = 330;
+        Check(!Reply().Contains("绝境"), "半血不算绝境救队");
+        poet.Hp = 1;
+        poet.SetKnownPp(3, 0);
+        Check(!Reply().Contains("绝境"), "空PP不预支绝境补给");
     }
 
     private static void CheckControlledFaint(CombatCatalog catalog)
@@ -361,7 +424,8 @@ internal static class AdviceStrategyChecks
             "阿努幽冥前契约闪避后直接用血脉满增威苍龙，不浪费焚血");
 
         state.RivalSpirits[0] = Pet(1, 3446, 495, 3993, 3994, 3995, 3996);
-        Check(AdviceControl.Immune(Pet(3, 2908, 500, 2590), 7, 0), "千古免混乱");
+        Check(CodexBattleAdvisor.Prompt(AdviceBoard.Capture(state, catalog, null)).Contains("史妹携千古免混乱"),
+            "冥铠面对巨魔时给模型史妹接场候选，不强制切入");
 
         var artist = Pet(1, 3338, 500, 3746, 3747, 3748, 3744);
         artist.SetKnownPp(2, 5);
@@ -398,6 +462,13 @@ internal static class AdviceStrategyChecks
         rival.SkillIds[0] = 19;
         var tied = BattleForecast.Build(state, catalog);
         Check(tied.Switch == null && tied.SwitchRisk.Contains("可能阵亡"), "8速同先手不排除打到换入宠");
+        rival.SkillIds[0] = 3652;
+        var fast = BattleForecast.Build(state, catalog).Control!;
+        Check(fast.RiskBeforeSwitch && fast.ExposedOnEntry == 0, "9速麻醉威胁原宠而非新宠");
+        state.WeatherId = 7;
+        state.WeatherEndRound = state.Round + 2;
+        var reversed = BattleForecast.Build(state, catalog).Control!;
+        Check(!reversed.RiskBeforeSwitch && reversed.ExposedOnEntry == 1 << 2, "反序后9速麻醉威胁换入者");
     }
 
     private static void CheckPreservationAndPp(CombatCatalog catalog)

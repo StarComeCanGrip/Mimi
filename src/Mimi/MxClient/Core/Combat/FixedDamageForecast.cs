@@ -95,7 +95,19 @@ internal static class FixedDamageForecast
 				if (attack > 0) Add(basis + 55, basis + 80, "自爆固"); else Missing();
 				unknown = true;
 				break;
-			case 1768: Add(power.Min * 3 / 10, power.Max * 3 / 10); break;
+			case 1768:
+				var splash = new Range(power.Min * 3 / 10, power.Max * 3 / 10);
+				Add(splash.Min, splash.Max);
+				if (field == 9) notes += "·沃土改回自身20%，不波及";
+				else if (splash.Max > 0 && target.Index == (own ? state.RivalActiveIndex : state.MyActiveIndex))
+				{
+					var team = own ? state.RivalSpirits : state.MySpirits;
+					var bench = team.Where(pet => pet.Index != target.Index && pet.Hp > 1).ToArray();
+					int Loss(int amount) => bench.Sum(pet => Math.Min(pet.Hp - 1, amount));
+					if (bench.Length > 0)
+						notes += $"·命中另波及{(own ? "敌" : "我")}后排{bench.Length}只合计约{Loss(splash.Min)}～{Loss(splash.Max)}（留1血）";
+				}
+				break;
 			case 2207:
 				int defense = Stat(defender?.Stats.Def ?? 0, target.Level);
 				if (defense > 0) Add(0, defense * 3 / 10, "失场固"); else Missing();
