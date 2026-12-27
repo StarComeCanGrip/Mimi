@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace MxClient.Core.Combat;
 
@@ -29,194 +28,79 @@ public sealed class RecruitBoard
 
 	public static readonly int[][] ExclusiveGroups;
 
-	public readonly List<int> BanA;
-
-	public readonly List<int> BanB;
-
-	public readonly List<int> PickA;
-
-	public readonly List<int> PickB;
-
+	public readonly List<int> BanA = new();
+	public readonly List<int> BanB = new();
+	public readonly List<int> PickA = new();
+	public readonly List<int> PickB = new();
 	public static bool[] SnakeA => BanOrderA;
-
 	public int Step { get; private set; }
-
 	public bool MagicMode { get; init; }
-
-	public bool Done => Step >= 24;
-
-	public bool IsBanPhase => Step < 12;
-
-	public bool TurnIsA
-	{
-		get
-		{
-			if (!Done)
-			{
-				if (!IsBanPhase)
-				{
-					return PickOrderA[Step - 12];
-				}
-				return BanOrderA[Step];
-			}
-			return false;
-		}
-	}
+	public bool Done => Step >= 2 * PhaseSteps;
+	public bool IsBanPhase => Step < PhaseSteps;
+	private bool[] CurrentOrder => IsBanPhase ? BanOrderA : PickOrderA;
+	public bool TurnIsA => !Done && CurrentOrder[Step % PhaseSteps];
 
 	public (int Index, int Count) TurnRun
 	{
 		get
 		{
-			if (Done)
-			{
-				return (Index: 0, Count: 0);
-			}
-			bool[] array = (IsBanPhase ? BanOrderA : PickOrderA);
-			int num = Step % 12;
-			int num2 = num;
-			int i = num;
-			while (num2 > 0 && array[num2 - 1] == array[num])
-			{
-				num2--;
-			}
-			for (; i < 11 && array[i + 1] == array[num]; i++)
-			{
-			}
-			return (Index: num - num2 + 1, Count: i - num2 + 1);
+			if (Done) return (0, 0);
+			var order = CurrentOrder;
+			int position = Step % PhaseSteps;
+			int first = position;
+			int last = position;
+			while (first > 0 && order[first - 1] == order[position]) first--;
+			while (last + 1 < order.Length && order[last + 1] == order[position]) last++;
+			return (position - first + 1, last - first + 1);
 		}
 	}
 
-	public static int Magic(int id)
-	{
-		if (!MagicTable.TryGetValue(id, out var value))
-		{
-			return 1;
-		}
-		return value;
-	}
-
-	public bool Used(int id)
-	{
-		if (!BanA.Contains(id) && !BanB.Contains(id) && !PickA.Contains(id))
-		{
-			return PickB.Contains(id);
-		}
-		return true;
-	}
-
-	public static bool InPool(int id)
-	{
-		if (id >= 2000)
-		{
-			return id <= 4000;
-		}
-		return false;
-	}
-
-	public int TeamMagic(bool sideA)
-	{
-		return ((IEnumerable<int>)(sideA ? PickA : PickB)).Sum((Func<int, int>)Magic);
-	}
+	public static int Magic(int id) => MagicTable.TryGetValue(id, out int cost) ? cost : 1;
+	public bool Used(int id) => BanA.Contains(id) || BanB.Contains(id) || PickA.Contains(id) || PickB.Contains(id);
+	public static bool InPool(int id) => id is >= MinId and <= MaxId;
+	public int TeamMagic(bool sideA) => (sideA ? PickA : PickB).Sum(Magic);
 
 	public string? Check(bool sideA, int id)
 	{
-		if (Done)
+		if (Done) return "BP 已经结束";
+		if (!InPool(id)) return $"编号 {id} 不在候选范围（{MinId}~{MaxId}）";
+		if (Used(id)) return "已经被禁 / 选过了";
+		if (IsBanPhase) return null;
+		var team = sideA ? PickA : PickB;
+		foreach (var group in ExclusiveGroups)
 		{
-			return "BP 已经结束";
+			if (!group.Contains(id)) continue;
+			int conflict = team.FirstOrDefault(member => group.Contains(member));
+			if (conflict != 0) return "不可同时参赛：本队已有同组宠物 #" + conflict;
 		}
-		if (InPool(id))
-		{
-			if (!Used(id))
-			{
-				if (IsBanPhase)
-				{
-					return null;
-				}
-				List<int> list = (sideA ? PickA : PickB);
-				int[][] exclusiveGroups = ExclusiveGroups;
-				int num = 0;
-				int num3;
-				while (true)
-				{
-					if (num >= exclusiveGroups.Length)
-					{
-						if (MagicMode)
-						{
-							int num2 = 6 - list.Count - 1;
-							if (TeamMagic(sideA) + Magic(id) + num2 > 16)
-							{
-								return $"超出魔力上限：本队 {TeamMagic(sideA)} + 这只 {Magic(id)}，还要留 {num2} 只的位置（上限 {16}）";
-							}
-						}
-						return null;
-					}
-					int[] array = exclusiveGroups[num];
-					if (array.Contains(id))
-					{
-						num3 = list.FirstOrDefault(((IEnumerable<int>)array).Contains<int>);
-						if (num3 != 0)
-						{
-							break;
-						}
-					}
-					num++;
-				}
-				return "不可同时参赛：本队已有同组宠物 #" + num3;
-			}
-			return "已经被禁 / 选过了";
-		}
-		return $"编号 {id} 不在候选范围（{2000}~{4000}）";
+		if (!MagicMode) return null;
+		int reserved = PerSide - team.Count - 1;
+		int used = TeamMagic(sideA);
+		int cost = Magic(id);
+		return used + cost + reserved > MagicCap
+			? $"超出魔力上限：本队 {used} + 这只 {cost}，还要留 {reserved} 只的位置（上限 {MagicCap}）" : null;
 	}
 
 	public string? Apply(bool sideA, RecruitMsg kind, int id)
 	{
-		if (Done)
-		{
-			return "BP 已经结束";
-		}
-		if (sideA != TurnIsA)
-		{
-			return "还没轮到这一方";
-		}
-		if (kind != (RecruitMsg)(IsBanPhase ? 3 : 4))
-		{
-			if (!IsBanPhase)
-			{
-				return "现在是选择阶段";
-			}
-			return "现在是禁用阶段";
-		}
-		string text = Check(sideA, id);
-		if (text != null)
-		{
-			return text;
-		}
-		(IsBanPhase ? (sideA ? BanA : BanB) : (sideA ? PickA : PickB)).Add(id);
+		if (Done) return "BP 已经结束";
+		if (sideA != TurnIsA) return "还没轮到这一方";
+		if (kind != (IsBanPhase ? RecruitMsg.Ban : RecruitMsg.Pick))
+			return IsBanPhase ? "现在是禁用阶段" : "现在是选择阶段";
+		if (Check(sideA, id) is { } error) return error;
+		var choices = IsBanPhase ? (sideA ? BanA : BanB) : (sideA ? PickA : PickB);
+		choices.Add(id);
 		Step++;
 		return null;
 	}
 
 	public string StepText(bool meIsA, bool solo)
 	{
-		if (Done)
-		{
-			return "BP 完成";
-		}
-		(int Index, int Count) turnRun = TurnRun;
-		int item = turnRun.Index;
-		int item2 = turnRun.Count;
-		object obj = ((!TurnIsA) ? "蓝方" : "红方");
-		string text = (string)obj;
-		string value = (solo ? text : (text + ((TurnIsA == meIsA) ? "（你）" : "（对方）")));
-		return $"Step {Step % 12 + 1}/12 · {value} · {(IsBanPhase ? "禁用" : "选择")}第 {item}/{item2} 只";
-	}
-
-	public RecruitBoard()
-	{
-		BanA = new List<int>();
-		BanB = new List<int>();
-		PickA = new List<int>();
-		PickB = new List<int>();
+		if (Done) return "BP 完成";
+		var (index, count) = TurnRun;
+		string side = TurnIsA ? "红方" : "蓝方";
+		if (!solo) side += TurnIsA == meIsA ? "（你）" : "（对方）";
+		return $"Step {Step % PhaseSteps + 1}/{PhaseSteps} · {side} · {(IsBanPhase ? "禁用" : "选择")}第 {index}/{count} 只";
 	}
 
 	static RecruitBoard()

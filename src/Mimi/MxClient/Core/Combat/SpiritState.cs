@@ -48,24 +48,14 @@ public sealed class SpiritState
 
 	public Dictionary<uint, GuardState> GuardEffects { get; }
 
-	[CompilerGenerated]
-	private SummaryGuardReceipt[] YhAgFalWoDZ;
+	internal SummaryGuardReceipt[] GuardReceipts { get; set; } = Array.Empty<SummaryGuardReceipt>();
 
-	[CompilerGenerated]
-	private uint fJugF3djDfk;
+	internal uint GuardReceiptRound { get; set; }
 
-	public IEnumerable<GuardState> Guards
-	{
-		get
-		{
-			if (GuardEffects.Count > 0)
-			{
-				return GuardEffects.Values;
-			}
-			object obj = ((!Guard.Active && !Guard.CountdownUnknown) ? ((object)Array.Empty<GuardState>()) : ((object)new GuardState[1] { Guard }));
-			return (IEnumerable<GuardState>)obj;
-		}
-	}
+	public IEnumerable<GuardState> Guards => GuardEffects.Count > 0
+		? GuardEffects.Values
+		: Guard.Active || Guard.CountdownUnknown ? new[] { Guard } : Array.Empty<GuardState>();
+
 
 	public ushort[] SkillIds { get; }
 
@@ -248,6 +238,12 @@ public sealed class SpiritState
 	public bool OrpheusTalentAssumed { get; set; }
 
 	public byte OrpheusModeStates { get; set; }
+	internal uint OrpheusEchoEndRound { get; set; }
+	internal int ContractSelfDamage { get; set; }
+	internal uint? ControlledFaintRound { get; set; }
+	internal void RecordFaint(uint round, int activeIndex) => ControlledFaintRound =
+		Index == activeIndex && Buffs.Exists(buff => buff.Id is 1 or 2 or 8 or 11) ? round : null;
+	internal double ContractPower => BloodRules.HasAwakenedTalent(this, 66) ? Math.Min(100, ContractSelfDamage * 0.3) : 0;
 
 	[CompilerGenerated]
 	private int ICvg7hL8JQY;
@@ -324,104 +320,49 @@ public sealed class SpiritState
 	internal bool DecreasePpEstimate(int slot, int amount) => _pp.Deduct(slot, amount);
 	internal void RetainPpEstimate(int slot, bool includePreview) => _pp.Retain(slot, includePreview);
 
-	[SpecialName]
-	[CompilerGenerated]
-	internal SummaryGuardReceipt[] gNZgi2753Ta()
-	{
-		return YhAgFalWoDZ;
-	}
-
-	[SpecialName]
-	[CompilerGenerated]
-	internal void qADgi9r8rml(SummaryGuardReceipt[] P_0)
-	{
-		YhAgFalWoDZ = P_0;
-	}
-
-	[SpecialName]
-	[CompilerGenerated]
-	internal uint yPegipCkSp2()
-	{
-		return fJugF3djDfk;
-	}
-
-	[SpecialName]
-	[CompilerGenerated]
-	internal void KIVgisfoR8g(uint P_0)
-	{
-		fJugF3djDfk = P_0;
-	}
-
-	internal void r8GgiCgmaD6()
+	internal void ImportPrimaryGuard()
 	{
 		if (GuardEffects.Count == 0 && (Guard.Active || Guard.CountdownUnknown))
 		{
-			GuardEffects[Guard.SkillId] = Guard.BSlgiDKS3Jh();
+			GuardEffects[Guard.SkillId] = Guard.Clone();
 		}
 	}
 
-	internal GuardState DhhgihspGPI(uint P_0)
+	internal GuardState GetOrCreateGuard(uint skillId)
 	{
-		r8GgiCgmaD6();
-		if (!GuardEffects.TryGetValue(P_0, out var value))
+		ImportPrimaryGuard();
+		if (!GuardEffects.TryGetValue(skillId, out var guard))
 		{
-			Dictionary<uint, GuardState> guardEffects = GuardEffects;
-			value = (guardEffects[P_0] = new GuardState
-			{
-				SkillId = P_0
-			});
+			guard = new GuardState { SkillId = skillId };
+			GuardEffects.Add(skillId, guard);
 		}
-		return value;
+		return guard;
 	}
 
-	internal void MIPgiXwUrC4(uint P_0)
+	internal void RemoveGuard(uint skillId)
 	{
-		r8GgiCgmaD6();
-		GuardEffects.Remove(P_0);
-		if (Guard.SkillId == P_0)
-		{
-			Guard.Clear();
-		}
-		urqgiRjMxhD();
+		ImportPrimaryGuard();
+		GuardEffects.Remove(skillId);
+		if (Guard.SkillId == skillId) Guard.Clear();
+		ProjectPrimaryGuard();
 	}
 
-	internal void urqgiRjMxhD()
+	internal void ProjectPrimaryGuard()
 	{
-		uint[] array = GuardEffects.Where(delegate(KeyValuePair<uint, GuardState> p)
+		foreach (var (skillId, effect) in GuardEffects)
 		{
-			KeyValuePair<uint, GuardState> keyValuePair = p;
-			int result;
-			if (!keyValuePair.Value.Active)
-			{
-				keyValuePair = p;
-				result = ((!keyValuePair.Value.CountdownUnknown) ? 1 : 0);
-			}
-			else
-			{
-				result = 0;
-			}
-			return (byte)result != 0;
-		}).Select(delegate(KeyValuePair<uint, GuardState> p)
-		{
-			KeyValuePair<uint, GuardState> keyValuePair = p;
-			return keyValuePair.Key;
-		}).ToArray();
-		uint[] array2 = array;
-		foreach (uint key in array2)
-		{
-			GuardEffects.Remove(key);
+			if (!effect.Active && !effect.CountdownUnknown) GuardEffects.Remove(skillId);
 		}
-		GuardState guardState = (from g in GuardEffects.Values
-			orderby g.Scope == "AllAbnormal" && g.Active descending, g.Active descending, g.Permanent descending, (!g.CountdownUnknown) ? g.Turns : g.MinimumTurns descending, g.MaximumTurns descending, g.SkillId
-			select g).FirstOrDefault();
-		if (guardState != null)
-		{
-			Guard.W7egiJjuMtH(guardState);
-		}
-		else
-		{
-			Guard.Clear();
-		}
+		var primary = GuardEffects.Values
+			.OrderByDescending(effect => effect.Scope == "AllAbnormal" && effect.Active)
+			.ThenByDescending(effect => effect.Active)
+			.ThenByDescending(effect => effect.Permanent)
+			.ThenByDescending(effect => effect.CountdownUnknown ? effect.MinimumTurns : effect.Turns)
+			.ThenByDescending(effect => effect.MaximumTurns)
+			.ThenBy(effect => effect.SkillId)
+			.FirstOrDefault();
+		if (primary == null) Guard.Clear();
+		else Guard.CopyFrom(primary);
 	}
 
 	internal int QCogiQBbtDU(uint P_0)
@@ -593,6 +534,9 @@ public sealed class SpiritState
 		spiritState.OrpheusStates = OrpheusStates;
 		spiritState.OrpheusTalentAssumed = OrpheusTalentAssumed;
 		spiritState.OrpheusModeStates = OrpheusModeStates;
+		spiritState.OrpheusEchoEndRound = OrpheusEchoEndRound;
+		spiritState.ContractSelfDamage = ContractSelfDamage;
+		spiritState.ControlledFaintRound = ControlledFaintRound;
 		spiritState.BloodTip = BloodTip;
 		spiritState.BloodSummary = BloodSummary;
 		spiritState.PowerBonus = PowerBonus;
@@ -614,8 +558,8 @@ public sealed class SpiritState
 		spiritState.ExtraPp = ExtraPp;
 		spiritState.ImmuneExpel = ImmuneExpel;
 		spiritState.FieldStatusKnown = FieldStatusKnown;
-		spiritState.qADgi9r8rml(gNZgi2753Ta());
-		spiritState.KIVgisfoR8g(yPegipCkSp2());
+		spiritState.GuardReceipts = GuardReceipts;
+		spiritState.GuardReceiptRound = GuardReceiptRound;
 		spiritState.Shield = Shield;
 		spiritState.HealingRate = HealingRate;
 		spiritState.StageLockStartRound = StageLockStartRound;
@@ -634,10 +578,10 @@ public sealed class SpiritState
 			spiritState2.TalentDisplayMarks.Add(talentDisplayMark.Key, talentDisplayMark.Value);
 		}
 		Array.Copy(Stages, spiritState2.Stages, Math.Min(Stages.Length, spiritState2.Stages.Length));
-		spiritState2.Guard.W7egiJjuMtH(Guard);
+		spiritState2.Guard.CopyFrom(Guard);
 		foreach (var (key, guardState2) in GuardEffects)
 		{
-			spiritState2.GuardEffects[key] = guardState2.BSlgiDKS3Jh();
+			spiritState2.GuardEffects[key] = guardState2.Clone();
 		}
 		spiritState2.Buffs.AddRange(Buffs);
 		spiritState2.Equips.AddRange(Equips);
@@ -652,7 +596,6 @@ public sealed class SpiritState
 	{
 		this.Guard = new GuardState();
 		this.GuardEffects = new Dictionary<uint, GuardState>();
-		YhAgFalWoDZ = Array.Empty<SummaryGuardReceipt>();
 		this.SkillIds = new ushort[4];
 		this.BlindUsesBySkill = new Dictionary<uint, int>();
 		this.TalentDisplayMarks = new Dictionary<string, TalentDisplayMark>(StringComparer.Ordinal);

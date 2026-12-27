@@ -23,6 +23,16 @@ public sealed class BattleState
 
 	public uint Round { get; set; }
 
+	internal bool? ForcedMineFirst
+	{
+		get
+		{
+			bool mine = MySpirits.Exists(pet => pet.Died && pet.ControlledFaintRound == Round);
+			bool rival = RivalSpirits.Exists(pet => pet.Died && pet.ControlledFaintRound == Round);
+			return mine == rival ? null : rival;
+		}
+	}
+
 	public byte Finished { get; set; }
 
 	public int ResultType { get; set; }

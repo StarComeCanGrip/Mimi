@@ -55,7 +55,7 @@ internal static class Program
             Expect(button.IsHandleCreated && button.Handle == handle, "MouseUp changed the live handle");
         });
 
-        return failures == 0 ? 0 : 1;
+        return failures + WorkspacePanelChecks.Run(assembly) == 0 ? 0 : 1;
     }
 
     private static void CheckWithoutHandle(TestButton button)

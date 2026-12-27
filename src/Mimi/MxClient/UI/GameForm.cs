@@ -7943,91 +7943,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 
 	[Serializable]
 	[CompilerGenerated]
-	private sealed class CachedDelegates
-	{
-		[StructLayout(LayoutKind.Auto)]
-		internal struct AsyncCallbackStateMachine : IAsyncStateMachine
-		{
-			public int W33KxtNgm4J;
-
-			public AsyncTaskMethodBuilder<string> fF2KxwiM48p;
-
-			public TeamCarryRunner USMKxCoV79B;
-
-			public CancellationToken dCFKxhPdiN9;
-
-			private TaskAwaiter<string?> lrvKxX7Jkij;
-
-			private void MoveNext()
-			{
-				int num = W33KxtNgm4J;
-				string result;
-				try
-				{
-					TaskAwaiter<string> awaiter;
-					if (num == 0)
-					{
-						awaiter = lrvKxX7Jkij;
-						lrvKxX7Jkij = default(TaskAwaiter<string>);
-						num = (W33KxtNgm4J = -1);
-					}
-					else
-					{
-						awaiter = USMKxCoV79B.StoreAllAsync(dCFKxhPdiN9).GetAwaiter();
-						if (!awaiter.IsCompleted)
-						{
-							num = (W33KxtNgm4J = 0);
-							lrvKxX7Jkij = awaiter;
-							fF2KxwiM48p.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-							return;
-						}
-					}
-					result = awaiter.GetResult() ?? "一键入库执行完毕~";
-				}
-				catch (Exception exception)
-				{
-					W33KxtNgm4J = -2;
-					fF2KxwiM48p.SetException(exception);
-					return;
-				}
-				W33KxtNgm4J = -2;
-				fF2KxwiM48p.SetResult(result);
-			}
-
-			void IAsyncStateMachine.MoveNext()
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-				this.MoveNext();
-			}
-
-			[DebuggerHidden]
-			private void SetStateMachine(IAsyncStateMachine P_0)
-			{
-				fF2KxwiM48p.SetStateMachine(P_0);
-			}
-
-			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-				this.SetStateMachine(P_0);
-			}
-		}
-
-		public static readonly CachedDelegates YeTHz8iNCnr;
-
-		public static Action F1gHzemoTj6;
-
-		static CachedDelegates()
-		{
-			YeTHz8iNCnr = new CachedDelegates();
-		}
-
-		public CachedDelegates()
-		{
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope1025_0
 	{
 		public GameForm U9b0ggM3amJ;
@@ -8489,271 +8404,6 @@ awaiter = Task.Run(() => SceneBackgroundStore.HLFydRFN5B4(callbackState22.NZ7KcJ
 	}
 
 	[CompilerGenerated]
-	private sealed class CallbackScope1167_0
-	{
-		public Dictionary<(int, uint), List<PlanEquip>> ist0HWx1gTb;
-
-		public CallbackScope1167_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1170_0
-	{
-		[StructLayout(LayoutKind.Auto)]
-		internal struct AsyncCallbackStateMachine : IAsyncStateMachine
-		{
-			public int w0EKcW1JI6Q;
-
-			public AsyncTaskMethodBuilder<string> yXUKcqBoq0M;
-
-			public CallbackScope1170_0 egNKcv8K2XQ;
-
-			public TeamCarryRunner r7xKcBwOtZk;
-
-			public CancellationToken uatKcjGoMVn;
-
-			private TaskAwaiter<string?> b6vKcZ3F9hW;
-
-			private void MoveNext()
-			{
-				int num2 = w0EKcW1JI6Q;
-				CallbackScope1170_0 _003C_003Ec__DisplayClass1170_1 = egNKcv8K2XQ;
-				string result;
-				try
-				{
-					TaskAwaiter<string> awaiter;
-					if (num2 != 0)
-					{
-						_003C_003Ec__DisplayClass1170_1.yeh0HvrHryT.SetStatus("正在调整出战顺序，请稍候……");
-						awaiter = r7xKcBwOtZk.ReorderAsync(_003C_003Ec__DisplayClass1170_1.rFg0HBsTthT, _003C_003Ec__DisplayClass1170_1.aFc0HjusirF, uatKcjGoMVn).GetAwaiter();
-						if (!awaiter.IsCompleted)
-						{
-							num2 = (w0EKcW1JI6Q = 0);
-							b6vKcZ3F9hW = awaiter;
-							yXUKcqBoq0M.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-							return;
-						}
-					}
-					else
-					{
-						awaiter = b6vKcZ3F9hW;
-						b6vKcZ3F9hW = default(TaskAwaiter<string>);
-						num2 = (w0EKcW1JI6Q = -1);
-					}
-					result = awaiter.GetResult() ?? "出战顺序已调整";
-				}
-				catch (Exception exception)
-				{
-					w0EKcW1JI6Q = -2;
-					yXUKcqBoq0M.SetException(exception);
-					return;
-				}
-				w0EKcW1JI6Q = -2;
-				yXUKcqBoq0M.SetResult(result);
-			}
-
-			void IAsyncStateMachine.MoveNext()
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-				this.MoveNext();
-			}
-
-			[DebuggerHidden]
-			private void SetStateMachine(IAsyncStateMachine P_0)
-			{
-				yXUKcqBoq0M.SetStateMachine(P_0);
-			}
-
-			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-				this.SetStateMachine(P_0);
-			}
-		}
-
-		public GameForm yeh0HvrHryT;
-
-		public TeamPet[] rFg0HBsTthT;
-
-		public int[] aFc0HjusirF;
-
-		public CallbackScope1170_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1171_0
-	{
-		[StructLayout(LayoutKind.Auto)]
-		internal struct AsyncCallbackStateMachine : IAsyncStateMachine
-		{
-			public int VbEKcmfmt3e;
-
-			public AsyncTaskMethodBuilder<string> FZ9Kctd4UCx;
-
-			public CallbackScope1171_0 cT3KcwuWdsu;
-
-			public TeamCarryRunner PwwKcCRUefF;
-
-			public CancellationToken Y69KchwgZ2y;
-
-			private CallbackScope1171_1 QcjKcXgwpL2;
-
-			private TaskAwaiter<(int, string?)> HBHKcR35iFN;
-
-			private string qPqKcQH2yEt;
-
-			private TaskAwaiter<string> bvNKcNUTZKS;
-
-			private void MoveNext()
-			{
-				int num2 = VbEKcmfmt3e;
-				CallbackScope1171_0 _003C_003Ec__DisplayClass1171_3 = cT3KcwuWdsu;
-				string result3;
-				try
-				{
-					TaskAwaiter<string> awaiter;
-					TaskAwaiter<(int, string)> awaiter2;
-					if (num2 != 0)
-					{
-						if (num2 == 1)
-						{
-							awaiter = bvNKcNUTZKS;
-							bvNKcNUTZKS = default(TaskAwaiter<string>);
-							num2 = (VbEKcmfmt3e = -1);
-							goto IL_01b6;
-						}
-						QcjKcXgwpL2 = new CallbackScope1171_1();
-						_003C_003Ec__DisplayClass1171_3.M4h0HUn735o.SetStatus("正在为您执行带宠，请稍候……");
-						awaiter2 = PwwKcCRUefF.CarryAsync(_003C_003Ec__DisplayClass1171_3.x430HmaUNoL, Y69KchwgZ2y).GetAwaiter();
-						if (!awaiter2.IsCompleted)
-						{
-							num2 = (VbEKcmfmt3e = 0);
-							HBHKcR35iFN = awaiter2;
-							FZ9Kctd4UCx.AwaitUnsafeOnCompleted(ref awaiter2, ref this);
-							return;
-						}
-					}
-					else
-					{
-						awaiter2 = HBHKcR35iFN;
-						HBHKcR35iFN = default(TaskAwaiter<(int, string)>);
-						num2 = (VbEKcmfmt3e = -1);
-					}
-					(int, string) result = awaiter2.GetResult();
-					int item = result.Item1;
-					string item2 = result.Item2;
-					string text = ((item2 == null) ? $"自动带宠执行完毕~（{item} 只）" : ($"带上 {item} 只；" + item2));
-					QcjKcXgwpL2.twk0HCBa59Q = _003C_003Ec__DisplayClass1171_3.M4h0HUn735o._battleWatcher?.TeamPetsSnapshot() ?? Array.Empty<TeamPet>();
-					var callbackState23 = this;
-List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__DisplayClass1171_3.x430HmaUNoL.Where(delegate(TeamPlanPet p)
-						{
-							IReadOnlyList<PlanEquip> equips = p.Equips;
-							return equips != null && equips.Count > 0;
-						})
-						select (p.Id, p.CatchTime, callbackState23.QcjKcXgwpL2.h7B0HtCQEN3(p), p.Equips)).ToList();
-					if (list.Count <= 0 || item <= 0)
-					{
-						goto IL_0130;
-					}
-					_003C_003Ec__DisplayClass1171_3.M4h0HUn735o.SetStatus("宠物已带好，正在按方案穿装备……");
-					qPqKcQH2yEt = text;
-					awaiter = new EquipRunner(new BattleWatcherTeamLink(_003C_003Ec__DisplayClass1171_3.M4h0HUn735o._battleWatcher), delegate(string m)
-					{
-						qtOILAAUid(m);
-					}).ApplyPlanAsync(list, Y69KchwgZ2y).GetAwaiter();
-					if (!awaiter.IsCompleted)
-					{
-						num2 = (VbEKcmfmt3e = 1);
-						bvNKcNUTZKS = awaiter;
-						FZ9Kctd4UCx.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-						return;
-					}
-					goto IL_01b6;
-					IL_01b6:
-					string result2 = awaiter.GetResult();
-					text = qPqKcQH2yEt + "；" + result2;
-					qPqKcQH2yEt = null;
-					goto IL_0130;
-					IL_0130:
-					result3 = text;
-				}
-				catch (Exception exception)
-				{
-					VbEKcmfmt3e = -2;
-					QcjKcXgwpL2 = null;
-					FZ9Kctd4UCx.SetException(exception);
-					return;
-				}
-				VbEKcmfmt3e = -2;
-				QcjKcXgwpL2 = null;
-				FZ9Kctd4UCx.SetResult(result3);
-			}
-
-			void IAsyncStateMachine.MoveNext()
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-				this.MoveNext();
-			}
-
-			[DebuggerHidden]
-			private void SetStateMachine(IAsyncStateMachine P_0)
-			{
-				FZ9Kctd4UCx.SetStateMachine(P_0);
-			}
-
-			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-				this.SetStateMachine(P_0);
-			}
-		}
-
-		public GameForm M4h0HUn735o;
-
-		public IReadOnlyList<TeamPlanPet> x430HmaUNoL;
-
-		public CallbackScope1171_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1171_1
-	{
-		public TeamPet[] twk0HCBa59Q;
-
-		public CallbackScope1171_1()
-		{
-		}
-
-		internal int h7B0HtCQEN3(TeamPlanPet p)
-		{
-			CallbackScope1171_2 CS_0024_003C_003E8__locals3 = new CallbackScope1171_2();
-			CS_0024_003C_003E8__locals3.TGk0HX5RQeA = p;
-			TeamPet teamPet = twk0HCBa59Q.FirstOrDefault((TeamPet x) => x.Species == CS_0024_003C_003E8__locals3.TGk0HX5RQeA.Id && x.CatchTime == CS_0024_003C_003E8__locals3.TGk0HX5RQeA.CatchTime);
-			if ((object)teamPet == null)
-			{
-				return -1;
-			}
-			return teamPet.Slot - 1;
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1171_2
-	{
-		public TeamPlanPet TGk0HX5RQeA;
-
-		public CallbackScope1171_2()
-		{
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope1194_0
 	{
 		public GameForm fIL0HQ0kQyR;
@@ -8805,50 +8455,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public ChatSession B7x00KdybY1;
 
 		public CallbackScope1199_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1225_0
-	{
-		public RecordingStorage HMV00Giaf3T;
-
-		public CallbackScope1225_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1227_0
-	{
-		public RecordingStorage SnM00ogPsFg;
-
-		public CallbackScope1227_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1228_0
-	{
-		public RecordingStorage T3Y00S77FqH;
-
-		public GameForm iSd00x3uPKr;
-
-		public CallbackScope1228_0()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope1228_1
-	{
-		public GameRecorder I5W00rUxUxv;
-
-		public CallbackScope1228_0 Drx0059xFGZ;
-
-		public CallbackScope1228_1()
 		{
 		}
 	}
@@ -8910,15 +8516,15 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		{
 		}
 
-		internal bool CanRetryMatchViaRelay(uint uin)
+		internal bool CanRetryMatchViaRelay(uint uin, bool elementMode)
 		{
 			GameForm form = d3r00k5qmsb;
-			if (form._flashHandlesMatchRetry || form._battleWatcher != eUM002UpnRb ||
+			if ((elementMode ? form._flashHandlesElementRetry : form._flashHandlesLadderRetry) ||
+				form._battleWatcher != eUM002UpnRb || form._changingRoom || form._resourceCloseInProgress ||
 				form.IsDisposed || form.Disposing || form.IsRoutineRunningVolatile() || form.C6SUb93R86())
 				return false;
 
-			// 此处只检查公共条件；SocketTap 按具体命令另行检查天梯锁定。
-			return eUM002UpnRb.CanContinueMatch(uin, elementMode: true);
+			return eUM002UpnRb.CanContinueMatch(uin, elementMode);
 		}
 
 		internal void hmC00wCdqHt(bool _)
@@ -9043,22 +8649,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 	}
 
 	[CompilerGenerated]
-	private sealed class CallbackScope239_2
-	{
-		public string JJO00zC3RFx;
-
-		public int b8n0EbbbprE;
-
-		public uint lrI0EyLPqI1;
-
-		public GameForm Hyh0EgLQ84O;
-
-		public CallbackScope239_2()
-		{
-		}
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope239_3
 	{
 		public bool UW00E05klRe;
@@ -9068,32 +8658,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope239_0 X5r0EuBw9uJ;
 
 		public CallbackScope239_3()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope239_4
-	{
-		public string O9R0EP4WvUE;
-
-		public GameForm Y6I0EGN0orb;
-
-		public CallbackScope239_4()
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope239_5
-	{
-		public uint afP0Eo4UEuw;
-
-		public string oxE0EMKRS4X;
-
-		public GameForm Vuq0ESZd9bo;
-
-		public CallbackScope239_5()
 		{
 		}
 	}
@@ -9414,308 +8978,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 
 		public CallbackScope527_0()
 		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope530_0
-	{
-		[StructLayout(LayoutKind.Auto)]
-		internal struct AsyncCallbackStateMachine : IAsyncStateMachine
-		{
-			public int NhyKcft5kse;
-
-			public AsyncTaskMethodBuilder pERKczkhMn6;
-
-			public CallbackScope530_0 sHxKrbnb1tL;
-
-			public MicroOperationAssistantForm LI1KryfXNho;
-
-			private TaskAwaiter YrTKrgKucvk;
-
-			private TaskAwaiter<bool> BDnKrHHLrB7;
-
-			private void MoveNext()
-			{
-				int num = NhyKcft5kse;
-				CallbackScope530_0 _003C_003Ec__DisplayClass530_1 = sHxKrbnb1tL;
-				int num2 = 2;
-				while (true)
-				{
-					switch (num2)
-					{
-					case 990:
-						continue;
-					case 1:
-						break;
-					default:
-						try
-						{
-							if ((uint)num <= 2u)
-							{
-								goto IL_004b;
-							}
-							if (_003C_003Ec__DisplayClass530_1.DlC0POKXKkv())
-							{
-								if (!_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.Jl2wqUQwpN && !_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.IsRoutineRunning())
-								{
-									if ((object)LI1KryfXNho.MGuyOdkJhwh != null)
-									{
-										goto IL_0403;
-									}
-									CommonRoutineChoice common = LI1KryfXNho.Preferences.Common;
-									if ((object)common == null)
-									{
-										goto IL_0403;
-									}
-									MicroOperationPet? obj = MicroOperationPet.xcwyOhhkTSM(_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.Xmk3qq0o3t(), common.Species, common.CatchTime);
-									int? num5;
-									if ((object)obj == null)
-									{
-										int? num3 = null;
-										num5 = num3;
-									}
-									else
-									{
-										num5 = obj.Slot;
-									}
-									if (num5 == LI1KryfXNho.Slot)
-									{
-										goto IL_0403;
-									}
-									_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.SetStatus("压技能：队伍已变化，请重新选择宠物。");
-								}
-								else
-								{
-									_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.SetStatus("压技能：请等当前例程结束。");
-								}
-							}
-							else
-							{
-								_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.SetStatus("微操助手：账号或场景连接已变化，请重新打开。");
-							}
-							goto end_IL_003f;
-							IL_004b:
-							try
-							{
-								TaskAwaiter<bool> awaiter2;
-								TaskAwaiter awaiter;
-								switch (num)
-								{
-								case 2:
-									awaiter2 = BDnKrHHLrB7;
-									BDnKrHHLrB7 = default(TaskAwaiter<bool>);
-									num = (NhyKcft5kse = -1);
-									goto IL_022d;
-								default:
-								{
-									if (_003C_003Ec__DisplayClass530_1.vQt0P7MGPoE.Item1 != 0)
-									{
-										_003C_003Ec__DisplayClass530_1.vZv0Pa9TU8q[_003C_003Ec__DisplayClass530_1.vQt0P7MGPoE.Item1] = JsonSerializer.SerializeToElement(LI1KryfXNho.Preferences);
-										if (!ApplicationStartup.GetConfig().TrySave())
-										{
-											_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.SetStatus("压技能：设置只记在本次打开的奶龙里。");
-										}
-									}
-									SpecialRoutineSelection o0cTX3yD3tCEQrI04QSN = LI1KryfXNho.MGuyOdkJhwh;
-									if ((object)o0cTX3yD3tCEQrI04QSN == null)
-									{
-										awaiter = _003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.V8X3vwUp78(LI1KryfXNho.Slot, LI1KryfXNho.IsTyOGcqHnd(), LI1KryfXNho.q0YyOMWdHMc(), LI1KryfXNho.OopyOcErXK4(), LI1KryfXNho.xWhyOLFV2p0()).GetAwaiter();
-										if (!awaiter.IsCompleted)
-										{
-											num = (NhyKcft5kse = 1);
-											YrTKrgKucvk = awaiter;
-											pERKczkhMn6.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-											return;
-										}
-										goto IL_021d;
-									}
-									awaiter = _003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.SmSI8cUTLl(o0cTX3yD3tCEQrI04QSN).GetAwaiter();
-									if (!awaiter.IsCompleted)
-									{
-										num = (NhyKcft5kse = 0);
-										YrTKrgKucvk = awaiter;
-										pERKczkhMn6.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-										return;
-									}
-									goto IL_012b;
-								}
-								case 0:
-									awaiter = YrTKrgKucvk;
-									YrTKrgKucvk = default(TaskAwaiter);
-									num = (NhyKcft5kse = -1);
-									goto IL_012b;
-								case 1:
-									{
-										awaiter = YrTKrgKucvk;
-										YrTKrgKucvk = default(TaskAwaiter);
-										num = (NhyKcft5kse = -1);
-										goto IL_021d;
-									}
-									IL_02dc:
-									if (!LI1KryfXNho.IsDisposed && !LI1KryfXNho.Disposing)
-									{
-										awaiter2 = _003C_003Ec__DisplayClass530_1.IJb0PDXkAgy().GetAwaiter();
-										if (!awaiter2.IsCompleted)
-										{
-											num = (NhyKcft5kse = 2);
-											BDnKrHHLrB7 = awaiter2;
-											pERKczkhMn6.AwaitUnsafeOnCompleted(ref awaiter2, ref this);
-											return;
-										}
-										goto IL_022d;
-									}
-									break;
-									IL_012b:
-									awaiter.GetResult();
-									goto IL_02dc;
-									IL_021d:
-									awaiter.GetResult();
-									goto IL_02dc;
-									IL_022d:
-									awaiter2.GetResult();
-									break;
-								}
-							}
-							catch (Exception ex)
-							{
-								_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.SetStatus("压技能：" + ex.Message);
-							}
-							finally
-							{
-								if (num < 0)
-								{
-									_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.Jl2wqUQwpN = false;
-								}
-							}
-							goto end_IL_003f;
-							IL_0403:
-							_003C_003Ec__DisplayClass530_1.S5G0PiXfWWj.Jl2wqUQwpN = true;
-							goto IL_004b;
-							end_IL_003f:;
-						}
-						catch (Exception exception)
-						{
-							NhyKcft5kse = -2;
-							pERKczkhMn6.SetException(exception);
-							return;
-						}
-						break;
-					case 0:
-						return;
-					}
-					break;
-				}
-				NhyKcft5kse = -2;
-				pERKczkhMn6.SetResult();
-			}
-
-			void IAsyncStateMachine.MoveNext()
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-				this.MoveNext();
-			}
-
-			[DebuggerHidden]
-			private void SetStateMachine(IAsyncStateMachine P_0)
-			{
-				pERKczkhMn6.SetStateMachine(P_0);
-			}
-
-			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-				this.SetStateMachine(P_0);
-			}
-		}
-
-		public GameForm S5G0PiXfWWj;
-
-		public BattleWatcher e5h0PFwwyrA;
-
-		public (uint, int) vQt0P7MGPoE;
-
-		public MicroOperationAssistantForm EdL0PnLlRfH;
-
-		public Dictionary<uint, JsonElement> vZv0Pa9TU8q;
-
-		public CallbackScope530_0()
-		{
-		}
-
-		internal bool DlC0POKXKkv()
-		{
-			if (!S5G0PiXfWWj.IsDisposed && !S5G0PiXfWWj.Disposing && e5h0PFwwyrA == S5G0PiXfWWj._battleWatcher)
-			{
-				(uint, int) tuple = vQt0P7MGPoE;
-				uint myUin = e5h0PFwwyrA.MyUin;
-				int room = e5h0PFwwyrA.Room;
-				if (tuple.Item1 == myUin)
-				{
-					return tuple.Item2 == room;
-				}
-				return false;
-			}
-			return false;
-		}
-
-		internal Task<bool> IJb0PDXkAgy()
-		{
-			if (!DlC0POKXKkv())
-			{
-				return Task.FromResult(result: false);
-			}
-			return S5G0PiXfWWj.RequestPetBagAsync(e5h0PFwwyrA);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope531_0
-	{
-		public CombatCatalog nFG0PlqSG2i;
-
-		public CallbackScope531_0()
-		{
-		}
-
-		internal MicroOperationSkill[] fjY0PVyUKmr(SpiritState? sp, uint species)
-		{
-			List<MicroOperationSkill> list = new List<MicroOperationSkill>();
-			if (sp != null)
-			{
-				for (int i = 0; i < 4; i++)
-				{
-					ushort num = sp.SkillIds[i];
-					if (num != 0)
-					{
-						CombatSkill combatSkill = nFG0PlqSG2i?.Skill(num);
-						list.Add(new MicroOperationSkill(num, combatSkill?.Name ?? $"0x{num:X}", sp.Pps[i], combatSkill?.PpMax ?? 0));
-					}
-				}
-			}
-			if (list.Count == 0)
-			{
-				ushort[] array = PetSkillCacheLoader.DOayoR5H2tP(species);
-				foreach (ushort num3 in array)
-				{
-					if (num3 != 0)
-					{
-						CombatCatalog combatCatalog = nFG0PlqSG2i;
-						object obj;
-						if (combatCatalog == null)
-						{
-							obj = null;
-						}
-						else
-						{
-							obj = combatCatalog.Skill(num3);
-						}
-						CombatSkill combatSkill2 = (CombatSkill)obj;
-						list.Add(new MicroOperationSkill(num3, combatSkill2?.Name ?? $"0x{num3:X}", -1, combatSkill2?.PpMax ?? 0));
-					}
-				}
-			}
-			return list.ToArray();
 		}
 	}
 
@@ -11219,114 +10481,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 	}
 
 	[CompilerGenerated]
-	private sealed class CallbackScope648_0
-	{
-		[StructLayout(LayoutKind.Auto)]
-		internal struct AsyncCallbackStateMachine : IAsyncStateMachine
-		{
-			public int dcqK5be1LVC;
-
-			public AsyncTaskMethodBuilder<string> CeVK5y4blsF;
-
-			public CallbackScope648_0 g9QK5gbdalU;
-
-			public List<TeamPet> Rf0K5HMqa3O;
-
-			public EquipRunner s0gK50GLA0x;
-
-			public CancellationToken AV6K5EbAWwp;
-
-			private TaskAwaiter<string> jMBK5uK64Ja;
-
-			private void MoveNext()
-			{
-				int num2 = dcqK5be1LVC;
-				CallbackScope648_0 _003C_003Ec__DisplayClass648_1 = g9QK5gbdalU;
-				string result;
-				try
-				{
-					TaskAwaiter<string> awaiter;
-					if (num2 == 0)
-					{
-						awaiter = jMBK5uK64Ja;
-						jMBK5uK64Ja = default(TaskAwaiter<string>);
-						num2 = (dcqK5be1LVC = -1);
-						goto IL_007f;
-					}
-					if (_003C_003Ec__DisplayClass648_1.csB06P5nu7e >= 0 && _003C_003Ec__DisplayClass648_1.csB06P5nu7e < Rf0K5HMqa3O.Count)
-					{
-						TeamPet teamPet = Rf0K5HMqa3O[_003C_003Ec__DisplayClass648_1.csB06P5nu7e];
-						if (teamPet.CatchTime != 0)
-						{
-							awaiter = s0gK50GLA0x.WearBestAsync(teamPet.Slot - 1, teamPet.Species, teamPet.CatchTime, _003C_003Ec__DisplayClass648_1.MA506G11q3O, Rf0K5HMqa3O.Select((TeamPet p) => (p.Species, p.CatchTime)).ToList(), AV6K5EbAWwp).GetAwaiter();
-							if (!awaiter.IsCompleted)
-							{
-								num2 = (dcqK5be1LVC = 0);
-								jMBK5uK64Ja = awaiter;
-								CeVK5y4blsF.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-								return;
-							}
-							goto IL_007f;
-						}
-						result = "没读到这只宠物的捕获时间，请先点「刷新背包」";
-					}
-					else
-					{
-						result = "目标宠物不在背包里了，请重新选择";
-					}
-					goto end_IL_0017;
-					IL_007f:
-					result = awaiter.GetResult();
-					end_IL_0017:;
-				}
-				catch (Exception exception)
-				{
-					dcqK5be1LVC = -2;
-					CeVK5y4blsF.SetException(exception);
-					return;
-				}
-				dcqK5be1LVC = -2;
-				CeVK5y4blsF.SetResult(result);
-			}
-
-			void IAsyncStateMachine.MoveNext()
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-				this.MoveNext();
-			}
-
-			[DebuggerHidden]
-			private void SetStateMachine(IAsyncStateMachine P_0)
-			{
-				CeVK5y4blsF.SetStateMachine(P_0);
-			}
-
-			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine P_0)
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-				this.SetStateMachine(P_0);
-			}
-		}
-
-		public int csB06P5nu7e;
-
-		public EquipWish MA506G11q3O;
-
-		public CallbackScope648_0()
-		{
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct CallbackScope651_0
-	{
-		public GameForm YED066Yl3Nt;
-
-		public EquipmentManagementForm xgb06oTvByB;
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope655_0
 	{
 		public GameForm ofr06SAYZNT;
@@ -11624,27 +10778,6 @@ List<(int, uint, int, IReadOnlyList<PlanEquip>)> list = (from p in _003C_003Ec__
 		public CallbackScope701_0()
 		{
 		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct CallbackScope712_0
-	{
-		public GameForm eUd06wgEE4h;
-
-		public BattleWatcher LWk06C04Lrx;
-
-		public FlashActiveXHost Hev06hyDhVS;
-
-		public LoginTicket dn506XwAZd3;
-
-		public int CCY06R5lJhE;
-
-		public uint cO406QoxV0k;
-
-		public long L9F06NAhe65;
-
-		public long gDF0621JcKq;
 	}
 
 	[CompilerGenerated]
@@ -18172,141 +17305,6 @@ _003C_003E7__wrap5 = source.Where(((string Kind, uint Command, bool Selected) r)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct RefreshTeamNowAsyncStateMachine : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncTaskMethodBuilder _003C_003Et__builder;
-
-		public GameForm _003C_003E4__this;
-
-		private BattleWatcher _003Cb_003E5__2;
-
-		private TaskAwaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			int num = 1;
-			while (true)
-			{
-				int num2 = _003C_003E1__state;
-				num = 10;
-				while (true)
-				{
-					GameForm CS_0024_003C_003E8__locals7 = _003C_003E4__this;
-					num = 2;
-					while (true)
-					{
-						switch (num)
-						{
-						case 991:
-							break;
-						case 3:
-							_003Cb_003E5__2 = null;
-							goto case 0;
-						case 10:
-							goto end_IL_0009;
-						case 1:
-							goto end_IL_0044;
-						case 0:
-							_003C_003Et__builder.SetResult();
-							return;
-						default:
-							try
-							{
-								TaskAwaiter awaiter;
-								if (num2 == 0)
-								{
-									awaiter = _003C_003Eu__1;
-									_003C_003Eu__1 = default(TaskAwaiter);
-									num2 = (_003C_003E1__state = -1);
-									goto IL_00a2;
-								}
-								_003Cb_003E5__2 = CS_0024_003C_003E8__locals7._battleWatcher;
-								if (_003Cb_003E5__2 != null)
-								{
-									if (!_003Cb_003E5__2.InBattle && _003Cb_003E5__2.CanInject)
-									{
-										_003Cb_003E5__2.RequestTeam();
-										awaiter = Task.Delay(600).GetAwaiter();
-										if (!awaiter.IsCompleted)
-										{
-											num2 = (_003C_003E1__state = 0);
-											_003C_003Eu__1 = awaiter;
-											_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-											return;
-										}
-										goto IL_00a2;
-									}
-									goto IL_0167;
-								}
-								CS_0024_003C_003E8__locals7.SetStatus("阵容管理：尚未连接游戏");
-								goto end_IL_0069;
-								IL_00a2:
-								awaiter.GetResult();
-								goto IL_0167;
-								IL_0167:
-								if (!CS_0024_003C_003E8__locals7.IsDisposed)
-								{
-									if (_003Cb_003E5__2 == CS_0024_003C_003E8__locals7._battleWatcher)
-									{
-										TeamPet[] array = (from t in _003Cb_003E5__2.TeamPetsSnapshot()
-											orderby t.Slot
-											select t).ToArray();
-										if (CS_0024_003C_003E8__locals7._teamManagementPanel.nW5yKGT9YUd(array.Select((TeamPet P_0) => CS_0024_003C_003E8__locals7.CfqqeE9Ypg(P_0.Species)).ToList()))
-										{
-											CS_0024_003C_003E8__locals7.fnLRthygdq = array;
-										}
-									}
-									else
-									{
-									}
-								}
-								end_IL_0069:;
-							}
-							catch (Exception exception)
-							{
-								_003C_003E1__state = -2;
-								_003Cb_003E5__2 = null;
-								_003C_003Et__builder.SetException(exception);
-								return;
-							}
-							_003C_003E1__state = -2;
-							goto case 3;
-						}
-						continue;
-						end_IL_0009:
-						break;
-					}
-					continue;
-					end_IL_0044:
-					break;
-				}
-			}
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
 	private struct ResolveBattleRankAsyncStateMachine : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -19514,161 +18512,6 @@ static bool EvaluateRecoveredFilter5(ref RunAgreedQueryAsyncStateMachine state, 
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct RunEquipAsyncStateMachine : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncTaskMethodBuilder _003C_003Et__builder;
-
-		public GameForm _003C_003E4__this;
-
-		public Func<EquipRunner, List<TeamPet>, CancellationToken, Task<string>> body;
-
-		private CallbackScope651_0 _003C_003E8__1;
-
-		public string what;
-
-		private TaskAwaiter<string> _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			int num = _003C_003E1__state;
-			GameForm gameForm = _003C_003E4__this;
-			int num2 = 2;
-			BattleWatcher _battleWatcher = default(BattleWatcher);
-			while (true)
-			{
-				switch (num2)
-				{
-				case 990:
-					continue;
-				case 1:
-					_003C_003E1__state = -2;
-					num2 = 10;
-					goto case 10;
-				default:
-					try
-					{
-						if (num == 0)
-						{
-							goto IL_007b;
-						}
-						_003C_003E8__1.YED066Yl3Nt = _003C_003E4__this;
-						_battleWatcher = gameForm._battleWatcher;
-						_003C_003E8__1.xgb06oTvByB = gameForm.cbsCPJlQEU;
-						if (gameForm.j32whrlev0)
-						{
-							gameForm.YweBVpeCqS("请等自定义例程结束后再操作", ref _003C_003E8__1);
-						}
-						else if (_battleWatcher == null)
-						{
-							gameForm.YweBVpeCqS("尚未连接游戏", ref _003C_003E8__1);
-						}
-						else if (_battleWatcher.InBattle)
-						{
-							gameForm.YweBVpeCqS("检测到当前处于对局中，不可操作。", ref _003C_003E8__1);
-						}
-						else
-						{
-							if (gameForm._teamOperationCancellation == null)
-							{
-								gameForm._teamOperationCancellation = new CancellationTokenSource();
-								_003C_003E8__1.xgb06oTvByB?.nKrYJSYuF7(true);
-								gameForm._teamManagementPanel.dChyKxQ4rfF(true);
-								goto IL_007b;
-							}
-							gameForm.YweBVpeCqS("上一个操作还没结束", ref _003C_003E8__1);
-						}
-						goto end_IL_0048;
-						IL_007b:
-						try
-						{
-							TaskAwaiter<string> awaiter;
-							if (num == 0)
-							{
-								awaiter = _003C_003Eu__1;
-								_003C_003Eu__1 = default(TaskAwaiter<string>);
-								num = (_003C_003E1__state = -1);
-							}
-							else
-							{
-								EquipRunner arg = new EquipRunner(new BattleWatcherTeamLink(_battleWatcher), delegate(string m)
-								{
-									qtOILAAUid(m);
-								});
-								awaiter = body(arg, gameForm.MDAVp81I2I(), gameForm._teamOperationCancellation.Token).GetAwaiter();
-								if (!awaiter.IsCompleted)
-								{
-									num = (_003C_003E1__state = 0);
-									_003C_003Eu__1 = awaiter;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-									return;
-								}
-							}
-							string result = awaiter.GetResult();
-							gameForm.YweBVpeCqS(result, ref _003C_003E8__1);
-							qtOILAAUid("equip " + what + ": " + result);
-						}
-						catch (OperationCanceledException)
-						{
-							gameForm.YweBVpeCqS(what + "已取消", ref _003C_003E8__1);
-						}
-						catch (Exception ex2)
-						{
-							gameForm.YweBVpeCqS(what + "失败（" + ex2.Message + "）", ref _003C_003E8__1);
-						}
-						finally
-						{
-							if (num < 0)
-							{
-								gameForm._teamOperationCancellation?.Dispose();
-								gameForm._teamOperationCancellation = null;
-								_003C_003E8__1.xgb06oTvByB?.nKrYJSYuF7(false);
-								gameForm._teamManagementPanel.dChyKxQ4rfF(false);
-							}
-						}
-						end_IL_0048:;
-					}
-					catch (Exception exception)
-					{
-						_003C_003E1__state = -2;
-						_003C_003E8__1 = default(CallbackScope651_0);
-						_003C_003Et__builder.SetException(exception);
-						return;
-					}
-					goto case 1;
-				case 10:
-					_003C_003E8__1 = default(CallbackScope651_0);
-					break;
-				case 0:
-					break;
-				}
-				break;
-			}
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
 	private struct RunHospitalHealStateMachine : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -19957,7 +18800,7 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 							}
 							if (!_003Cb_003E5__2.InBattle)
 							{
-								_003CxikeliDance_003E5__3 = SkillHitCountPolicy.edZHbcmeEGf(species, skill);
+								_003CxikeliDance_003E5__3 = SkillHitCountPolicy.IsDance(species, skill);
 								gameForm.j32whrlev0 = _003CxikeliDance_003E5__3;
 								gameForm.l9NZGLksA6(true);
 								_003Clease_003E5__4 = _003Cb_003E5__2.TakeRoutineBattleLease();
@@ -20662,7 +19505,7 @@ CallbackScope815_0 _003C_003Ec__DisplayClass815_2 = default;
 										goto IL_05e6;
 									}
 									IL_0277:
-									awaiter2 = gameForm.RunBattleRoutineAsync("压防控", 803648u, _003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.w4RyDB39V10().YCvyJyVVekx(), OneHpPetKey.Of(_003C_003E8__1.EA50MQ86n6q)).GetAwaiter();
+									awaiter2 = gameForm.RunBattleRoutineAsync("压防控", 803648u, _003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Option.Skill, OneHpPetKey.Of(_003C_003E8__1.EA50MQ86n6q)).GetAwaiter();
 									if (!awaiter2.IsCompleted)
 									{
 										num2 = (_003C_003E1__state = 3);
@@ -20707,16 +19550,16 @@ var callbackState75 = this;
 									}
 									var callbackState76 = this;
 array = (from p in gameForm.JJbV0t7Qwi()
-										where p.Species == callbackState76._003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Pet.i0AyOfaZefv() && p.CatchTime == callbackState76._003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Pet.ra7yDyceQux() && p.CatchTime != 0
+										where p.Species == callbackState76._003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Pet.Species && p.CatchTime == callbackState76._003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Pet.CatchTime && p.CatchTime != 0
 										select p).ToArray();
 									if (array.Length == 1)
 									{
 										_003C_003E8__1.EA50MQ86n6q = array[0];
 										MicroOperationPet bsqjrLyOwsby58ywLTQy2 = new MicroOperationPet(_003C_003E8__1.EA50MQ86n6q.Slot, _003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Pet.Name, _003C_003E8__1.EA50MQ86n6q.Skills.Select((TeamSkill s) => new MicroOperationSkill(s.Id, "", s.Pp, 0)).ToArray(), _003C_003E8__1.EA50MQ86n6q.Species, _003C_003E8__1.EA50MQ86n6q.CatchTime);
-										string text = _003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.w4RyDB39V10().dAfyDRLiWjf(bsqjrLyOwsby58ywLTQy2);
+										string text = _003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Option.ValidationError(bsqjrLyOwsby58ywLTQy2);
 										if (text == null)
 										{
-											switch (_003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.w4RyDB39V10().Kind)
+											switch (_003C_003E8__1.n3E0MNZlsrj.Pcb0Mh1KAFH.Option.Kind)
 											{
 											case SpecialRoutineKind.NogeOne:
 												break;
@@ -20793,7 +19636,7 @@ array = (from p in gameForm.JJbV0t7Qwi()
 				}
 				goto end_IL_0034;
 				IL_0712:
-				_003Ctitle_003E5__2 = _003C_003Ec__DisplayClass815_2.Pcb0Mh1KAFH.w4RyDB39V10().Name;
+				_003Ctitle_003E5__2 = _003C_003Ec__DisplayClass815_2.Pcb0Mh1KAFH.Option.Name;
 				goto IL_06e9;
 				end_IL_0034:;
 			}
@@ -20806,210 +19649,6 @@ array = (from p in gameForm.JJbV0t7Qwi()
 			}
 			_003C_003E1__state = -2;
 			_003Ctitle_003E5__2 = null;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct RunTeamAsyncStateMachine : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncTaskMethodBuilder _003C_003Et__builder;
-
-		public GameForm _003C_003E4__this;
-
-		public bool animate;
-
-		public Func<TeamCarryRunner, CancellationToken, Task<string>> body;
-
-		public string what;
-
-		private object _003C_003E7__wrap1;
-
-		private int _003C_003E7__wrap2;
-
-		private TaskAwaiter<string> _003C_003Eu__1;
-
-		private TaskAwaiter _003C_003Eu__2;
-
-		private void MoveNext()
-		{
-BattleWatcher _battleWatcher = default;
-			int num2 = _003C_003E1__state;
-			GameForm CS_0024_003C_003E8__locals21 = _003C_003E4__this;
-			try
-			{
-				if (num2 == 0)
-				{
-					goto IL_0085;
-				}
-				if (num2 == 1)
-				{
-					goto IL_02c9;
-				}
-				_battleWatcher = default(BattleWatcher);
-				if (!CS_0024_003C_003E8__locals21.j32whrlev0)
-				{
-					_battleWatcher = CS_0024_003C_003E8__locals21._battleWatcher;
-					if (_battleWatcher != null)
-					{
-						if (!_battleWatcher.InBattle)
-						{
-							if (CS_0024_003C_003E8__locals21._teamOperationCancellation == null)
-							{
-								CS_0024_003C_003E8__locals21._teamOperationCancellation = new CancellationTokenSource();
-								CS_0024_003C_003E8__locals21._teamManagementPanel.dChyKxQ4rfF(true);
-								_003C_003E7__wrap1 = null;
-								_003C_003E7__wrap2 = 0;
-								goto IL_0085;
-							}
-							CS_0024_003C_003E8__locals21.SetStatus("阵容管理：上一个操作还没结束");
-						}
-						else
-						{
-							CS_0024_003C_003E8__locals21.SetStatus("阵容管理：检测到当前处于对局中，不可操作。");
-						}
-					}
-					else
-					{
-						CS_0024_003C_003E8__locals21.SetStatus("阵容管理：尚未连接游戏");
-					}
-				}
-				else
-				{
-					CS_0024_003C_003E8__locals21.SetStatus("阵容管理：请等自定义例程归位后再操作");
-				}
-				goto end_IL_0029;
-				IL_0085:
-				try
-				{
-					try
-					{
-						TaskAwaiter<string> awaiter;
-						if (num2 == 0)
-						{
-							awaiter = _003C_003Eu__1;
-							_003C_003Eu__1 = default(TaskAwaiter<string>);
-							num2 = (_003C_003E1__state = -1);
-						}
-						else
-						{
-							TeamCarryRunner arg = new TeamCarryRunner(new BattleWatcherTeamLink(_battleWatcher), delegate(string m)
-							{
-								qtOILAAUid(m);
-							})
-							{
-								Stored = (animate ? ((Action<int>)delegate
-								{
-									CS_0024_003C_003E8__locals21._teamManagementPanel.GSuyK6oW8WD();
-								}) : null),
-								Carried = (animate ? ((Action<TeamPlanPet>)delegate(TeamPlanPet P_0)
-								{
-									(string, string) tuple = CS_0024_003C_003E8__locals21.CfqqeE9Ypg(P_0.Id);
-									CS_0024_003C_003E8__locals21._teamManagementPanel.xMVyKobUyy7(tuple.Item1, tuple.Item2);
-								}) : null)
-							};
-							awaiter = body(arg, CS_0024_003C_003E8__locals21._teamOperationCancellation.Token).GetAwaiter();
-							if (!awaiter.IsCompleted)
-							{
-								num2 = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = awaiter;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-								return;
-							}
-						}
-						string result = awaiter.GetResult();
-						CS_0024_003C_003E8__locals21.SetStatus(result);
-						qtOILAAUid("team " + what + ": " + result);
-					}
-					catch (OperationCanceledException)
-					{
-						CS_0024_003C_003E8__locals21.SetStatus("阵容管理：" + what + "已取消");
-					}
-					catch (Exception ex2)
-					{
-						CS_0024_003C_003E8__locals21.SetStatus($"阵容管理：{what}失败（{ex2.Message}）");
-					}
-				}
-				catch (System.Exception obj)
-				{
-					_003C_003E7__wrap1 = obj;
-				}
-				goto IL_02c9;
-				IL_02c9:
-				try
-				{
-					TaskAwaiter awaiter2;
-					if (num2 != 1)
-					{
-						awaiter2 = CS_0024_003C_003E8__locals21.bBuqnJyBwj().GetAwaiter();
-						if (!awaiter2.IsCompleted)
-						{
-							num2 = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = awaiter2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter2, ref this);
-							return;
-						}
-					}
-					else
-					{
-						awaiter2 = _003C_003Eu__2;
-						_003C_003Eu__2 = default(TaskAwaiter);
-						num2 = (_003C_003E1__state = -1);
-					}
-					awaiter2.GetResult();
-				}
-				finally
-				{
-					if (num2 < 0)
-					{
-						CancellationTokenSource? xaGRmoRNe = CS_0024_003C_003E8__locals21._teamOperationCancellation;
-						if (xaGRmoRNe != null)
-						{
-							xaGRmoRNe.Dispose();
-						}
-						CS_0024_003C_003E8__locals21._teamOperationCancellation = null;
-						if (!CS_0024_003C_003E8__locals21.IsDisposed)
-						{
-							CS_0024_003C_003E8__locals21._teamManagementPanel.dChyKxQ4rfF(false);
-						}
-					}
-				}
-				object obj2 = _003C_003E7__wrap1;
-				if (obj2 != null)
-				{
-					ExceptionDispatchInfo.Capture((obj2 as Exception) ?? throw (obj2 as System.Exception ?? (obj2 is null ? (System.Exception)new System.NullReferenceException() : new System.Runtime.CompilerServices.RuntimeWrappedException(obj2)))).Throw();
-				}
-				_003C_003E7__wrap1 = null;
-				end_IL_0029:;
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -21957,7 +20596,7 @@ var callbackState79 = this;
 								IL_054e:
 								result = awaiter2.GetResult();
 								num6 = Array.IndexOf(_003Cfight_003E5__2.Pet(_003C_003E8__1.NQZ0PBVwFcW, _003C_003E8__1.Sgg0PjlXWCH).SkillIds, _003C_003E8__1.bhN0PUV34jU);
-								_003Cpp_003E5__5 = SkillHitCountPolicy.UKXHb5lM8hd(result, battle.MyUin, _003C_003E8__1.NQZ0PBVwFcW, num6);
+								_003Cpp_003E5__5 = SkillHitCountPolicy.LastReportedPp(result, battle.MyUin, _003C_003E8__1.NQZ0PBVwFcW, num6);
 								cl5atN1WIo($"xikeli-micro cast={_003Ccasts_003E5__4 + 1} round={_003Cfight_003E5__2.GetRoutineBattleState().Round} settledPP={_003Cpp_003E5__5?.ToString() ?? "unknown"}");
 								_003Ccasts_003E5__4++;
 								goto IL_042f;
@@ -23096,188 +21735,6 @@ List<CombatSkill> source = (from id in _003C_003E8__1.tPk0K0gLKTt.Model.MySpirit
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct SaveTeamAsyncStateMachine : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncTaskMethodBuilder _003C_003Et__builder;
-
-		public GameForm _003C_003E4__this;
-
-		public string name;
-
-		private CallbackScope1167_0 _003C_003E8__1;
-
-		private TeamPlanStore _003Cs_003E5__2;
-
-		private BattleWatcher _003Cb_003E5__3;
-
-		private List<TeamPlanPet> _003Cpets_003E5__4;
-
-		private int _003CequipCount_003E5__5;
-
-		private TaskAwaiter _003C_003Eu__1;
-
-		private TaskAwaiter<Dictionary<(int Species, uint Catch), List<PlanEquip>>?> _003C_003Eu__2;
-
-		private void MoveNext()
-		{
-			int num2 = _003C_003E1__state;
-			GameForm gameForm = _003C_003E4__this;
-			try
-			{
-				TaskAwaiter awaiter;
-				if (num2 == 0)
-				{
-					awaiter = _003C_003Eu__1;
-					_003C_003Eu__1 = default(TaskAwaiter);
-					num2 = (_003C_003E1__state = -1);
-					goto IL_01de;
-				}
-				TaskAwaiter<Dictionary<(int, uint), List<PlanEquip>>> awaiter2;
-				if (num2 == 1)
-				{
-					awaiter2 = _003C_003Eu__2;
-					_003C_003Eu__2 = default(TaskAwaiter<Dictionary<(int, uint), List<PlanEquip>>>);
-					num2 = (_003C_003E1__state = -1);
-					goto IL_00a5;
-				}
-				_003Cs_003E5__2 = gameForm.JaPqYVKSKe();
-				_003Cb_003E5__3 = gameForm._battleWatcher;
-				if (_003Cs_003E5__2 != null && _003Cb_003E5__3 != null)
-				{
-					if (!_003Cb_003E5__3.InBattle)
-					{
-						awaiter = gameForm.bBuqnJyBwj().GetAwaiter();
-						if (!awaiter.IsCompleted)
-						{
-							num2 = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = awaiter;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-							return;
-						}
-						goto IL_01de;
-					}
-					gameForm.SetStatus("阵容管理：检测到当前处于对局中，不可操作。");
-				}
-				goto end_IL_0009;
-				IL_00a5:
-				Dictionary<(int, uint), List<PlanEquip>> result = awaiter2.GetResult();
-				_003C_003E8__1.ist0HWx1gTb = result;
-				if (_003C_003E8__1.ist0HWx1gTb != null)
-				{
-					var callbackState82 = this;
-_003Cpets_003E5__4 = _003Cpets_003E5__4.Select(delegate(TeamPlanPet p)
-					{
-						TeamPlanPet result2 = p;
-						result2.Equips = (callbackState82._003C_003E8__1.ist0HWx1gTb.TryGetValue((p.Id, p.CatchTime), out List<PlanEquip> value) ? value : new List<PlanEquip>());
-						return result2;
-					}).ToList();
-					_003CequipCount_003E5__5 = _003Cpets_003E5__4.Sum((TeamPlanPet p) => p.Equips?.Count ?? 0);
-				}
-				else
-				{
-					gameForm.SetStatus("阵容管理：装备列表没读到，这次没记录装备（宠物照常保存；可以稍后再存一次）");
-				}
-				_003C_003E8__1 = null;
-				goto IL_0242;
-				IL_01de:
-				awaiter.GetResult();
-				int num4;
-				(_003Cpets_003E5__4, num4) = TeamCarryRunner.FromBag(_003Cb_003E5__3.TeamPetsSnapshot());
-				if (num4 <= 0)
-				{
-					name = (name ?? "").Trim();
-					_003CequipCount_003E5__5 = 0;
-					if (!gameForm._teamManagementPanel.w7DyPTBIEwO())
-					{
-						goto IL_0242;
-					}
-					_003C_003E8__1 = new CallbackScope1167_0();
-					if (gameForm._teamOperationCancellation == null)
-					{
-						awaiter2 = new EquipRunner(new BattleWatcherTeamLink(_003Cb_003E5__3), delegate(string m)
-						{
-							qtOILAAUid(m);
-						}).WornByAsync(CancellationToken.None).GetAwaiter();
-						if (!awaiter2.IsCompleted)
-						{
-							num2 = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = awaiter2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter2, ref this);
-							return;
-						}
-						goto IL_00a5;
-					}
-					gameForm.SetStatus("阵容管理：上一个操作还没结束");
-				}
-				else
-				{
-					gameForm.SetStatus($"阵容管理：有 {num4} 只宠物没读到捕获时间，请打开一次背包后重试");
-				}
-				goto end_IL_0009;
-				IL_02b9:
-				string text;
-				if (text == null)
-				{
-					gameForm.iMRqFg3JSe(name);
-					gameForm.SetStatus($"为账号{gameForm.WTrRUGbLF7}储存阵容方案“{name}”成功！" + ((_003CequipCount_003E5__5 > 0) ? $"（记下 {_003CequipCount_003E5__5} 件装备）" : ""));
-				}
-				else
-				{
-					gameForm.SetStatus("阵容管理：" + text);
-				}
-				goto end_IL_0009;
-				IL_0242:
-				text = _003Cs_003E5__2.Save(name, _003Cpets_003E5__4, overwrite: false);
-				if (!(text == "存在相同名称方案"))
-				{
-					goto IL_02b9;
-				}
-				if (ChoiceDialogForm.aPBFsgHXZV(gameForm, gameForm.rN8ZeMInl1(), "检测到相同名称方案“" + name + "”已存在，是否将其覆盖？", ClientBrand.Name + " · 阵容管理", MessageBoxButtons.YesNo) == DialogResult.Yes)
-				{
-					text = _003Cs_003E5__2.Save(name, _003Cpets_003E5__4, overwrite: true);
-					goto IL_02b9;
-				}
-				end_IL_0009:;
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003Cs_003E5__2 = null;
-				_003Cb_003E5__3 = null;
-				_003Cpets_003E5__4 = null;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003Cs_003E5__2 = null;
-			_003Cb_003E5__3 = null;
-			_003Cpets_003E5__4 = null;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
 	private struct SendSuppressFramesStateMachine : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -23674,168 +22131,6 @@ int num3 = default;
 			this.SetStateMachine(stateMachine);
 		}
 	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct ShowRoutineDialogStateMachine : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncVoidMethodBuilder _003C_003Et__builder;
-
-		public GameForm _003C_003E4__this;
-
-		private CallbackScope530_0 _003C_003E8__1;
-
-		private TaskAwaiter<bool> _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			int num = _003C_003E1__state;
-			GameForm gameForm = _003C_003E4__this;
-			try
-			{
-				TaskAwaiter<bool> awaiter;
-				if (num == 0)
-				{
-					awaiter = _003C_003Eu__1;
-					_003C_003Eu__1 = default(TaskAwaiter<bool>);
-					num = (_003C_003E1__state = -1);
-					goto IL_0104;
-				}
-				_003C_003E8__1 = new CallbackScope530_0();
-				_003C_003E8__1.S5G0PiXfWWj = _003C_003E4__this;
-				MicroOperationAssistantForm fiawWrL8hS = gameForm.FiawWrL8hS;
-				if (fiawWrL8hS != null && !fiawWrL8hS.IsDisposed)
-				{
-					fiawWrL8hS.Activate();
-				}
-				else if (!gameForm.Jl2wqUQwpN)
-				{
-					_003C_003E8__1.e5h0PFwwyrA = gameForm._battleWatcher;
-					if (_003C_003E8__1.e5h0PFwwyrA != null)
-					{
-						awaiter = gameForm.EnsureIntimacyTeamReadyAsync("战前微操").GetAwaiter();
-						if (!awaiter.IsCompleted)
-						{
-							num = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = awaiter;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-							return;
-						}
-						goto IL_0104;
-					}
-					gameForm.SetStatus("战前微操：嗅探还没接上");
-				}
-				else
-				{
-					gameForm.SetStatus("压技能：请等本次执行结束。");
-				}
-				goto end_IL_0039;
-				IL_015d:
-				if (!gameForm.Jl2wqUQwpN)
-				{
-					_003C_003E8__1.vQt0P7MGPoE = (_003C_003E8__1.e5h0PFwwyrA.MyUin, _003C_003E8__1.e5h0PFwwyrA.Room);
-					CallbackScope530_0 obj = _003C_003E8__1;
-					AppConfig appConfig = ApplicationStartup.GetConfig();
-					obj.vZv0Pa9TU8q = appConfig.SkillPressurePreferences ?? (appConfig.SkillPressurePreferences = new Dictionary<uint, JsonElement>());
-					RoutinePreferences remembered = null;
-					if (_003C_003E8__1.vQt0P7MGPoE.Item1 != 0 && _003C_003E8__1.vZv0Pa9TU8q.TryGetValue(_003C_003E8__1.vQt0P7MGPoE.Item1, out var value))
-					{
-						try
-						{
-							remembered = value.Deserialize<RoutinePreferences>();
-						}
-						catch (JsonException)
-						{
-						}
-					}
-					var callbackState83 = this;
-var callbackState84 = this;
-var callbackState85 = this;
-_003C_003E8__1.EdL0PnLlRfH = new MicroOperationAssistantForm(delegate
-					{
-						return (!callbackState83._003C_003E8__1.DlC0POKXKkv()) ? Array.Empty<MicroOperationPet>() : callbackState83._003C_003E8__1.S5G0PiXfWWj.Xmk3qq0o3t();
-					}, () => (!callbackState84._003C_003E8__1.DlC0POKXKkv()) ? Task.FromResult(result: false) : callbackState84._003C_003E8__1.S5G0PiXfWWj.RequestPetBagAsync(callbackState84._003C_003E8__1.e5h0PFwwyrA), remembered, [AsyncStateMachine(typeof(CallbackScope530_0.AsyncCallbackStateMachine))] (MicroOperationAssistantForm dialog) =>
-					{
-						CallbackScope530_0.AsyncCallbackStateMachine stateMachine = default(CallbackScope530_0.AsyncCallbackStateMachine);
-						stateMachine.pERKczkhMn6 = AsyncTaskMethodBuilder.Create();
-						stateMachine.sHxKrbnb1tL = callbackState85._003C_003E8__1;
-						stateMachine.LI1KryfXNho = dialog;
-						stateMachine.NhyKcft5kse = -1;
-						stateMachine.pERKczkhMn6.Start(ref stateMachine);
-						return stateMachine.pERKczkhMn6.Task;
-					});
-					UiScaleManager.GSPyFdn57jA(_003C_003E8__1.EdL0PnLlRfH, gameForm.n8MUvkLxHJ);
-					ClientThemeManager.j9Ey0EZQ9HN(_003C_003E8__1.EdL0PnLlRfH);
-					var callbackState86 = this;
-_003C_003E8__1.EdL0PnLlRfH.HandleCreated += delegate
-					{
-						ClientAppearanceSettings.xsS6Omi003(callbackState86._003C_003E8__1.EdL0PnLlRfH, ClientThemeManager.DGayE0bpXES);
-					};
-					var callbackState87 = this;
-_003C_003E8__1.EdL0PnLlRfH.Shown += delegate
-					{
-						o7r7VELIkU(callbackState87._003C_003E8__1.EdL0PnLlRfH.Handle, 295, 65537, IntPtr.Zero);
-					};
-					Point point = gameForm.rQSUAayTSL.PointToScreen(gameForm.fwi77cqedO(new Rectangle(340, 360, 0, 0)).Location);
-					_003C_003E8__1.EdL0PnLlRfH.StartPosition = FormStartPosition.Manual;
-					_003C_003E8__1.EdL0PnLlRfH.Location = new Point(Math.Max(0, point.X - _003C_003E8__1.EdL0PnLlRfH.Width / 2), Math.Max(0, point.Y));
-					gameForm.FiawWrL8hS = _003C_003E8__1.EdL0PnLlRfH;
-					var callbackState88 = this;
-_003C_003E8__1.EdL0PnLlRfH.FormClosed += delegate
-					{
-						callbackState88._003C_003E8__1.S5G0PiXfWWj.FiawWrL8hS = null;
-					};
-					_003C_003E8__1.EdL0PnLlRfH.Show(gameForm);
-				}
-				goto end_IL_0039;
-				IL_0104:
-				if (awaiter.GetResult() && _003C_003E8__1.e5h0PFwwyrA == gameForm._battleWatcher && !gameForm.IsDisposed && !gameForm.Disposing)
-				{
-					MicroOperationAssistantForm fiawWrL8hS2 = gameForm.FiawWrL8hS;
-					if (fiawWrL8hS2 == null)
-					{
-						goto IL_015d;
-					}
-					if (fiawWrL8hS2.IsDisposed)
-					{
-						goto IL_015d;
-					}
-				}
-				end_IL_0039:;
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003E8__1 = null;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003E8__1 = null;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
@@ -26397,9 +24692,9 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private bool UsqwIhDOgT;
 
-	private MicroOperationAssistantForm? FiawWrL8hS;
+	private MicroOperationAssistantForm? _microOperationDialog;
 
-	private bool Jl2wqUQwpN;
+	private bool _microOperationRunning;
 
 	private string mZewvUesIw;
 
@@ -26465,9 +24760,9 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private bool hUZCKNgZe4;
 
-	private EquipmentManagementForm? cbsCPJlQEU;
+	private volatile bool _flashHandlesLadderRetry;
 
-	private volatile bool _flashHandlesMatchRetry;
+	private volatile bool _flashHandlesElementRetry;
 
 	private bool m6vC6IRdDj;
 
@@ -26572,9 +24867,9 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private bool XN7hrbxAAe;
 
-	private bool iHbh5qk7J6;
+	private bool _assistantCardOpen;
 
-	private bool t99hLYppXu;
+	private bool _assistantCardPinned;
 
 	private bool mMFh861qQi;
 
@@ -26584,43 +24879,43 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private bool iAZhJZ520k;
 
-	private bool oBfhdDrety;
+	private bool _teamCardOpen;
 
-	private bool y5lhY0s6sV;
+	private bool _reportCardOpen;
 
-	private string? F6Yh4uRMG0;
+	private string? _activeOverlayCard;
 
 	private int k6she5sSNx;
 
-	private WorkspaceCardLayout hxEhixNtlG;
+	private WorkspaceCardLayout _workspaceLayout;
 
-	private Rectangle laBhFNNcHg;
+	private Rectangle _workspaceScreen;
 
 	private Panel? znkh7xL2jg;
 
 	private Panel? IGShndlrfN;
 
-	private DockableWorkspacePanel? SdnhataNFt;
+	private DockableWorkspacePanel? _counterCard;
 
-	private DockableWorkspacePanel? Ekdh3QkQdK;
+	private DockableWorkspacePanel? _reportCard;
 
-	private DockableWorkspacePanel? xJUhVU3gHi;
+	private DockableWorkspacePanel? _teamCard;
 
-	private DockableWorkspacePanel? Fighl6lm0c;
+	private DockableWorkspacePanel? _assistantCard;
 
 	private AnimatedBackgroundControl? turhInLQjx;
 
 	private AnimatedBackgroundControl? XeXhWDr6Et;
 
-	private BattleReportForm? G2LhqPeECR;
+	private BattleReportForm? _workspaceReport;
 
-	private TeamBattleOverviewForm? y3ShvTGF50;
+	private TeamBattleOverviewForm? _workspaceOverview;
 
-	private BattleBroadcast? yY2hBsI7mI;
+	private BattleBroadcast? _workspaceBroadcast;
 
 	private Control? BkqhjywKdk;
 
-	private readonly Dictionary<string, Button> ULwhZJv8ON;
+	private readonly Dictionary<string, Button> _workspaceButtons;
 
 	private readonly Dictionary<Control, int> AhRhUahxsq;
 
@@ -26865,16 +25160,6 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private readonly ResourceCooldownTracker HIMRjnF8pM;
 
-	private TeamPlanStore? PGURZHmLhL;
-
-	private uint WTrRUGbLF7;
-
-	private CancellationTokenSource? _teamOperationCancellation;
-
-	private TeamPet[] fnLRthygdq;
-
-	private string? Fg3Rw3tPGE;
-
 	private int AvIRCn5JeZ;
 
 	private ChatSession? yNbRha5HsM;
@@ -26906,20 +25191,6 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 	private Panel? lcXRfonngA;
 
 	private bool _topToolbarFolded;
-
-	private GameRecorder? vYtQbDHZlg;
-
-	private long YSHQyh94G3;
-
-	private bool JcSQg9bBsq;
-
-	private bool aoyQHYKQ3D;
-
-	private RecordingCompletionForm? cAKQ0VyFJT;
-
-	private long xgcQEZqw6Z;
-
-	private Task v1yQucFuxZ;
 
 	private int n1WQKNnoJF;
 
@@ -27674,7 +25945,7 @@ bool flag = default;
 			ORw7DfVFIY("自定义压血");
 			break;
 		case "压技能":
-			rD13WlXX8I();
+			ObserveUiTask(ShowMicroOperationsAsync());
 			break;
 		case "跳图":
 			GmL3mNAe33();
@@ -27864,73 +26135,6 @@ bool flag = default;
 		{
 			OjH7dlCwSX(P_0.Substring(2));
 		}
-	}
-
-	private void ea87eHoEQR()
-	{
-		n8MUvkLxHJ = (float)ApplicationStartup.GetConfig().WindowScalePercent / 100f;
-		if (!ApplicationStartup.GetConfig().UiAutoScale)
-		{
-			return;
-		}
-		if (float.TryParse(Environment.GetEnvironmentVariable("TIANJI_UI_SCALE"), NumberStyles.Float, CultureInfo.InvariantCulture, out var result) && result > 0.4f)
-		{
-			n8MUvkLxHJ = Math.Clamp(result, 0.5f, 2f);
-			return;
-		}
-		if (!(ScaleOverride > 0.4f))
-		{
-			Screen screen;
-			if (!base.IsHandleCreated)
-			{
-				screen = Screen.FromPoint(System.Windows.Forms.Cursor.Position);
-			}
-			else
-			{
-				screen = Screen.FromControl(this);
-			}
-			Screen screen2 = screen;
-			using Graphics graphics = Graphics.FromHwnd(IntPtr.Zero);
-			float dpiX = graphics.DpiX;
-			int num2 = DpiTextMetrics.qcJyMKeUPcI();
-			HighDpiMode highDpiMode = Application.HighDpiMode;
-			float num3 = eb07iyqbCi(highDpiMode, num2, dpiX);
-			n8MUvkLxHJ = atD7Fciw5U(num3 / 96f, screen2.WorkingArea.Size, ApplicationStartup.GetConfig().WindowScalePercent);
-			DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(65, 5);
-			defaultInterpolatedStringHandler.AppendLiteral("window-scale-input mode=");
-			defaultInterpolatedStringHandler.AppendFormatted(highDpiMode);
-			defaultInterpolatedStringHandler.AppendLiteral(" system-dpi=");
-			defaultInterpolatedStringHandler.AppendFormatted(num2);
-			defaultInterpolatedStringHandler.AppendLiteral(" desktop-dpi=");
-			defaultInterpolatedStringHandler.AppendFormatted(dpiX);
-			defaultInterpolatedStringHandler.AppendLiteral(" layout-dpi=");
-			defaultInterpolatedStringHandler.AppendFormatted(num3);
-			defaultInterpolatedStringHandler.AppendLiteral(" ui=");
-			defaultInterpolatedStringHandler.AppendFormatted(n8MUvkLxHJ, "0.###");
-			qtOILAAUid(defaultInterpolatedStringHandler.ToStringAndClear());
-			return;
-		}
-		n8MUvkLxHJ = Math.Clamp(ScaleOverride, 0.5f, 2f);
-	}
-
-	internal static float eb07iyqbCi(HighDpiMode P_0, int P_1, float P_2)
-	{
-		if (P_0 != HighDpiMode.SystemAware || P_1 <= 0)
-		{
-			return P_2;
-		}
-		return P_1;
-	}
-
-	internal static float atD7Fciw5U(float P_0, Size P_1, int P_2)
-	{
-		float val = Math.Min(((float)P_1.Width - 16f) / 959f, ((float)P_1.Height - 16f) / 795f);
-		float num = Math.Clamp(Math.Min(P_0, val), 0.6f, 2f);
-		if (num > 0.97f && num < 1.03f)
-		{
-			num = 1f;
-		}
-		return num * ((float)P_2 / 100f);
 	}
 
 	private Rectangle fwi77cqedO(Rectangle P_0)
@@ -28144,9 +26348,9 @@ bool flag = default;
 		_preferredSidebarWidth = 340f;
 		_preferredReportHeight = -1f;
 		KgEhub9vUg = "";
-		oBfhdDrety = true;
-		y5lhY0s6sV = true;
-		ULwhZJv8ON = new Dictionary<string, Button>();
+		_teamCardOpen = true;
+		_reportCardOpen = true;
+		_workspaceButtons = new Dictionary<string, Button>();
 		AhRhUahxsq = new Dictionary<Control, int>();
 		PxlhmE1Ncb = new UiTransitionAnimator();
 		ka7hRKX69s = new List<Control>();
@@ -28161,1295 +26365,83 @@ bool flag = default;
 		E51RiwAfih = new FlashSessionRenewalTracker();
 		YIJRv7H2Yb = -1L;
 		HIMRjnF8pM = new ResourceCooldownTracker(nrtRB1Fj3n);
-		fnLRthygdq = Array.Empty<TeamPet>();
 		Tk0R9Q1vHs = "";
 		RxRRkeOeBI = "";
-		v1yQucFuxZ = Task.CompletedTask;
 		yCNQPktXfO = "";
 		oNDQGSMx5D = "";
-		CallbackScope239_0 _003C_003Ec__DisplayClass239_6 = default(CallbackScope239_0);
-		bool flag2 = default(bool);
-		int num6 = default(int);
-		Unsafe.SkipInit(out Exception obj6);
-		Exception ex = default(Exception);
-		int num5 = default(int);
-		bool flag = default(bool);
-		Unsafe.SkipInit(out int result);
-		while (true)
+
+		YxwUjXNJWl = ticket;
+		MwcUZEOeLN = chromeOnly;
+		i2PUUPwuH8 = loginMode;
+		ConfigureWindowChrome();
+		StartRecoveryTimer();
+		InitializeWindowResources();
+
+		rQSUAayTSL = new AnimatedBackgroundControl
 		{
-			YxwUjXNJWl = ticket;
-			while (true)
-			{
-				IL_1438:
-				MwcUZEOeLN = chromeOnly;
-				while (true)
-				{
-					i2PUUPwuH8 = loginMode;
-					while (true)
-					{
-						SetStyle(ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, value: true);
-						while (true)
-						{
-							base.FormBorderStyle = FormBorderStyle.None;
-							while (true)
-							{
-								IL_14ff:
-								base.AutoScaleMode = AutoScaleMode.None;
-								base.StartPosition = FormStartPosition.CenterScreen;
-								while (true)
-								{
-									IL_1119:
-									n1WQKNnoJF = ApplicationStartup.GetConfig().WindowScalePercent;
-									int num = 91;
-									while (true)
-									{
-										IL_0be7:
-										ea87eHoEQR();
-										while (true)
-										{
-											IL_08d8:
-											UiScaleManager.j2hyFnuv4WA = n8MUvkLxHJ;
-											while (true)
-											{
-												IL_0ac4:
-												int num2 = (int)Math.Round(959f * n8MUvkLxHJ);
-												int num3 = (int)Math.Round(795f * n8MUvkLxHJ);
-												while (true)
-												{
-													IL_1053:
-													base.ClientSize = new Size(num2, num3);
-													while (true)
-													{
-														IL_11e4:
-														MinimumSize = new Size(num2, num3);
-														while (true)
-														{
-															IL_1199:
-															MaximumSize = new Size(num2, num3);
-															DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(27, 5);
-															while (true)
-															{
-																IL_0a7d:
-																defaultInterpolatedStringHandler.AppendLiteral("ui-scale=");
-																defaultInterpolatedStringHandler.AppendFormatted(n8MUvkLxHJ, "0.###");
-																while (true)
-																{
-																	IL_0ced:
-																	defaultInterpolatedStringHandler.AppendLiteral(" client=");
-																	num = 136;
-																	while (true)
-																	{
-																		IL_1669:
-																		defaultInterpolatedStringHandler.AppendFormatted(num2);
-																		while (true)
-																		{
-																			IL_19fe:
-																			defaultInterpolatedStringHandler.AppendLiteral("x");
-																			defaultInterpolatedStringHandler.AppendFormatted(num3);
-																			defaultInterpolatedStringHandler.AppendLiteral(" screen=");
-																			while (true)
-																			{
-																				IL_0c68:
-																				defaultInterpolatedStringHandler.AppendFormatted(SystemInformation.WorkingArea.Width);
-																				defaultInterpolatedStringHandler.AppendLiteral("x");
-																				while (true)
-																				{
-																					IL_0fb4:
-																					defaultInterpolatedStringHandler.AppendFormatted(SystemInformation.WorkingArea.Height);
-																					while (true)
-																					{
-																						IL_1444:
-																						qtOILAAUid(defaultInterpolatedStringHandler.ToStringAndClear());
-																						while (true)
-																						{
-																							IL_19a2:
-																							BackColor = ClientThemeManager.V4Ry03HliVo;
-																							while (true)
-																							{
-																								IL_1a2b:
-																								Text = ClientBrand.Name;
-																								while (true)
-																								{
-																									IL_161b:
-																									Icon = ClientBrand.WindowIcon;
-																									while (true)
-																									{
-																										IL_0b05:
-																										base.KeyPreview = true;
-																										while (true)
-																										{
-																											IL_17f0:
-																											ApplicationStartup.GetConfig().TheaterFree = false;
-																											num = 57;
-																											while (true)
-																											{
-																												IL_0b1c:
-																												ApplicationStartup.GetConfig().Save();
-																												while (true)
-																												{
-																													IL_151b:
-																													sA1tyA2Rs5[0] = false;
-																													while (true)
-																													{
-																														IL_117b:
-																														sA1tyA2Rs5[1] = ApplicationStartup.GetConfig().IsAutoRecovery;
-																														num = 196;
-																														while (true)
-																														{
-																															IL_163a:
-																															bg5tHJhQPx = sA1tyA2Rs5[0];
-																															while (true)
-																															{
-																																IL_1858:
-																																XZAtgXb27k.Tick += delegate
-																																{
-																																	Rtk3Agmquo();
-																																	BqraiUeyiN();
-																																};
-																																while (true)
-																																{
-																																	IL_12e7:
-																																	XZAtgXb27k.Start();
-																																	while (true)
-																																	{
-																																		IL_076b:
-																																		try
-																																		{
-																																			(int, int, int, string) tuple = ResourceReplacementManager.Y6kgunclXBd();
-																																			if (tuple.Item1 > 0)
-																																			{
-																																				goto IL_0784;
-																																			}
-																																			if (tuple.Item2 > 0 || tuple.Item3 > 0)
-																																			{
-																																				goto IL_0784;
-																																			}
-																																			goto end_IL_076b;
-																																			IL_0784:
-																																			defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(22, 3);
-																																			defaultInterpolatedStringHandler.AppendLiteral("morph: ok=");
-																																			defaultInterpolatedStringHandler.AppendFormatted(tuple.Item1);
-																																			defaultInterpolatedStringHandler.AppendLiteral(" fail=");
-																																			defaultInterpolatedStringHandler.AppendFormatted(tuple.Item2);
-																																			defaultInterpolatedStringHandler.AppendLiteral(" skip=");
-																																			defaultInterpolatedStringHandler.AppendFormatted(tuple.Item3);
-																																			qtOILAAUid(defaultInterpolatedStringHandler.ToStringAndClear());
-																																			end_IL_076b:;
-																																		}
-																																		catch
-																																		{
-																																		}
-																																		CombatCountdownPatch.InstallInBackground();
-																																		while (true)
-																																		{
-																																			IL_150b:
-																																			if (!SnapshotMode)
-																																			{
-																																				goto IL_0958;
-																																			}
-																																			goto IL_1455;
-																																			IL_1455:
-																																			while (true)
-																																			{
-																																				IL_1455_2:
-																																				if (ApplicationStartup.GetConfig().UseLocalProxy)
-																																				{
-																																					goto IL_0d20;
-																																				}
-																																				goto IL_0df4;
-																																				IL_0df4:
-																																				while (true)
-																																				{
-																																					IL_0df4_2:
-																																					string environmentVariable = Environment.GetEnvironmentVariable("TIANJI_RES_PREFETCH");
-																																					while (true)
-																																					{
-																																						IL_0a25:
-																																						if (!ApplicationStartup.GetConfig().ResPrefetch)
-																																						{
-																																							goto IL_0c4f;
-																																						}
-																																						goto IL_13e2;
-																																						IL_13e2:
-																																						int enabled = ((environmentVariable != "0") ? 1 : 0);
-																																						goto IL_1b1d;
-																																						IL_1b1d:
-																																						ResPrefetch.Enabled = (byte)enabled != 0;
-																																						while (true)
-																																						{
-																																							IL_0f9e:
-																																							ResPrefetch.Busy = delegate
-																																							{
-																																								if (!C6SUb93R86() && !VLgZ0jyQ4k())
-																																								{
-																																									FlashPlaybackResourceSession? obj8 = _playbackResources;
-																																									if (obj8 == null || !obj8.bcVgHw5W4n8())
-																																									{
-																																										BattleWatcher battleWatcher2 = _battleWatcher;
-																																										return battleWatcher2?.InBattle ?? false;
-																																									}
-																																								}
-																																								return true;
-																																							};
-																																							while (true)
-																																							{
-																																								IL_19af:
-																																								SpellForge.Enabled = ApplicationStartup.GetConfig().VipImitation;
-																																								while (true)
-																																								{
-																																									IL_14b9:
-																																									if (ResPrefetch.Enabled)
-																																									{
-																																										goto IL_17a4;
-																																									}
-																																									goto IL_1847;
-																																									IL_1847:
-																																									while (true)
-																																									{
-																																										IL_1847_2:
-																																										Action action = CachedDelegates.F1gHzemoTj6;
-																																										if (action == null)
-																																										{
-																																											goto IL_1b27;
-																																										}
-																																										goto IL_1b3d;
-																																										IL_1b3d:
-																																										Task.Run(action);
-																																										while (true)
-																																										{
-																																											IL_1474:
-																																											AnimatedBackgroundControl obj3 = new AnimatedBackgroundControl();
-																																											obj3.Bounds = fwi77cqedO(new Rectangle(0, 30, 959, 765));
-																																											obj3.rXeDu32xvc(n8MUvkLxHJ);
-																																											rQSUAayTSL = obj3;
-																																											while (true)
-																																											{
-																																												IL_12a8:
-																																												rQSUAayTSL.lxJDrtUdqe = eMjn3hMptq;
-																																												rQSUAayTSL.xfSD5oTJLD = BpEaxM9WW7;
-																																												while (true)
-																																												{
-																																													IL_121b:
-																																													rQSUAayTSL.CkWDL9SjUI = VDXa8UTMqL;
-																																													while (true)
-																																													{
-																																														IL_189d:
-																																														rQSUAayTSL.ncJD8yelZy = SfsaOtDNK0;
-																																														while (true)
-																																														{
-																																															IL_0f36:
-																																															rQSUAayTSL.EHyDOft9CD = L3yacXXUmI;
-																																															while (true)
-																																															{
-																																																IL_0e91:
-																																																eRnUTbVl9H = new AnimationFrameTicker(delegate(int P_0)
-																																																{
-																																																	_petCardRenderer.beLyl0vef1p = P_0;
-																																																	rQSUAayTSL.Invalidate();
-																																																	BEVI2O5J80();
-																																																});
-																																																while (true)
-																																																{
-																																																	IL_0eaa:
-																																																	base.Disposed += delegate
-																																																	{
-																																																		eRnUTbVl9H.Dispose();
-																																																	};
-																																																	while (true)
-																																																	{
-																																																		rQSUAayTSL.MouseCaptureChanged += zj4aDIIdc5;
-																																																		while (true)
-																																																		{
-																																																			IL_0fce:
-																																																			base.Controls.Add(rQSUAayTSL);
-																																																			while (true)
-																																																			{
-																																																				IL_0b11:
-																																																				InitializeGameViewport();
-																																																				while (true)
-																																																				{
-																																																					IL_140d:
-																																																					CreateMergeWindowButton();
-																																																					while (true)
-																																																					{
-																																																						IL_1677:
-																																																						mJc3UVJtAb();
-																																																						num = 19;
-																																																						while (true)
-																																																						{
-																																																							switch (num)
-																																																							{
-																																																							case 1176:
-																																																								break;
-																																																							case 51:
-																																																								goto case 83;
-																																																							case 80:
-																																																								w2k7Gma8CA();
-																																																								goto case 134;
-																																																							case 85:
-																																																								goto end_IL_03e0;
-																																																							case 58:
-																																																								goto end_IL_071f;
-																																																							case 111:
-																																																								_003C_003Ec__DisplayClass239_6.d3r00k5qmsb = this;
-																																																								goto case 31;
-																																																							case 149:
-																																																								goto IL_0751;
-																																																							case 31:
-																																																								_battleWatcher = new BattleWatcher();
-																																																								MPqlw9vZtN(_battleWatcher);
-																																																								goto case 49;
-																																																							case 30:
-																																																								goto IL_076b;
-																																																							case 83:
-																																																								goto case 162;
-																																																							case 60:
-																																																								_battleWatcher.Remodel = RemodelConfig.FromJson(HpAWnmeFlV().ToJson());
-																																																								rSQl0xUNnK();
-																																																								goto case 150;
-																																																							case 138:
-																																																								hkfUfgYdPt.KYv6IXFnmB(n8MUvkLxHJ);
-																																																								goto case 151;
-																																																							case 182:
-																																																								_battleWatcher.SetDelayDetection(ApplicationStartup.GetConfig().IsStuckMonitor);
-																																																								num = 97;
-																																																								goto case 97;
-																																																							case 1:
-																																																								qtOILAAUid(defaultInterpolatedStringHandler.ToStringAndClear());
-																																																								goto case 88;
-																																																							case 68:
-																																																								SceneCatalog.Load(Path.Combine(AppContext.BaseDirectory, "assets", "scene_conf.xml"));
-																																																								goto case 74;
-																																																							case 166:
-																																																								_battleFileReader.rlXynTdulGm();
-																																																								goto case 179;
-																																																							case 90:
-																																																								goto IL_08d8;
-																																																							case 180:
-																																																								UpdateBattleRefreshRate();
-																																																								goto case 115;
-																																																							case 161:
-																																																								goto case 51;
-																																																							case 187:
-																																																								_battleWatcher.EmergencyDetected += delegate(string P_0)
-																																																								{
-																																																									CallbackScope239_4 CS_0024_003C_003E8__locals21 = new CallbackScope239_4();
-																																																									CS_0024_003C_003E8__locals21.Y6I0EGN0orb = this;
-																																																									CS_0024_003C_003E8__locals21.O9R0EP4WvUE = P_0;
-																																																									try
-																																																									{
-																																																										BeginInvoke(delegate
-																																																										{
-																																																											CS_0024_003C_003E8__locals21.Y6I0EGN0orb.gv33c6lvqt(CS_0024_003C_003E8__locals21.O9R0EP4WvUE);
-																																																										});
-																																																									}
-																																																									catch
-																																																									{
-																																																									}
-																																																								};
-																																																								goto case 114;
-																																																							case 135:
-																																																								goto IL_0958;
-																																																							case 147:
-																																																								_003C_003Ec__DisplayClass239_6.eUM002UpnRb.Tap.CanRetryMatch = _003C_003Ec__DisplayClass239_6.CanRetryMatchViaRelay;
-																																																								goto case 178;
-																																																							case 184:
-																																																								zZWV7Ygobk();
-																																																								goto case 120;
-																																																							case 38:
-																																																								base.Disposed += _003C_003Ec__DisplayClass239_6.AWv00NX2rao;
-																																																								goto case 11;
-																																																							case 36:
-																																																								TbSw7yLQjI = ApplicationStartup.GetConfig().VipImitation;
-																																																								_battleWatcher.VipStatusKnown += delegate(int P_0)
-																																																								{
-																																																									if (P_0 != 0)
-																																																									{
-																																																										return;
-																																																									}
-																																																									try
-																																																									{
-																																																										BeginInvoke(BqraiUeyiN);
-																																																									}
-																																																									catch
-																																																									{
-																																																									}
-																																																								};
-																																																								goto case 174;
-																																																							default:
-																																																								hkfUfgYdPt = new AppearanceSettingsPanel(SetStatus)
-																																																								{
-																																																									Bounds = fwi77cqedO(new Rectangle(0, 612, 959, 133)),
-																																																									GUe6kCsDNT = delegate
-																																																									{
-																																																										return _playbackResources?.ROGgHmRlpN6() ?? false;
-																																																									},
-																																																									Visible = false
-																																																								};
-																																																								goto case 138;
-																																																							case 55:
-																																																								_003C_003Ec__DisplayClass239_6 = new CallbackScope239_0();
-																																																								goto case 111;
-																																																							case 159:
-																																																								goto IL_0a25;
-																																																							case 72:
-																																																								base.Load += delegate
-																																																								{
-																																																									_gameFlashHost.CreateControl();
-																																																									LoadGame();
-																																																								};
-																																																								return;
-																																																							case 37:
-																																																								vYZtGO0yiU = new Panel
-																																																								{
-																																																									BackColor = Color.Black,
-																																																									Visible = false
-																																																								};
-																																																								goto case 93;
-																																																							case 74:
-																																																								RefreshAssistantTabs();
-																																																								goto case 168;
-																																																							case 167:
-																																																								goto IL_0a7d;
-																																																							case 23:
-																																																								_battleRefreshPump = new BattleRefreshPump(ApplyBattleSnapshot, () => _windowRuntime?.ElapsedMilliseconds ?? Environment.TickCount64);
-																																																								goto case 180;
-																																																							case 48:
-																																																								goto IL_0ac4;
-																																																							case 84:
-																																																								goto case 44;
-																																																							case 165:
-																																																								HcV7zlro2E();
-																																																								goto default;
-																																																							case 105:
-																																																								goto IL_0b05;
-																																																							case 109:
-																																																								goto IL_0b11;
-																																																							case 57:
-																																																								goto IL_0b1c;
-																																																							case 115:
-																																																								_battleRefreshTimer.Tick += OnBattleRefreshTick;
-																																																								goto case 128;
-																																																							case 133:
-																																																								goto end_IL_073b;
-																																																							case 34:
-																																																								defaultInterpolatedStringHandler.AppendLiteral("non-deletable scan=");
-																																																								goto case 171;
-																																																							case 170:
-																																																								hkfUfgYdPt.UTho02u04e += KT3nK7Y3Ij;
-																																																								goto case 118;
-																																																							case 95:
-																																																								_battleWatcher.SetAnimBlock(ApplicationStartup.GetConfig().AnimBlock);
-																																																								goto case 36;
-																																																							case 126:
-																																																								goto end_IL_0b47;
-																																																							case 91:
-																																																								goto IL_0be7;
-																																																							case 2:
-																																																								_windowRuntime = new WindowRuntime(ApplicationStartup.GetConfig(), SetStatus);
-																																																								goto case 32;
-																																																							case 77:
-																																																							case 89:
-																																																							case 110:
-																																																								return;
-																																																							case 20:
-																																																								goto end_IL_0bdb;
-																																																							case 178:
-																																																								_003C_003Ec__DisplayClass239_6.eUM002UpnRb.Tap.fuRyXkERg26(_003C_003Ec__DisplayClass239_6.hmC00wCdqHt);
-																																																								goto case 143;
-																																																							case 158:
-																																																								goto IL_0c4f;
-																																																							case 112:
-																																																								goto IL_0c68;
-																																																							case 106:
-																																																								hkfUfgYdPt.l486f9Wh4E += iCXvS8L8fu;
-																																																								goto case 132;
-																																																							case 104:
-																																																								_gameFlashHost = new FlashActiveXHost
-																																																								{
-																																																									Bounds = fwi77cqedO(ClientControlLayoutDefaults.khLyHYsv89Z)
-																																																								};
-																																																								goto case 21;
-																																																							case 102:
-																																																								if (!chromeOnly)
-																																																								{
-																																																									goto case 55;
-																																																								}
-																																																								goto case 148;
-																																																							case 82:
-																																																								goto IL_0ced;
-																																																							case 21:
-																																																								rQSUAayTSL.Controls.Add(_gameFlashHost);
-																																																								goto case 72;
-																																																							case 10:
-																																																								goto IL_0d20;
-																																																							case 0:
-																																																								_battleFileReader.pAvya6QNexB += dQuaGYQZJm;
-																																																								goto case 166;
-																																																							case 18:
-																																																								_battleWatcher.SnapshotChanged += QueueBattleRefresh;
-																																																								goto case 154;
-																																																							case 3:
-																																																								rQSUAayTSL.Controls.Add(Vj9U14bgJf);
-																																																								goto case 98;
-																																																							case 28:
-																																																								qtOILAAUid("sniffer start=" + flag2 + " err=" + _battleWatcher.LastError);
-																																																								goto case 122;
-																																																							case 6:
-																																																								_teamManagementPanel.obxyGL7k6QB += delegate
-																																																								{
-																																																									RiV3urFnsW();
-																																																								};
-																																																								goto case 75;
-																																																							case 64:
-																																																								goto case 84;
-																																																							case 171:
-																																																								defaultInterpolatedStringHandler.AppendFormatted(num6);
-																																																								goto case 1;
-																																																							case 125:
-																																																								goto IL_0df4_2;
-																																																							case 40:
-																																																								_battleWatcher.SceneRequested += delegate(ushort P_0, ushort P_1)
-																																																								{
-																																																									seiqvDrI90(P_1);
-																																																									ResPrefetch.OnSceneRequested(P_0, P_1);
-																																																								};
-																																																								goto case 131;
-																																																							case 12:
-																																																								Vj9U14bgJf = new GeneralSettingsPanel(SetStatus, U6r7QXxMZX, Q1GW1P9lZH, tkVWz928hB, RepairGuideCacheAsync)
-																																																								{
-																																																									UpdateDatabase = UpdateDatabaseAsync,
-																																																									Bounds = fwi77cqedO(new Rectangle(0, 612, 959, 133)),
-																																																									Visible = false
-																																																								};
-																																																								goto case 45;
-																																																							case 100:
-																																																								goto IL_0e91;
-																																																							case 4:
-																																																								goto IL_0eaa;
-																																																							case 157:
-																																																								_003C_003Ec__DisplayClass239_6.pfF009ytXIa.Tick += delegate
-																																																								{
-																																																									if (!base.IsDisposed && _battleWatcher != null)
-																																																									{
-																																																										qtOILAAUid("sniff tap=" + _battleWatcher.TapHooked + " bytes/pkts=" + _battleWatcher.Packets + " frames=" + _battleWatcher.Frames + " inBattle=" + _battleWatcher.InBattle + " relay=" + RelayTargetRegistry.Diag + " forge=" + _battleWatcher.SceneForgeDiag);
-																																																									}
-																																																								};
-																																																								goto case 38;
-																																																							case 35:
-																																																								_teamManagementPanel.bNpyGDnpTx2 += RefreshPetListAsync;
-																																																								goto case 6;
-																																																							case 45:
-																																																								JSLWA2fwNd(Environment.TickCount64);
-																																																								goto case 65;
-																																																							case 11:
-																																																								_003C_003Ec__DisplayClass239_6.pfF009ytXIa.Start();
-																																																								goto case 148;
-																																																							case 183:
-																																																								_003C_003Ec__DisplayClass239_6.eUM002UpnRb.BlacklistQuotaExhausted += delegate(uint P_0, string P_1, int P_2)
-																																																								{
-																																																									CallbackScope239_2 CS_0024_003C_003E8__locals19 = new CallbackScope239_2();
-																																																									CS_0024_003C_003E8__locals19.Hyh0EgLQ84O = this;
-																																																									CS_0024_003C_003E8__locals19.JJO00zC3RFx = P_1;
-																																																									CS_0024_003C_003E8__locals19.b8n0EbbbprE = P_2;
-																																																									CS_0024_003C_003E8__locals19.lrI0EyLPqI1 = P_0;
-																																																									if (base.IsDisposed || !base.IsHandleCreated)
-																																																									{
-																																																										return;
-																																																									}
-																																																									try
-																																																									{
-																																																										BeginInvoke(delegate
-																																																										{
-																																																											if (!CS_0024_003C_003E8__locals19.Hyh0EgLQ84O.IsDisposed)
-																																																											{
-																																																												string text3;
-																																																												switch (CS_0024_003C_003E8__locals19.JJO00zC3RFx)
-																																																												{
-																																																												case "stall":
-																																																													text3 = "卡加载 / 不进场";
-																																																													break;
-																																																												case "fleet":
-																																																													text3 = "天梯车队";
-																																																													break;
-																																																												default:
-																																																													text3 = "被多位奶龙用户标记";
-																																																													break;
-																																																												case "delay":
-																																																													text3 = "故意拖延";
-																																																													break;
-																																																												}
-																																																												string text4 = text3;
-																																																												string text5 = ((CS_0024_003C_003E8__locals19.b8n0EbbbprE > 0) ? ("（" + CS_0024_003C_003E8__locals19.b8n0EbbbprE + " 人标记）") : "");
-																																																												CS_0024_003C_003E8__locals19.Hyh0EgLQ84O.SetStatus("本局对手 " + CS_0024_003C_003E8__locals19.lrI0EyLPqI1 + " 在共享黑名单：" + text4 + text5 + "，今日避让已用完，本局正常进行");
-																																																												ThemedMessageBox.KxVDa71I1h(CS_0024_003C_003E8__locals19.Hyh0EgLQ84O, "本局对手 QQ " + CS_0024_003C_003E8__locals19.lrI0EyLPqI1 + " 在共享黑名单。\r\n\r\n原因：" + text4 + text5 + "\r\n\r\n今天的避让次数已用完（每天 2 次，避免被洛克判成卡人），本局正常进行。", ClientBrand.Name + " · 黑名单提醒", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-																																																											}
-																																																										});
-																																																									}
-																																																									catch (InvalidOperationException)
-																																																									{
-																																																									}
-																																																								};
-																																																								goto case 99;
-																																																							case 8:
-																																																								goto IL_0f36;
-																																																							case 131:
-																																																								flag2 = _battleWatcher.Start();
-																																																								goto case 28;
-																																																							case 69:
-																																																								base.Disposed += delegate
-																																																								{
-																																																									cOu7ZsqKh7(false);
-																																																								};
-																																																								goto case 43;
-																																																							case 99:
-																																																								_003C_003Ec__DisplayClass239_6.eUM002UpnRb.Tap.PeYyXTYtHPg(_003C_003Ec__DisplayClass239_6.oAo00XGApMl);
-																																																								goto case 26;
-																																																							case 181:
-																																																								goto IL_0f9e;
-																																																							case 101:
-																																																								goto IL_0fb4;
-																																																							case 163:
-																																																								goto IL_0fce;
-																																																							case 128:
-																																																								if (!MwcUZEOeLN)
-																																																								{
-																																																									goto case 78;
-																																																								}
-																																																								goto case 81;
-																																																							case 130:
-																																																								_battleWatcher.VipHealRejected += _003C_003Ec__DisplayClass239_6.cv800RIrEY9;
-																																																								goto case 18;
-																																																							case 142:
-																																																								goto case 141;
-																																																							case 152:
-																																																								_battleWatcher.Tap.fW4yXRuu5XY(ApplicationStartup.GetConfig().RejectStallChallenges);
-																																																								goto case 177;
-																																																							case 79:
-																																																								goto IL_1053;
-																																																							case 140:
-																																																								_battleWatcher.Notice += delegate(string P_0)
-																																																								{
-																																																									SetStatus(P_0);
-																																																								};
-																																																								goto case 176;
-																																																							case 43:
-																																																								_003C_003Ec__DisplayClass239_6.eUM002UpnRb = _battleWatcher;
-																																																								goto case 147;
-																																																							case 177:
-																																																								cOu7ZsqKh7(ApplicationStartup.GetConfig().RejectStallChallenges);
-																																																								goto case 69;
-																																																							case 88:
-																																																							case 160:
-																																																								try
-																																																								{
-																																																									string text = AppConfig.OwnPath("non_deletable.json", seedFromMingxi: true);
-																																																									if (File.Exists(text) && NonDeletableStore.LoadJson(text, out string _) && NonDeletableStore.NeedsMigration)
-																																																									{
-																																																										string text2 = text + ".before-v2.bak";
-																																																										if (!File.Exists(text2))
-																																																										{
-																																																											File.Copy(text, text2);
-																																																										}
-																																																										else
-																																																										{
-																																																										}
-																																																										NonDeletableStore.SaveJson(text);
-																																																									}
-																																																								}
-																																																								catch
-																																																								{
-																																																								}
-																																																								goto case 187;
-																																																							case 47:
-																																																								goto IL_1119;
-																																																							case 27:
-																																																								_battleWatcher.QqMismatch += delegate(uint P_0, string P_1)
-																																																								{
-																																																									CallbackScope239_5 CS_0024_003C_003E8__locals24 = new CallbackScope239_5();
-																																																									CS_0024_003C_003E8__locals24.Vuq0ESZd9bo = this;
-																																																									CS_0024_003C_003E8__locals24.afP0Eo4UEuw = P_0;
-																																																									CS_0024_003C_003E8__locals24.oxE0EMKRS4X = P_1;
-																																																									BeginInvoke(delegate
-																																																									{
-																																																										CS_0024_003C_003E8__locals24.Vuq0ESZd9bo.bpnnzkHUkh(CS_0024_003C_003E8__locals24.afP0Eo4UEuw, CS_0024_003C_003E8__locals24.oxE0EMKRS4X);
-																																																									});
-																																																								};
-																																																								goto case 130;
-																																																							case 141:
-																																																								goto case 73;
-																																																							case 127:
-																																																								goto IL_117b;
-																																																							case 188:
-																																																								goto IL_1199;
-																																																							case 169:
-																																																								fkBmojuccv.Tick += delegate
-																																																								{
-																																																									RB5nLFi1gf();
-																																																								};
-																																																								goto case 116;
-																																																							case 122:
-																																																								_003C_003Ec__DisplayClass239_6.pfF009ytXIa = new System.Windows.Forms.Timer
-																																																								{
-																																																									Interval = 30000
-																																																								};
-																																																								goto case 157;
-																																																							case 164:
-																																																								goto IL_11e4;
-																																																							case 50:
-																																																								GZWI3kk2HF();
-																																																								goto case 144;
-																																																							case 96:
-																																																								Vj9U14bgJf.EEqMqRKGAM += V2ynot6DMR;
-																																																								goto case 23;
-																																																							case 5:
-																																																								goto IL_121b;
-																																																							case 145:
-																																																								_teamManagementPanel = new TeamManagementPanel
-																																																								{
-																																																									Bounds = fwi77cqedO(ClientControlLayoutDefaults.hCbyHesKAi1),
-																																																									Visible = false
-																																																								};
-																																																								_teamManagementPanel.t3fyKcMnhYf(n8MUvkLxHJ);
-																																																								goto case 17;
-																																																							case 148:
-																																																								_battleFileReader = new BattleWatcherFileReader();
-																																																								goto case 0;
-																																																							case 73:
-																																																								goto case 63;
-																																																							case 53:
-																																																								_battleWatcher.SceneChanged += delegate(ushort P_0)
-																																																								{
-																																																									PVZtuAGWYF = 0;
-																																																									fZitVTVmI5 = false;
-																																																									if (!HpiUMc0B8j())
-																																																									{
-																																																									}
-																																																									else
-																																																									{
-																																																										Hysqqyyf9H();
-																																																									}
-																																																									Rtk3Agmquo();
-																																																									ObserveUiTask(WarmTheaterCacheAsync());
-																																																									ResPrefetch.OnSceneArrived(P_0);
-																																																									ObserveUiTask(AutoSpellFlyAsync(P_0));
-																																																									MimiPresence.BeatNow();
-																																																									try
-																																																									{
-																																																										EuM3ThJ78O(P_0);
-																																																									}
-																																																									catch
-																																																									{
-																																																									}
-																																																								};
-																																																								goto case 40;
-																																																							case 33:
-																																																								goto IL_12a8;
-																																																							case 129:
-																																																								goto IL_12c4;
-																																																							case 103:
-																																																								goto IL_12e7;
-																																																							case 25:
-																																																								try
-																																																								{
-																																																									NetworkChange.NetworkAvailabilityChanged += jbrnUTY7N1;
-																																																									_networkEventsSubscribed = true;
-																																																									Interlocked.CompareExchange(ref iRMUmK9uF7, NetworkInterface.GetIsNetworkAvailable() ? 1 : 0, -1);
-																																																								}
-																																																								catch (System.Exception obj5) when (((Func<bool>)delegate
-																																																								{
-																																																									// Could not convert BlockContainer to single expression
-																																																									obj6 = obj5 as Exception;
-																																																									if (obj6 != null)
-																																																									{
-																																																										ex = obj6;
-																																																										while (true)
-																																																										{
-																																																											if (ex is NetworkInformationException)
-																																																											{
-																																																												goto IL_1381;
-																																																											}
-																																																											if (ex is SocketException)
-																																																											{
-																																																												num5 = 12;
-																																																												while (true)
-																																																												{
-																																																													switch (num5)
-																																																													{
-																																																													case 992:
-																																																														break;
-																																																													default:
-																																																														goto end_IL_133b;
-																																																													case 1:
-																																																													case 4:
-																																																													case 12:
-																																																														goto IL_1381;
-																																																													case 0:
-																																																														goto IL_1386;
-																																																													case 3:
-																																																														goto end_IL_1364;
-																																																													}
-																																																													continue;
-																																																													end_IL_133b:
-																																																													break;
-																																																												}
-																																																												continue;
-																																																											}
-																																																											goto IL_1386;
-																																																											IL_1386:
-																																																											if (!(ex is PlatformNotSupportedException))
-																																																											{
-																																																												flag = false;
-																																																												goto IL_1398;
-																																																											}
-																																																											goto IL_1381;
-																																																											IL_1381:
-																																																											flag = true;
-																																																											goto IL_1398;
-																																																											IL_1398:
-																																																											result = (flag ? 1 : 0);
-																																																											goto IL_139d;
-																																																											end_IL_1364:
-																																																											break;
-																																																										}
-																																																									}
-																																																									result = 0;
-																																																									goto IL_139d;
-																																																									IL_139d:
-																																																									return (byte)result != 0;
-																																																								}).Invoke())
-																																																								{
-																																																								}
-																																																								goto case 81;
-																																																							case 137:
-																																																								_teamManagementPanel.CAXyGuwhEBW += RefreshPetListAsync;
-																																																								goto case 156;
-																																																							case 185:
-																																																								if (NonDeletableStore.All.Count == 0)
-																																																								{
-																																																									goto case 46;
-																																																								}
-																																																								goto case 88;
-																																																							case 179:
-																																																								if (!loginMode)
-																																																								{
-																																																									if (chromeOnly)
-																																																									{
-																																																										return;
-																																																									}
-																																																									goto case 104;
-																																																								}
-																																																								goto case 175;
-																																																							case 108:
-																																																								goto IL_13e2;
-																																																							case 98:
-																																																								rQSUAayTSL.Controls.Add(hkfUfgYdPt);
-																																																								goto case 76;
-																																																							case 123:
-																																																								goto IL_140d;
-																																																							case 78:
-																																																								if (!SnapshotMode)
-																																																								{
-																																																									goto case 25;
-																																																								}
-																																																								goto case 81;
-																																																							case 168:
-																																																								ClientAppearanceSettings.Apply(ApplicationStartup.GetConfig());
-																																																								goto case 165;
-																																																							case 29:
-																																																								goto IL_1438;
-																																																							case 61:
-																																																								goto IL_1444;
-																																																							case 62:
-																																																								goto IL_1455_2;
-																																																							case 32:
-																																																								R58WKMnm2d();
-																																																								goto case 96;
-																																																							case 56:
-																																																								goto IL_1474;
-																																																							case 144:
-																																																								VtFqB3jCWn();
-																																																								goto case 2;
-																																																							case 13:
-																																																								goto IL_14b9;
-																																																							case 124:
-																																																								goto case 172;
-																																																							case 17:
-																																																								rQSUAayTSL.Controls.Add(_teamManagementPanel);
-																																																								goto case 137;
-																																																							case 52:
-																																																								goto IL_14ff;
-																																																							case 42:
-																																																								goto IL_150b;
-																																																							case 117:
-																																																								goto IL_151b;
-																																																							case 174:
-																																																								_battleWatcher.CardProbeEnabled = ApplicationStartup.GetConfig().IsCardModelProbe;
-																																																								_battleWatcher.SwapFixEnabled = ApplicationStartup.GetConfig().IsSwapFix;
-																																																								goto case 86;
-																																																							case 143:
-																																																								_003C_003Ec__DisplayClass239_6.eUM002UpnRb.BlacklistedLadderSkipped += _003C_003Ec__DisplayClass239_6.cUX00h1blfQ;
-																																																								goto case 183;
-																																																							case 92:
-																																																								_teamManagementPanel.PPXyGibfiv8 += delegate
-																																																								{
-																																																									SxYaAKbk4d(_battleWatcher?.TeamPetsSnapshot() ?? Array.Empty<TeamPet>());
-																																																								};
-																																																								goto case 184;
-																																																							case 146:
-																																																								_teamManagementPanel.IntimacyForgetRequested += () => ObserveUiTask(ForgetIntimacyAsync());
-																																																								num = 35;
-																																																								goto case 35;
-																																																							case 86:
-																																																								_battleWatcher.SetResistSwapRefresh(ApplicationStartup.GetConfig().ResistSwapRefresh);
-																																																								num = 66;
-																																																								goto case 66;
-																																																							case 7:
-																																																								goto case 64;
-																																																							case 19:
-																																																								goto case 68;
-																																																							case 54:
-																																																								goto IL_161b;
-																																																							case 196:
-																																																								goto IL_163a;
-																																																							case 63:
-																																																								goto case 39;
-																																																							case 136:
-																																																								goto IL_1669;
-																																																							case 186:
-																																																								goto IL_1677;
-																																																							case 120:
-																																																								vdjqdfBXFL();
-																																																								goto case 80;
-																																																							case 76:
-																																																								_battleAssistantPanel = CreateBattleAssistant();
-																																																								goto case 124;
-																																																							case 118:
-																																																								hkfUfgYdPt.gi7o600jPY += ShowHelp;
-																																																								goto case 12;
-																																																							case 22:
-																																																								goto IL_178a;
-																																																							case 94:
-																																																								goto IL_17a4;
-																																																							case 15:
-																																																								_maintenanceTimer.Start();
-																																																								num = 169;
-																																																								goto case 169;
-																																																							case 162:
-																																																								goto case 67;
-																																																							case 155:
-																																																								goto IL_17f0;
-																																																							case 172:
-																																																								goto case 7;
-																																																							case 150:
-																																																								vGOWOWhjHZ();
-																																																								goto case 9;
-																																																							case 132:
-																																																								hkfUfgYdPt.Jnwoy6PPuA += VRAnEU86Ot;
-																																																								goto case 170;
-																																																							case 153:
-																																																								goto IL_1847_2;
-																																																							case 59:
-																																																								goto IL_1858;
-																																																							case 67:
-																																																								goto case 142;
-																																																							case 14:
-																																																								goto IL_189d;
-																																																							case 151:
-																																																								hkfUfgYdPt.wmM6Tx1sE4 += RefreshClientAppearance;
-																																																								goto case 106;
-																																																							case 39:
-																																																								rQSUAayTSL.Controls.Add(_battleAssistantPanel);
-																																																								goto case 145;
-																																																							case 116:
-																																																								base.Move += delegate
-																																																								{
-																																																									C29376tHwF();
-																																																								};
-																																																								goto case 41;
-																																																							case 156:
-																																																								_teamManagementPanel.IntimacyTrainingRequested += () => ObserveUiTask(StartIntimacyAsync());
-																																																								num = 16;
-																																																								goto case 16;
-																																																							case 75:
-																																																								_teamManagementPanel.oUCyGYd3M6j += j3j3EnTVYn;
-																																																								goto case 92;
-																																																							case 134:
-																																																								gtsI16svEG();
-																																																								goto case 50;
-																																																							case 66:
-																																																								_battleWatcher.SetDeathDedup(ApplicationStartup.GetConfig().IsDedupDeath);
-																																																								goto case 185;
-																																																							case 65:
-																																																								Vj9U14bgJf.MrwMMfT3x0(n8MUvkLxHJ);
-																																																								goto case 37;
-																																																							case 173:
-																																																								goto IL_19a2;
-																																																							case 107:
-																																																								goto IL_19af;
-																																																							case 41:
-																																																								KwVtvmJTSV.Tick += delegate
-																																																								{
-																																																									zOB7hxag2g();
-																																																								};
-																																																								goto case 102;
-																																																							case 139:
-																																																								goto IL_19fe;
-																																																							case 81:
-																																																								_maintenanceTimer.Tick += OnMaintenanceTick;
-																																																								goto case 15;
-																																																							case 24:
-																																																								goto IL_1a2b;
-																																																							case 113:
-																																																								goto IL_1a3b;
-																																																							case 97:
-																																																								_battleWatcher.RecordFrames = ApplicationStartup.GetConfig().RecordBattles;
-																																																								goto case 87;
-																																																							case 16:
-																																																								_teamManagementPanel.IntimacyStopRequested += StopIntimacy;
-																																																								goto case 146;
-																																																							case 93:
-																																																								rQSUAayTSL.Controls.Add(vYZtGO0yiU);
-																																																								goto case 3;
-																																																							case 44:
-																																																								_battleAssistantPanel.ApplyScale(n8MUvkLxHJ);
-																																																								goto case 161;
-																																																							case 154:
-																																																								MimiPresence.StateProvider = delegate
-																																																								{
-																																																									BattleWatcher battleWatcher2 = _battleWatcher;
-																																																									return (battleWatcher2 == null) ? ((PresenceSnapshot?)null) : new PresenceSnapshot?(new PresenceSnapshot(battleWatcher2.Scene, (battleWatcher2.Scene == 0) ? "" : SceneCatalog.NameOf(battleWatcher2.Scene), battleWatcher2.Scene != 0, battleWatcher2.InBattle));
-																																																								};
-																																																								num = 53;
-																																																								goto case 53;
-																																																							case 9:
-																																																								_battleWatcher.SetVipImitation(ApplicationStartup.GetConfig().VipImitation);
-																																																								goto case 95;
-																																																							case 121:
-																																																								defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(19, 1);
-																																																								goto case 34;
-																																																							case 26:
-																																																								wTUlDiFeW2();
-																																																								goto case 182;
-																																																							case 46:
-																																																								num6 = NonDeletableStore.LoadFromCatalog(GameData.Current);
-																																																								if (num6 > 0)
-																																																								{
-																																																									goto case 121;
-																																																								}
-																																																								goto case 88;
-																																																							case 175:
-																																																								pR4IGUcvKq();
-																																																								return;
-																																																							case 70:
-																																																								goto IL_1b27;
-																																																							case 49:
-																																																								_battleWatcher.GetQueryObservations().vVFyQtH5cyy = qtOILAAUid;
-																																																								goto case 152;
-																																																							case 87:
-																																																								_battleWatcher.RecordFilter = (byte t, uint rival) => RecordPolicy.ShouldRecord(t, rival, ApplicationStartup.GetConfig().RecordLadder, ApplicationStartup.GetConfig().RecordElement, ApplicationStartup.GetConfig().RecordFree, ApplicationStartup.GetConfig().RecordWild);
-																																																								_battleWatcher.Broadcast.ShowExtras = true;
-																																																								num = 60;
-																																																								goto case 60;
-																																																							case 114:
-																																																							{
-																																																								BattleWatcher? battleWatcher = _battleWatcher;
-																																																								battleWatcher.Log = (Action<string>)Delegate.Combine(battleWatcher.Log, (Action<string>)delegate(string s)
-																																																								{
-																																																									bool flag3;
-																																																									if (!s.StartsWith("card-probe", StringComparison.Ordinal) && !s.StartsWith("action-sent", StringComparison.Ordinal) && !s.StartsWith("wire-sent", StringComparison.Ordinal) && !s.StartsWith("pp-trace", StringComparison.Ordinal) && !s.StartsWith("stage-trace", StringComparison.Ordinal))
-																																																									{
-																																																										flag3 = s.StartsWith("hp-trace", StringComparison.Ordinal);
-																																																									}
-																																																									else
-																																																									{
-																																																										flag3 = true;
-																																																									}
-																																																									if (TraceBattleUpdates || !flag3)
-																																																									{
-																																																										qtOILAAUid(s);
-																																																									}
-																																																									else
-																																																									{
-																																																									}
-																																																									if (TraceBattleUpdates && (flag3 || s.StartsWith("swap-", StringComparison.Ordinal)))
-																																																									{
-																																																										cl5atN1WIo(s);
-																																																									}
-																																																								});
-																																																								goto case 140;
-																																																							}
-																																																							case 176:
-																																																								_battleWatcher.Filter.Enabled = ApplicationStartup.GetConfig().IsCombatMode || VLgZ0jyQ4k();
-																																																								goto case 119;
-																																																							case 119:
-																																																								_battleWatcher.SetCombatMode(ApplicationStartup.GetConfig().IsCombatMode || VLgZ0jyQ4k(), !VLgZ0jyQ4k());
-																																																								goto case 27;
-																																																							}
-																																																							continue;
-																																																							end_IL_03e0:
-																																																							break;
-																																																						}
-																																																						break;
-																																																					}
-																																																					break;
-																																																				}
-																																																				break;
-																																																			}
-																																																			break;
-																																																		}
-																																																		continue;
-																																																		end_IL_071f:
-																																																		break;
-																																																	}
-																																																	break;
-																																																}
-																																																break;
-																																															}
-																																															break;
-																																														}
-																																														break;
-																																													}
-																																													break;
-																																												}
-																																												break;
-																																											}
-																																											break;
-																																										}
-																																										break;
-																																										IL_1b27:
-																																										action = (CachedDelegates.F1gHzemoTj6 = delegate
-																																										{
-																																											try
-																																											{
-																																												qtOILAAUid("res-prefetch purge-battle=" + ResPrefetch.PurgeBattleEntries());
-																																											}
-																																											catch
-																																											{
-																																											}
-																																										});
-																																										goto IL_1b3d;
-																																									}
-																																									break;
-																																									IL_17a4:
-																																									qtOILAAUid("res-prefetch on: " + ResPrefetch.Diag);
-																																									goto IL_1847;
-																																								}
-																																								break;
-																																							}
-																																							break;
-																																						}
-																																						break;
-																																						IL_0c4f:
-																																						if (environmentVariable == "1")
-																																						{
-																																							num = 108;
-																																							goto IL_13e2;
-																																						}
-																																						enabled = 0;
-																																						goto IL_1b1d;
-																																					}
-																																					break;
-																																				}
-																																				break;
-																																				IL_0d20:
-																																				_localCacheProxy = new LocalCacheProxy();
-																																				goto IL_178a;
-																																				IL_178a:
-																																				if (_localCacheProxy.Start())
-																																				{
-																																					goto IL_0df4;
-																																				}
-																																				goto IL_12c4;
-																																				IL_12c4:
-																																				qtOILAAUid("proxy: " + _localCacheProxy.LastError);
-																																				num = 113;
-																																				goto IL_1a3b;
-																																				IL_1a3b:
-																																				_localCacheProxy.Dispose();
-																																				_localCacheProxy = null;
-																																				goto IL_0df4;
-																																			}
-																																			break;
-																																			IL_0958:
-																																			if (!MwcUZEOeLN)
-																																			{
-																																				goto IL_0751;
-																																			}
-																																			goto IL_1455;
-																																			IL_0751:
-																																			LegacyLadderUiCleanup.StartInBackground();
-																																			goto IL_1455;
-																																		}
-																																		break;
-																																	}
-																																	break;
-																																}
-																																break;
-																															}
-																															break;
-																														}
-																														break;
-																													}
-																													break;
-																												}
-																												break;
-																											}
-																											break;
-																										}
-																										break;
-																									}
-																									break;
-																								}
-																								break;
-																							}
-																							break;
-																						}
-																						break;
-																					}
-																					break;
-																				}
-																				break;
-																			}
-																			break;
-																		}
-																		break;
-																	}
-																	break;
-																}
-																break;
-															}
-															break;
-														}
-														break;
-													}
-													break;
-												}
-												break;
-											}
-											break;
-										}
-										break;
-									}
-									break;
-								}
-								break;
-							}
-							continue;
-							end_IL_073b:
-							break;
-						}
-						continue;
-						end_IL_0b47:
-						break;
-					}
-					continue;
-					end_IL_0bdb:
-					break;
-				}
-				break;
-			}
-		}
+			Bounds = fwi77cqedO(new Rectangle(0, 30, 959, 765))
+		};
+		rQSUAayTSL.rXeDu32xvc(n8MUvkLxHJ);
+		rQSUAayTSL.lxJDrtUdqe = eMjn3hMptq;
+		rQSUAayTSL.xfSD5oTJLD = BpEaxM9WW7;
+		rQSUAayTSL.CkWDL9SjUI = VDXa8UTMqL;
+		rQSUAayTSL.ncJD8yelZy = SfsaOtDNK0;
+		rQSUAayTSL.EHyDOft9CD = L3yacXXUmI;
+		eRnUTbVl9H = new AnimationFrameTicker(frame =>
+		{
+			_petCardRenderer.beLyl0vef1p = frame;
+			rQSUAayTSL.Invalidate();
+			BEVI2O5J80();
+		});
+		Disposed += (_, _) => eRnUTbVl9H.Dispose();
+		rQSUAayTSL.MouseCaptureChanged += zj4aDIIdc5;
+		Controls.Add(rQSUAayTSL);
+		InitializeGameViewport();
+		CreateMergeWindowButton();
+		mJc3UVJtAb();
+		SceneCatalog.Load(Path.Combine(AppContext.BaseDirectory, "assets", "scene_conf.xml"));
+		RefreshAssistantTabs();
+		ClientAppearanceSettings.Apply(ApplicationStartup.GetConfig());
+		HcV7zlro2E();
+
+		var settingsBounds = fwi77cqedO(new Rectangle(0, 612, 959, 133));
+		hkfUfgYdPt = new AppearanceSettingsPanel(SetStatus)
+		{
+			Bounds = settingsBounds,
+			GUe6kCsDNT = () => _playbackResources?.ROGgHmRlpN6() ?? false,
+			Visible = false
+		};
+		BindAppearanceSettings();
+		Vj9U14bgJf = new GeneralSettingsPanel(SetStatus, U6r7QXxMZX, Q1GW1P9lZH, tkVWz928hB, RepairGuideCacheAsync)
+		{
+			UpdateDatabase = UpdateDatabaseAsync,
+			Bounds = settingsBounds,
+			Visible = false
+		};
+		JSLWA2fwNd(Environment.TickCount64);
+		Vj9U14bgJf.MrwMMfT3x0(n8MUvkLxHJ);
+		vYZtGO0yiU = new Panel { BackColor = Color.Black, Visible = false };
+		rQSUAayTSL.Controls.Add(vYZtGO0yiU);
+		rQSUAayTSL.Controls.Add(Vj9U14bgJf);
+		rQSUAayTSL.Controls.Add(hkfUfgYdPt);
+		_battleAssistantPanel = CreateBattleAssistant();
+		_battleAssistantPanel.ApplyScale(n8MUvkLxHJ);
+		rQSUAayTSL.Controls.Add(_battleAssistantPanel);
+		_teamManagementPanel = new TeamManagementPanel
+		{
+			Bounds = fwi77cqedO(ClientControlLayoutDefaults.hCbyHesKAi1),
+			Visible = false
+		};
+		BindTeamManagement();
+		InitializeWindowRuntime();
+
+		if (!chromeOnly)
+			InitializeBattleWatcher();
+		InitializeBattleReader();
+		if (loginMode)
+			pR4IGUcvKq();
+		else if (!chromeOnly)
+			AttachFlashHost();
 	}
 
 	private void xUB7BCq73m()
@@ -29634,6 +26626,7 @@ bool flag = default;
 					m6vC6IRdDj = flag;
 					if (_gameFlashHost.u4G4lpduFO(text3, text2, out string text4))
 					{
+						ResetMatchRetryForGameLoad();
 						FlashPlaybackResourceSession b4xPqZgH3UsIeq6SpCiN2 = _playbackResources;
 						if (b4xPqZgH3UsIeq6SpCiN2 != null && b4xPqZgH3UsIeq6SpCiN2.bcVgHw5W4n8())
 						{
@@ -29720,7 +26713,7 @@ bool flag = default;
 		KwVtvmJTSV.Stop();
 		if (rkpCYRApj6 == _gameLoadRevision)
 		{
-			if (!hJiCdCFNLU || b3olWXthbR(true))
+			if (!hJiCdCFNLU || CanReloadAfterGuideRepair(allowLoadInProgress: true))
 			{
 				LOUmXFeaPK = true;
 				qtOILAAUid("playback bridge unavailable, reload with guide isolation only");
@@ -30258,7 +27251,7 @@ bool flag = default;
 		if (tKKZvCSYPj())
 		{
 			mMFh861qQi = false;
-			iHbh5qk7J6 = tabIndex != 1;
+			_assistantCardOpen = tabIndex != 1;
 		}
 		eRnUTbVl9H.CancelPendingSelection();
 		_selectedAssistantTabIndex = tabIndex;
@@ -30280,7 +27273,7 @@ bool flag = default;
 			IdgWqfHN4I(false);
 		}
 		QuDWVvRR7W(tabName == "改模助手");
-		rJBlu3oNc4(tabName == "娱乐助手");
+		ShowEntertainmentPanel(tabName == "娱乐助手");
 		SetQueryPanelVisible(false);
 		Vj9U14bgJf.Visible = tabIndex == 0;
 		_battleAssistantPanel.Visible = tabIndex == 2;
@@ -30781,7 +27774,7 @@ bool flag = default;
 
 	private void RefreshClientAppearance()
 	{
-		iCXvS8L8fu();
+		RefreshWindowScale();
 		ClientAppearanceSettings.Apply(ApplicationStartup.GetConfig());
 		HcV7zlro2E();
 		i4pm12L9WO = -1;
@@ -30804,7 +27797,7 @@ bool flag = default;
 		}
 		_battleReportWindow?.UA0LUSE4Ae();
 		_embeddedReport?.UA0LUSE4Ae();
-		G2LhqPeECR?.UA0LUSE4Ae();
+		_workspaceReport?.UA0LUSE4Ae();
 		yM0IVWFpjq();
 		if (yCNQPktXfO != SkinArtworkCache.fwOyl29d6Hm())
 		{
@@ -32509,7 +29502,7 @@ bool flag = default;
 									{
 										t4paudd93E();
 										(_embeddedOverview ?? _teamOverviewWindow)?.Invalidate();
-										y3ShvTGF50?.Invalidate();
+										_workspaceOverview?.Invalidate();
 										if (ExceptionDiagnostics.XdngxwFs8pH())
 										{
 											BattleSnapshot battleSnapshot = _lastBattleSnapshot;
@@ -33820,7 +30813,7 @@ bool flag = default;
 		IL_0060:
 		string text = (string)obj;
 		(_embeddedReport ?? _battleReportWindow)?.AmsL3nmy7e(text);
-		BattleReportForm g2LhqPeECR = G2LhqPeECR;
+		BattleReportForm g2LhqPeECR = _workspaceReport;
 		if (g2LhqPeECR != null && g2LhqPeECR.Visible)
 		{
 			g2LhqPeECR.AmsL3nmy7e(text);
@@ -34340,7 +31333,7 @@ int num3 = default;
 		}
 		else
 		{
-			hIQIQDQqpT("战斗播报");
+			ToggleBattleCard("战斗播报");
 		}
 	}
 
@@ -34461,7 +31454,7 @@ int num3 = default;
 			{
 				rRsCQYf2L.e60Lv85TjY(points);
 			}
-			BattleReportForm g2LhqPeECR = CS_0024_003C_003E8__locals22.mvl0PSIUyLs.G2LhqPeECR;
+			BattleReportForm g2LhqPeECR = CS_0024_003C_003E8__locals22.mvl0PSIUyLs._workspaceReport;
 			if (g2LhqPeECR != null && !g2LhqPeECR.IsDisposed && g2LhqPeECR != CS_0024_003C_003E8__locals22.uL20PxZL4wI)
 			{
 				g2LhqPeECR.e60Lv85TjY(points);
@@ -34577,55 +31570,6 @@ int num3 = default;
 			return defaultInterpolatedStringHandler.ToStringAndClear();
 		}));
 		return (text, text2 + Environment.NewLine + "以最近一次背包快照为准，打开游戏背包可更新。");
-	}
-
-	[AsyncStateMachine(typeof(ShowRoutineDialogStateMachine))]
-	private void rD13WlXX8I()
-	{
-		ShowRoutineDialogStateMachine stateMachine = default(ShowRoutineDialogStateMachine);
-		stateMachine._003C_003Et__builder = AsyncVoidMethodBuilder.Create();
-		stateMachine._003C_003E4__this = this;
-		stateMachine._003C_003E1__state = -1;
-		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-	}
-
-	private IReadOnlyList<MicroOperationPet> Xmk3qq0o3t()
-	{
-		CallbackScope531_0 CS_0024_003C_003E8__locals3 = new CallbackScope531_0();
-		BattleWatcher battleWatcher = _battleWatcher;
-		if (battleWatcher == null)
-		{
-			return Array.Empty<MicroOperationPet>();
-		}
-		CS_0024_003C_003E8__locals3.nFG0PlqSG2i = battleWatcher.Catalog;
-		List<MicroOperationPet> list = new List<MicroOperationPet>();
-		TeamPet[] array = battleWatcher.TeamPetsSnapshot();
-		if (array.Length == 0)
-		{
-			Dictionary<uint, SpiritState> dictionary = new Dictionary<uint, SpiritState>();
-			foreach (SpiritState mySpirit in battleWatcher.Model.MySpirits)
-			{
-				dictionary[mySpirit.Id] = mySpirit;
-			}
-			{
-				foreach (SpiritState mySpirit2 in battleWatcher.Model.MySpirits)
-				{
-					list.Add(new MicroOperationPet(mySpirit2.Index, KQs3jq0Sbp((int)mySpirit2.Id), CS_0024_003C_003E8__locals3.fjY0PVyUKmr(mySpirit2, mySpirit2.Id), (int)mySpirit2.Id));
-				}
-				return list;
-			}
-		}
-		TeamPet[] array2 = array;
-		foreach (TeamPet teamPet in array2)
-		{
-			MicroOperationSkill[] array3 = teamPet.Skills.Select(delegate(TeamSkill s)
-			{
-				CombatSkill combatSkill = CS_0024_003C_003E8__locals3.nFG0PlqSG2i?.Skill(s.Id);
-				return new MicroOperationSkill(s.Id, combatSkill?.Name ?? $"0x{s.Id:X}", s.Pp, combatSkill?.PpMax ?? 0);
-			}).ToArray();
-			list.Add(new MicroOperationPet(teamPet.Slot, KQs3jq0Sbp(teamPet.Species), array3, teamPet.Species, teamPet.CatchTime));
-		}
-		return list;
 	}
 
 	[AsyncStateMachine(typeof(RunMicroStateMachine))]
@@ -35529,7 +32473,7 @@ int num3 = default;
 						{
 							break;
 						}
-						rD13WlXX8I();
+						ObserveUiTask(ShowMicroOperationsAsync());
 						return;
 					}
 					case 4:
@@ -36071,7 +33015,7 @@ int num3 = default;
 		}
 		else
 		{
-			wXvCMANRae.osGiq82l5y();
+			wXvCMANRae.ResetSimulation();
 		}
 		BattlePlanEditorForm kpwm8kyMxKOJxESGh7Ul = ysLwZqGtVn;
 		if (kpwm8kyMxKOJxESGh7Ul != null && !kpwm8kyMxKOJxESGh7Ul.IsDisposed)
@@ -37431,104 +34375,6 @@ int num3 = default;
 		}
 	}
 
-	private void meuVkUNk8R()
-	{
-		if (cbsCPJlQEU == null || cbsCPJlQEU.IsDisposed)
-		{
-			cbsCPJlQEU = new EquipmentManagementForm();
-			cbsCPJlQEU.McuYnQrfr6 += delegate(int P_0, EquipWish P_1)
-			{
-				CallbackScope648_0 CS_0024_003C_003E8__locals3 = new CallbackScope648_0();
-				CS_0024_003C_003E8__locals3.csB06P5nu7e = P_0;
-				CS_0024_003C_003E8__locals3.MA506G11q3O = P_1;
-				wI9VTiFatX("立即穿戴", [AsyncStateMachine(typeof(CallbackScope648_0.AsyncCallbackStateMachine))] (EquipRunner r, List<TeamPet> bag, CancellationToken ct) =>
-				{
-					CallbackScope648_0.AsyncCallbackStateMachine stateMachine = default(CallbackScope648_0.AsyncCallbackStateMachine);
-					stateMachine.CeVK5y4blsF = AsyncTaskMethodBuilder<string>.Create();
-					stateMachine.g9QK5gbdalU = CS_0024_003C_003E8__locals3;
-					stateMachine.s0gK50GLA0x = r;
-					stateMachine.Rf0K5HMqa3O = bag;
-					stateMachine.AV6K5EbAWwp = ct;
-					stateMachine.dcqK5be1LVC = -1;
-					stateMachine.CeVK5y4blsF.Start(ref stateMachine);
-					return stateMachine.CeVK5y4blsF.Task;
-				});
-			};
-			cbsCPJlQEU.g0qYVkgkce += delegate
-			{
-				wI9VTiFatX("背包全卸", (EquipRunner r, List<TeamPet> bag, CancellationToken ct) => r.TakeOffAllAsync(bag.Select((TeamPet p) => (p.Species, p.CatchTime)).ToList(), fromBag: true, ct));
-			};
-			cbsCPJlQEU.uZiYWVa7vm += delegate
-			{
-				wI9VTiFatX("仓库全卸", (EquipRunner r, List<TeamPet> bag, CancellationToken ct) => r.TakeOffAllAsync(bag.Select((TeamPet p) => (p.Species, p.CatchTime)).ToList(), fromBag: false, ct));
-			};
-		}
-		JrPVspgNh1();
-		if (!cbsCPJlQEU.Visible)
-		{
-			cbsCPJlQEU.Show(this);
-		}
-		cbsCPJlQEU.Activate();
-	}
-
-	private List<TeamPet> MDAVp81I2I()
-	{
-		return (from t in _battleWatcher?.TeamPetsSnapshot()
-			orderby t.Slot
-			select t).ToList() ?? new List<TeamPet>();
-	}
-
-	private void JrPVspgNh1()
-	{
-		cbsCPJlQEU?.U0EYO0tW3n(MDAVp81I2I().Select(delegate(TeamPet P_0)
-		{
-			BattleWatcher? battleWatcher = _battleWatcher;
-			CombatStats? obj;
-			if (battleWatcher == null)
-			{
-				obj = null;
-			}
-			else
-			{
-				CombatCatalog? catalog = battleWatcher.Catalog;
-				if (catalog == null)
-				{
-					obj = null;
-				}
-				else
-				{
-					obj = catalog.Spirit((uint)P_0.Species)?.Stats;
-				}
-			}
-			CombatStats? combatStats = obj;
-			string item = WQwq4ZUFe6(P_0.Species);
-			int item2;
-			if (combatStats.HasValue)
-			{
-				CombatStats valueOrDefault = combatStats.GetValueOrDefault();
-				item2 = ((valueOrDefault.Ma > valueOrDefault.Atk) ? 1 : 0);
-			}
-			else
-			{
-				item2 = 0;
-			}
-			return (item, (byte)item2 != 0);
-		}).ToList());
-	}
-
-	[AsyncStateMachine(typeof(RunEquipAsyncStateMachine))]
-	private Task wI9VTiFatX(string P_0, Func<EquipRunner, List<TeamPet>, CancellationToken, Task<string>> P_1)
-	{
-		RunEquipAsyncStateMachine stateMachine = default(RunEquipAsyncStateMachine);
-		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder.Create();
-		stateMachine._003C_003E4__this = this;
-		stateMachine.what = P_0;
-		stateMachine.body = P_1;
-		stateMachine._003C_003E1__state = -1;
-		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-		return stateMachine._003C_003Et__builder.Task;
-	}
-
 	private string dKHVAUKaH3(string P_0)
 	{
 		CallbackScope655_0 CS_0024_003C_003E8__locals15 = new CallbackScope655_0();
@@ -37553,12 +34399,14 @@ int num3 = default;
 		{
 			if (CS_0024_003C_003E8__locals15.I0I06xFhVQn.Method == "tianjiMatchPermissionV1")
 			{
-				_flashHandlesMatchRetry = true;
+				bool elementMode = CS_0024_003C_003E8__locals15.I0I06xFhVQn.Mode == "element";
 				if (ApplicationStartup.GetConfig().AutoContinueMatch && !base.IsDisposed && !base.Disposing && base.IsHandleCreated && !SnapshotMode && !C6SUb93R86() && !IsRoutineRunning() && !_changingRoom && !_resourceCloseInProgress)
 				{
 					BattleWatcher? battleWatcher = _battleWatcher;
-					if (battleWatcher != null && battleWatcher.CanContinueMatch(CS_0024_003C_003E8__locals15.I0I06xFhVQn.Account, CS_0024_003C_003E8__locals15.I0I06xFhVQn.Mode == "element"))
+					if (battleWatcher != null && battleWatcher.CanContinueMatch(CS_0024_003C_003E8__locals15.I0I06xFhVQn.Account, elementMode))
 					{
+						if (elementMode) _flashHandlesElementRetry = true;
+						else _flashHandlesLadderRetry = true;
 						DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(17, 1);
 						defaultInterpolatedStringHandler.AppendLiteral("<number>");
 						defaultInterpolatedStringHandler.AppendFormatted(_matchRetryGeneration);
@@ -37840,78 +34688,6 @@ int num3 = default;
 		return fwi77cqedO(new Rectangle(0, 612, 959, 133));
 	}
 
-	private void rJBlu3oNc4(bool P_0)
-	{
-		if (P_0 && _entertainmentPanel == null)
-		{
-			_entertainmentPanel = new BattleSimulationPanel(SetStatus, ApplicationStartup.GetConfig().VipImitation, ApplicationStartup.GetConfig().AnimBlock, ApplicationStartup.GetConfig().AutoContinueMatch, ApplicationStartup.GetConfig().IsVirtualMovement)
-			{
-				Bounds = fPIlE0q1Y1(),
-				Visible = false
-			};
-			_entertainmentPanel.JLPFFETxlK(delegate(bool flag)
-			{
-				if (ApplicationStartup.GetConfig().AutoContinueMatch != flag)
-				{
-					_matchRetryGeneration++;
-				}
-				ApplicationStartup.GetConfig().AutoContinueMatch = flag;
-				ApplicationStartup.GetConfig().Save();
-				if (!_flashHandlesMatchRetry)
-				{
-					_battleWatcher?.Tap.SetAutoContinueMatch(flag);
-				}
-				SetStatus(flag ? "自续匹配已开启，匹配超时后继续排当前模式。" : "自续匹配已关闭。");
-			});
-			_entertainmentPanel.jnEF4vsNEs(delegate(int num3)
-			{
-				ApplicationStartup.GetConfig().AnimBlock = num3;
-				ApplicationStartup.GetConfig().Save();
-				_battleWatcher?.SetAnimBlock(num3);
-				SetStatus("动画屏蔽：" + ((num3 == 0) ? "全部关闭" : "已更新（人物交互要换一次图才会清掉已经在场的人）"));
-			});
-			_entertainmentPanel.eqqyHWCtRNs(n8MUvkLxHJ);
-			_entertainmentPanel.HvaikD0w7o(dm0Vc8eAbx);
-			_entertainmentPanel.xWhiTr0cLt(delegate(uint num3)
-			{
-				if (!xYaVoqZ1eA(num3, true))
-				{
-					xYaVoqZ1eA(0u, true);
-					_entertainmentPanel.osGiq82l5y();
-					SetStatus("模拟对战：请在非战斗场景操作，并先关闭方案编辑器的 BOSS 生效。");
-				}
-				else
-				{
-					SetStatus((num3 == 0) ? "模拟对战已关闭" : $"已设置 BOSS {num3}，请去天空城点击小火龙。");
-				}
-			});
-			_entertainmentPanel.ReturnToSceneRequested += ReturnToPreviousScene;
-			_entertainmentPanel.OnlineTimeCalibrationRequested += () => ObserveUiTask(CalibrateOnlineAsync());
-			_entertainmentPanel.DisconnectRequested += DisconnectFromGameRoom;
-			_entertainmentPanel.RYnFSY9sb2(delegate(bool vipImitation)
-			{
-				ApplicationStartup.GetConfig().VipImitation = vipImitation;
-				ApplicationStartup.GetConfig().Save();
-				V2ynot6DMR();
-				d9Blou48II();
-			});
-			_entertainmentPanel.lk3Fr04uA4(E70lM0KYbH);
-			_entertainmentPanel.XDRF841TxH(CjVlPD5hwh);
-			PJVZAfoFnG().Controls.Add(_entertainmentPanel);
-		}
-		if (_entertainmentPanel != null)
-		{
-			_entertainmentPanel.Visible = P_0;
-			if (P_0)
-			{
-				_entertainmentPanel.qjxilCSByS(ApplicationStartup.GetConfig().VipImitation);
-				qDVlKUwmt6();
-				d9Blou48II();
-				_entertainmentPanel.BringToFront();
-			}
-		}
-	}
-
 	private void qDVlKUwmt6()
 	{
 		bool isVirtualMovement = ApplicationStartup.GetConfig().IsVirtualMovement;
@@ -37923,7 +34699,7 @@ int num3 = default;
 		BattleSimulationPanel? wXvCMANRae = _entertainmentPanel;
 		if (wXvCMANRae != null)
 		{
-			wXvCMANRae.mFniIqU2Tb(isVirtualMovement);
+			wXvCMANRae.SetVirtualMovement(isVirtualMovement);
 		}
 	}
 
@@ -38137,7 +34913,7 @@ int num3 = default;
 						{
 							if (viRmk2oQDO == _gameLoadRevision && viRmk2oQDO == rkpCYRApj6 && myUin == battleWatcher.MyUin && sceneRevision == battleWatcher.SceneRevision && !base.IsDisposed && !base.Disposing && _gameLoadCount == 0)
 							{
-								wXvCMANRae.eLiiv4IAwc(wm1i4IHW9KnvpucBmwfi2?.DTrHWAjvrVA(), wm1i4IHW9KnvpucBmwfi2.HasValue && wm1i4IHW9KnvpucBmwfi2.GetValueOrDefault().QBXHWzNMM9P() && PVClGhrPBC(battleWatcher));
+								wXvCMANRae.SetFlightState(wm1i4IHW9KnvpucBmwfi2?.DTrHWAjvrVA(), wm1i4IHW9KnvpucBmwfi2.HasValue && wm1i4IHW9KnvpucBmwfi2.GetValueOrDefault().QBXHWzNMM9P() && PVClGhrPBC(battleWatcher));
 							}
 						}
 						return;
@@ -38145,7 +34921,7 @@ int num3 = default;
 				}
 			}
 		}
-		wXvCMANRae.eLiiv4IAwc(null, false);
+		wXvCMANRae.SetFlightState(null, false);
 	}
 
 	private void E70lM0KYbH(bool P_0)
@@ -38177,7 +34953,7 @@ int num3 = default;
 						FunFlightState? wm1i4IHW9KnvpucBmwfi3 = dbll67XOdk(_003C_003Ec__DisplayClass684_1.mN106YFWh9U, _003C_003Ec__DisplayClass684_1.xpx06FE4IUl, P_0);
 						if (ly5BURbsrh(ref _003C_003Ec__DisplayClass684_1))
 						{
-							_entertainmentPanel?.eLiiv4IAwc(wm1i4IHW9KnvpucBmwfi3?.DTrHWAjvrVA(), wm1i4IHW9KnvpucBmwfi3?.QBXHWzNMM9P() ?? false);
+							_entertainmentPanel?.SetFlightState(wm1i4IHW9KnvpucBmwfi3?.DTrHWAjvrVA(), wm1i4IHW9KnvpucBmwfi3?.QBXHWzNMM9P() ?? false);
 							SetStatus((!wm1i4IHW9KnvpucBmwfi3.HasValue || wm1i4IHW9KnvpucBmwfi3.GetValueOrDefault().DTrHWAjvrVA() != P_0) ? "仿真飞行状态未确认，已按实际读数同步；请重新打开后再试" : (P_0 ? "仿真飞行已开启（仅本地显示）" : "仿真飞行已取消，角色已落地"));
 						}
 						else
@@ -39020,27 +35796,19 @@ int num3 = default;
 		return Task.Run(() => RecordedBattleHistory.Read(query, target, account, catalog, cancellation), cancellation);
 	}
 
-	private bool b3olWXthbR(bool P_0 = false)
+	private bool CanReloadAfterGuideRepair(bool allowLoadInProgress = false)
 	{
-		if (!base.IsDisposed && !base.Disposing && !SnapshotMode && !_resourceCloseInProgress)
+		if (IsDisposed || Disposing || SnapshotMode || _resourceCloseInProgress
+			|| _resourceCloseApproved || _changingRoom || (object)YxwUjXNJWl == null || _gameFlashHost == null)
 		{
-			if (!_resourceCloseApproved && !_changingRoom && (object)YxwUjXNJWl != null && _gameFlashHost != null)
-			{
-				BattleWatcher battleWatcher = _battleWatcher;
-				if (battleWatcher != null && battleWatcher.MyUin != 0 && battleWatcher.SceneReady && !battleWatcher.InBattle && !battleWatcher.RoutineBattleLease && battleWatcher.MatchRequestAt == 0L && !IsRoutineRunning())
-				{
-					if (!BiKUPLF9kt() && !C6SUb93R86() && !battleWatcher.ReplayActive)
-					{
-						if (!P_0)
-						{
-							return _gameLoadCount == 0;
-						}
-						return true;
-					}
-				}
-			}
+			return false;
 		}
-		return false;
+
+		BattleWatcher watcher = _battleWatcher;
+		return watcher != null && watcher.MyUin != 0 && watcher.SceneReady
+			&& !watcher.InBattle && !watcher.RoutineBattleLease && watcher.MatchRequestAt == 0L
+			&& !IsRoutineRunning() && !BiKUPLF9kt() && !C6SUb93R86() && !watcher.ReplayActive
+			&& (allowLoadInProgress || _gameLoadCount == 0);
 	}
 
 
@@ -40456,8 +37224,8 @@ int num3 = default;
 	{
 		int num = aG9IaZfYAU(30) + aG9IaZfYAU(133 + AihjfY658E());
 		int min = aG9IaZfYAU(30) + aG9IaZfYAU(133);
-		int value = laBhFNNcHg.Height - aG9IaZfYAU(30 - GetFoldedToolbarHeight()) - aG9IaZfYAU(HkmZjmoZlw()) - fwi77cqedO(ClientControlLayoutDefaults.N3WyHFrcT9o).Height;
-		if (!laBhFNNcHg.IsEmpty)
+		int value = _workspaceScreen.Height - aG9IaZfYAU(30 - GetFoldedToolbarHeight()) - aG9IaZfYAU(HkmZjmoZlw()) - fwi77cqedO(ClientControlLayoutDefaults.N3WyHFrcT9o).Height;
+		if (!_workspaceScreen.IsEmpty)
 		{
 			return Math.Clamp(value, min, num);
 		}
@@ -40473,7 +37241,7 @@ int num3 = default;
 	[SpecialName]
 	private int KsPZX1m247()
 	{
-		return Math.Max(AreWindowsMerged() ? aG9IaZfYAU(ClientControlLayoutDefaults.N3WyHFrcT9o.Y + AihjfY658E()) : 0, WXaZC5cvdg() + hxEhixNtlG.lT2HZW98oyd());
+		return Math.Max(AreWindowsMerged() ? aG9IaZfYAU(ClientControlLayoutDefaults.N3WyHFrcT9o.Y + AihjfY658E()) : 0, WXaZC5cvdg() + _workspaceLayout.BottomHeight);
 	}
 
 	[SpecialName]
@@ -40492,7 +37260,7 @@ int num3 = default;
 	}
 
 	[SpecialName]
-	private string BpeZ2PxpNV()
+	private string GetSelectedAssistantName()
 	{
 		if (_selectedAssistantTabIndex < 0 || _selectedAssistantTabIndex >= _assistantTabs.Length)
 		{
@@ -40507,7 +37275,7 @@ int num3 = default;
 		{
 			return;
 		}
-		_battleAssistantPanel.WindowSelectionChanged += KHsIRuk5j5;
+		_battleAssistantPanel.WindowSelectionChanged += OnWorkspaceSelectionChanged;
 		base.Shown += delegate
 		{
 			if (!SnapshotMode)
@@ -40524,7 +37292,7 @@ int num3 = default;
 				{
 					if (base.Left > -10000 && base.WindowState != FormWindowState.Minimized)
 					{
-						if (!(Screen.FromControl(this).WorkingArea != laBhFNNcHg))
+						if (!(Screen.FromControl(this).WorkingArea != _workspaceScreen))
 						{
 						}
 						else
@@ -40565,7 +37333,7 @@ int num3 = default;
 		else
 		{
 			lDQhOvKKWt = true;
-			iHbh5qk7J6 = JvNIwg1mP7() != null;
+			_assistantCardOpen = JvNIwg1mP7() != null;
 			_teamOverviewWindow?.Hide();
 			_battleReportWindow?.Hide();
 		}
@@ -40574,8 +37342,8 @@ int num3 = default;
 
 	private void z3jIlsdQHR()
 	{
-		lDQhOvKKWt = (iHbh5qk7J6 = (mMFh861qQi = false));
-		F6Yh4uRMG0 = null;
+		lDQhOvKKWt = (_assistantCardOpen = (mMFh861qQi = false));
+		_activeOverlayCard = null;
 		AgdItPw7FG();
 		NKrhtoKYuA?.Close();
 		Panel panel = znkh7xL2jg;
@@ -40584,11 +37352,11 @@ int num3 = default;
 			panel.Hide();
 			panel.Parent = null;
 		}
-		DockableWorkspacePanel[] array = new DockableWorkspacePanel[4] { SdnhataNFt, Ekdh3QkQdK, xJUhVU3gHi, Fighl6lm0c };
+		DockableWorkspacePanel[] array = new DockableWorkspacePanel[4] { _counterCard, _reportCard, _teamCard, _assistantCard };
 		int num = 0;
 		while (num < array.Length)
 		{
-			array[num]?.rXZyE7jT8GQ();
+			array[num]?.ResetCard();
 			num++;
 		}
 		_battleAssistantPanel.SyncWindowToggles(false, ApplicationStartup.GetConfig().IsDetectionFloating, _battleReportWindow?.Visible ?? false);
@@ -40626,7 +37394,7 @@ int num3 = default;
 					{
 						return;
 					}
-					Point point = WorkspaceCardLayout.QkFHZ43G0CQ(base.Location, base.Size, laBhFNNcHg);
+					Point point = WorkspaceCardLayout.ClampOrigin(base.Location, base.Size, _workspaceScreen);
 					if (point == base.Location)
 					{
 						return;
@@ -40670,27 +37438,12 @@ int num3 = default;
 		}
 	}
 
-	private WorkspaceCardLayout qp1IqMTfnp(int P_0)
-	{
-		if (!tKKZvCSYPj())
-		{
-			return default(WorkspaceCardLayout);
-		}
-		laBhFNNcHg = Screen.FromControl(this).WorkingArea;
-		int num2 = laBhFNNcHg.Height - aG9IaZfYAU(30 - GetFoldedToolbarHeight()) - WXaZC5cvdg() - fwi77cqedO(ClientControlLayoutDefaults.N3WyHFrcT9o).Height - aG9IaZfYAU(4);
-		if (num2 < aG9IaZfYAU(52))
-		{
-			num2 = 0;
-		}
-		return WorkspaceCardLayout.Plan(iHbh5qk7J6, t99hLYppXu, AreWindowsMerged(), laBhFNNcHg.Width, P_0, aG9IaZfYAU(1), aG9IaZfYAU(320), aG9IaZfYAU(352), aG9IaZfYAU(163), num2);
-	}
-
 	private void YicIvRVOeF()
 	{
 		if (tKKZvCSYPj() && !iAZhJZ520k)
 		{
 			int num2 = aG9IaZfYAU(959);
-			if (!(qp1IqMTfnp(num2) != hxEhixNtlG))
+			if (!(PlanWorkspace(num2) != _workspaceLayout))
 			{
 				lmrIh6TZXp(num2, aG9IaZfYAU(30));
 				return;
@@ -40725,16 +37478,16 @@ int num3 = default;
 			button.Click += (_, _) => omlIZ1SmUr(action);
 			HoverAnimationPainter.Attach(button);
 			znkh7xL2jg.Controls.Add(button);
-			ULwhZJv8ON.Add(action, button);
+			_workspaceButtons.Add(action, button);
 		}
 		base.Controls.Add(znkh7xL2jg);
-		SdnhataNFt = oqVIjXXywn("计数助手", null, null, "我方", delegate
+		_counterCard = oqVIjXXywn("计数助手", null, null, "我方", delegate
 		{
 			eRnUTbVl9H.CancelPendingSelection();
 			_showOwnTeam = !_showOwnTeam;
 			rjDaKCheOG();
 		}, aG9IaZfYAU(232));
-		SdnhataNFt.ckNyENVIdhU += delegate
+		_counterCard.ReturnedToDock += delegate
 		{
 			znkh7xL2jg.BringToFront();
 		};
@@ -40764,36 +37517,36 @@ int num3 = default;
 			{
 			}
 		};
-		SdnhataNFt.MyRyEvB62Px().Controls.Add(turhInLQjx);
-		SdnhataNFt.MyRyEvB62Px().ClientSizeChanged += delegate
+		_counterCard.Content.Controls.Add(turhInLQjx);
+		_counterCard.Content.ClientSizeChanged += delegate
 		{
 			kZGI9oE9w9();
 		};
-		Ekdh3QkQdK = oqVIjXXywn("战斗播报", null, delegate
+		_reportCard = oqVIjXXywn("战斗播报", null, delegate
 		{
-			hIQIQDQqpT("战斗播报");
+			ToggleBattleCard("战斗播报");
 		});
-		xJUhVU3gHi = oqVIjXXywn("本阵点兵", null, delegate
+		_teamCard = oqVIjXXywn("本阵点兵", null, delegate
 		{
-			hIQIQDQqpT("本阵点兵");
+			ToggleBattleCard("本阵点兵");
 		});
-		xJUhVU3gHi.MyRyEvB62Px().AutoScroll = true;
-		y3ShvTGF50 = new TeamBattleOverviewForm(true);
-		xJUhVU3gHi.MyRyEvB62Px().Controls.Add(y3ShvTGF50);
-		y3ShvTGF50.Show();
-		QMTninYGuN(y3ShvTGF50);
-		Fighl6lm0c = oqVIjXXywn("", delegate
+		_teamCard.Content.AutoScroll = true;
+		_workspaceOverview = new TeamBattleOverviewForm(true);
+		_teamCard.Content.Controls.Add(_workspaceOverview);
+		_workspaceOverview.Show();
+		QMTninYGuN(_workspaceOverview);
+		_assistantCard = oqVIjXXywn("", delegate
 		{
-			t99hLYppXu = !t99hLYppXu;
+			_assistantCardPinned = !_assistantCardPinned;
 			YicIvRVOeF();
 		}, cl9IUQCP7B);
-		Fighl6lm0c.MyRyEvB62Px().AutoScroll = true;
+		_assistantCard.Content.AutoScroll = true;
 		IGShndlrfN = new BufferedPanel();
 		AnimatedBackgroundControl obj2 = new AnimatedBackgroundControl();
 		obj2.rXeDu32xvc(n8MUvkLxHJ);
 		XeXhWDr6Et = obj2;
 		IGShndlrfN.Controls.Add(XeXhWDr6Et);
-		Fighl6lm0c.MyRyEvB62Px().Controls.Add(IGShndlrfN);
+		_assistantCard.Content.Controls.Add(IGShndlrfN);
 	}
 
 	private DockableWorkspacePanel oqVIjXXywn(string title, Action? P_1 = null, Action? P_2 = null, string? P_3 = null, Action? P_4 = null, int P_5 = 0)
@@ -40880,7 +37633,7 @@ int num3 = default;
 							flag = !flag2;
 							goto IL_00fe;
 							IL_020f:
-							if (num4 == _selectedAssistantTabIndex && iHbh5qk7J6)
+							if (num4 == _selectedAssistantTabIndex && _assistantCardOpen)
 							{
 								goto IL_0147;
 							}
@@ -41012,13 +37765,13 @@ int num3 = default;
 							NKrhtoKYuA.Items.Clear();
 							goto IL_037f;
 							IL_037f:
-							enumerator = _assistantTabs.Where((ToggleRegionLayout t) => t.TabName != "计数助手" && !CS_0024_003C_003E8__locals15.uZ60SHxvdn0.ULwhZJv8ON.ContainsKey(t.TabName)).GetEnumerator();
+							enumerator = _assistantTabs.Where((ToggleRegionLayout t) => t.TabName != "计数助手" && !CS_0024_003C_003E8__locals15.uZ60SHxvdn0._workspaceButtons.ContainsKey(t.TabName)).GetEnumerator();
 							goto IL_0178;
 							IL_034b:
 							cl9IUQCP7B();
 							return;
 							IL_010d:
-							hIQIQDQqpT(CS_0024_003C_003E8__locals15.urd0S0b7bDx);
+							ToggleBattleCard(CS_0024_003C_003E8__locals15.urd0S0b7bDx);
 							num = 27;
 							return;
 							IL_0178:
@@ -41042,7 +37795,7 @@ int num3 = default;
 							}
 							goto IL_0311;
 							IL_0311:
-							button = ULwhZJv8ON[CS_0024_003C_003E8__locals15.urd0S0b7bDx];
+							button = _workspaceButtons[CS_0024_003C_003E8__locals15.urd0S0b7bDx];
 							goto IL_00c4;
 							end_IL_0240:
 							break;
@@ -41050,10 +37803,10 @@ int num3 = default;
 					}
 					else
 					{
-						SdnhataNFt?.BDNyEaU8P1k();
-						Ekdh3QkQdK?.BDNyEaU8P1k();
+						_counterCard?.ReturnToDock();
+						_reportCard?.ReturnToDock();
 					}
-					xJUhVU3gHi?.BDNyEaU8P1k();
+					_teamCard?.ReturnToDock();
 					return;
 					end_IL_033b:
 					break;
@@ -41065,20 +37818,20 @@ int num3 = default;
 
 	private void cl9IUQCP7B()
 	{
-		if (!iHbh5qk7J6)
+		if (!_assistantCardOpen)
 		{
 			return;
 		}
 		if (!mMFh861qQi)
 		{
 			mMFh861qQi = true;
-			if (Fighl6lm0c == null)
+			if (_assistantCard == null)
 			{
 				dKXImUAHxc();
 			}
 			else
 			{
-				Fighl6lm0c.DxiyEFFIfT9(false, true, dKXImUAHxc);
+				_assistantCard.SetCardVisible(false, true, dKXImUAHxc);
 			}
 		}
 	}
@@ -41087,7 +37840,7 @@ int num3 = default;
 	{
 		if (mMFh861qQi)
 		{
-			mMFh861qQi = (iHbh5qk7J6 = false);
+			mMFh861qQi = (_assistantCardOpen = false);
 			Control? bkqhjywKdk = BkqhjywKdk;
 			if (bkqhjywKdk == null)
 			{
@@ -41121,7 +37874,7 @@ int num3 = default;
 
 	private Control? JvNIwg1mP7()
 	{
-		string text = BpeZ2PxpNV();
+		string text = GetSelectedAssistantName();
 		Control result;
 		if (text != null)
 		{
@@ -41198,7 +37951,7 @@ int num3 = default;
 		return result;
 	}
 
-	private Rectangle TngICt6F1m(int P_0)
+	private Rectangle GetWorkspaceBounds(int P_0)
 	{
 		return new Rectangle(0, P_0, base.ClientSize.Width, Math.Max(0, base.ClientSize.Height - P_0 - fwi77cqedO(ClientControlLayoutDefaults.N3WyHFrcT9o).Height));
 	}
@@ -41222,27 +37975,27 @@ int num3 = default;
 		int num3 = aG9IaZfYAU(232);
 		panel.Bounds = new Rectangle(num3, num2 + aG9IaZfYAU(HkmZjmoZlw()), P_0 - num3, aG9IaZfYAU(30));
 		panel.Show();
-		Rectangle rectangle = TngICt6F1m(P_1);
-		DockableWorkspacePanel? sdnhataNFt = SdnhataNFt;
-		sdnhataNFt.M0myEeJ77aX();
-		sdnhataNFt.cOTyEiWWfgS(new Rectangle(0, num2 + aG9IaZfYAU(HkmZjmoZlw()), P_0, j7XZtes7GP()), rectangle);
-		sdnhataNFt.DxiyEFFIfT9(true);
+		Rectangle rectangle = GetWorkspaceBounds(P_1);
+		DockableWorkspacePanel? sdnhataNFt = _counterCard;
+		sdnhataNFt.ApplyTheme();
+		sdnhataNFt.SetWorkspaceBounds(new Rectangle(0, num2 + aG9IaZfYAU(HkmZjmoZlw()), P_0, j7XZtes7GP()), rectangle);
+		sdnhataNFt.SetCardVisible(true);
 		panel.BringToFront();
 		CS_0024_003C_003E8__locals12.dbc0S6kslhR = aG9IaZfYAU(ClientControlLayoutDefaults.j3NyH470GU9.Bottom);
 		turhInLQjx.BackColor = ClientSkinPalette.Panel;
 		kZGI9oE9w9();
-		igAIN5lTxf(P_0, P_1);
-		ULwhZJv8ON["回放助手"].Visible = _assistantTabs.Any((ToggleRegionLayout t) => t.TabName == "回放助手");
-		xVwIXdRUPm();
+		LayoutBattleCards(P_0, P_1);
+		_workspaceButtons["回放助手"].Visible = _assistantTabs.Any((ToggleRegionLayout t) => t.TabName == "回放助手");
+		RefreshWorkspaceButtons();
 		if (mMFh861qQi)
 		{
 			return;
 		}
-		DockableWorkspacePanel fighl6lm0c = Fighl6lm0c;
-		Control control = (iHbh5qk7J6 ? JvNIwg1mP7() : null);
+		DockableWorkspacePanel fighl6lm0c = _assistantCard;
+		Control control = (_assistantCardOpen ? JvNIwg1mP7() : null);
 		if (control == null)
 		{
-			fighl6lm0c.DxiyEFFIfT9(false);
+			fighl6lm0c.SetCardVisible(false);
 			AgdItPw7FG();
 			return;
 		}
@@ -41252,13 +38005,13 @@ int num3 = default;
 			ClientThemeManager.fmRy0Hce4Ho(control);
 			AhRhUahxsq[control] = num4;
 		}
-		fighl6lm0c.M0myEeJ77aX();
-		fighl6lm0c.Title = ClientAppearanceSettings.B0j6xLJZHg(BpeZ2PxpNV());
-		fighl6lm0c.Xb2yE4SgJQr(t99hLYppXu ? "取消固定" : "固定");
+		fighl6lm0c.ApplyTheme();
+		fighl6lm0c.Title = ClientAppearanceSettings.B0j6xLJZHg(GetSelectedAssistantName());
+		fighl6lm0c.SetDockButtonText(_assistantCardPinned ? "取消固定" : "固定");
 		int num5 = aG9IaZfYAU(163);
-		bool flag = hxEhixNtlG.kXwHZnLtg2g() == WorkspaceCardPlacement.Bottom;
+		bool flag = _workspaceLayout.Placement == WorkspaceCardPlacement.Bottom;
 		int y = (flag ? (num2 + WXaZC5cvdg()) : Math.Max(P_1, num2 + aG9IaZfYAU(HkmZjmoZlw()) - num5));
-		fighl6lm0c.cOTyEiWWfgS(new Rectangle(0, y, P_0, flag ? hxEhixNtlG.lT2HZW98oyd() : num5), rectangle);
+		fighl6lm0c.SetWorkspaceBounds(new Rectangle(0, y, P_0, flag ? _workspaceLayout.BottomHeight : num5), rectangle);
 		IGShndlrfN.BackColor = ClientSkinPalette.Panel;
 		IGShndlrfN.Size = new Size(P_0, aG9IaZfYAU(133));
 		if (control != BkqhjywKdk)
@@ -41270,9 +38023,9 @@ int num3 = default;
 			BkqhjywKdk = control;
 			control.Show();
 			control.BringToFront();
-			fighl6lm0c.MyRyEvB62Px().AutoScrollPosition = Point.Empty;
-			fighl6lm0c.MyRyEvB62Px().AutoScrollMinSize = new Size(0, aG9IaZfYAU(133));
-			fighl6lm0c.DxiyEFFIfT9(true, true);
+			fighl6lm0c.Content.AutoScrollPosition = Point.Empty;
+			fighl6lm0c.Content.AutoScrollMinSize = new Size(0, aG9IaZfYAU(133));
+			fighl6lm0c.SetCardVisible(true, true);
 			PxlhmE1Ncb.Bc6JHEIIEK(CS_0024_003C_003E8__locals12.TuE0SMbjWq0, delegate(double t)
 			{
 				CS_0024_003C_003E8__locals12.TuE0SMbjWq0.Top = -CS_0024_003C_003E8__locals12.dbc0S6kslhR + (int)Math.Round((double)CS_0024_003C_003E8__locals12.osJ0SoMDdY7.aG9IaZfYAU(8) * (1.0 - t));
@@ -41280,303 +38033,13 @@ int num3 = default;
 		}
 		else
 		{
-			fighl6lm0c.DxiyEFFIfT9(true);
+			fighl6lm0c.SetCardVisible(true);
 			if (!PxlhmE1Ncb.tY5JPxSdUU())
 			{
 				XeXhWDr6Et.Top = -CS_0024_003C_003E8__locals12.dbc0S6kslhR;
 			}
 		}
 		fighl6lm0c.BringToFront();
-	}
-
-	private void xVwIXdRUPm()
-	{
-		using Dictionary<string, Button>.Enumerator enumerator = ULwhZJv8ON.GetEnumerator();
-		bool flag = default(bool);
-		while (enumerator.MoveNext())
-		{
-			while (true)
-			{
-				KeyValuePair<string, Button> current = enumerator.Current;
-				while (true)
-				{
-					IL_011b:
-					current.Deconstruct(out var key, out var value);
-					while (true)
-					{
-						IL_0128:
-						string text = key;
-						while (true)
-						{
-							IL_012d:
-							Button button = value;
-							int num2;
-							if (text == "战斗播报")
-							{
-								while (true)
-								{
-									IL_00c6:
-									DockableWorkspacePanel? ekdh3QkQdK = Ekdh3QkQdK;
-									if (ekdh3QkQdK == null)
-									{
-										num2 = 12;
-										while (true)
-										{
-											switch (num2)
-											{
-											case 1005:
-												break;
-											case 7:
-												goto end_IL_000f;
-											case 17:
-												goto end_IL_012d;
-											case 4:
-												goto IL_00c6;
-											case 3:
-												goto IL_00da;
-											case 25:
-												goto IL_00f3;
-											case 14:
-												goto IL_0106;
-											case 0:
-											case 6:
-											case 10:
-												goto IL_0115;
-											case 1:
-												goto IL_011b;
-											default:
-												goto IL_0128;
-											case 16:
-												goto IL_012d;
-											case 8:
-												goto IL_0136;
-											case 9:
-											case 13:
-												goto IL_0140;
-											case 2:
-												goto IL_014a;
-											case 5:
-												goto IL_0158;
-											case 12:
-												goto IL_016a;
-											case 15:
-												goto IL_0176;
-											}
-											continue;
-											end_IL_000f:
-											break;
-										}
-										break;
-									}
-									int num3 = (ekdh3QkQdK.VJtyEmGEbML() ? 1 : 0);
-									goto IL_0172;
-									IL_016a:
-									num3 = 0;
-									goto IL_0172;
-									IL_0172:
-									flag = (byte)num3 != 0;
-									goto IL_0115;
-								}
-								goto IL_0075;
-							}
-							goto IL_0158;
-							IL_00f3:
-							button.FlatAppearance.MouseOverBackColor = ClientSkinPalette.Selected;
-							goto end_IL_0087;
-							IL_0158:
-							if (text == "本阵点兵")
-							{
-								goto IL_0075;
-							}
-							goto IL_0106;
-							IL_0106:
-							if (text == "更多功能")
-							{
-								goto IL_0136;
-							}
-							goto IL_0140;
-							IL_0140:
-							if (iHbh5qk7J6)
-							{
-								goto IL_014a;
-							}
-							int num4 = 0;
-							goto IL_0188;
-							IL_014a:
-							num4 = ((text == BpeZ2PxpNV()) ? 1 : 0);
-							goto IL_0188;
-							IL_017e:
-							int num5;
-							flag = (byte)num5 != 0;
-							goto IL_0115;
-							IL_0188:
-							flag = (byte)num4 != 0;
-							goto IL_0115;
-							IL_0136:
-							if (iHbh5qk7J6)
-							{
-								goto IL_00da;
-							}
-							int num6 = 0;
-							goto IL_0183;
-							IL_0115:
-							bool flag2 = flag;
-							button.BackColor = (flag2 ? ClientSkinPalette.Selected : ClientSkinPalette.Card);
-							button.ForeColor = ClientSkinPalette.Text;
-							num2 = 25;
-							goto IL_00f3;
-							IL_00da:
-							num6 = ((!ULwhZJv8ON.ContainsKey(BpeZ2PxpNV())) ? 1 : 0);
-							goto IL_0183;
-							IL_0183:
-							flag = (byte)num6 != 0;
-							goto IL_0115;
-							IL_0075:
-							DockableWorkspacePanel? obj = xJUhVU3gHi;
-							if (obj == null)
-							{
-								goto IL_0176;
-							}
-							num5 = (obj.VJtyEmGEbML() ? 1 : 0);
-							goto IL_017e;
-							IL_0176:
-							num5 = 0;
-							goto IL_017e;
-							end_IL_012d:
-							break;
-						}
-						break;
-					}
-					break;
-				}
-				continue;
-				end_IL_0087:
-				break;
-			}
-		}
-	}
-
-	private void KHsIRuk5j5(bool P_0, bool P_1)
-	{
-		if (tKKZvCSYPj() && !AreWindowsMerged())
-		{
-			if (hxEhixNtlG.w8QHZVFKdT9() != 0)
-			{
-				oBfhdDrety = P_0;
-				y5lhY0s6sV = P_1;
-				igAIN5lTxf(aG9IaZfYAU(959), aG9IaZfYAU(30), true);
-			}
-			else if (P_1 != (Ekdh3QkQdK?.VJtyEmGEbML() ?? false))
-			{
-				hIQIQDQqpT("战斗播报");
-			}
-			else if (P_0 != (xJUhVU3gHi?.VJtyEmGEbML() ?? false))
-			{
-				hIQIQDQqpT("本阵点兵");
-			}
-		}
-	}
-
-	private void hIQIQDQqpT(string P_0)
-	{
-		if (!tKKZvCSYPj() || AreWindowsMerged())
-		{
-			return;
-		}
-		if (hxEhixNtlG.w8QHZVFKdT9() != 0)
-		{
-			if (!(P_0 == "战斗播报"))
-			{
-				oBfhdDrety = !oBfhdDrety;
-			}
-			else
-			{
-				y5lhY0s6sV = !y5lhY0s6sV;
-			}
-		}
-		else
-		{
-			bool num2 = P_0 == "战斗播报";
-			DockableWorkspacePanel nUXASGyEOnvlDVR7VtrB2 = (num2 ? Ekdh3QkQdK : xJUhVU3gHi);
-			bool flag = (num2 ? y5lhY0s6sV : oBfhdDrety) && (F6Yh4uRMG0 == P_0 || (nUXASGyEOnvlDVR7VtrB2?.O1lyEj4tJEJ() ?? false));
-			if (flag)
-			{
-				if (F6Yh4uRMG0 == P_0)
-				{
-					F6Yh4uRMG0 = null;
-				}
-				nUXASGyEOnvlDVR7VtrB2?.BDNyEaU8P1k();
-			}
-			else
-			{
-				F6Yh4uRMG0 = P_0;
-			}
-			if (num2)
-			{
-				y5lhY0s6sV = !flag;
-			}
-			else
-			{
-				oBfhdDrety = !flag;
-			}
-		}
-		igAIN5lTxf(aG9IaZfYAU(959), aG9IaZfYAU(30), true);
-	}
-
-	private void igAIN5lTxf(int P_0, int P_1, bool P_2 = false)
-	{
-		DockableWorkspacePanel ekdh3QkQdK = Ekdh3QkQdK;
-		if (ekdh3QkQdK == null)
-		{
-			return;
-		}
-		DockableWorkspacePanel nUXASGyEOnvlDVR7VtrB2 = xJUhVU3gHi;
-		if (nUXASGyEOnvlDVR7VtrB2 == null)
-		{
-			return;
-		}
-		TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = y3ShvTGF50;
-		if (hXsd774kIpOnCGpiK8W == null)
-		{
-			return;
-		}
-		if (AreWindowsMerged())
-		{
-			ekdh3QkQdK.DxiyEFFIfT9(false);
-			nUXASGyEOnvlDVR7VtrB2.DxiyEFFIfT9(false);
-			xVwIXdRUPm();
-			return;
-		}
-		Rectangle rectangle = TngICt6F1m(P_1);
-		bool flag = hxEhixNtlG.w8QHZVFKdT9() > 0;
-		bool flag2 = y5lhY0s6sV && (flag || F6Yh4uRMG0 == "战斗播报" || ekdh3QkQdK.O1lyEj4tJEJ());
-		bool flag3 = oBfhdDrety && (flag || F6Yh4uRMG0 == "本阵点兵" || nUXASGyEOnvlDVR7VtrB2.O1lyEj4tJEJ());
-		int num2 = aG9IaZfYAU(4);
-		int num3 = aG9IaZfYAU(30);
-		int num4 = (flag ? hxEhixNtlG.w8QHZVFKdT9() : Math.Min(P_0, aG9IaZfYAU(352)));
-		int x = (flag ? (P_0 + aG9IaZfYAU(1)) : Math.Max(0, P_0 - num4 - num2));
-		int height = hXsd774kIpOnCGpiK8W.MAV4Ae0uDx(num4).Height;
-		int num5 = Math.Max(0, rectangle.Height - ((flag && flag2 && flag3) ? num2 : 0));
-		int num6 = ((flag && flag2 && flag3) ? WorkspaceCardLayout.ei2HZi5l1Y4(num5, height + num3, aG9IaZfYAU(200), aG9IaZfYAU(180)) : Math.Min(num5, aG9IaZfYAU(flag ? 420 : 320)));
-		int num7 = Math.Min(height + num3, Math.Max(num3, (flag && flag2 && flag3) ? (num5 - num6) : num5));
-		int y = ((flag && flag2 && flag3) ? (rectangle.Top + num6 + num2) : Math.Max(rectangle.Top, rectangle.Bottom - num7));
-		ekdh3QkQdK.M0myEeJ77aX();
-		nUXASGyEOnvlDVR7VtrB2.M0myEeJ77aX();
-		ekdh3QkQdK.cOTyEiWWfgS(new Rectangle(x, rectangle.Top, num4, num6), rectangle);
-		nUXASGyEOnvlDVR7VtrB2.cOTyEiWWfgS(new Rectangle(x, y, num4, num7), rectangle);
-		if (flag2)
-		{
-			StEIsTkUZI().Bounds = ekdh3QkQdK.MyRyEvB62Px().ClientRectangle;
-		}
-		int num8 = Math.Max(1, num4 - ((num7 < height + num3) ? SystemInformation.VerticalScrollBarWidth : 0));
-		hXsd774kIpOnCGpiK8W.tVv4sRsndE(Math.Min(n8MUvkLxHJ, (float)num8 / 320f));
-		hXsd774kIpOnCGpiK8W.af14TSMxV2(num8);
-		nUXASGyEOnvlDVR7VtrB2.MyRyEvB62Px().AutoScrollMinSize = hXsd774kIpOnCGpiK8W.Size;
-		ekdh3QkQdK.DxiyEFFIfT9(flag2, P_2);
-		nUXASGyEOnvlDVR7VtrB2.DxiyEFFIfT9(flag3, P_2);
-		_battleAssistantPanel.SyncWindowToggles(true, flag3, flag2);
-		_battleAssistantPanel.SetReportVisible(flag2);
-		xVwIXdRUPm();
 	}
 
 	private void BEVI2O5J80()
@@ -41586,7 +38049,7 @@ int num3 = default;
 		{
 			return;
 		}
-		Button button = SdnhataNFt?.BujyEXf1qu4;
+		Button button = _counterCard?.ExtraButton;
 		if (button != null)
 		{
 			string text = (_showOwnTeam ? "我方" : "对方");
@@ -41601,7 +38064,7 @@ int num3 = default;
 	[SpecialName]
 	private int EKfZkY0DuD()
 	{
-		return Math.Max(0, aG9IaZfYAU(133 + AihjfY658E()) - (SdnhataNFt?.MyRyEvB62Px().ClientSize.Height ?? 0));
+		return Math.Max(0, aG9IaZfYAU(133 + AihjfY658E()) - (_counterCard?.Content.ClientSize.Height ?? 0));
 	}
 
 	private void kZGI9oE9w9()
@@ -41611,7 +38074,7 @@ int num3 = default;
 		{
 			return;
 		}
-		Panel panel = SdnhataNFt?.MyRyEvB62Px();
+		Panel panel = _counterCard?.Content;
 		if (panel != null && !panel.IsDisposed)
 		{
 			if (panel.Disposing)
@@ -41635,12 +38098,12 @@ int num3 = default;
 			{
 				vNDuyGOzrfgy46JmaJC2.Update();
 			}
-			BattleReportForm g2LhqPeECR = G2LhqPeECR;
+			BattleReportForm g2LhqPeECR = _workspaceReport;
 			if (g2LhqPeECR != null && !g2LhqPeECR.IsDisposed && g2LhqPeECR.Visible)
 			{
 				g2LhqPeECR.R1gLAcQ4Pw();
 			}
-			TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = y3ShvTGF50;
+			TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = _workspaceOverview;
 			if (hXsd774kIpOnCGpiK8W != null && !hXsd774kIpOnCGpiK8W.IsDisposed && hXsd774kIpOnCGpiK8W.Visible)
 			{
 				hXsd774kIpOnCGpiK8W.Update();
@@ -41655,41 +38118,41 @@ int num3 = default;
 		{
 			return;
 		}
-		TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = y3ShvTGF50;
+		TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = _workspaceOverview;
 		if (hXsd774kIpOnCGpiK8W != null)
 		{
 			int num2 = hXsd774kIpOnCGpiK8W.o8CeV2q5VS();
 			QMTninYGuN(hXsd774kIpOnCGpiK8W);
 			if (num2 != hXsd774kIpOnCGpiK8W.o8CeV2q5VS())
 			{
-				igAIN5lTxf(aG9IaZfYAU(959), aG9IaZfYAU(30));
+				LayoutBattleCards(aG9IaZfYAU(959), aG9IaZfYAU(30));
 			}
 		}
-		DockableWorkspacePanel ekdh3QkQdK = Ekdh3QkQdK;
+		DockableWorkspacePanel ekdh3QkQdK = _reportCard;
 		if (ekdh3QkQdK != null && ekdh3QkQdK.Visible)
 		{
-			BattleReportForm hUn7ZyLnkmaeHu2lBNT = StEIsTkUZI();
-			hUn7ZyLnkmaeHu2lBNT.Bounds = ekdh3QkQdK.MyRyEvB62Px().ClientRectangle;
+			BattleReportForm hUn7ZyLnkmaeHu2lBNT = GetWorkspaceReport();
+			hUn7ZyLnkmaeHu2lBNT.Bounds = ekdh3QkQdK.Content.ClientRectangle;
 			hUn7ZyLnkmaeHu2lBNT.AIMLj5Y8HI(_myBattleReportSummary, _rivalBattleReportSummary, _ownTimeWheel, _rivalTimeWheel);
 			hUn7ZyLnkmaeHu2lBNT.mBLLTaYEck(P_0);
 			hUn7ZyLnkmaeHu2lBNT.AmsL3nmy7e(P_0.InBattle ? P_0.Delay.Status(Environment.TickCount64) : "");
 		}
 	}
 
-	private BattleReportForm StEIsTkUZI()
+	private BattleReportForm GetWorkspaceReport()
 	{
 		BattleBroadcast battleBroadcast = _battleWatcher?.Broadcast;
-		if (G2LhqPeECR == null || G2LhqPeECR.IsDisposed || yY2hBsI7mI != battleBroadcast)
+		if (_workspaceReport == null || _workspaceReport.IsDisposed || _workspaceBroadcast != battleBroadcast)
 		{
-			G2LhqPeECR?.Dispose();
-			yY2hBsI7mI = battleBroadcast;
-			G2LhqPeECR = HYY3V6hPqf(true);
-			G2LhqPeECR.MIHLWpJ5Ij(n8MUvkLxHJ);
-			Ekdh3QkQdK.MyRyEvB62Px().Controls.Add(G2LhqPeECR);
-			G2LhqPeECR.UA0LUSE4Ae();
-			G2LhqPeECR.Show();
+			_workspaceReport?.Dispose();
+			_workspaceBroadcast = battleBroadcast;
+			_workspaceReport = HYY3V6hPqf(true);
+			_workspaceReport.MIHLWpJ5Ij(n8MUvkLxHJ);
+			_reportCard.Content.Controls.Add(_workspaceReport);
+			_workspaceReport.UA0LUSE4Ae();
+			_workspaceReport.Show();
 		}
-		return G2LhqPeECR;
+		return _workspaceReport;
 	}
 
 	private void vmqITYJuuu(string P_0)
@@ -41725,7 +38188,6 @@ int num3 = default;
 
 	protected override void OnDeactivate(EventArgs e)
 	{
-		StopAdviceLink("已切出微端，联动停止");
 		vmqITYJuuu("deactivated");
 		base.OnDeactivate(e);
 	}
@@ -42362,7 +38824,7 @@ int num3 = default;
 													Active = k53hp0HV5G,
 													InBattle = (_flashBattleLocked || REBw4ghyvM || (_battleWatcher?.InBattle ?? false)),
 													VideoRecordingEnabled = ApplicationStartup.GetConfig().RecordVideo,
-													VideoRecordingActive = (vYtQbDHZlg?.Running ?? false),
+													VideoRecordingActive = (_screenRecorder?.Running ?? false),
 													MemoryAutoEnabled = ApplicationStartup.GetConfig().IsAutoManagement,
 													MemoryTrimCount = _windowRuntime?.Memory.TrimCount,
 													MemoryTrimmedBytes = _windowRuntime?.Memory.TrimmedBytes,
@@ -43372,7 +39834,7 @@ int num3 = default;
 			{
 				if (!rDkXSmtlqZ.IsDisposed && JqWXxcwivu != 0)
 				{
-					RDkXSmtlqZ.QUjyxsyKUqM("暗号发送失败：" + text);
+					RDkXSmtlqZ.CloseFromPeer("暗号发送失败：" + text);
 					JqWXxcwivu = 0u;
 				}
 			}
@@ -43476,7 +39938,7 @@ int num3 = default;
 			BanPickForm rDkXSmtlqZ3 = RDkXSmtlqZ;
 			if (rDkXSmtlqZ3 != null && !rDkXSmtlqZ3.IsDisposed && P_0 == JqWXxcwivu)
 			{
-				string text3 = rDkXSmtlqZ3.VA5yxphQr8U(P_2, P_3);
+				string text3 = rDkXSmtlqZ3.ApplyRemote(P_2, P_3);
 				if (text3 != null)
 				{
 					defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(27, 4);
@@ -43490,7 +39952,7 @@ int num3 = default;
 					defaultInterpolatedStringHandler.AppendFormatted(text3);
 					cl5atN1WIo(defaultInterpolatedStringHandler.ToStringAndClear());
 					ScaWdnvsHH(P_0, RecruitMsg.Cancel);
-					rDkXSmtlqZ3.QUjyxsyKUqM("对方这一步不合规（" + text3 + "），BP 已取消");
+					rDkXSmtlqZ3.CloseFromPeer("对方这一步不合规（" + text3 + "），BP 已取消");
 					JqWXxcwivu = 0u;
 				}
 			}
@@ -43525,7 +39987,7 @@ int num3 = default;
 				BanPickForm rDkXSmtlqZ = RDkXSmtlqZ;
 				if (rDkXSmtlqZ != null && !rDkXSmtlqZ.IsDisposed && P_0 == JqWXxcwivu)
 				{
-					rDkXSmtlqZ.QUjyxsyKUqM("对方取消了 BP");
+					rDkXSmtlqZ.CloseFromPeer("对方取消了 BP");
 					JqWXxcwivu = 0u;
 					SetStatus("洛克征召：" + text2 + " 取消了 BP");
 				}
@@ -43558,9 +40020,9 @@ int num3 = default;
 		CS_0024_003C_003E8__locals46.OSf0cmx7C5f = new BanPickForm(pool, CS_0024_003C_003E8__locals46.xIk0cU25vHh, P_2, P_4, (int id, Action ready) => PetIconCache.Shared.GetOrRequestPath(id, CS_0024_003C_003E8__locals46.Hmg0cj4CECV._battleWatcher?.Catalog?.Spirit((uint)id)?.IconSrc, ready), P_5);
 		if (!CS_0024_003C_003E8__locals46.xIk0cU25vHh)
 		{
-			CS_0024_003C_003E8__locals46.OSf0cmx7C5f.I9Yyc20Zgiq = (RecruitMsg k, int id) => CS_0024_003C_003E8__locals46.Hmg0cj4CECV.ScaWdnvsHH(CS_0024_003C_003E8__locals46.qPq0cZQg6W1, k, id);
+			CS_0024_003C_003E8__locals46.OSf0cmx7C5f.SendChoice = (RecruitMsg k, int id) => CS_0024_003C_003E8__locals46.Hmg0cj4CECV.ScaWdnvsHH(CS_0024_003C_003E8__locals46.qPq0cZQg6W1, k, id);
 		}
-		CS_0024_003C_003E8__locals46.OSf0cmx7C5f.yCiycdjSnJd += delegate(string reason)
+		CS_0024_003C_003E8__locals46.OSf0cmx7C5f.Cancelled += delegate(string reason)
 		{
 			if (!CS_0024_003C_003E8__locals46.xIk0cU25vHh)
 			{
@@ -43575,7 +40037,7 @@ int num3 = default;
 			}
 			CS_0024_003C_003E8__locals46.Hmg0cj4CECV.SetStatus("洛克征召：" + reason);
 		};
-		CS_0024_003C_003E8__locals46.OSf0cmx7C5f.rD1yceqDp5h += delegate(IReadOnlyList<int> picks)
+		CS_0024_003C_003E8__locals46.OSf0cmx7C5f.Completed += delegate(IReadOnlyList<int> picks)
 		{
 			CallbackScope994_1 CS_0024_003C_003E8__locals49 = new CallbackScope994_1();
 			CS_0024_003C_003E8__locals49.Hm00cXktBuw = CS_0024_003C_003E8__locals46;
@@ -43584,7 +40046,7 @@ int num3 = default;
 			{
 				CS_0024_003C_003E8__locals46.Hmg0cj4CECV.JqWXxcwivu = 0u;
 			}
-			CS_0024_003C_003E8__locals49.xRR0chS0YoO = string.Join("、", CS_0024_003C_003E8__locals49.d0t0cCFIcJC.Select((int id) => CS_0024_003C_003E8__locals46.Hmg0cj4CECV.WQwq4ZUFe6(id)));
+			CS_0024_003C_003E8__locals49.xRR0chS0YoO = string.Join("、", CS_0024_003C_003E8__locals49.d0t0cCFIcJC.Select((int id) => CS_0024_003C_003E8__locals46.Hmg0cj4CECV.TeamPetName(id)));
 			CS_0024_003C_003E8__locals46.Hmg0cj4CECV.SetStatus("洛克征召：BP 完成 —— 你的阵容：" + CS_0024_003C_003E8__locals49.xRR0chS0YoO);
 			try
 			{
@@ -43619,7 +40081,7 @@ int num3 = default;
 		}
 		if (ChoiceDialogForm.aPBFsgHXZV(this, rN8ZeMInl1(), $"BP 完成，你的阵容：\n{P_1}\n\n是否自动带上这 {CS_0024_003C_003E8__locals4.XaC0cQ16c4X.Count} 只？\n（先把背包宠物全部入库，再从仓库每种挑等级最高的那只带出）", ClientBrand.Name + " · 洛克征召", MessageBoxButtons.YesNo) == DialogResult.Yes)
 		{
-			pefqWKyoPu("BP 带宠", [AsyncStateMachine(typeof(CallbackScope995_0.AsyncCallbackStateMachine))] (TeamCarryRunner r, CancellationToken ct) =>
+			ObserveUiTask(RunTeamAsync("BP 带宠", [AsyncStateMachine(typeof(CallbackScope995_0.AsyncCallbackStateMachine))] (TeamCarryRunner r, CancellationToken ct) =>
 			{
 				CallbackScope995_0.AsyncCallbackStateMachine stateMachine = default(CallbackScope995_0.AsyncCallbackStateMachine);
 				stateMachine.Hg4K5kUnomE = AsyncTaskMethodBuilder<string>.Create();
@@ -43629,7 +40091,7 @@ int num3 = default;
 				stateMachine.zCWK59OujAP = -1;
 				stateMachine.Hg4K5kUnomE.Start(ref stateMachine);
 				return stateMachine.Hg4K5kUnomE.Task;
-			});
+			}));
 		}
 		else
 		{
@@ -43863,12 +40325,12 @@ int num3 = default;
 			}
 			SetStatus("回放助手：对局录制已锁定，始终开启（录屏可自行开关）");
 		};
-		_recordingPanel.ScreenRecordingChanged += RWwvKSuxBn;
+		_recordingPanel.ScreenRecordingChanged += SetScreenRecordingEnabled;
 		_recordingPanel.OpenScreenRecordingFolderRequested += delegate
 		{
 			fs9vEw0dHM();
 		};
-		_recordingPanel.StorageSettingsRequested += L4Nq1a5Up6;
+		_recordingPanel.StorageSettingsRequested += ShowRecordingStorageSettings;
 		_recordingPanel.SetScreenRecordingOptions(ApplicationStartup.GetConfig().RecordVideoFps, ApplicationStartup.GetConfig().RecordVideoQuality);
 		_recordingPanel.DisplayModeChanged += delegate(int value)
 		{
@@ -43881,7 +40343,7 @@ int num3 = default;
 			{
 			}
 		};
-		_recordingPanel.ScreenRecordingOptionsChanged += p97v6rE9KN;
+		_recordingPanel.ScreenRecordingOptionsChanged += ChangeScreenRecordingOptions;
 		_recordingPanel.RecordingScopeChanged += delegate(bool P_0, bool P_1, bool P_2, bool P_3)
 		{
 			ApplicationStartup.GetConfig().RecordLadder = P_0;
@@ -47078,263 +43540,6 @@ int num3 = default;
 		}
 	}
 
-	private void vdjqdfBXFL()
-	{
-		_teamManagementPanel.tSfyGU6DVr5 += delegate
-		{
-			if (JaPqYVKSKe() != null)
-			{
-				iMRqFg3JSe();
-				bBuqnJyBwj();
-			}
-		};
-		_teamManagementPanel.Jg5yGwIgynM += oqJq7T43Hp;
-		_teamManagementPanel.zYFy6yirOhs += delegate
-		{
-			bBuqnJyBwj();
-		};
-		_teamManagementPanel.H8NyGN0kvom += delegate(string P_0)
-		{
-			IVhqaDFcU8(P_0);
-		};
-		_teamManagementPanel.LfJyGkoWds8 += U9pq36Kqx7;
-		_teamManagementPanel.XKgyGTYrR4J += aNDqVj6K6D;
-		_teamManagementPanel.OjsyGfFjWGF += delegate
-		{
-			pefqWKyoPu("一键入库", [AsyncStateMachine(typeof(CachedDelegates.AsyncCallbackStateMachine))] (TeamCarryRunner r, CancellationToken ct) =>
-			{
-				CachedDelegates.AsyncCallbackStateMachine stateMachine = default(CachedDelegates.AsyncCallbackStateMachine);
-				stateMachine.fF2KxwiM48p = AsyncTaskMethodBuilder<string>.Create();
-				stateMachine.USMKxCoV79B = r;
-				stateMachine.dCFKxhPdiN9 = ct;
-				stateMachine.W33KxtNgm4J = -1;
-				stateMachine.fF2KxwiM48p.Start(ref stateMachine);
-				return stateMachine.fF2KxwiM48p.Task;
-			});
-		};
-		_teamManagementPanel.JxUyGXakm8k += delegate(string P_0)
-		{
-			LQiqIGiJuk(P_0);
-		};
-		_teamManagementPanel.BuNy60ThTns += meuVkUNk8R;
-		_teamManagementPanel.SbcyPA1jY5m(ApplicationStartup.GetConfig().TeamRecordEquip);
-		_teamManagementPanel.sM6y669lrof += delegate(bool on)
-		{
-			ApplicationStartup.GetConfig().TeamRecordEquip = on;
-			try
-			{
-				ApplicationStartup.GetConfig().Save();
-			}
-			catch
-			{
-			}
-		};
-		_teamManagementPanel.aHoy6KXFb05 += delegate(int[] P_0)
-		{
-			ObserveUiTask(ReorderTeamAsync(P_0));
-		};
-	}
-
-	private TeamPlanStore? JaPqYVKSKe()
-	{
-		uint num2 = LiveProto.ParseUin(YxwUjXNJWl?.Uin ?? "");
-		if (num2 == 0)
-		{
-			num2 = _battleWatcher?.Model.MyUin ?? 0;
-		}
-		if (num2 == 0)
-		{
-			SetStatus("阵容管理：请先登录游戏账号");
-			return null;
-		}
-		if (PGURZHmLhL != null && WTrRUGbLF7 == num2)
-		{
-			return PGURZHmLhL;
-		}
-		TeamPlanStore teamPlanStore = new TeamPlanStore(TeamPlanStore.PathFor(AppConfig.OwnDir, num2.ToString()));
-		teamPlanStore.Load();
-		PGURZHmLhL = teamPlanStore;
-		WTrRUGbLF7 = num2;
-		return teamPlanStore;
-	}
-
-	private string WQwq4ZUFe6(int P_0)
-	{
-		return _battleWatcher?.Catalog?.Spirit((uint)P_0)?.Name ?? P_0.ToString();
-	}
-
-	private (string, string?) CfqqeE9Ypg(int P_0)
-	{
-		return (WQwq4ZUFe6(P_0), PetIconCache.Shared.GetOrRequestPath(P_0, _battleWatcher?.Catalog?.Spirit((uint)P_0)?.IconSrc, qCuqiQqlji));
-	}
-
-	private void qCuqiQqlji()
-	{
-		try
-		{
-			if (base.IsDisposed || !base.IsHandleCreated)
-			{
-				return;
-			}
-			BeginInvoke(delegate
-			{
-				if (_teamOperationCancellation == null)
-				{
-					_teamManagementPanel.nW5yKGT9YUd(fnLRthygdq.Select((TeamPet P_0) => CfqqeE9Ypg(P_0.Species)).ToList());
-				}
-				string fg3Rw3tPGE = Fg3Rw3tPGE;
-				if (fg3Rw3tPGE != null)
-				{
-					oqJq7T43Hp(fg3Rw3tPGE);
-				}
-			});
-		}
-		catch
-		{
-		}
-	}
-
-	private void iMRqFg3JSe(string? P_0 = null)
-	{
-		TeamPlanStore teamPlanStore = JaPqYVKSKe();
-		if (teamPlanStore != null)
-		{
-			_teamManagementPanel.ACcyKPr7cPW(teamPlanStore.Names, P_0);
-			string text = _teamManagementPanel.kgMyPsb4ira;
-			if (text != null)
-			{
-				oqJq7T43Hp(text);
-			}
-		}
-	}
-
-	private void oqJq7T43Hp(string P_0)
-	{
-		Fg3Rw3tPGE = P_0;
-		IReadOnlyList<TeamPlanPet>? obj = JaPqYVKSKe()?.Get(P_0);
-		_teamManagementPanel.mpoyKMYIl95(obj?.Select((TeamPlanPet teamPlanPet) => CfqqeE9Ypg(teamPlanPet.Id)).ToList() ?? new List<(string, string)>());
-	}
-
-	[AsyncStateMachine(typeof(RefreshTeamNowAsyncStateMachine))]
-	private Task bBuqnJyBwj()
-	{
-		RefreshTeamNowAsyncStateMachine stateMachine = default(RefreshTeamNowAsyncStateMachine);
-		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder.Create();
-		stateMachine._003C_003E4__this = this;
-		stateMachine._003C_003E1__state = -1;
-		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-		return stateMachine._003C_003Et__builder.Task;
-	}
-
-	[AsyncStateMachine(typeof(SaveTeamAsyncStateMachine))]
-	private Task IVhqaDFcU8(string P_0)
-	{
-		SaveTeamAsyncStateMachine stateMachine = default(SaveTeamAsyncStateMachine);
-		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder.Create();
-		stateMachine._003C_003E4__this = this;
-		stateMachine.name = P_0;
-		stateMachine._003C_003E1__state = -1;
-		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-		return stateMachine._003C_003Et__builder.Task;
-	}
-
-	private void U9pq36Kqx7(string P_0, string P_1)
-	{
-		TeamPlanStore teamPlanStore = JaPqYVKSKe();
-		if (teamPlanStore != null)
-		{
-			string text = teamPlanStore.Rename(P_0, P_1);
-			if (text != null)
-			{
-				SetStatus("阵容管理：" + text);
-				return;
-			}
-			iMRqFg3JSe(P_1.Trim());
-			SetStatus($"已将阵容方案“{P_0}”重命名为“{P_1.Trim()}”。");
-		}
-	}
-
-	private void aNDqVj6K6D(string P_0)
-	{
-		TeamPlanStore teamPlanStore = JaPqYVKSKe();
-		if (teamPlanStore != null && ChoiceDialogForm.aPBFsgHXZV(this, rN8ZeMInl1(), "确定删除阵容方案“" + P_0 + "”？", ClientBrand.Name + " · 阵容管理", MessageBoxButtons.YesNo) == DialogResult.Yes)
-		{
-			string text = teamPlanStore.Delete(P_0);
-			if (text == null)
-			{
-				iMRqFg3JSe();
-				SetStatus($"为账号{WTrRUGbLF7}删除阵容方案“{P_0}”成功！");
-			}
-			else
-			{
-				SetStatus("阵容管理：" + text);
-			}
-		}
-	}
-
-	private async Task ReorderTeamAsync(int[] P_0)
-	{
-		CallbackScope1170_0 CS_0024_003C_003E8__locals4 = new CallbackScope1170_0();
-		CS_0024_003C_003E8__locals4.yeh0HvrHryT = this;
-		CS_0024_003C_003E8__locals4.aFc0HjusirF = P_0;
-		BattleWatcher battleWatcher = _battleWatcher;
-		if (battleWatcher == null || battleWatcher.InBattle || _teamOperationCancellation != null)
-		{
-			SetStatus((battleWatcher == null) ? "阵容管理：尚未连接游戏" : (battleWatcher.InBattle ? "阵容管理：检测到当前处于对局中，不可操作。" : "阵容管理：上一个操作还没结束"));
-			await bBuqnJyBwj();
-			return;
-		}
-		CS_0024_003C_003E8__locals4.rFg0HBsTthT = fnLRthygdq;
-		await pefqWKyoPu("调整顺序", [AsyncStateMachine(typeof(CallbackScope1170_0.AsyncCallbackStateMachine))] (TeamCarryRunner r, CancellationToken ct) =>
-		{
-			CallbackScope1170_0.AsyncCallbackStateMachine stateMachine = default(CallbackScope1170_0.AsyncCallbackStateMachine);
-			stateMachine.yXUKcqBoq0M = AsyncTaskMethodBuilder<string>.Create();
-			stateMachine.egNKcv8K2XQ = CS_0024_003C_003E8__locals4;
-			stateMachine.r7xKcBwOtZk = r;
-			stateMachine.uatKcjGoMVn = ct;
-			stateMachine.w0EKcW1JI6Q = -1;
-			stateMachine.yXUKcqBoq0M.Start(ref stateMachine);
-			return stateMachine.yXUKcqBoq0M.Task;
-		}, P_2: false);
-	}
-
-	private Task LQiqIGiJuk(string P_0)
-	{
-		CallbackScope1171_0 CS_0024_003C_003E8__locals4 = new CallbackScope1171_0();
-		CS_0024_003C_003E8__locals4.M4h0HUn735o = this;
-		CS_0024_003C_003E8__locals4.x430HmaUNoL = JaPqYVKSKe()?.Get(P_0);
-		if (CS_0024_003C_003E8__locals4.x430HmaUNoL == null)
-		{
-			SetStatus("阵容管理：没有这个方案");
-			return Task.CompletedTask;
-		}
-		return pefqWKyoPu("确认带宠", [AsyncStateMachine(typeof(CallbackScope1171_0.AsyncCallbackStateMachine))] (TeamCarryRunner r, CancellationToken ct) =>
-		{
-			CallbackScope1171_0.AsyncCallbackStateMachine stateMachine = default(CallbackScope1171_0.AsyncCallbackStateMachine);
-			stateMachine.FZ9Kctd4UCx = AsyncTaskMethodBuilder<string>.Create();
-			stateMachine.cT3KcwuWdsu = CS_0024_003C_003E8__locals4;
-			stateMachine.PwwKcCRUefF = r;
-			stateMachine.Y69KchwgZ2y = ct;
-			stateMachine.VbEKcmfmt3e = -1;
-			stateMachine.FZ9Kctd4UCx.Start(ref stateMachine);
-			return stateMachine.FZ9Kctd4UCx.Task;
-		});
-	}
-
-	[AsyncStateMachine(typeof(RunTeamAsyncStateMachine))]
-	private Task pefqWKyoPu(string P_0, Func<TeamCarryRunner, CancellationToken, Task<string>> P_1, bool P_2 = true)
-	{
-		RunTeamAsyncStateMachine stateMachine = default(RunTeamAsyncStateMachine);
-		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder.Create();
-		stateMachine._003C_003E4__this = this;
-		stateMachine.what = P_0;
-		stateMachine.body = P_1;
-		stateMachine.animate = P_2;
-		stateMachine._003C_003E1__state = -1;
-		stateMachine._003C_003Et__builder.Start(ref stateMachine);
-		return stateMachine._003C_003Et__builder.Task;
-	}
-
 	[SpecialName]
 	private bool HpiUMc0B8j()
 	{
@@ -48007,7 +44212,7 @@ bool flag = default;
 		int num2 = GetFoldedToolbarHeight();
 		int num3 = (int)Math.Round(959f * n8MUvkLxHJ);
 		int num4 = (int)Math.Round(30f * n8MUvkLxHJ);
-		hxEhixNtlG = qp1IqMTfnp(num3);
+		_workspaceLayout = PlanWorkspace(num3);
 		int num5 = (tKKZvCSYPj() ? (num4 + KwtZQnqAOq() - aG9IaZfYAU(num2)) : ((int)Math.Round((float)(765 + AihjfY658E() + 30 - num2 - TpVZsKNRRd()) * n8MUvkLxHJ)));
 		iAZhJZ520k = true;
 		try
@@ -48017,9 +44222,9 @@ bool flag = default;
 			MinimumSize = Size.Empty;
 			MaximumSize = Size.Empty;
 			int num7 = LayoutMergedSidebar(num3, num5, num4);
-			if (hxEhixNtlG.w8QHZVFKdT9() > 0)
+			if (_workspaceLayout.RailWidth > 0)
 			{
-				num7 += aG9IaZfYAU(1) + hxEhixNtlG.w8QHZVFKdT9();
+				num7 += aG9IaZfYAU(1) + _workspaceLayout.RailWidth;
 			}
 			base.ClientSize = new Size(num3 + num7, num5);
 			LayoutTitleBarActions();
@@ -48070,237 +44275,7 @@ bool flag = default;
 		return RecordingStorage.Current.VideoDirectory;
 	}
 
-	private void L4Nq1a5Up6()
-	{
-		CallbackScope1225_0 CS_0024_003C_003E8__locals5 = new CallbackScope1225_0();
-		RecordingStorage current = RecordingStorage.Current;
-		using RecordingStorageSettingsForm gLyY9kyxmf7NbC0DGPEW2 = new RecordingStorageSettingsForm(current);
-		ClientThemeManager.j9Ey0EZQ9HN(gLyY9kyxmf7NbC0DGPEW2);
-		if (gLyY9kyxmf7NbC0DGPEW2.ShowDialog(this) != DialogResult.OK)
-		{
-			return;
-		}
-		CS_0024_003C_003E8__locals5.HMV00Giaf3T = RecordingStorage.Current;
-		SynchronizeReplayFolder();
-		RecordingStorageMigrator.MigrationResult fitAUq0thp6uico329C = gLyY9kyxmf7NbC0DGPEW2.jAjyxX5NBBa;
-		if (fitAUq0thp6uico329C == null)
-		{
-			if (CS_0024_003C_003E8__locals5.HMV00Giaf3T.VideoLimitGb != current.VideoLimitGb || !RecordingStorage.SameFolder(current.VideoDirectory, CS_0024_003C_003E8__locals5.HMV00Giaf3T.VideoDirectory))
-			{
-				Task.Run(delegate
-				{
-					kDEqffRyMI(CS_0024_003C_003E8__locals5.HMV00Giaf3T);
-				});
-			}
-			SetStatus($"存储设置已保存，自动录屏上限 {CS_0024_003C_003E8__locals5.HMV00Giaf3T.VideoLimitGb:0.#} GB。");
-		}
-		else
-		{
-			RequestReplayListRefresh();
-			SetStatus($"旧文件迁移：已搬 {fitAUq0thp6uico329C.Moved} 份，去重 {fitAUq0thp6uico329C.Deduplicated} 份，保留 {fitAUq0thp6uico329C.Skipped} 项。");
-		}
-	}
-
-	private static void kDEqffRyMI(RecordingStorage P_0)
-	{
-		RecordingStorage current = RecordingStorage.Current;
-		long limit = (RecordingStorage.SameFolder(P_0.VideoDirectory, current.VideoDirectory) ? current.LimitBytes : P_0.LimitBytes);
-		RecordingStorage.TrimVideos(P_0.VideoDirectory, limit);
-	}
-
-	private void WfsqzPjlUT()
-	{
-		SynchronizeReplayFolder();
-		CheckReplayRetention();
-		BattleWatcher battleWatcher = _battleWatcher;
-		GameRecorder gameRecorder = vYtQbDHZlg;
-		if (gameRecorder != null)
-		{
-			CallbackScope1227_0 CS_0024_003C_003E8__locals4 = new CallbackScope1227_0();
-			CS_0024_003C_003E8__locals4.SnM00ogPsFg = RecordingStorage.Current;
-			if (RecordingStorage.SameFolder(Path.GetDirectoryName(gameRecorder.FilePath), CS_0024_003C_003E8__locals4.SnM00ogPsFg.VideoDirectory))
-			{
-				gameRecorder.Q1PgolRpSLg(CS_0024_003C_003E8__locals4.SnM00ogPsFg.LimitBytes);
-				long tickCount = Environment.TickCount64;
-				if (tickCount >= xgcQEZqw6Z && v1yQucFuxZ.IsCompleted)
-				{
-					xgcQEZqw6Z = tickCount + 15000;
-					v1yQucFuxZ = Task.Run(delegate
-					{
-						kDEqffRyMI(CS_0024_003C_003E8__locals4.SnM00ogPsFg);
-					});
-				}
-			}
-			gameRecorder.Paused = base.WindowState == FormWindowState.Minimized;
-			if (!gameRecorder.Paused)
-			{
-				gameRecorder.SetRegion(zLovuLfb9e());
-			}
-			bool num2 = battleWatcher == null || !battleWatcher.InBattle || battleWatcher.BattleStartedAt != YSHQyh94G3;
-			bool flag = battleWatcher == null || battleWatcher.BattleEndedAt == 0L || Environment.TickCount64 - battleWatcher.BattleEndedAt >= 2000;
-			if (num2 && flag)
-			{
-				TQwvyAhR0l();
-			}
-			else
-			{
-			}
-		}
-		else
-		{
-			if (!ApplicationStartup.GetConfig().RecordVideo || battleWatcher == null)
-			{
-				return;
-			}
-			if (!battleWatcher.InBattle)
-			{
-			}
-			else
-			{
-				if (battleWatcher.BattleStartedAt == 0L || battleWatcher.BattleStartedAt == YSHQyh94G3 || ((battleWatcher.LastBattleWild || battleWatcher.CurrentBattleByRoutine || IsRoutineRunning()) && !C6SUb93R86()) || base.WindowState == FormWindowState.Minimized)
-				{
-					return;
-				}
-				YSHQyh94G3 = battleWatcher.BattleStartedAt;
-				if (!aoyQHYKQ3D)
-				{
-					string text = GameRecorder.Probe();
-					if (text != null)
-					{
-						ApplicationStartup.GetConfig().RecordVideo = false;
-						try
-						{
-							ApplicationStartup.GetConfig().Save();
-						}
-						catch
-						{
-						}
-						_recordingPanel?.SetScreenRecording(false);
-						SetStatus("对局录屏已关闭：" + text);
-						cl5atN1WIo("video probe failed: " + text);
-						return;
-					}
-					aoyQHYKQ3D = true;
-				}
-				DKpvb7oqBj(battleWatcher.LastCombatType);
-			}
-		}
-	}
-
-	private void DKpvb7oqBj(byte P_0)
-	{
-		CallbackScope1228_0 CS_0024_003C_003E8__locals10 = new CallbackScope1228_0();
-		CS_0024_003C_003E8__locals10.iSd00x3uPKr = this;
-		cqBvo9fs6P();
-		cAKQ0VyFJT?.Hide();
-		string kind = (C6SUb93R86() ? "回放" : ((P_0 != 17) ? "对战" : "天梯"));
-		CS_0024_003C_003E8__locals10.T3Y00S77FqH = RecordingStorage.Current;
-		string text = Path.Combine(CS_0024_003C_003E8__locals10.T3Y00S77FqH.VideoDirectory, RecordingStorage.VideoName(kind, DateTime.Now));
-		GameRecorder gameRecorder = new GameRecorder(text, zLovuLfb9e(), P9evP5gIDk(), CS_0024_003C_003E8__locals10.T3Y00S77FqH.LimitBytes);
-		gameRecorder.Finished += delegate(GameRecorder r)
-		{
-			CallbackScope1228_1 CS_0024_003C_003E8__locals12 = new CallbackScope1228_1();
-			CS_0024_003C_003E8__locals12.Drx0059xFGZ = CS_0024_003C_003E8__locals10;
-			CS_0024_003C_003E8__locals12.I5W00rUxUxv = r;
-			kDEqffRyMI(CS_0024_003C_003E8__locals10.T3Y00S77FqH);
-			try
-			{
-				CS_0024_003C_003E8__locals10.iSd00x3uPKr.BeginInvoke(delegate
-				{
-					CS_0024_003C_003E8__locals12.Drx0059xFGZ.iSd00x3uPKr.eg1vgvCqZH(CS_0024_003C_003E8__locals12.I5W00rUxUxv);
-				});
-			}
-			catch
-			{
-			}
-		};
-		vYtQbDHZlg = gameRecorder;
-		gameRecorder.Start();
-		DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(15, 4);
-		defaultInterpolatedStringHandler.AppendLiteral("video start ");
-		defaultInterpolatedStringHandler.AppendFormatted(gameRecorder.Width);
-		defaultInterpolatedStringHandler.AppendLiteral("x");
-		defaultInterpolatedStringHandler.AppendFormatted(gameRecorder.Height);
-		defaultInterpolatedStringHandler.AppendLiteral(" ");
-		defaultInterpolatedStringHandler.AppendFormatted(gameRecorder.Settings);
-		defaultInterpolatedStringHandler.AppendLiteral(" ");
-		defaultInterpolatedStringHandler.AppendFormatted(text);
-		cl5atN1WIo(defaultInterpolatedStringHandler.ToStringAndClear());
-	}
-
-	private void TQwvyAhR0l()
-	{
-		GameRecorder? gameRecorder = vYtQbDHZlg;
-		vYtQbDHZlg = null;
-		gameRecorder?.Stop();
-	}
-
-	private void eg1vgvCqZH(GameRecorder P_0)
-	{
-		if (vYtQbDHZlg == P_0)
-		{
-			vYtQbDHZlg = null;
-		}
-		long num2 = 0L;
-		try
-		{
-			num2 = new FileInfo(P_0.FilePath).Length;
-		}
-		catch
-		{
-		}
-		DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(46, 5);
-		defaultInterpolatedStringHandler.AppendLiteral("video done frames=");
-		defaultInterpolatedStringHandler.AppendFormatted(P_0.Frames);
-		defaultInterpolatedStringHandler.AppendLiteral(" dur=");
-		defaultInterpolatedStringHandler.AppendFormatted(P_0.Duration);
-		defaultInterpolatedStringHandler.AppendLiteral(" bytes=");
-		defaultInterpolatedStringHandler.AppendFormatted(num2);
-		defaultInterpolatedStringHandler.AppendLiteral(" fastScale=");
-		defaultInterpolatedStringHandler.AppendFormatted(P_0.Downgraded);
-		defaultInterpolatedStringHandler.AppendLiteral(" err=");
-		defaultInterpolatedStringHandler.AppendFormatted(P_0.Error);
-		cl5atN1WIo(defaultInterpolatedStringHandler.ToStringAndClear());
-		if (P_0.Error != null)
-		{
-			if (P_0.Frames == 0)
-			{
-				try
-				{
-					File.Delete(P_0.FilePath);
-				}
-				catch
-				{
-				}
-			}
-			SetStatus("对局录屏失败：" + P_0.Error);
-		}
-		else
-		{
-			if (base.IsDisposed)
-			{
-				return;
-			}
-			if (File.Exists(P_0.FilePath))
-			{
-				if (P_0.StoppedAtLimit)
-				{
-					SetStatus("这场录屏已达容量上限，已保存录到的部分。");
-				}
-				if (cAKQ0VyFJT == null)
-				{
-					cAKQ0VyFJT = DtjvH4beO3();
-				}
-				cAKQ0VyFJT.IvnyndlmkOG(this, base.Bounds, P_0.FilePath, P_0.Duration, num2);
-			}
-			else
-			{
-				SetStatus("录屏已按容量上限清理。");
-			}
-		}
-	}
-
-	private RecordingCompletionForm DtjvH4beO3()
+	private RecordingCompletionForm CreateRecordingCompletion()
 	{
 		RecordingCompletionForm wFkBdEynDKSkRbRTGXpC = new RecordingCompletionForm();
 		wFkBdEynDKSkRbRTGXpC.jEbynVSyB3U += do8v044qAx;
@@ -48420,115 +44395,6 @@ bool flag = default;
 		}
 	}
 
-	private Rectangle zLovuLfb9e()
-	{
-		Rectangle rectangle = base.Bounds;
-		BattleReportForm hUn7ZyLnkmaeHu2lBNT = _battleReportWindow;
-		if (hUn7ZyLnkmaeHu2lBNT != null && !hUn7ZyLnkmaeHu2lBNT.IsDisposed && hUn7ZyLnkmaeHu2lBNT.Visible)
-		{
-			rectangle = Rectangle.Union(rectangle, hUn7ZyLnkmaeHu2lBNT.Bounds);
-		}
-		TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = _teamOverviewWindow;
-		if (hXsd774kIpOnCGpiK8W != null && !hXsd774kIpOnCGpiK8W.IsDisposed && hXsd774kIpOnCGpiK8W.Visible)
-		{
-			rectangle = Rectangle.Union(rectangle, hXsd774kIpOnCGpiK8W.Bounds);
-		}
-		Rectangle virtualScreen = SystemInformation.VirtualScreen;
-		Rectangle result = Rectangle.Intersect(rectangle, virtualScreen);
-		if (result.Width <= 16 || result.Height <= 16)
-		{
-			return rectangle;
-		}
-		return result;
-	}
-
-	private void RWwvKSuxBn(bool P_0)
-	{
-		if (P_0 && !aoyQHYKQ3D)
-		{
-			string text = GameRecorder.Probe();
-			if (text != null)
-			{
-				_recordingPanel?.SetScreenRecording(false);
-				ApplicationStartup.GetConfig().RecordVideo = false;
-				try
-				{
-					ApplicationStartup.GetConfig().Save();
-				}
-				catch
-				{
-				}
-				SetStatus("不能开启对局录屏：" + text);
-				return;
-			}
-			aoyQHYKQ3D = true;
-		}
-		ApplicationStartup.GetConfig().RecordVideo = P_0;
-		try
-		{
-			ApplicationStartup.GetConfig().Save();
-		}
-		catch
-		{
-		}
-		if (!P_0)
-		{
-			TQwvyAhR0l();
-		}
-		SetStatus(P_0 ? ("对局录屏已开启（" + BfSvGpSfGD() + "）：天梯 / 系别 / 自由对战自动录，打完可导出视频") : "对局录屏已关闭");
-	}
-
-	private static GameRecorder.VideoPreset P9evP5gIDk()
-	{
-		return GameRecorder.Preset(ApplicationStartup.GetConfig().RecordVideoQuality, ApplicationStartup.GetConfig().RecordVideoFps);
-	}
-
-	private static string BfSvGpSfGD()
-	{
-		GameRecorder.VideoPreset videoPreset = P9evP5gIDk();
-		DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(5, 2);
-		defaultInterpolatedStringHandler.AppendFormatted(GameRecorder.QualityNames[Math.Clamp(ApplicationStartup.GetConfig().RecordVideoQuality, 0, 2)]);
-		defaultInterpolatedStringHandler.AppendLiteral(" · ");
-		defaultInterpolatedStringHandler.AppendFormatted(videoPreset.Fps);
-		defaultInterpolatedStringHandler.AppendLiteral(" 帧");
-		return defaultInterpolatedStringHandler.ToStringAndClear();
-	}
-
-	private void p97v6rE9KN(int P_0, int P_1)
-	{
-		ApplicationStartup.GetConfig().RecordVideoFps = P_0;
-		ApplicationStartup.GetConfig().RecordVideoQuality = P_1;
-		try
-		{
-			ApplicationStartup.GetConfig().Save();
-		}
-		catch
-		{
-		}
-		SetStatus("录屏设置：" + BfSvGpSfGD() + ((vYtQbDHZlg != null) ? "（下一场生效）" : ""));
-	}
-
-	private void cqBvo9fs6P()
-	{
-		if (JcSQg9bBsq)
-		{
-			return;
-		}
-		JcSQg9bBsq = true;
-		base.FormClosed += delegate
-		{
-			TQwvyAhR0l();
-			try
-			{
-				cAKQ0VyFJT?.Close();
-				cAKQ0VyFJT?.Dispose();
-			}
-			catch
-			{
-			}
-		};
-	}
-
 	protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
 	{
 		if (UiScaleManager.TePyFD86dDu(keyData))
@@ -48548,140 +44414,6 @@ bool flag = default;
 		}
 	}
 
-	private void iCXvS8L8fu()
-	{
-		if (n1WQKNnoJF != ApplicationStartup.GetConfig().WindowScalePercent)
-		{
-			n1WQKNnoJF = ApplicationStartup.GetConfig().WindowScalePercent;
-			float num2 = n8MUvkLxHJ;
-			ea87eHoEQR();
-			if (Math.Abs(num2 - n8MUvkLxHJ) < 0.001f)
-			{
-				return;
-			}
-			UiScaleManager.j2hyFnuv4WA = n8MUvkLxHJ;
-			SuspendLayout();
-			try
-			{
-				Rectangle bounds = fwi77cqedO(ClientControlLayoutDefaults.khLyHYsv89Z);
-				rQSUAayTSL.rXeDu32xvc(n8MUvkLxHJ);
-				rQSUAayTSL.Width = bounds.Width;
-				if (_gameFlashHost != null)
-				{
-					_gameFlashHost.Bounds = bounds;
-				}
-				WebView2 webView = _loginBrowser;
-				if (webView != null)
-				{
-					webView.Bounds = bounds;
-					CoreWebView2 coreWebView = webView.CoreWebView2;
-					if (coreWebView != null)
-					{
-						ObserveUiTask(FitLoginZoomAsync(webView, coreWebView));
-					}
-				}
-				if (nEstjKqHyM != null)
-				{
-					nEstjKqHyM.Bounds = bounds;
-					UiScaleManager.mX9yFJiLYjF(nEstjKqHyM, n8MUvkLxHJ);
-				}
-				if (VYsRGaIfcA != null)
-				{
-					VYsRGaIfcA.Bounds = bounds;
-				}
-				Rectangle bounds2 = fPIlE0q1Y1();
-				Control[] array = new Control[6] { hkfUfgYdPt, Vj9U14bgJf, _battleAssistantPanel, jYkUa6qCB1, _entertainmentPanel, pTBCSkb7A8 };
-				foreach (Control control in array)
-				{
-					if (control != null)
-					{
-						control.Bounds = bounds2;
-					}
-				}
-				array = new Control[3] { _teamManagementPanel, KYbX8bstmY, _recordingPanel };
-				foreach (Control control2 in array)
-				{
-					if (control2 != null)
-					{
-						control2.Bounds = fwi77cqedO(ClientControlLayoutDefaults.hCbyHesKAi1);
-					}
-				}
-				hkfUfgYdPt.KYv6IXFnmB(n8MUvkLxHJ);
-				Vj9U14bgJf.MrwMMfT3x0(n8MUvkLxHJ);
-				_battleAssistantPanel.ApplyScale(n8MUvkLxHJ);
-				_teamManagementPanel.t3fyKcMnhYf(n8MUvkLxHJ);
-				jYkUa6qCB1?.eqqyHWCtRNs(n8MUvkLxHJ);
-				_entertainmentPanel?.eqqyHWCtRNs(n8MUvkLxHJ);
-				SharedQueryPanel? obj = pTBCSkb7A8;
-				if (obj == null)
-				{
-				}
-				else
-				{
-					obj.eqqyHWCtRNs(n8MUvkLxHJ);
-				}
-				BattleModelReplacementPanel? kYbX8bstmY = KYbX8bstmY;
-				if (kYbX8bstmY != null)
-				{
-					kYbX8bstmY.kZIyrLktacf(n8MUvkLxHJ);
-				}
-				BattleRecordingPanel? go2XdBhWv = _recordingPanel;
-				if (go2XdBhWv != null)
-				{
-					go2XdBhWv.ApplyScale(n8MUvkLxHJ);
-				}
-				Form c4Yhwk9Auy = C4Yhwk9Auy;
-				if (c4Yhwk9Auy != null && !c4Yhwk9Auy.IsDisposed && FPMhhTaG9A != null && O7OhC6ANJ2 != null)
-				{
-					FPMhhTaG9A.rXeDu32xvc(n8MUvkLxHJ);
-					FPMhhTaG9A.SetBounds(0, -aG9IaZfYAU(589), bounds.Width, KwtZQnqAOq());
-					O7OhC6ANJ2.Width = bounds.Width;
-					C4Yhwk9Auy.ClientSize = new Size(bounds.Width, aG9IaZfYAU(765 + AihjfY658E() - 589));
-				}
-				a84vxnWXfp();
-				if (qOWt8litlb != null)
-				{
-					qOWt8litlb.Font = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 9f * n8MUvkLxHJ);
-				}
-				if (_mergeWindowButton != null)
-				{
-					_mergeWindowButton.Font = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 8.5f * n8MUvkLxHJ);
-				}
-				LayoutGameWindow();
-				Yqv7Sa1A6M();
-				F45Vtgvt3h();
-				uHEwAo2R3Z?.oBxdv6S1Xh(n8MUvkLxHJ);
-				TeamBattleOverviewForm hXsd774kIpOnCGpiK8W = _teamOverviewWindow;
-				if (hXsd774kIpOnCGpiK8W != null && !hXsd774kIpOnCGpiK8W.IsDisposed)
-				{
-					_teamOverviewWindow.tVv4sRsndE(n8MUvkLxHJ);
-				}
-				BattleReportForm hUn7ZyLnkmaeHu2lBNT = _battleReportWindow;
-				if (hUn7ZyLnkmaeHu2lBNT != null && !hUn7ZyLnkmaeHu2lBNT.IsDisposed)
-				{
-					_battleReportWindow.MIHLWpJ5Ij(n8MUvkLxHJ);
-				}
-				hUn7ZyLnkmaeHu2lBNT = _replayReport;
-				if (hUn7ZyLnkmaeHu2lBNT != null && !hUn7ZyLnkmaeHu2lBNT.IsDisposed)
-				{
-					_replayReport.MIHLWpJ5Ij(n8MUvkLxHJ);
-				}
-				gVu3iEG1Zl();
-				Rectangle workingArea = Screen.FromControl(this).WorkingArea;
-				base.Location = new Point(Math.Clamp(base.Left, workingArea.Left, Math.Max(workingArea.Left, workingArea.Right - base.Width)), Math.Clamp(base.Top, workingArea.Top, Math.Max(workingArea.Top, workingArea.Bottom - base.Height)));
-			}
-			finally
-			{
-				ResumeLayout(performLayout: true);
-			}
-			Invalidate(invalidateChildren: true);
-			FPMhhTaG9A?.Invalidate(invalidateChildren: true);
-		}
-		else
-		{
-		}
-	}
-
 	private void a84vxnWXfp()
 	{
 		if (znkh7xL2jg == null)
@@ -48695,11 +44427,11 @@ bool flag = default;
 		{
 			item.Bounds = fwi77cqedO(new Rectangle(2 + num++ * 72, 3, 69, 24));
 		}
-		SdnhataNFt?.WnRyEJlg7vV(aG9IaZfYAU(30), n8MUvkLxHJ, aG9IaZfYAU(232));
-		DockableWorkspacePanel[] array = new DockableWorkspacePanel[3] { Fighl6lm0c, Ekdh3QkQdK, xJUhVU3gHi };
+		_counterCard?.ApplyScale(aG9IaZfYAU(30), n8MUvkLxHJ, aG9IaZfYAU(232));
+		DockableWorkspacePanel[] array = new DockableWorkspacePanel[3] { _assistantCard, _reportCard, _teamCard };
 		for (int num2 = 0; num2 < array.Length; num2++)
 		{
-			array[num2]?.WnRyEJlg7vV(aG9IaZfYAU(30), n8MUvkLxHJ, 0);
+			array[num2]?.ApplyScale(aG9IaZfYAU(30), n8MUvkLxHJ, 0);
 		}
 		if (turhInLQjx != null)
 		{
@@ -48716,7 +44448,7 @@ bool flag = default;
 		{
 			AgdItPw7FG();
 		}
-		G2LhqPeECR?.MIHLWpJ5Ij(n8MUvkLxHJ);
+		_workspaceReport?.MIHLWpJ5Ij(n8MUvkLxHJ);
 	}
 
 	private void rTsvc1r5aZ()
@@ -49025,243 +44757,6 @@ bool flag = default;
 	}
 
 	[CompilerGenerated]
-	private void h6Xv8vt7qg(object? _, EventArgs P_1)
-	{
-		Rtk3Agmquo();
-		BqraiUeyiN();
-	}
-
-	[CompilerGenerated]
-	private bool xcmvOUpPqg()
-	{
-		if (!C6SUb93R86() && !VLgZ0jyQ4k())
-		{
-			FlashPlaybackResourceSession? obj = _playbackResources;
-			if (obj == null || !obj.bcVgHw5W4n8())
-			{
-				BattleWatcher battleWatcher = _battleWatcher;
-				return battleWatcher?.InBattle ?? false;
-			}
-		}
-		return true;
-	}
-
-	[CompilerGenerated]
-	private void KpKvD4ACTx(int P_0)
-	{
-		_petCardRenderer.beLyl0vef1p = P_0;
-		rQSUAayTSL.Invalidate();
-		BEVI2O5J80();
-	}
-
-	[CompilerGenerated]
-	private void fcTvJynCOd(object? _, EventArgs P_1)
-	{
-		eRnUTbVl9H.Dispose();
-	}
-
-	[CompilerGenerated]
-	private bool ls4vdG4mNC()
-	{
-		return _playbackResources?.ROGgHmRlpN6() ?? false;
-	}
-
-	[CompilerGenerated]
-	private void lDdvIeFqG0()
-	{
-		RiV3urFnsW();
-	}
-
-	[CompilerGenerated]
-	private void ofIvW9JIFM()
-	{
-		SxYaAKbk4d(_battleWatcher?.TeamPetsSnapshot() ?? Array.Empty<TeamPet>());
-	}
-
-	[CompilerGenerated]
-	private void tOuvjyZMKm(object? _, EventArgs P_1)
-	{
-		RB5nLFi1gf();
-	}
-
-	[CompilerGenerated]
-	private void BJYvZYICOk(object? _, EventArgs P_1)
-	{
-		C29376tHwF();
-	}
-
-	[CompilerGenerated]
-	private void yOvvUnMAPc(object? _, EventArgs P_1)
-	{
-		zOB7hxag2g();
-	}
-
-	[CompilerGenerated]
-	private void vlrvmoq0nr(object? _, EventArgs P_1)
-	{
-		cOu7ZsqKh7(false);
-	}
-
-	[CompilerGenerated]
-	private void PfcvtOYN1U(uint P_0, string P_1, int P_2)
-	{
-		CallbackScope239_2 CS_0024_003C_003E8__locals12 = new CallbackScope239_2();
-		CS_0024_003C_003E8__locals12.Hyh0EgLQ84O = this;
-		CS_0024_003C_003E8__locals12.JJO00zC3RFx = P_1;
-		CS_0024_003C_003E8__locals12.b8n0EbbbprE = P_2;
-		CS_0024_003C_003E8__locals12.lrI0EyLPqI1 = P_0;
-		if (base.IsDisposed || !base.IsHandleCreated)
-		{
-			return;
-		}
-		try
-		{
-			BeginInvoke(delegate
-			{
-				if (!CS_0024_003C_003E8__locals12.Hyh0EgLQ84O.IsDisposed)
-				{
-					string text;
-					switch (CS_0024_003C_003E8__locals12.JJO00zC3RFx)
-					{
-					case "stall":
-						text = "卡加载 / 不进场";
-						break;
-					case "fleet":
-						text = "天梯车队";
-						break;
-					default:
-						text = "被多位奶龙用户标记";
-						break;
-					case "delay":
-						text = "故意拖延";
-						break;
-					}
-					string text2 = text;
-					string text3 = ((CS_0024_003C_003E8__locals12.b8n0EbbbprE > 0) ? ("（" + CS_0024_003C_003E8__locals12.b8n0EbbbprE + " 人标记）") : "");
-					CS_0024_003C_003E8__locals12.Hyh0EgLQ84O.SetStatus("本局对手 " + CS_0024_003C_003E8__locals12.lrI0EyLPqI1 + " 在共享黑名单：" + text2 + text3 + "，今日避让已用完，本局正常进行");
-					ThemedMessageBox.KxVDa71I1h(CS_0024_003C_003E8__locals12.Hyh0EgLQ84O, "本局对手 QQ " + CS_0024_003C_003E8__locals12.lrI0EyLPqI1 + " 在共享黑名单。\r\n\r\n原因：" + text2 + text3 + "\r\n\r\n今天的避让次数已用完（每天 2 次，避免被洛克判成卡人），本局正常进行。", ClientBrand.Name + " · 黑名单提醒", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-			});
-		}
-		catch (InvalidOperationException)
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private void aAdvwrLRVv(int P_0)
-	{
-		if (P_0 != 0)
-		{
-			return;
-		}
-		try
-		{
-			BeginInvoke(BqraiUeyiN);
-		}
-		catch
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private void G0PvC4fKgt(string P_0)
-	{
-		CallbackScope239_4 CS_0024_003C_003E8__locals4 = new CallbackScope239_4();
-		CS_0024_003C_003E8__locals4.Y6I0EGN0orb = this;
-		CS_0024_003C_003E8__locals4.O9R0EP4WvUE = P_0;
-		try
-		{
-			BeginInvoke(delegate
-			{
-				CS_0024_003C_003E8__locals4.Y6I0EGN0orb.gv33c6lvqt(CS_0024_003C_003E8__locals4.O9R0EP4WvUE);
-			});
-		}
-		catch
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private void vamvhDsVhm(string P_0)
-	{
-		SetStatus(P_0);
-	}
-
-	[CompilerGenerated]
-	private void qgNvX6qDVy(uint P_0, string P_1)
-	{
-		CallbackScope239_5 CS_0024_003C_003E8__locals6 = new CallbackScope239_5();
-		CS_0024_003C_003E8__locals6.Vuq0ESZd9bo = this;
-		CS_0024_003C_003E8__locals6.afP0Eo4UEuw = P_0;
-		CS_0024_003C_003E8__locals6.oxE0EMKRS4X = P_1;
-		BeginInvoke(delegate
-		{
-			CS_0024_003C_003E8__locals6.Vuq0ESZd9bo.bpnnzkHUkh(CS_0024_003C_003E8__locals6.afP0Eo4UEuw, CS_0024_003C_003E8__locals6.oxE0EMKRS4X);
-		});
-	}
-
-	[CompilerGenerated]
-	private PresenceSnapshot? LnTvRmfJND()
-	{
-		BattleWatcher battleWatcher = _battleWatcher;
-		if (battleWatcher == null)
-		{
-			return null;
-		}
-		return new PresenceSnapshot(battleWatcher.Scene, (battleWatcher.Scene == 0) ? "" : SceneCatalog.NameOf(battleWatcher.Scene), battleWatcher.Scene != 0, battleWatcher.InBattle);
-	}
-
-	[CompilerGenerated]
-	private void eWHvQlsyeM(ushort P_0)
-	{
-		PVZtuAGWYF = 0;
-		fZitVTVmI5 = false;
-		if (!HpiUMc0B8j())
-		{
-		}
-		else
-		{
-			Hysqqyyf9H();
-		}
-		Rtk3Agmquo();
-		ObserveUiTask(WarmTheaterCacheAsync());
-		ResPrefetch.OnSceneArrived(P_0);
-		ObserveUiTask(AutoSpellFlyAsync(P_0));
-		MimiPresence.BeatNow();
-		try
-		{
-			EuM3ThJ78O(P_0);
-		}
-		catch
-		{
-		}
-	}
-
-	[CompilerGenerated]
-	private void xAVvNaxfll(ushort P_0, ushort P_1)
-	{
-		seiqvDrI90(P_1);
-		ResPrefetch.OnSceneRequested(P_0, P_1);
-	}
-
-	[CompilerGenerated]
-	private void HNiv2BB4EQ(object? _, EventArgs P_1)
-	{
-		if (!base.IsDisposed && _battleWatcher != null)
-		{
-			qtOILAAUid("sniff tap=" + _battleWatcher.TapHooked + " bytes/pkts=" + _battleWatcher.Packets + " frames=" + _battleWatcher.Frames + " inBattle=" + _battleWatcher.InBattle + " relay=" + RelayTargetRegistry.Diag + " forge=" + _battleWatcher.SceneForgeDiag);
-		}
-	}
-
-	[CompilerGenerated]
-	private void rmHv9UwINY(object? _, EventArgs P_1)
-	{
-		_gameFlashHost.CreateControl();
-		LoadGame();
-	}
-
-	[CompilerGenerated]
 	private void v0Vvk14v1n()
 	{
 		yVyVM4xUxt();
@@ -49345,7 +44840,7 @@ bool flag = default;
 		}
 		t4paudd93E();
 		(_embeddedOverview ?? _teamOverviewWindow)?.Invalidate();
-		y3ShvTGF50?.Invalidate();
+		_workspaceOverview?.Invalidate();
 		if (!ExceptionDiagnostics.XdngxwFs8pH())
 		{
 			return;
@@ -49658,81 +45153,6 @@ bool flag = default;
 	}
 
 	[CompilerGenerated]
-	private void tWcB7MuUIk(int P_0, EquipWish P_1)
-	{
-		CallbackScope648_0 CS_0024_003C_003E8__locals3 = new CallbackScope648_0();
-		CS_0024_003C_003E8__locals3.csB06P5nu7e = P_0;
-		CS_0024_003C_003E8__locals3.MA506G11q3O = P_1;
-		wI9VTiFatX("立即穿戴", [AsyncStateMachine(typeof(CallbackScope648_0.AsyncCallbackStateMachine))] (EquipRunner r, List<TeamPet> bag, CancellationToken ct) =>
-		{
-			CallbackScope648_0.AsyncCallbackStateMachine stateMachine = default(CallbackScope648_0.AsyncCallbackStateMachine);
-			stateMachine.CeVK5y4blsF = AsyncTaskMethodBuilder<string>.Create();
-			stateMachine.g9QK5gbdalU = CS_0024_003C_003E8__locals3;
-			stateMachine.s0gK50GLA0x = r;
-			stateMachine.Rf0K5HMqa3O = bag;
-			stateMachine.AV6K5EbAWwp = ct;
-			stateMachine.dcqK5be1LVC = -1;
-			stateMachine.CeVK5y4blsF.Start(ref stateMachine);
-			return stateMachine.CeVK5y4blsF.Task;
-		});
-	}
-
-	[CompilerGenerated]
-	private void XOQBnIpcTr()
-	{
-		wI9VTiFatX("背包全卸", (EquipRunner r, List<TeamPet> bag, CancellationToken ct) => r.TakeOffAllAsync(bag.Select((TeamPet p) => (p.Species, p.CatchTime)).ToList(), fromBag: true, ct));
-	}
-
-	[CompilerGenerated]
-	private void GUqBaUTxQL()
-	{
-		wI9VTiFatX("仓库全卸", (EquipRunner r, List<TeamPet> bag, CancellationToken ct) => r.TakeOffAllAsync(bag.Select((TeamPet p) => (p.Species, p.CatchTime)).ToList(), fromBag: false, ct));
-	}
-
-	[CompilerGenerated]
-	private (string, bool) IX7B3r1Brg(TeamPet P_0)
-	{
-		BattleWatcher? battleWatcher = _battleWatcher;
-		CombatStats? obj;
-		if (battleWatcher == null)
-		{
-			obj = null;
-		}
-		else
-		{
-			CombatCatalog? catalog = battleWatcher.Catalog;
-			if (catalog == null)
-			{
-				obj = null;
-			}
-			else
-			{
-				obj = catalog.Spirit((uint)P_0.Species)?.Stats;
-			}
-		}
-		CombatStats? combatStats = obj;
-		string item = WQwq4ZUFe6(P_0.Species);
-		int item2;
-		if (combatStats.HasValue)
-		{
-			CombatStats valueOrDefault = combatStats.GetValueOrDefault();
-			item2 = ((valueOrDefault.Ma > valueOrDefault.Atk) ? 1 : 0);
-		}
-		else
-		{
-			item2 = 0;
-		}
-		return (item, (byte)item2 != 0);
-	}
-
-	[CompilerGenerated]
-	private void YweBVpeCqS(string P_0, ref CallbackScope651_0 P_1)
-	{
-		SetStatus("装备管理：" + P_0);
-		P_1.xgb06oTvByB?.ckqYddaikH(P_0);
-	}
-
-	[CompilerGenerated]
 	private void QmgBlgPMFC(ushort P_0)
 	{
 		if (P_0 != 0 && P_0 != 144)
@@ -49743,61 +45163,6 @@ bool flag = default;
 				PqiCLFfDZy = P_0;
 			}
 		}
-	}
-
-	[CompilerGenerated]
-	private void sOKBIeFcQ5(bool P_0)
-	{
-		if (ApplicationStartup.GetConfig().AutoContinueMatch != P_0)
-		{
-			_matchRetryGeneration++;
-		}
-		ApplicationStartup.GetConfig().AutoContinueMatch = P_0;
-		ApplicationStartup.GetConfig().Save();
-		if (!_flashHandlesMatchRetry)
-		{
-			_battleWatcher?.Tap.SetAutoContinueMatch(P_0);
-		}
-		SetStatus(P_0 ? "自续匹配已开启，匹配超时后继续排当前模式。" : "自续匹配已关闭。");
-	}
-
-	[CompilerGenerated]
-	private void cyBBWf7oTN(int P_0)
-	{
-		ApplicationStartup.GetConfig().AnimBlock = P_0;
-		ApplicationStartup.GetConfig().Save();
-		_battleWatcher?.SetAnimBlock(P_0);
-		SetStatus("动画屏蔽：" + ((P_0 == 0) ? "全部关闭" : "已更新（人物交互要换一次图才会清掉已经在场的人）"));
-	}
-
-	[CompilerGenerated]
-	private void fcCBqMB9cI(uint P_0)
-	{
-		if (!xYaVoqZ1eA(P_0, true))
-		{
-			xYaVoqZ1eA(0u, true);
-			_entertainmentPanel.osGiq82l5y();
-			SetStatus("模拟对战：请在非战斗场景操作，并先关闭方案编辑器的 BOSS 生效。");
-		}
-		else
-		{
-			SetStatus((P_0 == 0) ? "模拟对战已关闭" : $"已设置 BOSS {P_0}，请去天空城点击小火龙。");
-		}
-	}
-
-	[CompilerGenerated]
-	private void RtbBvl1Jct()
-	{
-		ObserveUiTask(CalibrateOnlineAsync());
-	}
-
-	[CompilerGenerated]
-	private void SqyBZWyWnD(bool P_0)
-	{
-		ApplicationStartup.GetConfig().VipImitation = P_0;
-		ApplicationStartup.GetConfig().Save();
-		V2ynot6DMR();
-		d9Blou48II();
 	}
 
 	[CompilerGenerated]
@@ -49823,19 +45188,6 @@ bool flag = default;
 	private bool HAMBtB6rNI()
 	{
 		return dG5lYNMvpd(GetCurrentReplayAccount());
-	}
-
-	[CompilerGenerated]
-	private bool p9gBwPdoEM(ref CallbackScope712_0 P_0)
-	{
-		if (!base.IsDisposed)
-		{
-			if (!base.Disposing && _battleWatcher == P_0.LWk06C04Lrx && _gameFlashHost == P_0.Hev06hyDhVS && (object)YxwUjXNJWl == P_0.dn506XwAZd3 && _gameLoadRevision == P_0.CCY06R5lJhE && P_0.LWk06C04Lrx != null && P_0.LWk06C04Lrx.MyUin == P_0.cO406QoxV0k && P_0.LWk06C04Lrx.SceneRevision == P_0.L9F06NAhe65)
-			{
-				return P_0.LWk06C04Lrx.BattleStartedAt == P_0.gDF0621JcKq;
-			}
-		}
-		return false;
 	}
 
 	[CompilerGenerated]
@@ -49981,7 +45333,7 @@ bool flag = default;
 		{
 			if (base.Left > -10000 && base.WindowState != FormWindowState.Minimized)
 			{
-				if (!(Screen.FromControl(this).WorkingArea != laBhFNNcHg))
+				if (!(Screen.FromControl(this).WorkingArea != _workspaceScreen))
 				{
 				}
 				else
@@ -50040,19 +45392,19 @@ bool flag = default;
 	[CompilerGenerated]
 	private void fVujK9F0JW()
 	{
-		hIQIQDQqpT("战斗播报");
+		ToggleBattleCard("战斗播报");
 	}
 
 	[CompilerGenerated]
 	private void Dt3jPJBcVm()
 	{
-		hIQIQDQqpT("本阵点兵");
+		ToggleBattleCard("本阵点兵");
 	}
 
 	[CompilerGenerated]
 	private void shwjGWR338()
 	{
-		t99hLYppXu = !t99hLYppXu;
+		_assistantCardPinned = !_assistantCardPinned;
 		YicIvRVOeF();
 	}
 
@@ -50537,100 +45889,6 @@ bool flag = default;
 	}
 
 	[CompilerGenerated]
-	private void WndjBJdJOa()
-	{
-		if (JaPqYVKSKe() != null)
-		{
-			iMRqFg3JSe();
-			bBuqnJyBwj();
-		}
-	}
-
-	[CompilerGenerated]
-	private void WKojjlIAyH()
-	{
-		bBuqnJyBwj();
-	}
-
-	[CompilerGenerated]
-	private void lhAjZicLeF(string P_0)
-	{
-		IVhqaDFcU8(P_0);
-	}
-
-	[CompilerGenerated]
-	private void z4RjU48S09()
-	{
-		pefqWKyoPu("一键入库", [AsyncStateMachine(typeof(CachedDelegates.AsyncCallbackStateMachine))] (TeamCarryRunner r, CancellationToken ct) =>
-		{
-			CachedDelegates.AsyncCallbackStateMachine stateMachine = default(CachedDelegates.AsyncCallbackStateMachine);
-			stateMachine.fF2KxwiM48p = AsyncTaskMethodBuilder<string>.Create();
-			stateMachine.USMKxCoV79B = r;
-			stateMachine.dCFKxhPdiN9 = ct;
-			stateMachine.W33KxtNgm4J = -1;
-			stateMachine.fF2KxwiM48p.Start(ref stateMachine);
-			return stateMachine.fF2KxwiM48p.Task;
-		});
-	}
-
-	[CompilerGenerated]
-	private void qUxjmXkhnj(string P_0)
-	{
-		LQiqIGiJuk(P_0);
-	}
-
-	[CompilerGenerated]
-	private void uMqjtV6Olm(int[] P_0)
-	{
-		ObserveUiTask(ReorderTeamAsync(P_0));
-	}
-
-	[CompilerGenerated]
-	private void H6IjwoFXyV()
-	{
-		if (_teamOperationCancellation == null)
-		{
-			_teamManagementPanel.nW5yKGT9YUd(fnLRthygdq.Select((TeamPet P_0) => CfqqeE9Ypg(P_0.Species)).ToList());
-		}
-		string fg3Rw3tPGE = Fg3Rw3tPGE;
-		if (fg3Rw3tPGE != null)
-		{
-			oqJq7T43Hp(fg3Rw3tPGE);
-		}
-	}
-
-	[CompilerGenerated]
-	private (string, string) aw0jC0KvrK(TeamPet P_0)
-	{
-		return CfqqeE9Ypg(P_0.Species);
-	}
-
-	[CompilerGenerated]
-	private (string, string) g8Ejh7Pneh(TeamPlanPet P_0)
-	{
-		return CfqqeE9Ypg(P_0.Id);
-	}
-
-	[CompilerGenerated]
-	private (string, string) yeYjXlnOrr(TeamPet P_0)
-	{
-		return CfqqeE9Ypg(P_0.Species);
-	}
-
-	[CompilerGenerated]
-	private void U73jRdqGfG(int P_0)
-	{
-		_teamManagementPanel.GSuyK6oW8WD();
-	}
-
-	[CompilerGenerated]
-	private void bYWjQyqTxH(TeamPlanPet P_0)
-	{
-		(string, string) tuple = CfqqeE9Ypg(P_0.Id);
-		_teamManagementPanel.xMVyKobUyy7(tuple.Item1, tuple.Item2);
-	}
-
-	[CompilerGenerated]
 	private void WLRjNrWMtF()
 	{
 		if (!base.IsDisposed && Volatile.Read(in Hx3t5IR9G1) != 0)
@@ -50688,19 +45946,6 @@ bool flag = default;
 		}
 	}
 
-	[CompilerGenerated]
-	private void e0xjTq7x9p(object? _, FormClosedEventArgs P_1)
-	{
-		TQwvyAhR0l();
-		try
-		{
-			cAKQ0VyFJT?.Close();
-			cAKQ0VyFJT?.Dispose();
-		}
-		catch
-		{
-		}
-	}
 }
 
 

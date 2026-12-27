@@ -80,7 +80,7 @@ public sealed partial class GameForm
         }
         else
         {
-            string cachePath = AppConfig.iaTyIt0hbDa();
+            string cachePath = AppConfig.BrowserDirectory;
             int cleared = await Task.Run(() => BrowserCache.Clear(cachePath, s => qtOILAAUid("browser-cache " + s)));
             parts.Add(cleared > 0 ? $"浏览器缓存已清理 {cleared} 项（登录状态保留）" : "没有可清理的浏览器缓存");
         }
@@ -95,17 +95,22 @@ public sealed partial class GameForm
 
     private async Task RepairGuideCacheAsync()
     {
-        CallbackScope712_0 context = default;
-        context.eUd06wgEE4h = this;
         if (_repairingGuideCache || IsDisposed || Disposing || SnapshotMode || _resourceCloseInProgress || _resourceCloseApproved)
             return;
-        context.LWk06C04Lrx = _battleWatcher;
-        context.Hev06hyDhVS = _gameFlashHost;
-        context.dn506XwAZd3 = YxwUjXNJWl;
-        context.cO406QoxV0k = context.LWk06C04Lrx?.MyUin ?? 0;
-        context.L9F06NAhe65 = context.LWk06C04Lrx?.SceneRevision ?? 0;
-        context.gDF0621JcKq = context.LWk06C04Lrx?.BattleStartedAt ?? 0;
-        context.CCY06R5lJhE = _gameLoadRevision;
+        var watcher = _battleWatcher;
+        var host = _gameFlashHost;
+        var ticket = YxwUjXNJWl;
+        uint playerId = watcher?.MyUin ?? 0;
+        long sceneRevision = watcher?.SceneRevision ?? 0;
+        long battleStartedAt = watcher?.BattleStartedAt ?? 0;
+        int loadRevision = _gameLoadRevision;
+
+        bool IsSameGameSession() =>
+            !IsDisposed && !Disposing
+            && _battleWatcher == watcher && _gameFlashHost == host
+            && ReferenceEquals(YxwUjXNJWl, ticket) && _gameLoadRevision == loadRevision
+            && MatchesGuideRepairScene(watcher, playerId, sceneRevision, battleStartedAt);
+
         _repairingGuideCache = true;
         try
         {
@@ -115,7 +120,7 @@ public sealed partial class GameForm
                 return;
             string summary = report.Summary;
             qtOILAAUid("guide legacy repair: " + summary);
-            if (p9gBwPdoEM(ref context) && b3olWXthbR())
+            if (IsSameGameSession() && CanReloadAfterGuideRepair())
             {
                 SetStatus(summary + "；正在安全重新载入游戏");
                 await LoadGameAsync(true, false, false, true);
@@ -134,6 +139,12 @@ public sealed partial class GameForm
         {
             _repairingGuideCache = false;
         }
+    }
+
+    private static bool MatchesGuideRepairScene(BattleWatcher? watcher, uint playerId, long sceneRevision, long battleStartedAt)
+    {
+        return watcher != null && watcher.MyUin == playerId
+            && watcher.SceneRevision == sceneRevision && watcher.BattleStartedAt == battleStartedAt;
     }
 
     private async Task LoadGameCoreAsync(bool withScene, bool renewForRoomChange, bool safeModeChange, bool guideRepair)
@@ -174,10 +185,9 @@ public sealed partial class GameForm
 
         bool CanContinueLoad()
         {
-            if (guideRepair && !(b3olWXthbR(true) && _battleWatcher == repairWatcher
-                && repairWatcher != null && repairWatcher.MyUin == repairPlayerId
-                && repairWatcher.SceneRevision == repairSceneRevision
-                && repairWatcher.BattleStartedAt == repairBattleStartedAt))
+            if (guideRepair && (!CanReloadAfterGuideRepair(allowLoadInProgress: true)
+                || _battleWatcher != repairWatcher
+                || !MatchesGuideRepairScene(repairWatcher, repairPlayerId, repairSceneRevision, repairBattleStartedAt)))
             {
                 SetStatus("修复指南已停止：请在对局、匹配、回放和战前操作结束后重试");
                 return false;

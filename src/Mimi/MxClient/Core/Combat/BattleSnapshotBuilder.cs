@@ -15,6 +15,8 @@ public static class BattleSnapshotBuilder
 			CapturedAtMs = nowMs,
 			InBattle = inBattle,
 			HasSubmittedSkill = model.HasSubmittedSkill,
+			Phase = rules.Phase,
+			DecisionOpenedAtMs = rules.DecisionOpenedAtMs,
 			Delay = rules.Delay.Snapshot,
 			Urgent = urgent,
 			State = battleState,

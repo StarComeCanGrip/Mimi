@@ -8,9 +8,12 @@ if (args.Length != 1)
 
 try
 {
-    var checks = new TeamOrderChecks(Assembly.LoadFrom(Path.GetFullPath(args[0])));
+    Assembly assembly = Assembly.LoadFrom(Path.GetFullPath(args[0]));
+    var checks = new TeamOrderChecks(assembly);
     checks.CheckInvalidInputs();
     int permutations = checks.CheckPermutations();
+    TeamPlanStoreChecks.Run(assembly);
+    checks.CheckPlanSnapshot(assembly);
     Console.WriteLine($"TeamOrderChecks passed ({permutations} permutations and invalid inputs).");
     return 0;
 }
@@ -63,6 +66,58 @@ internal sealed class TeamOrderChecks
             ?? throw new MissingMethodException(planType.FullName, "Matches");
         tryAdvance = planType.GetMethod("TryAdvance", Instance, null, [intByRef, intByRef], null)
             ?? throw new MissingMethodException(planType.FullName, "TryAdvance");
+    }
+
+    public void CheckPlanSnapshot(Assembly assembly)
+    {
+        Type? snapshot = assembly.GetType("MxClient.Core.Pet.TeamPlanSnapshot");
+        if (snapshot == null) return;
+        const BindingFlags helpers = BindingFlags.Static | BindingFlags.NonPublic;
+        var match = snapshot.GetMethod("Matches", helpers)!;
+        var merge = snapshot.GetMethod("WithEquipment", helpers)!;
+        Type entry = assembly.GetType("MxClient.Core.Pet.TeamPlanPet", true)!;
+        Type equipment = assembly.GetType("MxClient.Core.Pet.PlanEquip", true)!;
+        var equips = entry.GetProperty("Equips")!;
+        Array saved = Array.CreateInstance(entry, 3);
+        for (int index = 0; index < saved.Length; index++)
+            saved.SetValue(Activator.CreateInstance(entry, Pets[index].Species, Pets[index].CatchTime, null), index);
+        var bag = Snapshot([Pets[2], Pets[1], Pets[0]]);
+        bool IsMatch(object plan, Array? current, uint expected = 41, uint actual = 41) =>
+            (bool)match.Invoke(null, [expected, actual, plan, current])!;
+        Require(IsMatch(saved, bag), "Slot order must take precedence over array order");
+        Require(!IsMatch(saved, bag, 0, 0) && !IsMatch(saved, bag, 41, 42), "Account not confirmed");
+        Require(!IsMatch(saved, null) && !IsMatch(saved, Snapshot(Pets[..2])), "Missing bag or pet");
+        Require(!IsMatch(Array.CreateInstance(entry, 0), Snapshot([])), "Empty team");
+        Require(!IsMatch(saved, Snapshot([Pets[2], Pets[0], Pets[1]])), "Slot swap");
+        Require(!IsMatch(saved, Snapshot([Pets[2], Pets[1], Pets[0] with { CatchTime = 0 }])), "Unknown identity");
+        Require(!IsMatch(saved, Snapshot([Pets[2], Pets[1], Pets[0] with { CatchTime = 9999 }])), "Different individual");
+        Require(!IsMatch(saved, Snapshot([Pets[2], Pets[1], Pets[0] with { Species = 99 }])), "Different species");
+
+        var listType = typeof(List<>).MakeGenericType(equipment);
+        var mapType = typeof(Dictionary<,>).MakeGenericType(typeof((int, uint)), listType);
+        var map = (System.Collections.IDictionary)Activator.CreateInstance(mapType)!;
+        foreach (int index in new[] { 1, 0 })
+        {
+            var items = (System.Collections.IList)Activator.CreateInstance(listType)!;
+            items.Add(Activator.CreateInstance(equipment, (uint)(50 + index), 0u));
+            map.Add((Pets[index].Species, Pets[index].CatchTime), items);
+        }
+        var result = (System.Collections.IList)merge.Invoke(null, [saved, map])!;
+        Require(IsMatch(result, bag), "Equipment must not affect identity");
+        for (int index = 0; index < saved.Length; index++)
+        {
+            Require(equips.GetValue(saved.GetValue(index)) == null, "Original plan mutated");
+            var items = (System.Collections.IList)equips.GetValue(result[index])!;
+            Require(index == 2 ? items.Count == 0 : items.Count == 1 &&
+                (uint)equipment.GetProperty("ServerId")!.GetValue(items[0])! == 50 + index, "Equipment assigned to wrong individual");
+        }
+        var form = assembly.GetType("MxClient.UI.GameForm", true)!;
+        foreach (string name in new[] { "SaveTeamAsync", "RefreshTeamNowAsync", "RunTeamAsync" })
+        {
+            Require(form.GetMethod(name, Instance)?.ReturnType == typeof(Task), name + " must be awaitable");
+            Require(form.GetNestedType(name + "StateMachine", BindingFlags.NonPublic) == null, name + " retained legacy state machine");
+        }
+        Console.WriteLine("TeamPlanSnapshot checks passed (account, slots, individuals, equipment and async entry points).");
     }
 
     public void CheckInvalidInputs()

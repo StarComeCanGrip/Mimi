@@ -20,12 +20,12 @@
 | 编号 | 业务要求和验收条件 | 入口或依据 |
 |---|---|---|
 | D01 | 宠物、技能、技能说明、血脉、道具、战斗道具、天气按表读取。外置同名表优先，缺表回退内置；坏 JSON 指出具体文件，不静默覆盖。 | `DataStore`、`CombatCatalog`、`Core/Data/Update` |
-| D02 | 手动更新先暂存、回读校验七表与清单，成功后备份、交换、热重载。保留无关文件；验证并发互斥、取消、交换失败恢复。 | `GameForm.DatabaseUpdate`、`UpdateService`、`CombatTableWriter` |
-| P01 | 阵容方案支持预览、保存、重命名、删除、装载和一键入库；兼容未记录装备的旧方案。 | `TeamManagementPanel`、`TeamPlanStore`、`TeamCarryRunner` |
+| D02 | 手动更新先暂存、回读校验七表与清单，成功后备份、交换、热重载。待重启切换保留不兼容版本，隔离坏目录，准确报告是否恢复。保留无关文件；验证并发互斥、取消、交换失败恢复。 | `GameForm.DatabaseUpdate`、`UpdateService`、`CombatTableWriter`、`DataStore.Promotion` |
+| P01 | 阵容方案支持预览、保存、重命名、删除、装载和一键入库；兼容未记录装备的旧方案。异步保存不得串号、串宠；写入失败时内存与原文件不变。 | `GameForm.TeamPlans`、`GameForm.TeamOperations`、`TeamPlanStore`、`TeamPlanSnapshot`、`TeamCarryRunner` |
 | P02 | 按范围选择、穿戴及批量卸装；恢复阵容时按方案决定是否穿戴。目标变动、取消或失败后重新核对队伍与库存。 | `EquipmentManagementForm`、`EquipRunner` |
 | P03 | 保留亲密培养、天赋改造、努力分配和宠物技能资料；切换账号或宠物后不得沿用上个目标。 | `GameForm.Pets`、`GameForm.Intimacy`、`SpiritTrainRunner`、`PetSkillCache` |
 | P04 | 保留战后自动回血选项、压防控、压精力、自定义压血、1 HP、压 PP、微操及计划编辑。验证战斗、匹配、回放和其他例程的互斥，取消后恢复界面。 | `HealPolicy`、`GameForm.BattleRoutines`、`GameForm.HealthPressure`、`GameForm.OneHpPressure`、`MicroOperationAssistantForm` |
-| P05 | 娱乐入口单独核对模拟对战、征召、动画简化、在线时长校准、返回上个场景和保留登录的房间退出；不能把占位按钮当作已实现操作。 | `BattleSimulationPanel`、`BanPickForm`、`SpecialRoutinePanel` |
+| P05 | 娱乐入口单独核对模拟对战、征召、动画简化、在线时长校准、返回上个场景和保留登录的房间退出；不能把占位按钮当作已实现操作。 | `GameForm.Entertainment`、`BattleSimulationPanel`、`RecruitBoard`、`BanPickForm` |
 
 ## 对战状态与规则
 
@@ -54,9 +54,9 @@
 | V01 | 双方卡片展示精力、护盾、PP、技能、异常、血脉、强化与标记。头像、计数、悬停说明、播报摘要保留设置键、别名、分组和顺序。 | `GameForm.PetCards`、`GameForm.CardMarks`、`BattleDisplayOptionCatalog`、`BattleMarkGroupCatalog` |
 | V02 | 联动提示位于对应技能上方，多行显示，满足的条件单独高亮。核对分辨率、缩放、文字裁切、遮挡与连续刷新，不在绘制时推进状态。 | `GameForm.BattleDisplay`、`SkillCondition`、`BattlePetCardRenderer`、`UI/Rendering` |
 | V03 | 播报支持连段、隐式结算、防控、阵亡和双方摘要；计数、命中统计、延迟与卡秒提示区分未知值。 | `BattleBroadcast`、`BattleReportForm`、`SkillAccuracyStatisticsForm`、`RoundDelayMonitor` |
-| A01 | 推荐关闭、本地、AI 三态同步两个入口。未知或耗尽 PP 不可选；标注估算。考虑可换宠、双方速度、控制免疫、增减伤、克制、天气、发育和斩杀风险。 | `BattleAdvisor`、`BattleForecast`、`AdviceControl`、`BattleMatchup`、`BattleDamageCalculator` |
+| A01 | 推荐关闭、本地、AI 三态同步两个入口。区分敌我确认与估算 PP、防控余量、范围和附带伤害。比较留场、换入承伤与控制、全队克制点、换子和波及收益。保留速度、增减伤、天气、发育和斩杀风险判断。AI 随请求附带当局技能和天赋说明，不扫描个人技能或历史战绩。 | `BattleAdvisor`、`BattleForecast`、`AdviceControl`、`AdviceGuard`、`AdviceStrategy`、`BattleMatchup`、`BattleDamageCalculator` |
 | A02 | AI 仅本次授权；先本地后异步更新。开局计划可复用，局面补齐不反复请求；换宠、新回合、结束、关闭时丢弃过期建议。超时、非法选项或失败回退。 | `AdviceSession`、`AdviceBoard`、`CodexBattleAdvisor`、`AdviceConsole` |
-| A03 | 默认手动。单步仅执行当前建议一次；联动另行确认、仅当局、前台、每回合最多一次。失焦、停用或结束即停止。回放、例程、估算 PP 等不可执行。 | `GameForm.AdviceActions`、`AdviceActionGate` |
+| A03 | 默认手动。单步仅执行当前建议一次；联动另行确认、仅当局、前台。每回合最多一次普通行动，阵亡补位按阵亡槽位单独去重。失焦、停用或结束即停止。回放、例程、估算 PP 等不可执行。 | `GameForm.AdviceActions`、`AdviceActionGate` |
 | A04 | 仅已启用且正常收到结算的实时玩家对局入本地经验库；区分胜、负、逃跑、未知。保留换宠、主动/续招、前后快照、估算值。不含身份、原始通信或自动上传。 | `BattleExperienceSession`、`BattleExperienceStore`、`RecordingStorageSettingsForm` |
 
 ## 回放、录制与分发

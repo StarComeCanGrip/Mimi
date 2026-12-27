@@ -16,6 +16,16 @@ public static class FastReplayVideoExporter
         CancellationToken cancellation, IProgress<string>? progress = null)
     {
         if (!await ExportLock.WaitAsync(0, cancellation).ConfigureAwait(false)) throw new IOException("已有视频正在导出");
+        try
+        {
+            await ExportCoreAsync(recording, destination, mirror, cancellation, progress).ConfigureAwait(false);
+        }
+        finally { ExportLock.Release(); }
+    }
+
+    private static async Task ExportCoreAsync(string recording, string destination, bool mirror,
+        CancellationToken cancellation, IProgress<string>? progress)
+    {
         string work = Path.Combine(Path.GetTempPath(), "MimiReplayVideo", Guid.NewGuid().ToString("N"));
         try
         {
@@ -31,20 +41,11 @@ public static class FastReplayVideoExporter
             await File.WriteAllTextAsync(planPath, plan, cancellation).ConfigureAwait(false);
             string temporary = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(destination))!,
                 ".mimi-export-" + Guid.NewGuid().ToString("N") + ".mp4");
-            var start = new ProcessStartInfo(python)
-            {
-                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true,
-                RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8,
-                StandardErrorEncoding = Encoding.UTF8, WorkingDirectory = runtime
-            };
-            foreach (string argument in new[] { "-u", Path.Combine(runtime, "export_fast.py"), temporary,
-                "--plan", planPath, "--cache", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Mimi", "ReplayVideo") })
-                start.ArgumentList.Add(argument);
-            start.Environment["PYTHONIOENCODING"] = "utf-8";
+            var start = CreateWorker(runtime, python, temporary, planPath);
             progress?.Report("正在准备视频素材");
             using var process = Process.Start(start) ?? throw new IOException("无法启动视频导出组件");
             Task<string> errors = process.StandardError.ReadToEndAsync();
-            using var stop = cancellation.Register(() => { if (!process.HasExited) process.Kill(entireProcessTree: true); });
+            using var stop = cancellation.Register(() => StopWorker(process));
             try
             {
                 while (await process.StandardOutput.ReadLineAsync(cancellation).ConfigureAwait(false) is { } line)
@@ -57,22 +58,44 @@ public static class FastReplayVideoExporter
                 string error = await errors.ConfigureAwait(false);
                 if (process.ExitCode != 0 || !File.Exists(temporary))
                     throw new IOException("导出组件失败：" + (error.Split('\n', StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.Trim() ?? "未生成视频文件"));
-                File.Move(temporary, destination, overwrite: true);
-                foreach (string extension in new[] { ".json", ".timing.json" })
-                    File.Move(Path.ChangeExtension(temporary, extension), Path.ChangeExtension(destination, extension), overwrite: true);
+                ReplayVideoPublication.Publish(temporary, destination, cancellation);
             }
             finally
             {
-                if (!process.HasExited) process.Kill(entireProcessTree: true);
+                StopWorker(process);
                 await process.WaitForExitAsync().ConfigureAwait(false);
                 foreach (string extension in new[] { ".mp4", ".partial.mp4", ".json", ".partial.json", ".timing.json" })
-                    File.Delete(Path.ChangeExtension(temporary, extension));
+                    ReplayVideoPublication.TryDelete(Path.ChangeExtension(temporary, extension));
             }
         }
         finally
         {
-            if (Directory.Exists(work)) Directory.Delete(work, recursive: true);
-            ExportLock.Release();
+            ReplayVideoPublication.TryDelete(Path.Combine(work, "plan.json"));
+            try { Directory.Delete(work); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
+    }
+
+    private static void StopWorker(Process process)
+    {
+        try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
+        catch (InvalidOperationException) { }
+        catch (System.ComponentModel.Win32Exception) when (process.HasExited) { }
+    }
+
+    private static ProcessStartInfo CreateWorker(string runtime, string python, string temporary, string planPath)
+    {
+        var start = new ProcessStartInfo(python)
+        {
+            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true,
+            RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8, WorkingDirectory = runtime
+        };
+        foreach (string argument in new[] { "-u", Path.Combine(runtime, "export_fast.py"), temporary,
+            "--plan", planPath, "--cache", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Mimi", "ReplayVideo") })
+            start.ArgumentList.Add(argument);
+        start.Environment["PYTHONIOENCODING"] = "utf-8";
+        return start;
     }
 }

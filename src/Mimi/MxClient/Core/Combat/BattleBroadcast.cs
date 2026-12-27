@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -1411,12 +1410,6 @@ public sealed class BattleBroadcast
 	}
 
 	[CompilerGenerated]
-	private sealed class CallbackScope157_0
-	{
-		public SpiritState dddE0oyKGmG;
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope172_0
 	{
 		public BattleBroadcast ySVE0xfuAjt;
@@ -1683,442 +1676,6 @@ public sealed class BattleBroadcast
 	private sealed class CallbackScope98_0
 	{
 		public ContinuationEffectNotice vVnEEW8RQCT;
-	}
-
-	[CompilerGenerated]
-	private sealed class GuardMessagesIterator : IEnumerable<GuardLine>, IEnumerable, IEnumerator<GuardLine>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private GuardLine _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private BattleState state;
-
-		public BattleState _003C_003E3__state;
-
-		private CallbackScope157_0 _003C_003E8__1;
-
-		public BattleBroadcast _003C_003E4__this;
-
-		private bool settledOnly;
-
-		public bool _003C_003E3__settledOnly;
-
-		private bool[] _003C_003E7__wrap1;
-
-		private int _003C_003E7__wrap2;
-
-		private bool _003Cmine_003E5__4;
-
-		private IEnumerator<GuardState> _003C_003E7__wrap4;
-
-		GuardLine IEnumerator<GuardLine>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public GuardMessagesIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num != -3 && (uint)(num - 1) > 2u)
-			{
-				return;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally1();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				BattleBroadcast battleBroadcast = _003C_003E4__this;
-				TextRange P_ = default(TextRange);
-				switch (num)
-				{
-				default:
-					return false;
-				case 1:
-					_003C_003E1__state = -3;
-					goto IL_00e0;
-				case 3:
-					_003C_003E1__state = -3;
-					goto IL_00e0;
-				case 0:
-					_003C_003E1__state = -1;
-					_003C_003E7__wrap1 = new bool[2] { true, false };
-					_003C_003E7__wrap2 = 0;
-					goto IL_0152;
-				case 2:
-					{
-						_003C_003E1__state = -3;
-						goto IL_00e0;
-					}
-					IL_00e0:
-					while (_003C_003E7__wrap4.MoveNext())
-					{
-						GuardState current = _003C_003E7__wrap4.Current;
-						bool flag = current.Permanent;
-						if (!flag)
-						{
-							uint skillId = current.SkillId;
-							bool flag2 = ((skillId == 2997 || skillId == 3268) ? true : false);
-							flag = flag2;
-						}
-						if (flag)
-						{
-							continue;
-						}
-						(uint, uint, byte, uint) tuple = (state.Round, _003Cmine_003E5__4 ? state.MyUin : state.RivalUin, (byte)_003C_003E8__1.dddE0oyKGmG.Index, current.SkillId);
-						int num2 = ((current.SkillId == 3746 && current.StartedAtRound != 0 && current.StartedAtRound < state.Round && ImplicitContinuationCatalog.OTFHDqtTUMT(current) > 0) ? 1 : 0);
-						bool flag3 = (byte)num2 != 0;
-						bool flag4;
-						if (flag3)
-						{
-							flag4 = battleBroadcast.Rwwgd2Oh4qP.Contains(tuple);
-						}
-						else
-						{
-							if (battleBroadcast.Y0IgdCP6pqE.Contains(tuple))
-							{
-								continue;
-							}
-							flag4 = battleBroadcast.NuagdXH9FuI.Contains(tuple);
-						}
-						if (flag4 || (settledOnly && (current.ElapsedTurns <= 0 || current.Permanent)))
-						{
-							continue;
-						}
-						object obj = ((!_003Cmine_003E5__4) ? "对方" : "我方");
-						string text = (string)obj;
-						if (current.ElapsedTurns <= 0 || current.Permanent)
-						{
-							if (current.CountdownUnknown)
-							{
-								_003C_003E2__current = new GuardLine(tuple, text + ControlGuard.ShortScopeLabel(current.Scope) + ControlGuard.DurationLabel(current));
-								_003C_003E1__state = 2;
-								return true;
-							}
-							if (current.Turns > 0)
-							{
-								_003C_003E2__current = new GuardLine(tuple, $"{text}{ControlGuard.ShortScopeLabel(current.Scope)}剩{current.Turns}回合");
-								_003C_003E1__state = 3;
-								return true;
-							}
-						}
-						else
-						{
-							if (current.LastSettledRound != state.Round)
-							{
-								continue;
-							}
-							int num3 = ImplicitContinuationCatalog.OTFHDqtTUMT(current);
-							if (num3 <= 0)
-							{
-								continue;
-							}
-							BroadcastContinuationKind broadcastContinuationKind;
-							if (!ImplicitContinuationCatalog.hGdHDWq3X9R(current.SkillId))
-							{
-								broadcastContinuationKind = BroadcastContinuationKind.ImplicitSettlement;
-								if (!flag3 && battleBroadcast.FLQgdmtLRHh.VIFHDzD9YTP(tuple.Item1, tuple.Item2, tuple.Item3, current.SkillId))
-								{
-									continue;
-								}
-								num3 = battleBroadcast.FLQgdmtLRHh.TUEHJyPuMD3(tuple.Item1, tuple.Item2, tuple.Item3, current.SkillId, num3);
-							}
-							else
-							{
-								broadcastContinuationKind = BroadcastContinuationKind.ContinuousSkill;
-							}
-							flag = _003Cmine_003E5__4;
-							string skill = current.Skill;
-							int p_ = num3;
-							BroadcastContinuationKind p_2 = broadcastContinuationKind;
-							uint skillId = current.SkillId;
-							bool flag2 = ((skillId == 2528 || skillId == 2711 || skillId == 3746) ? true : false);
-							string text2 = Bp3gJOAHdso(flag, skill, p_, p_2, out P_, flag2);
-							_003C_003E2__current = new GuardLine(tuple, text2, InggJ8DgbZj(broadcastContinuationKind), P_, new OrderSlot(_003Cmine_003E5__4, 2, P_2: false, P_3: true, new SettlementSource(tuple.Item2, tuple.Item3, tuple.Item4), _003C_003E8__1.dddE0oyKGmG.QCogiQBbtDU(tuple.Item4)));
-							_003C_003E1__state = 1;
-							return true;
-						}
-					}
-					_003C_003Em__Finally1();
-					_003C_003E7__wrap4 = null;
-					_003C_003E8__1 = null;
-					goto IL_0142;
-					IL_0142:
-					_003C_003E7__wrap2++;
-					goto IL_0152;
-					IL_0152:
-					if (_003C_003E7__wrap2 >= _003C_003E7__wrap1.Length)
-					{
-						_003C_003E7__wrap1 = null;
-						return false;
-					}
-					_003Cmine_003E5__4 = _003C_003E7__wrap1[_003C_003E7__wrap2];
-					_003C_003E8__1 = new CallbackScope157_0();
-					_003C_003E8__1.dddE0oyKGmG = state.ActiveOf(_003Cmine_003E5__4);
-					if (_003C_003E8__1.dddE0oyKGmG == null || _003C_003E8__1.dddE0oyKGmG.Died)
-					{
-						goto IL_0142;
-					}
-					_003C_003E7__wrap4 = _003C_003E8__1.dddE0oyKGmG.Guards.OrderBy(delegate(GuardState g)
-					{
-						int num4 = _003C_003E8__1.dddE0oyKGmG.QCogiQBbtDU(g.SkillId);
-						return (num4 == -1) ? int.MaxValue : num4;
-					}).ThenBy((GuardState g) => g.SkillId).GetEnumerator();
-					_003C_003E1__state = -3;
-					goto IL_00e0;
-				}
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap4 != null)
-			{
-				_003C_003E7__wrap4.Dispose();
-			}
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<GuardLine> IEnumerable<GuardLine>.GetEnumerator()
-		{
-			GuardMessagesIterator guardMessagesIterator;
-			if (_003C_003E1__state != -2 || _003C_003El__initialThreadId != Environment.CurrentManagedThreadId)
-			{
-				guardMessagesIterator = new GuardMessagesIterator(0)
-				{
-					_003C_003E4__this = _003C_003E4__this
-				};
-			}
-			else
-			{
-				_003C_003E1__state = 0;
-				guardMessagesIterator = this;
-			}
-			guardMessagesIterator.state = _003C_003E3__state;
-			guardMessagesIterator.settledOnly = _003C_003E3__settledOnly;
-			return guardMessagesIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<GuardLine>)this).GetEnumerator();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class StatusHighlightsIterator : IEnumerable<(int Start, int Length)>, IEnumerable, IEnumerator<(int Start, int Length)>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private (int Start, int Length) _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private string line;
-
-		public string _003C_003E3__line;
-
-		private IEnumerator _003C_003E7__wrap1;
-
-		private int _003Cstart_003E5__3;
-
-		private string[] _003C_003E7__wrap3;
-
-		private int _003C_003E7__wrap4;
-
-		private string _003Cname_003E5__6;
-
-		(int Start, int Length) IEnumerator<(int Start, int Length)>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public StatusHighlightsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num == -3 || num == 1)
-			{
-				try
-				{
-				}
-				finally
-				{
-					_003C_003Em__Finally1();
-				}
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				if (num != 0)
-				{
-					if (num != 1)
-					{
-						return false;
-					}
-					_003C_003E1__state = -3;
-					goto IL_00d9;
-				}
-				_003C_003E1__state = -1;
-				_003C_003E7__wrap1 = D0qgdo4wihB.Matches(line).GetEnumerator();
-				_003C_003E1__state = -3;
-				goto IL_0061;
-				IL_010b:
-				if (_003C_003E7__wrap4 >= _003C_003E7__wrap3.Length)
-				{
-					_003C_003E7__wrap3 = null;
-					goto IL_0061;
-				}
-				_003Cname_003E5__6 = _003C_003E7__wrap3[_003C_003E7__wrap4];
-				if (_003Cname_003E5__6.Length > 0)
-				{
-					_003C_003E2__current = (Start: _003Cstart_003E5__3, Length: _003Cname_003E5__6.Length);
-					_003C_003E1__state = 1;
-					return true;
-				}
-				goto IL_00d9;
-				IL_00d9:
-				_003Cstart_003E5__3 += _003Cname_003E5__6.Length + 1;
-				_003Cname_003E5__6 = null;
-				_003C_003E7__wrap4++;
-				goto IL_010b;
-				IL_0061:
-				if (!_003C_003E7__wrap1.MoveNext())
-				{
-					_003C_003Em__Finally1();
-					_003C_003E7__wrap1 = null;
-					return false;
-				}
-				Group obj = ((Match)_003C_003E7__wrap1.Current).Groups["names"];
-				_003Cstart_003E5__3 = obj.Index;
-				_003C_003E7__wrap3 = obj.Value.Split('、');
-				_003C_003E7__wrap4 = 0;
-				goto IL_010b;
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap1 is IDisposable disposable)
-			{
-				disposable.Dispose();
-			}
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<(int Start, int Length)> IEnumerable<(int Start, int Length)>.GetEnumerator()
-		{
-			StatusHighlightsIterator statusHighlightsIterator;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				statusHighlightsIterator = this;
-			}
-			else
-			{
-				statusHighlightsIterator = new StatusHighlightsIterator(0);
-			}
-			statusHighlightsIterator.line = _003C_003E3__line;
-			return statusHighlightsIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<(int, int)>)this).GetEnumerator();
-		}
 	}
 
 	private static readonly Regex D0qgdo4wihB;
@@ -2709,7 +2266,7 @@ public sealed class BattleBroadcast
 		{
 			if (FLQgdmtLRHh.tIhHJlR42Kf(P_0, P_1, P_2) && GS4gdpq2G3q == P_0 && bKxgdkQNcqO.TryGetValue((P_2.OffenseId, P_2.OffenseIndex, P_2.SkillId), out var value) && value.Active && value.StartedAtRound != 0 && value.StartedAtRound < P_0)
 			{
-				return ImplicitContinuationCatalog.W8JHDIracP0(value);
+				return ImplicitContinuationCatalog.HasKnownGuardPhase(value);
 			}
 			return false;
 		}
@@ -2759,7 +2316,7 @@ public sealed class BattleBroadcast
 			if ((object)skillCastEvent != null && skillCastEvent.ImplicitContinuation)
 			{
 				int? implicitPhase = skillCastEvent.ImplicitPhase;
-				if (implicitPhase.HasValue && implicitPhase.GetValueOrDefault() > 1 && !skillCastEvent.ContinuationPhaseUnknown && !skillCastEvent.IsImplicitExpiry && !skillCastEvent.SuppressContinuationCast && ImplicitContinuationCatalog.DSBHDB3wfpK(skillCastEvent) == BroadcastContinuationKind.ContinuousSkill)
+				if (implicitPhase.HasValue && implicitPhase.GetValueOrDefault() > 1 && !skillCastEvent.ContinuationPhaseUnknown && !skillCastEvent.IsImplicitExpiry && !skillCastEvent.SuppressContinuationCast && ImplicitContinuationCatalog.ClassifyCast(skillCastEvent) == BroadcastContinuationKind.ContinuousSkill)
 				{
 					BaqgdqEDMKQ.Add((item.Round, new SettlementSource(item.CasterUin, item.CasterIndex, item.SkillId)));
 				}
@@ -2791,7 +2348,7 @@ public sealed class BattleBroadcast
 		}
 		if (!P_0.OnDeath && !P_0.Permanent && P_0.Kind != BroadcastContinuationKind.ContinuousSkill && FLQgdmtLRHh.VIFHDzD9YTP(P_0.Round, P_0.OwnerUin, P_0.SourceIndex, P_0.SkillId))
 		{
-			return !ImplicitContinuationCatalog.s9pHDv3JnwA(P_0.SkillId);
+			return !ImplicitContinuationCatalog.HasSeparateSettlement(P_0.SkillId);
 		}
 		return true;
 	}
@@ -2972,7 +2529,7 @@ public sealed class BattleBroadcast
 			{
 				foreach (GuardState guard in item.Guards)
 				{
-					bKxgdkQNcqO[(flag ? P_0.MyUin : P_0.RivalUin, (byte)item.Index, guard.SkillId)] = guard.BSlgiDKS3Jh();
+					bKxgdkQNcqO[(flag ? P_0.MyUin : P_0.RivalUin, (byte)item.Index, guard.SkillId)] = guard.Clone();
 				}
 			}
 		}
@@ -3303,7 +2860,7 @@ public sealed class BattleBroadcast
 				};
 			}
 		}
-		if (!ImplicitContinuationCatalog.pDuHDVWXI2a(P_0.SkillId))
+		if (!ImplicitContinuationCatalog.IsImplicitOnly(P_0.SkillId))
 		{
 			return P_0;
 		}
@@ -3598,7 +3155,7 @@ public sealed class BattleBroadcast
 																guardState.LastSettledRound = CS_0024_003C_003E8__locals178.yCYE0u9eSF1.Round;
 																goto IL_0462;
 																IL_32b7:
-																if (num.HasValue || ImplicitContinuationCatalog.jPcHDlID8rx(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
+																if (num.HasValue || ImplicitContinuationCatalog.IsContinuousSkill(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
 																{
 																	goto IL_0462;
 																}
@@ -3613,7 +3170,7 @@ public sealed class BattleBroadcast
 																while (true)
 																{
 																	IL_0462_2:
-																	int num11 = ImplicitContinuationCatalog.WGBHDZiuZxy(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId);
+																	int num11 = ImplicitContinuationCatalog.GuardDuration(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId);
 																	while (true)
 																	{
 																		IL_0481:
@@ -4157,7 +3714,7 @@ public sealed class BattleBroadcast
 																										zW8gdIR25pu[key] = (CS_0024_003C_003E8__locals178.yCYE0u9eSF1.Round, num5);
 																										goto case 58;
 																									case 16:
-																										num16 = ((!ImplicitContinuationCatalog.jPcHDlID8rx(guardState.SkillId)) ? 1 : 0);
+																										num16 = ((!ImplicitContinuationCatalog.IsContinuousSkill(guardState.SkillId)) ? 1 : 0);
 																										goto IL_2bcd;
 																									case 364:
 																										num5 = 0;
@@ -4348,7 +3905,7 @@ public sealed class BattleBroadcast
 																										}
 																										goto IL_2de1;
 																									case 304:
-																										if (!ImplicitContinuationCatalog.s9pHDv3JnwA(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
+																										if (!ImplicitContinuationCatalog.HasSeparateSettlement(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
 																										{
 																											goto IL_2e34;
 																										}
@@ -4370,7 +3927,7 @@ public sealed class BattleBroadcast
 																										rwwgd2Oh4qP = fd4gdQGNnEf;
 																										goto IL_2d40;
 																									case 64:
-																										broadcastContinuationKind = ImplicitContinuationCatalog.DSBHDB3wfpK(CS_0024_003C_003E8__locals178.yCYE0u9eSF1);
+																										broadcastContinuationKind = ImplicitContinuationCatalog.ClassifyCast(CS_0024_003C_003E8__locals178.yCYE0u9eSF1);
 																										goto case 182;
 																									case 183:
 																									case 215:
@@ -4653,7 +4210,7 @@ public sealed class BattleBroadcast
 																										}
 																										goto case 134;
 																									case 61:
-																										num5 = ImplicitContinuationCatalog.OTFHDqtTUMT(guardState);
+																										num5 = ImplicitContinuationCatalog.GuardPhase(guardState);
 																										goto case 306;
 																									case 17:
 																									case 354:
@@ -4730,7 +4287,7 @@ public sealed class BattleBroadcast
 																										}
 																										goto case 33;
 																									case 151:
-																										if (!flag17 && ImplicitContinuationCatalog.LZqHD2L9Lr4(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
+																										if (!flag17 && ImplicitContinuationCatalog.HasTargetExpiry(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
 																										{
 																											goto case 80;
 																										}
@@ -5357,7 +4914,7 @@ public sealed class BattleBroadcast
 																		}
 																		goto IL_320d;
 																		IL_320d:
-																		if (ImplicitContinuationCatalog.jPcHDlID8rx(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
+																		if (ImplicitContinuationCatalog.IsContinuousSkill(CS_0024_003C_003E8__locals178.yCYE0u9eSF1.SkillId))
 																		{
 																			goto IL_050e;
 																		}
@@ -5397,7 +4954,7 @@ public sealed class BattleBroadcast
 																}
 																goto IL_34a9;
 																IL_34a9:
-																guardState = value13.BSlgiDKS3Jh();
+																guardState = value13.Clone();
 																goto IL_3555;
 																IL_33d9:
 																if (value13.StartedAtRound >= CS_0024_003C_003E8__locals178.yCYE0u9eSF1.Round)
@@ -5517,7 +5074,7 @@ public sealed class BattleBroadcast
 															}
 															goto IL_3643;
 															IL_3643:
-															guardState = value14.BSlgiDKS3Jh();
+															guardState = value14.Clone();
 															goto IL_36d6;
 														}
 														break;
@@ -5557,7 +5114,7 @@ public sealed class BattleBroadcast
 							}
 							break;
 							IL_3a7f:
-							if (ImplicitContinuationCatalog.JGaHDTjZE9m(CS_0024_003C_003E8__locals178.yCYE0u9eSF1))
+							if (ImplicitContinuationCatalog.IsEmptyFollowUp(CS_0024_003C_003E8__locals178.yCYE0u9eSF1))
 							{
 								return;
 							}
@@ -5608,14 +5165,21 @@ public sealed class BattleBroadcast
 		}
 	}
 
-	[IteratorStateMachine(typeof(StatusHighlightsIterator))]
 	internal static IEnumerable<(int, int)> FbUgJrpwCiX(string P_0)
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new StatusHighlightsIterator(-2)
+		foreach (Match match in D0qgdo4wihB.Matches(P_0))
 		{
-			_003C_003E3__line = P_0
-		};
+			Group names = match.Groups["names"];
+			int start = names.Index;
+			foreach (string name in names.Value.Split('、'))
+			{
+				if (name.Length > 0)
+				{
+					yield return (start, name.Length);
+				}
+				start += name.Length + 1;
+			}
+		}
 	}
 
 	internal void dJEgJ5BKD3w(SpiritSwitchedEvent P_0, BattleState P_1, CombatCatalog? cat, bool P_3 = false, IReadOnlyList<BuffInfo>? carriedBuffs = null)
@@ -5888,16 +5452,79 @@ public sealed class BattleBroadcast
 		bufferedReportScope.R5TEgahbwG9();
 	}
 
-	[IteratorStateMachine(typeof(GuardMessagesIterator))]
 	private IEnumerable<GuardLine> p9cgJYU4MYx(BattleState P_0, CombatCatalog? cat, bool P_2 = false)
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new GuardMessagesIterator(-2)
+		foreach (bool mine in new[] { true, false })
 		{
-			_003C_003E4__this = this,
-			_003C_003E3__state = P_0,
-			_003C_003E3__settledOnly = P_2
-		};
+			SpiritState? spirit = P_0.ActiveOf(mine);
+			if (spirit == null || spirit.Died)
+			{
+				continue;
+			}
+
+			foreach (GuardState guard in spirit.Guards.OrderBy(g =>
+			{
+				int slot = spirit.QCogiQBbtDU(g.SkillId);
+				return slot == -1 ? int.MaxValue : slot;
+			}).ThenBy(g => g.SkillId))
+			{
+				if (guard.Permanent || guard.SkillId is 2997u or 3268u)
+				{
+					continue;
+				}
+
+				var key = (P_0.Round, mine ? P_0.MyUin : P_0.RivalUin, (byte)spirit.Index, guard.SkillId);
+				bool delayed = guard.SkillId == 3746 && guard.StartedAtRound != 0
+					&& guard.StartedAtRound < P_0.Round && ImplicitContinuationCatalog.GuardPhase(guard) > 0;
+				if (delayed ? Rwwgd2Oh4qP.Contains(key) : Y0IgdCP6pqE.Contains(key) || NuagdXH9FuI.Contains(key))
+				{
+					continue;
+				}
+				if (P_2 && guard.ElapsedTurns <= 0)
+				{
+					continue;
+				}
+
+				string side = mine ? "我方" : "对方";
+				if (guard.ElapsedTurns <= 0 || guard.Permanent)
+				{
+					if (guard.CountdownUnknown)
+					{
+						yield return new GuardLine(key, side + ControlGuard.ShortScopeLabel(guard.Scope) + ControlGuard.DurationLabel(guard));
+					}
+					else if (guard.Turns > 0)
+					{
+						yield return new GuardLine(key, $"{side}{ControlGuard.ShortScopeLabel(guard.Scope)}剩{guard.Turns}回合");
+					}
+					continue;
+				}
+
+				if (guard.LastSettledRound != P_0.Round)
+				{
+					continue;
+				}
+				int phase = ImplicitContinuationCatalog.GuardPhase(guard);
+				if (phase <= 0)
+				{
+					continue;
+				}
+
+				BroadcastContinuationKind kind = BroadcastContinuationKind.ContinuousSkill;
+				if (!ImplicitContinuationCatalog.CountsOpeningPhase(guard.SkillId))
+				{
+					kind = BroadcastContinuationKind.ImplicitSettlement;
+					if (!delayed && FLQgdmtLRHh.VIFHDzD9YTP(key.Item1, key.Item2, key.Item3, guard.SkillId))
+					{
+						continue;
+					}
+					phase = FLQgdmtLRHh.TUEHJyPuMD3(key.Item1, key.Item2, key.Item3, guard.SkillId, phase);
+				}
+
+				string message = Bp3gJOAHdso(mine, guard.Skill, phase, kind, out TextRange highlight, guard.SkillId is 2528u or 2711u or 3746u);
+				yield return new GuardLine(key, message, InggJ8DgbZj(kind), highlight,
+					new OrderSlot(mine, 2, P_2: false, P_3: true, new SettlementSource(key.Item2, key.Item3, key.Item4), spirit.QCogiQBbtDU(key.Item4)));
+			}
+		}
 	}
 
 	private static int Vq4gJ4uxEbs(BattleState P_0, bool P_1)

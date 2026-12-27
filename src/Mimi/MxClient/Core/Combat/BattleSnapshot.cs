@@ -6,6 +6,8 @@ using System.Text;
 
 namespace MxClient.Core.Combat;
 
+internal enum DecisionPhase { Ready, Loading, Resolving, Animation }
+
 public sealed class BattleSnapshot
 {
 
@@ -16,6 +18,10 @@ public sealed class BattleSnapshot
 	public bool InBattle { get; init; }
 
 	internal bool HasSubmittedSkill { get; init; }
+	internal DecisionPhase Phase { get; init; }
+	internal long? DecisionOpenedAtMs { get; init; }
+	internal bool PreviewOnly => Phase == DecisionPhase.Loading ||
+		Phase == DecisionPhase.Animation && State.MyActive is { Died: false };
 
 	public RoundDelaySnapshot Delay { get; init; }
 

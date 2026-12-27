@@ -8,7 +8,13 @@ using MxClient.Core.Combat;
 internal static class Program
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
-    private static Dictionary<string, string> names = new();
+    private static readonly Dictionary<string, string> names = new()
+    {
+        ["Ap7HJOR4fJk"] = "IsWindowActivated",
+        ["ubvHJZfpFTM"] = "ObserveRound",
+        ["dyEHJYDUjxJ"] = "HasNegativeStageReversal",
+        ["QYcHJrLAP6R"] = "ApplyObservedStageChanges"
+    };
 
     private static void Main(string[] args)
     {
@@ -19,7 +25,9 @@ internal static class Program
             return File.Exists(path) ? AssemblyLoadContext.Default.LoadFromAssemblyPath(path) : null;
         };
         Assembly.LoadFrom(Path.Combine(output, "Mimi.dll"));
-        if (args.Length > 3) names = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(args[3]))!;
+        if (args.Length > 3)
+            foreach (var (original, replacement) in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(args[3]))!)
+                names[original] = replacement;
         Run(args[1], args[2]);
     }
 

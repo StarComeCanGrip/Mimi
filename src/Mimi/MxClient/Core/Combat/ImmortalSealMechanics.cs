@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -445,165 +443,6 @@ public sealed class ImmortalSealMechanics
 	}
 
 	[CompilerGenerated]
-	private sealed class PetsIterator : IEnumerable<(Pet Pet, SpiritState Spirit)>, IEnumerable, IEnumerator<(Pet Pet, SpiritState Spirit)>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private (Pet Pet, SpiritState Spirit) _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		public ImmortalSealMechanics _003C_003E4__this;
-
-		private (uint, List<SpiritState>)[] _003C_003E7__wrap1;
-
-		private int _003C_003E7__wrap2;
-
-		private uint _003Cu_003E5__4;
-
-		private List<SpiritState>.Enumerator _003C_003E7__wrap4;
-
-		(Pet Pet, SpiritState Spirit) IEnumerator<(Pet Pet, SpiritState Spirit)>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public PetsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num != -3 && num != 1)
-			{
-				return;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally1();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				ImmortalSealMechanics immortalSealMechanics = _003C_003E4__this;
-				if (num != 0)
-				{
-					if (num == 1)
-					{
-						_003C_003E1__state = -3;
-						goto IL_0100;
-					}
-					return false;
-				}
-				_003C_003E1__state = -1;
-				_003C_003E7__wrap1 = new(uint, List<SpiritState>)[2]
-				{
-					(immortalSealMechanics.GXRgz0rlPLI.MyUin, immortalSealMechanics.GXRgz0rlPLI.MySpirits),
-					(immortalSealMechanics.GXRgz0rlPLI.RivalUin, immortalSealMechanics.GXRgz0rlPLI.RivalSpirits)
-				};
-				_003C_003E7__wrap2 = 0;
-				goto IL_009b;
-				IL_0100:
-				if (_003C_003E7__wrap4.MoveNext())
-				{
-					SpiritState current = _003C_003E7__wrap4.Current;
-					_003C_003E2__current = (Pet: new Pet(_003Cu_003E5__4, (byte)current.Index), Spirit: current);
-					_003C_003E1__state = 1;
-					return true;
-				}
-				_003C_003Em__Finally1();
-				_003C_003E7__wrap4 = default(List<SpiritState>.Enumerator);
-				_003C_003E7__wrap2++;
-				goto IL_009b;
-				IL_009b:
-				if (_003C_003E7__wrap2 >= _003C_003E7__wrap1.Length)
-				{
-					_003C_003E7__wrap1 = null;
-					return false;
-				}
-				(uint, List<SpiritState>) tuple = _003C_003E7__wrap1[_003C_003E7__wrap2];
-				_003Cu_003E5__4 = tuple.Item1;
-				List<SpiritState> item = tuple.Item2;
-				_003C_003E7__wrap4 = item.GetEnumerator();
-				_003C_003E1__state = -3;
-				goto IL_0100;
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap4).Dispose();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<(Pet Pet, SpiritState Spirit)> IEnumerable<(Pet Pet, SpiritState Spirit)>.GetEnumerator()
-		{
-			PetsIterator result;
-			if (_003C_003E1__state != -2 || _003C_003El__initialThreadId != Environment.CurrentManagedThreadId)
-			{
-				result = new PetsIterator(0)
-				{
-					_003C_003E4__this = _003C_003E4__this
-				};
-			}
-			else
-			{
-				_003C_003E1__state = 0;
-				result = this;
-			}
-			return result;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-	}
-
-	[CompilerGenerated]
 	private CombatModel GXRgz0rlPLI;
 
 	public const uint Skill = 2358u;
@@ -670,14 +509,20 @@ public sealed class ImmortalSealMechanics
 		return null;
 	}
 
-	[IteratorStateMachine(typeof(PetsIterator))]
 	private IEnumerable<(Pet, SpiritState)> Cdrgfs2WBw0()
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new PetsIterator(-2)
+		var sides = new (uint Uin, List<SpiritState> Spirits)[]
 		{
-			_003C_003E4__this = this
+			(GXRgz0rlPLI.MyUin, GXRgz0rlPLI.MySpirits),
+			(GXRgz0rlPLI.RivalUin, GXRgz0rlPLI.RivalSpirits)
 		};
+		foreach (var (uin, spirits) in sides)
+		{
+			foreach (SpiritState spirit in spirits)
+			{
+				yield return (new Pet(uin, (byte)spirit.Index), spirit);
+			}
+		}
 	}
 
 	public void Reset()

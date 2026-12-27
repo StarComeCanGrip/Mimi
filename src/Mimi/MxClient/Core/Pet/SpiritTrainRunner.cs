@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using static MxClient.Core.Pet.SpiritTrainRules;
 
 namespace MxClient.Core.Pet;
 
@@ -104,23 +105,6 @@ public static class SpiritTrainRunner
     private static bool LoginExpired(SpiritTrainState state) =>
         !state.Ok && state.Message.Contains("签名校验失败") && state.Message.Contains("时间戳超时");
 
-    private static string? ValidatePet(SpiritTrainState state, int petId, long catchTime)
-    {
-        if (!state.Ok) return "培养已停止，查询宠物失败：" + state.Message;
-        if (catchTime <= 0 || state.PetId != petId || state.CatchTime != catchTime)
-            return "培养已停止，无法确认是所选宠物，请重新获取背包";
-        return state.Type is < 0 or > 5 ? "培养已停止，游戏返回了未知的亲密关系" : null;
-    }
-
-    private static int RemainingUses(SpiritTrainState state) =>
-        state.Limit <= 0 ? int.MaxValue : Math.Max(0, state.Limit - state.Times);
-
-    private static string? QuotaError(SpiritTrainState state, int? maxRounds)
-    {
-        if (!maxRounds.HasValue && state.Limit <= 0) return "培养已停止，游戏未返回今日培养次数上限";
-        return RemainingUses(state) == 0 ? "培养已停止，今日培养次数已用完" : null;
-    }
-
     private static async Task<SpiritTrainState> ReadStateAsync(SpiritTrainClient client, int petId, long catchTime,
         Action<string>? log, CancellationToken ct)
     {
@@ -160,8 +144,7 @@ public static class SpiritTrainRunner
             if (uses >= allowance || intimacy >= IntimacyCap)
                 break;
             bool free = string.IsNullOrEmpty(slot.ItemName);
-            if (slot.Count <= 0 || (!free && slot.ItemId <= 0) ||
-                (slot.Type >= 0 && slot.Type < before.Attrs.Count && before.Attrs[slot.Type] >= AttrCap))
+            if (!CanUseSlot(slot, before))
             {
                 skipped++;
                 continue;
@@ -201,9 +184,9 @@ public static class SpiritTrainRunner
                 log?.Invoke($"{slot.Slot}：使用 {slot.ItemName} ×{requested}，返回 {result.Message}，数量 {result.Num}，亲密度 {result.Intimacy}");
                 if (!result.Ok && result.Message.Trim() == "该属性已达上限") { skipped++; break; }
                 if (!result.Ok) return Fail("培养已停止，道具使用失败：" + result.Message);
-                if (result.Num > requested || (requested > 1 && result.Num <= 0))
+                int actual = ConfirmedUses(requested, result.Num);
+                if (actual == 0)
                     return Fail("培养已停止，游戏未确认本次实际培养数量");
-                int actual = requested == 1 ? 1 : result.Num;
                 if (actual < requested) batch = false;
                 if (applied == 0) usedSlots++;
                 applied += actual;

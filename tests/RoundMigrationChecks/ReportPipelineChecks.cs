@@ -62,22 +62,27 @@ sealed partial class RoundChecks
         ExpectBattle(battle, 0, InitialHp, InitialHp);
     }
 
-    private PipelineBattle NewBattle()
+    private PipelineBattle NewBattle(bool withReserves = false)
     {
         var model = Activator.CreateInstance(CombatType("CombatModel"))!;
         var rules = Activator.CreateInstance(CombatType("CombatRules"), model)!;
         var broadcast = Activator.CreateInstance(CombatType("BattleBroadcast"))!;
         var battle = new PipelineBattle(model, rules, broadcast);
-        Start(battle);
+        Start(battle, withReserves);
         return battle;
     }
 
-    private void Start(PipelineBattle battle)
+    private void Start(PipelineBattle battle, bool withReserves = false)
     {
         var opening = Payload("StartResponse", "CombatType", (byte)1);
         Set(opening, "CanCombat", (byte)1);
         AddLead(Get(opening, "MyInfo"), Player, 1);
         AddLead(Get(opening, "RivalInfo"), Rival, 2);
+        if (withReserves)
+        {
+            AddSpirit(Get(opening, "MyInfo"), 3, 2);
+            AddSpirit(Get(opening, "RivalInfo"), 4, 2);
+        }
         CombatType("CombatRound").GetMethod("Start", StaticMethods)!
             .Invoke(null, [battle.Model, battle.Rules, battle.Broadcast, opening, null]);
     }
@@ -86,8 +91,13 @@ sealed partial class RoundChecks
     {
         Set(side, "Id", owner);
         Set(side, "CIndex", (byte)1);
+        AddSpirit(side, spiritId, 1);
+    }
+
+    private void AddSpirit(object side, uint spiritId, int index)
+    {
         var spirit = Payload("SpiritInfo", "Id", spiritId);
-        Set(spirit, "Index", 1);
+        Set(spirit, "Index", index);
         Set(spirit, "CurHp", InitialHp);
         Set(spirit, "MaxHp", InitialHp);
         ((IList)Get(side, "Spirits")).Add(spirit);

@@ -1,24 +1,9 @@
-using System.Runtime.CompilerServices;
-
-
 namespace MxClient.Core.Combat;
 
 public sealed class CombatSessionOptions
 {
-
-	public bool NoAnimation { get; init; }
-
-	public bool AutoResLoad { get; init; }
-
-	public bool AutoMovieEnd { get; init; }
-
-	public bool AutoSkipAnimation { get; init; }
-
-	public CombatSessionOptions()
-	{
-		this.NoAnimation = true;
-		this.AutoResLoad = true;
-		this.AutoMovieEnd = true;
-		this.AutoSkipAnimation = true;
-	}
+	public bool NoAnimation { get; init; } = true;
+	public bool AutoResLoad { get; init; } = true;
+	public bool AutoMovieEnd { get; init; } = true;
+	public bool AutoSkipAnimation { get; init; } = true;
 }

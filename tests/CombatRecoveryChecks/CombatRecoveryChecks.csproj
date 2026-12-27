@@ -5,8 +5,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <MimiBuildDir Condition="'$(MimiBuildDir)' == ''">../../src/Mimi/bin/Debug/net8.0-windows</MimiBuildDir>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Mimi"><HintPath>../../src/Mimi/bin/Debug/net8.0-windows/Mimi.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mimi"><HintPath>$(MimiBuildDir)/Mimi.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

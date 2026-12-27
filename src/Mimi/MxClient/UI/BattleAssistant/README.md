@@ -1,6 +1,6 @@
 # 对战助手的宠物标记
 
-`GameForm.PetCards.cs` 从每次对战快照组装宠物卡片。`GameForm.CardMarks.cs` 收集标记，`FinalizeCardSummary` 应用显示设置和顺序，并生成播报摘要。卡片、设置和摘要使用同一个标记键，已有键也用于读取玩家保存的配置。
+`GameForm.PetCards.cs` 从每次对战快照组装宠物卡片。`GameForm.CardMarks.cs` 收集标记，`BattleCardProjection.cs` 填充技能与治疗目标，并用 `FinalizeCardSummary` 应用本次显示设置、排序和生成播报摘要。卡片、设置和摘要使用同一个标记键，已有键也用于读取玩家保存的配置。
 
 ## 添加宠物标记
 

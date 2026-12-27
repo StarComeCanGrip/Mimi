@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -473,171 +471,6 @@ public sealed class CraneResonanceMechanics
 	}
 
 	[CompilerGenerated]
-	private sealed class OptionsIterator : IEnumerable<bool>, IEnumerable, IEnumerator<bool>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private bool _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private byte mask;
-
-		public byte _003C_003E3__mask;
-
-		bool IEnumerator<bool>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public OptionsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-		}
-
-		private bool MoveNext()
-		{
-			while (true)
-			{
-				int num = _003C_003E1__state;
-				while (true)
-				{
-					IL_012b:
-					int num2;
-					int num3;
-					switch (num)
-					{
-					default:
-						num2 = 13;
-						goto IL_005a;
-					case 0:
-						_003C_003E1__state = -1;
-						goto IL_00d9;
-					case 1:
-						_003C_003E1__state = -1;
-						goto IL_0109;
-					case 2:
-						{
-							_003C_003E1__state = -1;
-							goto IL_0120;
-						}
-						IL_005a:
-						num3 = num2;
-						while (true)
-						{
-							switch (num3)
-							{
-							case 13:
-								return false;
-							case 5:
-								return true;
-							case 994:
-								break;
-							case 3:
-								goto end_IL_00c1;
-							default:
-								goto IL_00d9;
-							case 4:
-								goto IL_0103;
-							case 0:
-								goto IL_0120;
-							case 1:
-								goto IL_012b;
-							case 2:
-								goto end_IL_001d;
-							}
-							continue;
-							end_IL_00c1:
-							break;
-						}
-						goto IL_00c8;
-						IL_00c8:
-						_003C_003E2__current = true;
-						_003C_003E1__state = 2;
-						goto IL_0103;
-						IL_00d9:
-						if ((mask & 1) != 0)
-						{
-							_003C_003E2__current = false;
-							_003C_003E1__state = 1;
-							num2 = 5;
-							goto IL_005a;
-						}
-						goto IL_0109;
-						IL_0103:
-						return true;
-						IL_0109:
-						if ((mask & 2) != 0)
-						{
-							goto IL_00c8;
-						}
-						goto IL_0120;
-						IL_0120:
-						return false;
-						end_IL_001d:
-						break;
-					}
-					break;
-				}
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<bool> IEnumerable<bool>.GetEnumerator()
-		{
-			OptionsIterator optionsIterator;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				optionsIterator = this;
-			}
-			else
-			{
-				optionsIterator = new OptionsIterator(0);
-			}
-			optionsIterator.mask = _003C_003E3__mask;
-			return optionsIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<bool>)this).GetEnumerator();
-		}
-	}
-
-	[CompilerGenerated]
 	private CombatModel oHggh7P4cHb;
 
 	public const uint Species = 3266u;
@@ -783,14 +616,16 @@ public sealed class CraneResonanceMechanics
 		return false;
 	}
 
-	[IteratorStateMachine(typeof(OptionsIterator))]
 	private static IEnumerable<bool> Qu6ghgk0A3q(byte P_0)
 	{
-		//yield-return decompiler failed: Unable to find 'return true' for yield return
-		return new OptionsIterator(-2)
+		if ((P_0 & 1) != 0)
 		{
-			_003C_003E3__mask = P_0
-		};
+			yield return false;
+		}
+		if ((P_0 & 2) != 0)
+		{
+			yield return true;
+		}
 	}
 
 	private byte RflghHvG4eh(SpiritState P_0, uint P_1)

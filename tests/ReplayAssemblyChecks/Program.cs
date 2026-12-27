@@ -24,11 +24,39 @@ internal static class Program
         observations.Add(new{name,value=actual});
     }
 
+    private static void CheckCanceledQueries()
+    {
+        var cancellation = new CancellationToken(canceled: true);
+        var root = Path.Combine(Path.GetTempPath(), "Mimi-Canceled-" + Guid.NewGuid().ToString("N"));
+        var missing = Path.Combine(root, "unreadable.jsonl");
+        Type ReplayType(string name) => app.GetType("MxClient.Core.Replay." + name, true)!;
+
+        void ExpectCancellation(string type, string method, params object?[] arguments)
+        {
+            try
+            {
+                ReplayType(type).GetMethod(method, All)!.Invoke(null, arguments);
+                throw new InvalidOperationException(type + "." + method + " did not honor cancellation");
+            }
+            catch (TargetInvocationException error) when (error.InnerException is OperationCanceledException canceled)
+            {
+                Check(type + "." + method, canceled.CancellationToken == cancellation, true);
+            }
+        }
+
+        ExpectCancellation("ReplayFeed", "LoadFile", missing, cancellation);
+        ExpectCancellation("ReplayPlan", "LoadFile", missing, cancellation);
+        ExpectCancellation("Recovered.ReplayAccountStorage", "MigrateForQuery", root, 11u, null, DateTime.Today, cancellation);
+        var query = Enum.Parse(ReplayType("BattleHistoryQuery"), "LadderResults");
+        ExpectCancellation("RecordedBattleHistory", "ReadFromDirectory", query, 11u, 11u, null, cancellation, root, null, DateTime.Today);
+        Check("Canceled scan did not create the replay directory", Directory.Exists(root), false);
+    }
+
     [STAThread]
     private static void Main(string[] args)
     {
         bool deleteManyOnly = args.Length == 2 && args[0] == "--delete-many";
-        string output=Path.GetFullPath(args[deleteManyOnly ? 1 : 0]);
+        string output=Path.GetFullPath(args[deleteManyOnly || args[0] == "--cancellation" ? 1 : 0]);
         AssemblyLoadContext.Default.Resolving+=(_,name)=>
         {
             string file=Path.Combine(output,name.Name+".dll");
@@ -39,6 +67,12 @@ internal static class Program
         {
             CheckBatchDeletion();
             Console.WriteLine($"Passed {observations.Count} DeleteMany checks.");
+            return;
+        }
+        if (args[0] == "--cancellation")
+        {
+            CheckCanceledQueries();
+            Console.WriteLine($"Passed {observations.Count} replay cancellation checks.");
             return;
         }
         string root=Path.Combine(Path.GetTempPath(),"Mimi-ReplayChecks-"+Guid.NewGuid().ToString("N"));

@@ -509,7 +509,7 @@ internal sealed class QrCodeLoginForm : Form
 						_003CdeskUrl_003E5__2 = result2.Item2;
 						qrCodeLoginForm.k6SyxrvCF5n = item;
 						qrCodeLoginForm.gahyx5Av425 = DateTime.UtcNow.AddSeconds(170.0);
-						awaiter = CoreWebView2Environment.CreateAsync(null, Path.Combine(AppConfig.gJ1yIUQ1wcR(), "QrWebView2")).ConfigureAwait(continueOnCapturedContext: true).GetAwaiter();
+						awaiter = CoreWebView2Environment.CreateAsync(null, Path.Combine(AppConfig.WindowDirectory, "QrWebView2")).ConfigureAwait(continueOnCapturedContext: true).GetAwaiter();
 						if (!awaiter.IsCompleted)
 						{
 							_003C_003E1__state = 1;

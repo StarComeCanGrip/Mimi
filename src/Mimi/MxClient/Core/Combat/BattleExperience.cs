@@ -9,11 +9,11 @@ internal sealed record ExperienceBoard(int Weather, int WeatherLeft, bool MyBud,
 	AdvicePet[] Mine, AdvicePet[] Rival)
 {
 	internal static ExperienceBoard Capture(BattleState state) => new(state.WeatherId, state.WeatherLeft,
-		state.MyLingYa, state.RivalLingYa, Team(state.MySpirits, state.MyActiveIndex), Team(state.RivalSpirits, state.RivalActiveIndex));
+		state.MyLingYa, state.RivalLingYa, Team(state.MySpirits, state.MyActiveIndex, state.Round), Team(state.RivalSpirits, state.RivalActiveIndex, state.Round));
 
-	private static AdvicePet[] Team(List<SpiritState> team, int active) => team
+	private static AdvicePet[] Team(List<SpiritState> team, int active, uint round) => team
 		.Where(pet => pet.Id != 0 && pet.Index is >= 1 and <= 6).Take(6)
-		.Select(pet => AdviceBoard.Project(pet, pet.Index == active, null)).ToArray();
+		.Select(pet => AdviceBoard.Project(pet, pet.Index == active, null, round)).ToArray();
 }
 
 internal sealed record ExperienceAction(string Side, int Index, string Kind, byte Type, uint? Skill = null,

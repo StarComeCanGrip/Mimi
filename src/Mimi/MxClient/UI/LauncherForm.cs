@@ -2422,23 +2422,17 @@ public sealed class LauncherForm : ClientSurfaceForm
 
 	private void lCn9marl4F()
 	{
-		qQupl6gDLs = ((TAuktsCMHW() > 0f) ? TAuktsCMHW() : naT9tf7jCN((float)base.DeviceDpi / 96f, Screen.FromControl(this).WorkingArea.Size, ApplicationStartup.GetConfig().WindowScalePercent));
+		float scaleOverride = TAuktsCMHW();
+		qQupl6gDLs = scaleOverride > 0f ? scaleOverride : WindowScalePolicy.LauncherScale(
+			DeviceDpi / 96f, Screen.FromControl(this).WorkingArea.Size, ApplicationStartup.GetConfig().WindowScalePercent);
 		MinimumSize = Size.Empty;
 		MaximumSize = Size.Empty;
-		base.ClientSize = new Size((int)Math.Round(1080f * qQupl6gDLs), (int)Math.Round(680f * qQupl6gDLs));
-		Size size = (MaximumSize = base.Size);
-		Size minimumSize = size;
-		MinimumSize = minimumSize;
+		ClientSize = WindowScalePolicy.ScaledSize(WindowScalePolicy.LauncherSize, qQupl6gDLs);
+		MinimumSize = MaximumSize = Size;
 		licenseKeyInput.awUyeZ6cP7y(qQupl6gDLs);
 		ko8pJWTnNA.H9syi5MQJvl(qQupl6gDLs);
 		oMVpdRCLkh.H9syi5MQJvl(qQupl6gDLs);
 		vtR9CnDsC1();
-	}
-
-	internal static float naT9tf7jCN(float P_0, Size P_1, int P_2)
-	{
-		float num = Math.Min(((float)P_1.Width - 48f) / 1080f, ((float)P_1.Height - 48f) / 680f);
-		return Math.Max(0.72f, Math.Min(P_0, (num > 0f) ? num : 1f)) * ((float)P_2 / 100f);
 	}
 
 	private void NsT9wQubsH()

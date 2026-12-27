@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <MimiDirectory Condition="'$(MimiDirectory)' == ''">../../src/Mimi/bin/Release/net8.0-windows</MimiDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mimi" HintPath="$(MimiDirectory)/Mimi.dll" Private="false" />
+    <Reference Include="System.Text.Encoding.CodePages" HintPath="$(MimiDirectory)/System.Text.Encoding.CodePages.dll" />
+  </ItemGroup>
+</Project>

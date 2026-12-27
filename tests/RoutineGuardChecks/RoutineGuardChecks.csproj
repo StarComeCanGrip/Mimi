@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <MimiDirectory Condition="'$(MimiDirectory)' == ''">../../src/Mimi/bin/Release/net8.0-windows</MimiDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mimi">
+      <HintPath>$(MimiDirectory)/Mimi.dll</HintPath>
+      <ExternallyResolved>true</ExternallyResolved>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

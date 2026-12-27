@@ -105,44 +105,20 @@ public sealed class RoundDelayMonitor
 		return (byte)num2 != 0;
 	}
 
-	public bool MyReplacement(long now)
+	public bool MyReplacement(long now) => MyReplacement(now, afterFaint: false);
+
+	internal bool MyReplacement(long now, bool afterFaint)
 	{
-		int num2;
-		if (T3sHoD8CC4i && gOCHoJZuts2)
+		if (!Enabled || !gOCHoJZuts2) return false;
+		bool delayed = QXwHodSAdIh is long ready && now - ready > 9000 &&
+			(QNKHoYduBLO is not long ack || now - ack > 1000);
+		if (delayed) Count++;
+		if (QXwHodSAdIh.HasValue || afterFaint)
 		{
-			long? qXwHodSAdIh = QXwHodSAdIh;
-			if (qXwHodSAdIh.HasValue)
-			{
-				long valueOrDefault = qXwHodSAdIh.GetValueOrDefault();
-				if (now - valueOrDefault > 9000)
-				{
-					qXwHodSAdIh = QNKHoYduBLO;
-					if (!qXwHodSAdIh.HasValue)
-					{
-						num2 = 1;
-					}
-					else
-					{
-						long valueOrDefault2 = qXwHodSAdIh.GetValueOrDefault();
-						num2 = ((now - valueOrDefault2 > 1000) ? 1 : 0);
-						if (num2 == 0)
-						{
-							goto IL_008c;
-						}
-					}
-					Count++;
-				}
-				else
-				{
-					num2 = 0;
-				}
-				goto IL_008c;
-			}
+			QXwHodSAdIh = now;
+			QNKHoYduBLO = afterFaint ? null : now;
 		}
-		return false;
-		IL_008c:
-		QXwHodSAdIh = (QNKHoYduBLO = now);
-		return (byte)num2 != 0;
+		return delayed;
 	}
 
 	public RoundDelayMonitor()

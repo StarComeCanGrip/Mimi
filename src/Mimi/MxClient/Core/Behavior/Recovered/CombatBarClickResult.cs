@@ -6,5 +6,6 @@ internal enum CombatBarClickResult
 	Clicked,
 	Waiting,
 	SelectionBarClosed,
-	ActionChosen
+	ActionChosen,
+	Unknown
 }

@@ -180,6 +180,7 @@ internal sealed class BattleReplay
 internal sealed class BattleRecordingPanel
 {
     internal bool IsDisposed;
+    internal bool Disposing;
     internal string? Label="测试账号";
     internal string? Iihy5BH5Jkl()=>"selected";
     internal string? r9ly5Zg8dpB()=>Label;

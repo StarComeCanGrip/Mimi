@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -462,165 +461,6 @@ public sealed class AngelUpdateClient : IDisposable
 		}
 	}
 
-
-	[CompilerGenerated]
-	private sealed class ProbeRootsIterator : IEnumerable<string>, IEnumerable, IEnumerator<string>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private string _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private HashSet<string> _003Cseen_003E5__2;
-
-		private List<string>.Enumerator _003C_003E7__wrap2;
-
-		private DirectoryInfo _003Cdir_003E5__4;
-
-		private int _003Ci_003E5__5;
-
-		string IEnumerator<string>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public ProbeRootsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num != -3 && num != 1)
-			{
-				return;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally1();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				if (num != 0)
-				{
-					if (num == 1)
-					{
-						_003C_003E1__state = -3;
-						goto IL_00e7;
-					}
-					return false;
-				}
-				_003C_003E1__state = -1;
-				_003Cseen_003E5__2 = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-				List<string> list = new List<string>
-				{
-					AppContext.BaseDirectory,
-					Directory.GetCurrentDirectory()
-				};
-				_003C_003E7__wrap2 = list.GetEnumerator();
-				_003C_003E1__state = -3;
-				goto IL_010f;
-				IL_00e7:
-				_003Ci_003E5__5++;
-				_003Cdir_003E5__4 = _003Cdir_003E5__4.Parent;
-				goto IL_0082;
-				IL_0082:
-				if (_003Ci_003E5__5 >= 8 || _003Cdir_003E5__4 == null)
-				{
-					_003Cdir_003E5__4 = null;
-					goto IL_010f;
-				}
-				if (_003Cseen_003E5__2.Add(_003Cdir_003E5__4.FullName))
-				{
-					_003C_003E2__current = _003Cdir_003E5__4.FullName;
-					_003C_003E1__state = 1;
-					return true;
-				}
-				goto IL_00e7;
-				IL_010f:
-				if (!_003C_003E7__wrap2.MoveNext())
-				{
-					_003C_003Em__Finally1();
-					_003C_003E7__wrap2 = default(List<string>.Enumerator);
-					return false;
-				}
-				string current = _003C_003E7__wrap2.Current;
-				_003Cdir_003E5__4 = new DirectoryInfo(current);
-				_003Ci_003E5__5 = 0;
-				goto IL_0082;
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap2).Dispose();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<string> IEnumerable<string>.GetEnumerator()
-		{
-			ProbeRootsIterator result;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				result = this;
-			}
-			else
-			{
-				result = new ProbeRootsIterator(0);
-			}
-			return result;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<string>)this).GetEnumerator();
-		}
-	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
@@ -1192,11 +1032,20 @@ public sealed class AngelUpdateClient : IDisposable
 		return false;
 	}
 
-	[IteratorStateMachine(typeof(ProbeRootsIterator))]
 	private static IEnumerable<string> yo2gLAaBy7M()
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new ProbeRootsIterator(-2);
+		var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		foreach (string root in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
+		{
+			DirectoryInfo? directory = new DirectoryInfo(root);
+			for (int depth = 0; depth < 8 && directory != null; depth++, directory = directory.Parent)
+			{
+				if (seen.Add(directory.FullName))
+				{
+					yield return directory.FullName;
+				}
+			}
+		}
 	}
 
 	internal static SocketsHttpHandler USWgL1Z3IfV()

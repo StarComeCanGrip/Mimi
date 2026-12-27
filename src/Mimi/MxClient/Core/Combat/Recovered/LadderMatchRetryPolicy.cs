@@ -20,7 +20,7 @@ internal sealed class LadderMatchRetryPolicy
     private const uint CancelElementMatch = 722515;
     private const uint RetryRequestSerial = 1297630810;
     private const uint RankQuerySerial = 1297633346;
-    private const int RankReplyWaitMs = 1500;
+    private const int RankReplyWaitMs = 5000;
 
     // 0 表示禁止续匹；代次变化表示开关或模式已经改变，旧请求不能继续。
     private readonly Func<uint, uint, int> _getRetryGeneration;

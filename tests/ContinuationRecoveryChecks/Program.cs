@@ -190,7 +190,7 @@ internal static class Program
 
     private static Dictionary<string, string> CollectionHashes(object module) => module.GetType().GetFields(Fields)
         .Where(field => field.GetValue(module) is IEnumerable and not string)
-        .ToDictionary(field => field.Name, field => Hash(field.GetValue(module)));
+        .ToDictionary(SnapshotKey, field => Hash(field.GetValue(module)));
 
     private static string Hash(object? value)
     {
@@ -222,9 +222,55 @@ internal static class Program
             }
             if (value is IEnumerable sequence)
                 return sequence.Cast<object?>().Select(item => Snapshot(item, path, depth + 1)).ToArray();
-            return type.GetFields(Fields).OrderBy(field => field.Name)
-                .ToDictionary(field => field.Name, field => Snapshot(field.GetValue(value), path, depth + 1));
+            return type.GetFields(Fields).OrderBy(SnapshotKey)
+                .ToDictionary(SnapshotKey, field => Snapshot(field.GetValue(value), path, depth + 1));
         }
         finally { if (!type.IsValueType) path.Remove(value); }
     }
+
+    private static string SnapshotKey(FieldInfo field) => (field.DeclaringType?.FullName, field.Name) switch
+    {
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_model") => "fwNg2UbQpOK",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_cycles") => "lsNg2m4WKBE",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_settlement") => "h43g2tnMIqK",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_activeSlots") => "L8rg2wyGQvx",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_hp") => "Tycg2Ck6SN6",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_actedOwners") => "tk3g2hYZ04p",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_readouts") => "IgIg2XcTZlq",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_holyEffects") => "cFJg2RkJySa",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_notices") => "osGg2Qw6p2I",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_reportedPhases") => "cOwg2N2F1lO",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_suppressedCasts") => "JOhg22cBXyp",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_order") => "jGtg293wEE1",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_observing") => "oYmg2kkBPbK",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics", "_round") => "IC2g2pnIrcM",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+Pet", "<Uin>k__BackingField") => "OVUEWNmsvar",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+Pet", "<Index>k__BackingField") => "pDxEW2X7niB",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+Cycle", "<Start>k__BackingField") => "WwZEqumhulR",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+Cycle", "<Last>k__BackingField") => "eoeEqKpZvMR",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+Cycle", "<Phase>k__BackingField") => "vSeEqPMaQTC",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+HolyEffect", "<Start>k__BackingField") => "qxMEq7Lchb2",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+HolyEffect", "<Notified>k__BackingField") => "zgwEqapfJEK",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+HolyEffect", "<LeaveOrder>k__BackingField") => "PguEq3IGcZm",
+        ("MxClient.Core.Combat.ExplicitContinuationMechanics+HolyEffect", "<SwitchedOut>k__BackingField") => "TxfEqVRpPQq",
+        ("MxClient.Core.Combat.GuardState", "_turns") => "p2Kgi4WIvXU",
+        ("MxClient.Core.Combat.SpiritState", "<GuardReceipts>k__BackingField") => "YhAgFalWoDZ",
+        ("MxClient.Core.Combat.SpiritState", "<GuardReceiptRound>k__BackingField") => "fJugF3djDfk",
+        ("MxClient.Core.Combat.Recovered.SummaryGuardReceipt", "<Skill>k__BackingField") => "vHug1xipDcN",
+        ("MxClient.Core.Combat.Recovered.SummaryGuardReceipt", "<EndsAt>k__BackingField") => "hXLg1cjimE5",
+        ("MxClient.Core.Combat.Recovered.SummaryGuardReceipt", "<Exact>k__BackingField") => "Nmwg1r46T9k",
+        ("MxClient.Core.Combat.Recovered.SummaryGuardReceipt", "<FromThoughtModel>k__BackingField") => "RPvg15aqgdh",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<Turns>k__BackingField") => "G0fuU4wXuFi",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<Trigger>k__BackingField") => "OQDuUeGoRy6",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<TargetBound>k__BackingField") => "S2auUixQ4P7",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<HealingReceipt>k__BackingField") => "Au6uUF5NGaI",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<MissApplies>k__BackingField") => "aCMuU74LN9P",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<EmptyStart>k__BackingField") => "m7yuUnPVuE4",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<GuardReceipt>k__BackingField") => "nWiuUaZXyc5",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<MinimumTurns>k__BackingField") => "SoPuU32FdIH",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<TargetActionReceipt>k__BackingField") => "CfEuUlvQTj5",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<IncomingDamageReceipt>k__BackingField") => "kPouUIhmOlT",
+        ("MxClient.Core.Combat.Recovered.ImplicitContinuationCatalog+Window", "<UseGuardDuration>k__BackingField") => "okpuUWecdZx",
+        _ => field.Name
+    };
 }

@@ -143,148 +143,6 @@ public static class SkillTraits
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class TipControlHighlightsIterator : IEnumerable<(int Start, int Length)>, IEnumerable, IEnumerator<(int Start, int Length)>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private (int Start, int Length) _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private string tip;
-
-		public string _003C_003E3__tip;
-
-		private IEnumerator _003C_003E7__wrap1;
-
-		(int Start, int Length) IEnumerator<(int Start, int Length)>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public TipControlHighlightsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num != -3 && num != 1)
-			{
-				return;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally1();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				switch (_003C_003E1__state)
-				{
-				case 0:
-				{
-					_003C_003E1__state = -1;
-					int num = tip.IndexOf("\n描述: ", StringComparison.Ordinal);
-					if (num < 0)
-					{
-						return false;
-					}
-					_003C_003E7__wrap1 = aHKH5l9FHNZ.Matches(tip, num + "\n描述: ".Length).GetEnumerator();
-					_003C_003E1__state = -3;
-					break;
-				}
-				case 1:
-					_003C_003E1__state = -3;
-					break;
-				default:
-					return false;
-				}
-				if (!_003C_003E7__wrap1.MoveNext())
-				{
-					_003C_003Em__Finally1();
-					_003C_003E7__wrap1 = null;
-					return false;
-				}
-				Match match = (Match)_003C_003E7__wrap1.Current;
-				_003C_003E2__current = (Start: match.Index, Length: match.Length);
-				_003C_003E1__state = 1;
-				return true;
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap1 is IDisposable disposable)
-			{
-				disposable.Dispose();
-			}
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<(int Start, int Length)> IEnumerable<(int Start, int Length)>.GetEnumerator()
-		{
-			TipControlHighlightsIterator tipControlHighlightsIterator;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				tipControlHighlightsIterator = this;
-			}
-			else
-			{
-				tipControlHighlightsIterator = new TipControlHighlightsIterator(0);
-			}
-			tipControlHighlightsIterator.tip = _003C_003E3__tip;
-			return tipControlHighlightsIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<(int, int)>)this).GetEnumerator();
-		}
-	}
 
 	private static readonly Regex aHKH5l9FHNZ;
 
@@ -326,14 +184,15 @@ public static class SkillTraits
 		return false;
 	}
 
-	[IteratorStateMachine(typeof(TipControlHighlightsIterator))]
 	public static IEnumerable<(int Start, int Length)> TipControlHighlights(string tip)
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new TipControlHighlightsIterator(-2)
-		{
-			_003C_003E3__tip = tip
-		};
+		const string marker = "\n描述: ";
+		int description = tip.IndexOf(marker, StringComparison.Ordinal);
+		if (description < 0)
+			yield break;
+
+		foreach (Match match in aHKH5l9FHNZ.Matches(tip, description + marker.Length))
+			yield return (match.Index, match.Length);
 	}
 
 	public static string ElementName(int property)

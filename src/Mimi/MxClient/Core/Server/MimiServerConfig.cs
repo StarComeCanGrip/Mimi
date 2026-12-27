@@ -155,14 +155,14 @@ public static class MimiServerConfig
 			string environmentVariable = Environment.GetEnvironmentVariable("TIANJI_LICENSE_CACHE");
 			if (!string.IsNullOrWhiteSpace(environmentVariable))
 			{
-				if (AppConfig.gWZyIBEQE4c() <= 1)
+				if (AppConfig.WindowSlot <= 1)
 				{
 					return environmentVariable.Trim();
 				}
 				string fullPath = Path.GetFullPath(environmentVariable.Trim());
-				return Path.Combine(AppConfig.WRryIWlI1Si(Path.GetDirectoryName(fullPath), AppConfig.gWZyIBEQE4c()), Path.GetFileName(fullPath));
+				return Path.Combine(AppConfig.GetWindowDirectory(Path.GetDirectoryName(fullPath), AppConfig.WindowSlot), Path.GetFileName(fullPath));
 			}
-			return Path.Combine(AppConfig.gJ1yIUQ1wcR(), "license-server.json");
+			return Path.Combine(AppConfig.WindowDirectory, "license-server.json");
 		}
 	}
 

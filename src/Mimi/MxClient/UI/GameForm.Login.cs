@@ -15,7 +15,7 @@ public sealed partial class GameForm
     {
         try
         {
-            string profileDirectory = AppConfig.iaTyIt0hbDa();
+            string profileDirectory = AppConfig.BrowserDirectory;
             Directory.CreateDirectory(profileDirectory);
             bool? needsMapping = await NetworkConnectivityDiagnostics.f64grJhAq2M();
             if (!FLKI6EbGs6(view))

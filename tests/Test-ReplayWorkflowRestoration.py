@@ -48,12 +48,13 @@ def extract(source, name):
 
 for variant in args.variant:
     if variant == 'restored':
-        files = sorted(args.restored.glob('GameForm.*Replay*.cs'))
-        assert len(files)==4, files
+        files = [args.restored / f'GameForm.{part}.cs' for part in
+                 ('ReplayLibrary', 'ReplayPlayback', 'InGameReplay', 'InGameReplaySession')]
         code = '\n'.join(p.read_text(encoding='utf-8-sig') for p in files)
         names = json.loads(args.names.read_text(encoding='utf-8-sig')) if args.names else {}
         members = '\n'.join(extract(code,names.get(n,n)) for n in methods)
         members += '\n'+'\n'.join(extract(code,n) for n in ['ReplayRemovalSession','BroadcastReplaySession','InGameReplaySession'])
+        members = rename(members, {'PruneReplayAccount': 'jWcWWYZS8Q'})
         hashes = {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     else:
         code = args.original.read_text(encoding='utf-8-sig')

@@ -73,17 +73,40 @@ internal sealed class AdviceConsole : IDisposable
 			if (!Console.IsInputRedirected) return 1;
 			using var input = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
 			if (!AllocConsole()) return 1;
+			DisableQuickEdit();
 			Console.Title = "Mimi · Codex 实时选招";
 			using var output = File.OpenHandle(@"\\.\CONOUT$", FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
 			while (input.ReadLine() is string line)
 			{
 				string text = line + Environment.NewLine;
-				if (!WriteConsoleW(output, text, text.Length, out _, IntPtr.Zero)) return 1;
+				while (text.Length > 0)
+				{
+					if (!WriteConsoleW(output, text, text.Length, out int written, IntPtr.Zero) || written <= 0) return 1;
+					text = text[written..];
+				}
 			}
 			return 0;
 		}
 		catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException) { return 1; }
 	}
+
+	private static void DisableQuickEdit()
+	{
+		const uint quickEdit = 0x0040, extendedFlags = 0x0080;
+		try
+		{
+			using var keyboard = File.OpenHandle(@"\\.\CONIN$", FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+			if (GetConsoleMode(keyboard, out uint mode))
+				SetConsoleMode(keyboard, (mode | extendedFlags) & ~quickEdit);
+		}
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+	}
+
+	[DllImport("kernel32.dll")]
+	private static extern bool GetConsoleMode(SafeFileHandle input, out uint mode);
+
+	[DllImport("kernel32.dll")]
+	private static extern bool SetConsoleMode(SafeFileHandle input, uint mode);
 
 	[DllImport("kernel32.dll")]
 	private static extern bool AllocConsole();

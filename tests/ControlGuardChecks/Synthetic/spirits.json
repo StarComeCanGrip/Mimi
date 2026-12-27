@@ -1,0 +1,13 @@
+[
+  { "Id": 1, "Features": [1, 21] },
+  { "Id": 2, "Features": [4] },
+  { "Id": 3, "Features": [7] },
+  { "Id": 4, "Features": [7, 4] },
+  { "Id": 5, "Features": [4, 7] },
+  { "Id": 6, "Features": [4, 4] },
+  { "Id": 7, "Features": [7, 7] },
+  { "Id": 8, "Features": [] },
+  { "Id": 9, "Features": [4, 7, 1] },
+  { "Id": 10, "Features": [0, 7] },
+  { "Id": 11, "Features": [4, 22] }
+]

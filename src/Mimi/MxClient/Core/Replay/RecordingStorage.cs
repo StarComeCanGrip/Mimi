@@ -1,15 +1,12 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 
 namespace MxClient.Core.Replay;
 
-internal sealed record RecordingStorage
+internal sealed partial record RecordingStorage(string VideoDirectory, string ReplayDirectory, decimal VideoLimitGb)
 {
 	private static class Shared
 	{
@@ -48,39 +45,12 @@ internal sealed record RecordingStorage
 						_lastRead = lastWriteTimeUtc;
 					}
 				}
-				catch (Exception ex) when (((Func<bool>)delegate
-				{
-					// Could not convert BlockContainer to single expression
-					Exception ex2 = ex;
-					return ((Func<bool>)(() => (ex2 is IOException || ex2 is UnauthorizedAccessException || ex2 is JsonException || ex2 is ArgumentException) ? true : false))();
-				}).Invoke())
+				catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
 				{
 				}
 			}
 		}
 	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope43_0
-	{
-		public bool legacy;
-	}
-
-	[CompilerGenerated]
-	private Type EqualityContract
-	{
-		[CompilerGenerated]
-		get
-		{
-			return typeof(RecordingStorage);
-		}
-	}
-
-	public string VideoDirectory { get; init; }
-
-	public string ReplayDirectory { get; init; }
-
-	public decimal VideoLimitGb { get; init; }
 
 	internal static RecordingStorage Default => new RecordingStorage(Path.Combine(AppConfig.OwnDir, "videos"), Path.Combine(AppConfig.OwnDir, "replays"), 1m);
 
@@ -104,13 +74,6 @@ internal sealed record RecordingStorage
 
 	internal const string TrimMutex = "Local\\Tianji.RecordingStorage.Trim";
 
-	public RecordingStorage(string VideoDirectory, string ReplayDirectory, decimal VideoLimitGb)
-	{
-		this.VideoDirectory = VideoDirectory;
-		this.ReplayDirectory = ReplayDirectory;
-		this.VideoLimitGb = VideoLimitGb;
-	}
-
 	private static RecordingStorage ReadFile(string path)
 	{
 		try
@@ -130,25 +93,15 @@ internal sealed record RecordingStorage
 
 	internal RecordingStorage Checked()
 	{
-		if (!(VideoLimitGb < 0.1m) && !(VideoLimitGb > 1000000m))
-		{
-			if (!Path.IsPathFullyQualified(VideoDirectory) || !Path.IsPathFullyQualified(ReplayDirectory))
-			{
-				throw new ArgumentException("请选择完整的文件夹路径。");
-			}
-			string text = Path.TrimEndingDirectorySeparator(Path.GetFullPath(VideoDirectory));
-			string text2 = Path.TrimEndingDirectorySeparator(Path.GetFullPath(ReplayDirectory));
-			if (!ContainsFolder(text, text2) && !ContainsFolder(text2, text))
-			{
-				return this with
-				{
-					VideoDirectory = text,
-					ReplayDirectory = text2
-				};
-			}
+		if (VideoLimitGb is < MinGb or > MaxGb)
+			throw new ArgumentException("请填写有效的录屏上限。");
+		if (!Path.IsPathFullyQualified(VideoDirectory) || !Path.IsPathFullyQualified(ReplayDirectory))
+			throw new ArgumentException("请选择完整的文件夹路径。");
+		string video = Path.TrimEndingDirectorySeparator(Path.GetFullPath(VideoDirectory));
+		string replay = Path.TrimEndingDirectorySeparator(Path.GetFullPath(ReplayDirectory));
+		if (ContainsFolder(video, replay) || ContainsFolder(replay, video))
 			throw new ArgumentException("录屏和游戏回放要分别存放，两个文件夹不能相同或互相包含。");
-		}
-		throw new ArgumentException("请填写有效的录屏上限。");
+		return this with { VideoDirectory = video, ReplayDirectory = replay };
 	}
 
 	internal static bool ContainsFolder(string parent, string path)
@@ -187,7 +140,7 @@ internal sealed record RecordingStorage
 
 	internal static RecordingStorage Save(RecordingStorage before, RecordingStorage chosen, bool requireUnchanged = false)
 	{
-		using Mutex mutex = new Mutex(initiallyOwned: false, "Local\\Tianji.RecordingStorage.Settings");
+		using var mutex = new Mutex(false, SettingsMutex);
 		try
 		{
 			if (!mutex.WaitOne(3000))
@@ -202,44 +155,41 @@ internal sealed record RecordingStorage
 		{
 			lock (Shared.Gate)
 			{
-				RecordingStorage recordingStorage = ReadFile(Shared.FileName);
-				if (!requireUnchanged || !(before != recordingStorage))
+				var current = ReadFile(Shared.FileName);
+				if (requireUnchanged && before != current)
+					throw new IOException("存储设置已在其他窗口修改，请重新打开确认迁移位置。");
+				var updated = Merge(before, chosen, current);
+				if (!SameFolder(current.VideoDirectory, updated.VideoDirectory)) CheckWritable(updated.VideoDirectory);
+				if (!SameFolder(current.ReplayDirectory, updated.ReplayDirectory)) CheckWritable(updated.ReplayDirectory);
+				Directory.CreateDirectory(AppConfig.OwnDir);
+				string temporary = Shared.FileName + "." + Guid.NewGuid().ToString("N") + ".tmp";
+				try
 				{
-					RecordingStorage recordingStorage2 = new RecordingStorage(SameFolder(before.VideoDirectory, chosen.VideoDirectory) ? recordingStorage.VideoDirectory : chosen.VideoDirectory, SameFolder(before.ReplayDirectory, chosen.ReplayDirectory) ? recordingStorage.ReplayDirectory : chosen.ReplayDirectory, (before.VideoLimitGb == chosen.VideoLimitGb) ? recordingStorage.VideoLimitGb : chosen.VideoLimitGb).Checked();
-					recordingStorage2 = recordingStorage2 with
-					{
-						PreviousVideoDirectory = (SameFolder(recordingStorage.VideoDirectory, recordingStorage2.VideoDirectory) ? recordingStorage.PreviousVideoDirectory : recordingStorage.VideoDirectory),
-						PreviousReplayDirectory = (SameFolder(recordingStorage.ReplayDirectory, recordingStorage2.ReplayDirectory) ? recordingStorage.PreviousReplayDirectory : recordingStorage.ReplayDirectory)
-					};
-					if (!SameFolder(recordingStorage.VideoDirectory, recordingStorage2.VideoDirectory))
-					{
-						CheckWritable(recordingStorage2.VideoDirectory);
-					}
-					if (!SameFolder(recordingStorage.ReplayDirectory, recordingStorage2.ReplayDirectory))
-					{
-						CheckWritable(recordingStorage2.ReplayDirectory);
-					}
-					Directory.CreateDirectory(AppConfig.OwnDir);
-					string text = Shared.FileName + "." + Guid.NewGuid().ToString("N") + ".tmp";
-					try
-					{
-						File.WriteAllText(text, JsonSerializer.Serialize(recordingStorage2));
-						File.Move(text, Shared.FileName, overwrite: true);
-					}
-					finally
-					{
-						File.Delete(text);
-					}
-					Volatile.Write(ref Shared.Value, recordingStorage2);
-					return recordingStorage2;
+					File.WriteAllText(temporary, JsonSerializer.Serialize(updated));
+					File.Move(temporary, Shared.FileName, overwrite: true);
 				}
-				throw new IOException("存储设置已在其他窗口修改，请重新打开确认迁移位置。");
+				finally { File.Delete(temporary); }
+				Volatile.Write(ref Shared.Value, updated);
+				return updated;
 			}
 		}
 		finally
 		{
 			mutex.ReleaseMutex();
 		}
+	}
+
+	internal static RecordingStorage Merge(RecordingStorage before, RecordingStorage chosen, RecordingStorage current)
+	{
+		var merged = new RecordingStorage(
+			SameFolder(before.VideoDirectory, chosen.VideoDirectory) ? current.VideoDirectory : chosen.VideoDirectory,
+			SameFolder(before.ReplayDirectory, chosen.ReplayDirectory) ? current.ReplayDirectory : chosen.ReplayDirectory,
+			before.VideoLimitGb == chosen.VideoLimitGb ? current.VideoLimitGb : chosen.VideoLimitGb).Checked();
+		return merged with
+		{
+			PreviousVideoDirectory = SameFolder(current.VideoDirectory, merged.VideoDirectory) ? current.PreviousVideoDirectory : current.VideoDirectory,
+			PreviousReplayDirectory = SameFolder(current.ReplayDirectory, merged.ReplayDirectory) ? current.PreviousReplayDirectory : current.ReplayDirectory
+		};
 	}
 
 	private static void CheckWritable(string directory)
@@ -252,161 +202,5 @@ internal sealed record RecordingStorage
 	internal static string VideoName(string kind, DateTime now)
 	{
 		return $"米米{kind}_{now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)}_{Guid.NewGuid():N}.mp4";
-	}
-
-	internal static bool IsAutomaticVideo(FileInfo file, bool allowLegacy)
-	{
-		if ((file.Attributes & FileAttributes.ReparsePoint) == 0)
-		{
-			string[] array = Path.GetFileNameWithoutExtension(file.Name).Split('_');
-			bool flag = (uint)(array.Length - 3) <= 1u;
-			if (flag)
-			{
-				bool flag2;
-				switch (array[0])
-				{
-				default:
-					flag2 = false;
-					break;
-				case "天机天梯":
-				case "天机对战":
-				case "天机回放":
-				case "米米天梯":
-				case "米米对战":
-				case "米米回放":
-					flag2 = true;
-					break;
-				}
-				flag = flag2;
-			}
-			if (!flag || !DateTime.TryParseExact(array[1] + "_" + array[2], "yyyyMMdd_HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var _))
-			{
-				return false;
-			}
-			Guid result2;
-			if (array.Length != 3)
-			{
-				return Guid.TryParseExact(array[3], "N", out result2);
-			}
-			return allowLegacy;
-		}
-		return false;
-	}
-
-	internal static void TrimVideos(string directory, long limit)
-	{
-		if (!Directory.Exists(directory))
-		{
-			return;
-		}
-		using Mutex mutex = new Mutex(initiallyOwned: false, "Local\\Tianji.RecordingStorage.Trim");
-		try
-		{
-			if (!mutex.WaitOne(5000))
-			{
-				return;
-			}
-		}
-		catch (AbandonedMutexException)
-		{
-		}
-		try
-		{
-			CallbackScope43_0 CS_0024_003C_003E8__locals2 = new CallbackScope43_0();
-			CS_0024_003C_003E8__locals2.legacy = SameFolder(directory, Default.VideoDirectory);
-			EnumerationOptions enumerationOptions = new EnumerationOptions
-			{
-				AttributesToSkip = FileAttributes.ReparsePoint
-			};
-			List<FileInfo> list = (from f in new DirectoryInfo(directory).EnumerateFiles("*.mp4", enumerationOptions)
-				where IsAutomaticVideo(f, CS_0024_003C_003E8__locals2.legacy)
-				orderby f.LastWriteTimeUtc
-				select f).ThenBy<FileInfo, string>((FileInfo f) => f.Name, StringComparer.Ordinal).ToList();
-			long num = list.Sum((FileInfo f) => f.Length);
-			Exception obj2 = default(Exception);
-			Unsafe.SkipInit<Exception>(out obj2);
-			int result = default(int);
-			Unsafe.SkipInit<int>(out result);
-			Exception ex3 = null;
-			bool flag = false;
-			Exception obj3 = default(Exception);
-			foreach (FileInfo item in list)
-			{
-				if (num <= limit)
-				{
-					break;
-				}
-				try
-				{
-					using (new FileStream(item.FullName, FileMode.Open, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose))
-					{
-					}
-					num -= item.Length;
-				}
-				catch (FileNotFoundException)
-				{
-					num -= item.Length;
-				}
-				catch (Exception ex5) when (((Func<bool>)delegate
-				{
-					// Could not convert BlockContainer to single expression
-					obj3 = ex5;
-					return ((Func<bool>)delegate
-					{
-						obj2 = obj3;
-						if (obj2 == null)
-						{
-							result = 0;
-						}
-						else
-						{
-							ex3 = obj2;
-							if (ex3 is IOException || ex3 is UnauthorizedAccessException)
-							{
-								flag = true;
-							}
-							else
-							{
-								flag = false;
-							}
-							result = (flag ? 1 : 0);
-						}
-						return (byte)result != 0;
-					})();
-				}).Invoke())
-				{
-				}
-			}
-		}
-		catch (Exception ex6) when (((Func<bool>)delegate
-		{
-			// Could not convert BlockContainer to single expression
-			Exception ex7 = ex6;
-			return ((Func<bool>)(() => (ex7 is IOException || ex7 is UnauthorizedAccessException) ? true : false))();
-		}).Invoke())
-		{
-		}
-		finally
-		{
-			mutex.ReleaseMutex();
-		}
-	}
-
-	[CompilerGenerated]
-	private RecordingStorage(RecordingStorage original)
-	{
-		VideoDirectory = original.VideoDirectory;
-		ReplayDirectory = original.ReplayDirectory;
-		VideoLimitGb = original.VideoLimitGb;
-		PreviousVideoDirectory = original.PreviousVideoDirectory;
-		PreviousReplayDirectory = original.PreviousReplayDirectory;
-	}
-
-	[CompilerGenerated]
-	public void Deconstruct(out string VideoDirectory, out string ReplayDirectory, out decimal VideoLimitGb)
-	{
-		VideoDirectory = this.VideoDirectory;
-		ReplayDirectory = this.ReplayDirectory;
-		VideoLimitGb = this.VideoLimitGb;
 	}
 }

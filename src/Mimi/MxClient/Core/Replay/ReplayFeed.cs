@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using System.Threading;
 
 namespace MxClient.Core.Replay;
 
@@ -31,11 +32,15 @@ public sealed class ReplayFeed
 		_items = items;
 	}
 
-	public static ReplayFeed Load(string file)
+	public static ReplayFeed Load(string file) => LoadFile(file, CancellationToken.None);
+
+	internal static ReplayFeed LoadFile(string file, CancellationToken cancellation)
 	{
+		cancellation.ThrowIfCancellationRequested();
 		var items = new List<Item>();
 		foreach (string line in File.ReadLines(file))
 		{
+			cancellation.ThrowIfCancellationRequested();
 			if (string.IsNullOrWhiteSpace(line))
 				continue;
 			try
@@ -62,6 +67,7 @@ public sealed class ReplayFeed
 				// A malformed JSONL entry must not discard the other recorded frames.
 			}
 		}
+		cancellation.ThrowIfCancellationRequested();
 		items.Sort((left, right) => left.Ts.CompareTo(right.Ts));
 		return new ReplayFeed(file, items);
 	}

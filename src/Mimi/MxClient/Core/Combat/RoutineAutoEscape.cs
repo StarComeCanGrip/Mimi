@@ -4,40 +4,14 @@ public static class RoutineAutoEscape
 {
 	public const int SilentMs = 4000;
 
-	public static bool IsPlayerBattle(byte combatType)
-	{
-		if (combatType != 3 && combatType != 17 && combatType != 21)
-		{
-			return false;
-		}
-		return true;
-	}
+	public static bool IsPlayerBattle(byte combatType) => combatType is 3 or 17 or 21;
 
-	public static bool MayEscape(bool currentBattleByRoutine, byte combatType)
-	{
-		bool flag = currentBattleByRoutine;
-		if (flag)
-		{
-			bool flag2 = (uint)(combatType - 1) <= 1u;
-			flag = flag2;
-		}
-		return flag;
-	}
+	public static bool MayEscape(bool currentBattleByRoutine, byte combatType) => currentBattleByRoutine && combatType is 1 or 2;
 
 	public static string Why(bool currentBattleByRoutine, byte combatType)
 	{
-		if (!MayEscape(currentBattleByRoutine, combatType))
-		{
-			if (currentBattleByRoutine)
-			{
-				if (IsPlayerBattle(combatType))
-				{
-					return $"玩家对战（combatType={combatType}），不自动逃";
-				}
-				return $"类型未知（combatType={combatType}），不自动逃";
-			}
-			return $"这场不是例程开的（combatType={combatType}）";
-		}
-		return "";
+		if (!currentBattleByRoutine) return $"这场不是例程开的（combatType={combatType}）";
+		if (MayEscape(currentBattleByRoutine, combatType)) return "";
+		return IsPlayerBattle(combatType) ? $"玩家对战（combatType={combatType}），不自动逃" : $"类型未知（combatType={combatType}），不自动逃";
 	}
 }

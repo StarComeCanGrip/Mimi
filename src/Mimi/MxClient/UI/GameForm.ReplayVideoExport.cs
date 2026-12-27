@@ -33,19 +33,19 @@ public sealed partial class GameForm
             _recordingPanel?.SetStatus("请在游戏回放文件夹以外的位置保存 MP4 视频");
             return;
         }
-        if (!IsSelectedReplayCurrent(file)) return;
+        if (IsDisposed || Disposing || _fastVideoCancellation != null || _replayCancellation != null || !IsSelectedReplayCurrent(file)) return;
         using var cancellation = new CancellationTokenSource();
         _fastVideoCancellation = cancellation;
-        _recordingPanel?.SetVideoExporting(true);
         void Report(string message)
         {
-            if (IsDisposed || Disposing) return;
+            if (IsDisposed || Disposing || _fastVideoCancellation != cancellation) return;
             SetStatus(message);
             if (_recordingPanel is { IsDisposed: false } panel) panel.SetStatus(message);
         }
         var clock = Stopwatch.StartNew();
         try
         {
+            if (_recordingPanel is { IsDisposed: false } panel) panel.SetVideoExporting(true);
             await FastReplayVideoExporter.ExportAsync(file, dialog.FileName, mirror, cancellation.Token,
                 new Progress<string>(Report));
             Report($"视频已保存（{clock.Elapsed.TotalSeconds:F1} 秒）：{dialog.FileName}");
@@ -55,7 +55,7 @@ public sealed partial class GameForm
         finally
         {
             _fastVideoCancellation = null;
-            if (_recordingPanel is { IsDisposed: false } panel) panel.SetVideoExporting(false);
+            if (!IsDisposed && !Disposing && _recordingPanel is { IsDisposed: false } panel) panel.SetVideoExporting(false);
         }
     }
 }

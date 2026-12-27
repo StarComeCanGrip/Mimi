@@ -50,7 +50,10 @@ sealed partial class RoundChecks(Assembly mimi)
             ("ReceiveReport rejects stale settled reports", CheckLateReport),
             ("ReceiveReport holds and merges knockout fragments", CheckPendingMerge),
             ("Ready settles a pending knockout report", CheckReadyFlush),
-            ("Start discards the previous battle's pending report", CheckStartReset)
+            ("Start discards the previous battle's pending report", CheckStartReset),
+            ("repeated switches and Ready yield one entry per round", CheckRepeatedEntry),
+            ("Switch settles a pending knockout before announcing the replacement", CheckKnockoutEntry),
+            ("Start discards deferred entries before reusing the same round", CheckEntryReset)
         ];
 
         int failures = 0;

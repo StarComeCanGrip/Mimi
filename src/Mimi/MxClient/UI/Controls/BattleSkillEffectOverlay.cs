@@ -77,7 +77,7 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		UpdatePresentation(state, showXiaoyu, showEnergy, showDew, true, true, null);
 
 	internal void UpdatePresentation(BattleState? state, bool showXiaoyu, bool showEnergy, bool showDew,
-		bool showSword, bool showDragon, BattleAdvice? advice)
+		bool showSword, bool showDragon, BattleAdvice? advice, CombatCatalog? adviceCatalog = null)
 	{
 		if (IsDisposed || Disposing) return;
 		SpiritState? active = state?.MyActive;
@@ -91,7 +91,7 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		bool changed = false;
 		string switchLabel = "";
 		if (advice is { Slot: < 0 } && state != null && state.MySpirits.Exists(pet => pet.Index == -advice.Slot && BattleAdvisor.CanEnter(state, pet)))
-			switchLabel = $"★ {(advice.FromCodex ? "AI" : "本地")}推荐换宠 → {-advice.Slot}号 {advice.SwitchName}\n✓ {advice.Reason}";
+			switchLabel = $"★ {(advice.FromCodex ? "AI" : "本地")}{(active?.Died == true ? "阵亡补位" : "推荐换宠")} → {-advice.Slot}号 {advice.SwitchName}\n✓ {advice.Reason}";
 		if (_switchLabel != switchLabel)
 		{
 			_switchLabel = switchLabel;
@@ -115,6 +115,12 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 						? FrostSwordSkillDisplay.GetEffectLabel(active.SkillIds[slot], active, rival!, state!.RivalSpirits)
 						: XiaoyuSkillDisplay.GetEffectLabel(active.SkillIds[slot], active, rival!, state!.RivalSpirits);
 			}
+			if (active is { Died: false } && rival is { Died: false } && adviceCatalog?.Skill(active.SkillIds[slot]) is { } move &&
+				AdviceGuard.For(active, move, state!.Weather.ActiveId) is { } guard)
+			{
+				string hint = guard.Label + (active.KnownPpAt(slot) == 0 ? "·PP耗尽" : "");
+				label = hint + (label.Length == 0 ? "" : "\n" + label);
+			}
 			if (advice?.Slot == slot + 1 && active != null && BattleAdvisor.Available(active, slot))
 			{
 				string title = advice.FromCodex ? "★ AI推荐" : "★ 本地推荐";
@@ -128,6 +134,11 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		}
 		string myMarks = OverlayMarks(active, "我方", showXiaoyu, state?.MyLingYa == true, LongjingSkillDisplay.IsLongjing(rival), showEnergy, showDew, showSword, showDragon);
 		string rivalMarks = OverlayMarks(rival, "对方", showXiaoyu, state?.RivalLingYa == true, longjing, showEnergy, showDew, showSword, showDragon);
+		if (adviceCatalog != null && active is { Died: false } && rival is { Died: false })
+		{
+			myMarks += (myMarks.Length == 0 ? "我方 " : "\n") + AdviceGuard.Status(active).Replace('、', '\n');
+			rivalMarks += (rivalMarks.Length == 0 ? "对方 " : "\n") + AdviceGuard.Status(rival).Replace('、', '\n');
+		}
 		if (!changed && _myMarks == myMarks && _rivalMarks == rivalMarks) return;
 		_myMarks = myMarks;
 		_rivalMarks = rivalMarks;

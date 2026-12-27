@@ -1,23 +1,17 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using MxClient.Core.Behavior;
 using MxClient.Core.Replay;
 
 namespace MxClient.Core;
 
-public sealed class AppConfig
+public sealed partial class AppConfig
 {
-	private int BmsyWR5Re2N;
+	private int _windowScalePercent;
 
 	public const string DefaultQqGroupUrl = "mqqapi://card/show_pslcard?src_type=internal&version=1&uin=1084767128&card_type=group&source=qrcode";
-
-	[CompilerGenerated]
-	private static int E0uyvhAEpix;
 
 	public bool AttributeEquation { get; set; }
 
@@ -164,29 +158,8 @@ public sealed class AppConfig
 
 	public int WindowScalePercent
 	{
-		get
-		{
-			return BmsyWR5Re2N;
-		}
-		set
-		{
-			bool flag;
-			switch (value)
-			{
-			case 75:
-			case 100:
-			case 125:
-			case 150:
-			case 175:
-			case 200:
-				flag = true;
-				break;
-			default:
-				flag = false;
-				break;
-			}
-			BmsyWR5Re2N = (flag ? value : 100);
-		}
+		get => _windowScalePercent;
+		set => _windowScalePercent = value is 75 or 100 or 125 or 150 or 175 or 200 ? value : 100;
 	}
 
 	public bool EnforceQqMatch { get; set; }
@@ -450,345 +423,6 @@ public sealed class AppConfig
 
 	public string LastUin { get; set; }
 
-	public static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tencent", "MingXi", "MxMicroClient");
-
-	public static string OwnDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tianji");
-
-	public static string FilePath => Path.Combine(gJ1yIUQ1wcR(), "tianji.config");
-
-	public static string LegacyFilePath => Path.Combine(Dir, "MxMicroClient.config");
-
-	[SpecialName]
-	[CompilerGenerated]
-	internal static int gWZyIBEQE4c()
-	{
-		return E0uyvhAEpix;
-	}
-
-	[SpecialName]
-	[CompilerGenerated]
-	internal static void BoRyIjJES3W(int P_0)
-	{
-		E0uyvhAEpix = P_0;
-	}
-
-	internal static string WRryIWlI1Si(string P_0, int P_1)
-	{
-		if (P_1 > 1)
-		{
-			return Path.Combine(P_0, "windows", "slot-" + P_1);
-		}
-		return P_0;
-	}
-
-	[SpecialName]
-	internal static string gJ1yIUQ1wcR()
-	{
-		return WRryIWlI1Si(OwnDir, gWZyIBEQE4c());
-	}
-
-	[SpecialName]
-	internal static string iaTyIt0hbDa()
-	{
-		return Path.Combine(gJ1yIUQ1wcR(), "WebView2");
-	}
-
-	public static string OwnPath(string relative, bool seedFromMingxi = false)
-	{
-		string text = Path.Combine(OwnDir, relative);
-		if (seedFromMingxi && !File.Exists(text))
-		{
-			try
-			{
-				string text2 = Path.Combine(Dir, relative);
-				if (File.Exists(text2))
-				{
-					Directory.CreateDirectory(Path.GetDirectoryName(text));
-					File.Copy(text2, text, overwrite: false);
-				}
-			}
-			catch
-			{
-			}
-		}
-		return text;
-	}
-
-	public static AppConfig Load()
-	{
-		if (gWZyIBEQE4c() > 1)
-		{
-			return zlHyIqGo081(FilePath, Path.Combine(OwnDir, "tianji.config"), P_2: true);
-		}
-		return Load(FilePath, LegacyFilePath);
-	}
-
-	public static AppConfig Load(string file, string? seedFile)
-	{
-		return zlHyIqGo081(file, seedFile, P_2: false);
-	}
-
-	internal static AppConfig zlHyIqGo081(string P_0, string? seedFile, bool P_2)
-	{
-		int num = 23;
-		AppConfig appConfig = null;
-		bool flag = false;
-		bool flag2 = false;
-		while (true)
-		{
-			int num2 = num;
-			while (true)
-			{
-				switch (num2)
-				{
-				case 4:
-					if (appConfig.CompatModeHidden)
-					{
-						goto case 15;
-					}
-					goto case 17;
-				case 15:
-					if (!appConfig.MimiChatOptInMigrated)
-					{
-						goto case 10;
-					}
-					goto IL_02e1;
-				case 7:
-					appConfig.MisclickGuardDefaultApplied = true;
-					goto case 24;
-				case 19:
-					try
-					{
-						appConfig.Save(P_0);
-					}
-					catch
-					{
-					}
-					break;
-				case 6:
-					appConfig.SpeedFactor = 1.00m;
-					goto default;
-				case 13:
-					appConfig.MimiChatOptInMigrated = true;
-					goto case 21;
-				case 24:
-					flag = true;
-					goto case 4;
-				case 3:
-				case 20:
-					if (appConfig.ProxyRetired)
-					{
-						goto case 18;
-					}
-					appConfig.UseMitm = false;
-					goto case 1;
-				case 8:
-					appConfig.MimiChatEnabled = false;
-					goto IL_0312;
-				case 18:
-					if (!appConfig.VipDefaultApplied)
-					{
-						goto end_IL_0325;
-					}
-					goto case 14;
-				case 1:
-					appConfig.ProxyRetired = true;
-					flag = true;
-					goto case 18;
-				case 12:
-					appConfig.ResPrefetch = true;
-					appConfig.ResPrefetchDefaultApplied = true;
-					goto case 5;
-				case 11:
-					flag = true;
-					goto case 15;
-				default:
-					appConfig.PlaybackSpeedMigrated = true;
-					goto case 16;
-				case 31:
-					flag = true;
-					goto case 14;
-				case 16:
-					flag = true;
-					goto case 3;
-				case 22:
-					try
-					{
-						if (File.Exists(P_0))
-						{
-							appConfig = a9vyIvU9bh1(File.ReadAllText(P_0));
-						}
-						else if (!string.IsNullOrEmpty(seedFile) && File.Exists(seedFile))
-						{
-							appConfig = a9vyIvU9bh1(File.ReadAllText(seedFile));
-							if (P_2)
-							{
-								appConfig.LastUin = "";
-								appConfig.SharedDataAcceptances = new Dictionary<uint, SharedDataAcceptance>();
-								appConfig.SharedDataDefaultsHandled = new HashSet<uint>();
-								appConfig.HuiyingAcceptances = new Dictionary<uint, HuiyingAcceptance>();
-							}
-							else
-							{
-								appConfig.ConciseState = 0;
-								appConfig.LiveModeEnabled = false;
-							}
-							flag2 = true;
-						}
-						else
-						{
-							appConfig = new AppConfig();
-						}
-					}
-					catch
-					{
-						appConfig = new AppConfig();
-					}
-					flag = flag2;
-					goto case 9;
-				case 10:
-					if (appConfig.MimiChatDefaultApplied)
-					{
-						goto case 8;
-					}
-					goto IL_0312;
-				case 17:
-					appConfig.OfflineMode = false;
-					appConfig.CompatModeHidden = true;
-					goto case 11;
-				case 23:
-					flag2 = false;
-					goto case 22;
-				case 9:
-					if (!appConfig.PlaybackSpeedMigrated)
-					{
-						goto case 6;
-					}
-					goto case 3;
-				case 21:
-					flag = true;
-					goto IL_02e1;
-				case 14:
-					if (!appConfig.ResPrefetchDefaultApplied)
-					{
-						goto case 12;
-					}
-					goto IL_02f2;
-				case 5:
-					flag = true;
-					goto IL_02f2;
-				case 2:
-					break;
-				case 1012:
-					continue;
-					IL_02e1:
-					if (!flag)
-					{
-						break;
-					}
-					goto case 19;
-					IL_02f2:
-					if (!appConfig.MisclickGuardDefaultApplied)
-					{
-						appConfig.MisclickGuard = true;
-						goto case 7;
-					}
-					goto case 4;
-					IL_0312:
-					appConfig.MimiChatDefaultApplied = true;
-					goto case 13;
-				}
-				return appConfig;
-				end_IL_0325:
-				break;
-			}
-			appConfig.VipImitation = false;
-			appConfig.VipDefaultApplied = true;
-			num = 31;
-		}
-	}
-
-	private static AppConfig a9vyIvU9bh1(string P_0)
-	{
-		JsonObject jsonObject = JsonNode.Parse(P_0).AsObject();
-		JsonObject jsonObject2 = jsonObject["config"]?.AsObject();
-		if (jsonObject2 == null)
-		{
-			return new AppConfig();
-		}
-		AppConfig appConfig = jsonObject2.Deserialize<AppConfig>(new JsonSerializerOptions
-		{
-			PropertyNameCaseInsensitive = true
-		}) ?? new AppConfig();
-		appConfig.LastUin = jsonObject["lastUin"]?.GetValue<string>() ?? appConfig.LastUin;
-		// The previous release saved the toolbar as folded and hid its toggle.
-		appConfig.FoldToolbar = false;
-		if (appConfig.ToolbarHidden == "修复白屏")
-			appConfig.ToolbarHidden = string.Empty;
-		CommunityLinks.MigrateLegacyDefaults(appConfig);
-		return appConfig;
-	}
-
-	public void Save()
-	{
-		TrySave(FilePath);
-	}
-
-	public bool TrySave()
-	{
-		return TrySave(FilePath);
-	}
-
-	public void Save(string file)
-	{
-		TrySave(file);
-	}
-
-	public bool TrySave(string file)
-	{
-		try
-		{
-			string directoryName = Path.GetDirectoryName(file);
-			if (!string.IsNullOrEmpty(directoryName))
-			{
-				Directory.CreateDirectory(directoryName);
-			}
-			JsonObject jsonObject = new JsonObject
-			{
-				["config"] = JsonSerializer.SerializeToNode(this, new JsonSerializerOptions
-				{
-					WriteIndented = false
-				}),
-				["version"] = Version,
-				["lastUin"] = LastUin
-			};
-			string text = file + ".tmp-" + Guid.NewGuid().ToString("N");
-			try
-			{
-				File.WriteAllText(text, jsonObject.ToJsonString(new JsonSerializerOptions
-				{
-					WriteIndented = true
-				}));
-				File.Move(text, file, overwrite: true);
-			}
-			finally
-			{
-				try
-				{
-					File.Delete(text);
-				}
-				catch
-				{
-				}
-			}
-			return true;
-		}
-		catch
-		{
-			return false;
-		}
-	}
-
 	public AppConfig()
 	{
 		AttributeEquation = true;
@@ -834,7 +468,7 @@ public sealed class AppConfig
 		RecordElement = true;
 		RecordFree = true;
 		EnablePacketRoutines = true;
-		BmsyWR5Re2N = 100;
+		_windowScalePercent = 100;
 		EnforceQqMatch = true;
 		IsWatcherEnabled = true;
 		IsWebBrowserSilent = true;

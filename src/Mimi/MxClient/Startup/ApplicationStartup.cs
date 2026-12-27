@@ -329,7 +329,7 @@ internal static partial class ApplicationStartup
 	[SpecialName]
 	internal static int GetWindowSlot()
 	{
-		return AppConfig.gWZyIBEQE4c();
+		return AppConfig.WindowSlot;
 	}
 
 	[STAThread]

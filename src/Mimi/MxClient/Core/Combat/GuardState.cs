@@ -1,146 +1,72 @@
-using System.Runtime.CompilerServices;
-
-
 namespace MxClient.Core.Combat;
 
 public sealed class GuardState
 {
-	private int p2Kgi4WIvXU;
+	private int _turns;
 
 	public int Turns
 	{
-		get
-		{
-			if (!Permanent && !CountdownUnknown)
-			{
-				return p2Kgi4WIvXU;
-			}
-			return 0;
-		}
-		set
-		{
-			p2Kgi4WIvXU = value;
-		}
+		get => Permanent || CountdownUnknown ? 0 : _turns;
+		set => _turns = value;
 	}
 
 	public bool Permanent { get; set; }
-
 	public bool CountdownUnknown { get; set; }
-
 	public int MinimumTurns { get; set; }
-
 	public int MaximumTurns { get; set; }
-
 	public GuardSource Source { get; set; }
-
-	public string Skill { get; set; }
-
+	public string Skill { get; set; } = "";
 	public uint SkillId { get; set; }
-
 	public uint RefreshedAtRound { get; set; }
-
 	public uint LastSettledRound { get; set; }
-
 	public uint StartedAtRound { get; set; }
-
 	public int ElapsedTurns { get; set; }
+	public string Scope { get; set; } = "AllAbnormal";
 
-	public string Scope { get; set; }
+	public bool Active => Permanent || Turns > 0 || (CountdownUnknown && (MinimumTurns > 0 || MaximumTurns > 0));
 
-	public bool Active
+	public SourceMark Mark => Source switch
 	{
-		get
-		{
-			if (!Permanent && Turns <= 0)
-			{
-				if (CountdownUnknown)
-				{
-					if (MinimumTurns <= 0)
-					{
-						return MaximumTurns > 0;
-					}
-					return true;
-				}
-				return false;
-			}
-			return true;
-		}
-	}
-
-	public SourceMark Mark
-	{
-		get
-		{
-			SourceMark result;
-			switch (Source)
-			{
-			case GuardSource.Inferred:
-				result = SourceMark.Inferred;
-				break;
-			case GuardSource.Verified:
-				result = SourceMark.Verified;
-				break;
-			case GuardSource.Server:
-				result = SourceMark.Server;
-				break;
-			default:
-				result = SourceMark.Unknown;
-				break;
-			}
-			return result;
-		}
-	}
-
-	[SpecialName]
-	internal int znegid7QnyW()
-	{
-		return p2Kgi4WIvXU;
-	}
+		GuardSource.Inferred => SourceMark.Inferred,
+		GuardSource.Verified => SourceMark.Verified,
+		GuardSource.Server => SourceMark.Server,
+		_ => SourceMark.Unknown
+	};
 
 	public void Clear()
 	{
-		Turns = 0;
-		CountdownUnknown = false;
-		int minimumTurns = (MaximumTurns = 0);
-		MinimumTurns = minimumTurns;
-		Permanent = false;
+		SetDuration(0);
 		Source = GuardSource.None;
 		Skill = "";
-		SkillId = 0u;
-		RefreshedAtRound = 0u;
-		LastSettledRound = 0u;
-		StartedAtRound = 0u;
+		SkillId = 0;
+		RefreshedAtRound = LastSettledRound = StartedAtRound = 0;
 		ElapsedTurns = 0;
 		Scope = "AllAbnormal";
 	}
 
-	internal GuardState BSlgiDKS3Jh()
+	internal void SetDuration(int turns)
 	{
-		GuardState guardState = new GuardState();
-		guardState.W7egiJjuMtH(this);
-		return guardState;
+		_turns = turns;
+		MinimumTurns = MaximumTurns = 0;
+		Permanent = CountdownUnknown = false;
 	}
 
-	internal void W7egiJjuMtH(GuardState P_0)
-	{
-		p2Kgi4WIvXU = P_0.p2Kgi4WIvXU;
-		Permanent = P_0.Permanent;
-		CountdownUnknown = P_0.CountdownUnknown;
-		MinimumTurns = P_0.MinimumTurns;
-		MaximumTurns = P_0.MaximumTurns;
-		Source = P_0.Source;
-		Skill = P_0.Skill;
-		SkillId = P_0.SkillId;
-		RefreshedAtRound = P_0.RefreshedAtRound;
-		LastSettledRound = P_0.LastSettledRound;
-		StartedAtRound = P_0.StartedAtRound;
-		ElapsedTurns = P_0.ElapsedTurns;
-		Scope = P_0.Scope;
-	}
+	internal GuardState Clone() => (GuardState)MemberwiseClone();
 
-	public GuardState()
+	internal void CopyFrom(GuardState other)
 	{
-		this.Skill = "";
-		this.Scope = "AllAbnormal";
+		_turns = other._turns;
+		Permanent = other.Permanent;
+		CountdownUnknown = other.CountdownUnknown;
+		MinimumTurns = other.MinimumTurns;
+		MaximumTurns = other.MaximumTurns;
+		Source = other.Source;
+		Skill = other.Skill;
+		SkillId = other.SkillId;
+		RefreshedAtRound = other.RefreshedAtRound;
+		LastSettledRound = other.LastSettledRound;
+		StartedAtRound = other.StartedAtRound;
+		ElapsedTurns = other.ElapsedTurns;
+		Scope = other.Scope;
 	}
 }

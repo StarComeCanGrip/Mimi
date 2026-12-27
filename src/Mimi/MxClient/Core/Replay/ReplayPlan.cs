@@ -1,6 +1,7 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Threading;
 using MxClient.Core.Combat;
 using MxClient.Core.Replay.Recovered;
 
@@ -39,12 +40,15 @@ public sealed class ReplayPlan
 
 	public ReplayPlan(IReadOnlyList<Step> steps) => Steps = steps;
 
-	public static ReplayPlan Load(string file)
+	public static ReplayPlan Load(string file) => LoadFile(file, CancellationToken.None);
+
+	internal static ReplayPlan LoadFile(string file, CancellationToken cancellation)
 	{
-		var feed = ReplayFeed.Load(file);
+		var feed = ReplayFeed.LoadFile(file, cancellation);
 		var steps = new List<Step>(feed.Count);
 		foreach (var item in feed.ItemsForDump())
 		{
+			cancellation.ThrowIfCancellationRequested();
 			byte[] body = item.Bytes.Length <= 20 ? Array.Empty<byte>() : item.Bytes[20..];
 			if (item.Cmd == CmdStart && (body.Length < 4 || BinaryPrimitives.ReadInt32BigEndian(body) != 0))
 				continue;

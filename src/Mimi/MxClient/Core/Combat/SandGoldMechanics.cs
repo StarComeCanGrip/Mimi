@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -316,12 +315,6 @@ public sealed class SandGoldMechanics
 	}
 
 	[CompilerGenerated]
-	private sealed class CallbackScope55_0
-	{
-		public Pet DaXuO1huKkS;
-	}
-
-	[CompilerGenerated]
 	private sealed class CallbackScope56_0
 	{
 		public Pet CaauDglxEB0;
@@ -397,183 +390,6 @@ public sealed class SandGoldMechanics
 		public bool? DThuDqSSdVY;
 
 		public bool? goSuDvGvM2u;
-	}
-
-	[CompilerGenerated]
-	private sealed class SeaPpHintsIterator : IEnumerable<int>, IEnumerable, IEnumerator<int>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private int _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private Pet pet;
-
-		public Pet _003C_003E3__pet;
-
-		public SandGoldMechanics _003C_003E4__this;
-
-		private IEnumerable<AttackAffect> affects;
-
-		public IEnumerable<AttackAffect> _003C_003E3__affects;
-
-		private int _003Cslot_003E5__2;
-
-		private bool _003Ccleared_003E5__3;
-
-		private int _003Crestored_003E5__4;
-
-		private IEnumerator<AttackAffect> _003C_003E7__wrap4;
-
-		int IEnumerator<int>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public SeaPpHintsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num != -3 && num != 1)
-			{
-				return;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally1();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				SandGoldMechanics sandGoldMechanics = _003C_003E4__this;
-				switch (num)
-				{
-				case 0:
-				{
-					_003C_003E1__state = -1;
-					CallbackScope55_0 CS_0024_003C_003E8__locals4 = new CallbackScope55_0();
-					CS_0024_003C_003E8__locals4.DaXuO1huKkS = pet;
-					_003Cslot_003E5__2 = Array.IndexOf(sandGoldMechanics.U97HM2fHFHx(CS_0024_003C_003E8__locals4.DaXuO1huKkS)?.SkillIds ?? Array.Empty<ushort>(), (ushort)3402);
-					if (_003Cslot_003E5__2 < 0)
-					{
-						return false;
-					}
-					_003Ccleared_003E5__3 = false;
-					_003Crestored_003E5__4 = 0;
-					_003C_003E7__wrap4 = affects.Where((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals4.DaXuO1huKkS.UU0u8YvXARd() && f.Index == CS_0024_003C_003E8__locals4.DaXuO1huKkS.n6Zu8irNWKM()).GetEnumerator();
-					_003C_003E1__state = -3;
-					break;
-				}
-				default:
-					return false;
-				case 1:
-					_003C_003E1__state = -3;
-					break;
-				}
-				while (_003C_003E7__wrap4.MoveNext())
-				{
-					AttackAffect current = _003C_003E7__wrap4.Current;
-					if (current.IsPp && current.PpVar.Length > _003Cslot_003E5__2)
-					{
-						int num2 = current.PpVar[_003Cslot_003E5__2];
-						if (num2 == 0)
-						{
-							_003Ccleared_003E5__3 = true;
-						}
-						_003Crestored_003E5__4 = ((_003Ccleared_003E5__3 && num2 >= 1 && num2 <= 5) ? num2 : 0);
-					}
-					if (_003Crestored_003E5__4 > 0 && current.HpVar.HitTimes > 0 && current.HpVar.HpV == _003Crestored_003E5__4)
-					{
-						_003C_003E2__current = _003Crestored_003E5__4;
-						_003C_003E1__state = 1;
-						return true;
-					}
-				}
-				_003C_003Em__Finally1();
-				_003C_003E7__wrap4 = null;
-				return false;
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap4 != null)
-			{
-				_003C_003E7__wrap4.Dispose();
-			}
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<int> IEnumerable<int>.GetEnumerator()
-		{
-			SeaPpHintsIterator seaPpHintsIterator;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				seaPpHintsIterator = this;
-			}
-			else
-			{
-				seaPpHintsIterator = new SeaPpHintsIterator(0)
-				{
-					_003C_003E4__this = _003C_003E4__this
-				};
-			}
-			seaPpHintsIterator.pet = _003C_003E3__pet;
-			seaPpHintsIterator.affects = _003C_003E3__affects;
-			return seaPpHintsIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<int>)this).GetEnumerator();
-		}
 	}
 
 	[CompilerGenerated]
@@ -1269,16 +1085,32 @@ public sealed class SandGoldMechanics
 		return hashSet;
 	}
 
-	[IteratorStateMachine(typeof(SeaPpHintsIterator))]
 	private IEnumerable<int> LKtHSuHxIRm(Pet P_0, IEnumerable<AttackAffect> P_1)
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new SeaPpHintsIterator(-2)
+		int slot = Array.IndexOf(U97HM2fHFHx(P_0)?.SkillIds ?? Array.Empty<ushort>(), (ushort)3402);
+		if (slot < 0)
 		{
-			_003C_003E4__this = this,
-			_003C_003E3__pet = P_0,
-			_003C_003E3__affects = P_1
-		};
+			yield break;
+		}
+
+		bool cleared = false;
+		int restored = 0;
+		foreach (AttackAffect affect in P_1.Where(f => f.Id == P_0.UU0u8YvXARd() && f.Index == P_0.n6Zu8irNWKM()))
+		{
+			if (affect.IsPp && affect.PpVar.Length > slot)
+			{
+				int pp = affect.PpVar[slot];
+				if (pp == 0)
+				{
+					cleared = true;
+				}
+				restored = cleared && pp >= 1 && pp <= 5 ? pp : 0;
+			}
+			if (restored > 0 && affect.HpVar.HitTimes > 0 && affect.HpVar.HpV == restored)
+			{
+				yield return restored;
+			}
+		}
 	}
 
 	private void Use(Pet pet, SandGoldCandidateState state, AttackResInfo a)

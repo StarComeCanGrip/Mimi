@@ -558,7 +558,7 @@ public sealed class SocketTap : IDisposable
 	private volatile bool NG9yRDODpig;
 
 	[CompilerGenerated]
-	private Func<uint, bool>? _canRetryMatch;
+	private Func<uint, bool, bool>? _canRetryMatch;
 
 	[CompilerGenerated]
 	private Action<bool>? ao8yRd8yptg;
@@ -973,7 +973,7 @@ public sealed class SocketTap : IDisposable
 	[DllImport("kernel32.dll", CharSet = CharSet.Ansi)]
 	private static extern nint GetProcAddress(nint module, string name);
 
-	internal Func<uint, bool>? CanRetryMatch
+	internal Func<uint, bool, bool>? CanRetryMatch
 	{
 		get => _canRetryMatch;
 		set => _canRetryMatch = value;
@@ -1025,11 +1025,13 @@ public sealed class SocketTap : IDisposable
 		while ((object)action != action2);
 	}
 
+	internal void InvalidateMatchRetry() => Interlocked.Increment(ref _matchRetryGeneration);
+
 	internal void SetAutoContinueMatch(bool enabled)
 	{
 		if (_autoContinueMatch != enabled)
 		{
-			Interlocked.Increment(ref _matchRetryGeneration);
+			InvalidateMatchRetry();
 		}
 		_autoContinueMatch = enabled;
 		if (enabled)
@@ -4067,7 +4069,7 @@ public sealed class SocketTap : IDisposable
 		if (!_autoContinueMatch || ReplayActive || (command == 722201 && nBVyRO3AxUw))
 			return 0;
 
-		return CanRetryMatch?.Invoke(account) == true ? Volatile.Read(in _matchRetryGeneration) : 0;
+		return CanRetryMatch?.Invoke(account, command == 722514) == true ? Volatile.Read(in _matchRetryGeneration) : 0;
 	}
 }
 

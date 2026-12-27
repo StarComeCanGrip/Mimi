@@ -245,6 +245,7 @@ public sealed class OrpheusMechanics
 			item.OrpheusStates = 0;
 			item.OrpheusTalentAssumed = false;
 			item.OrpheusModeStates = 0;
+			item.OrpheusEchoEndRound = 0;
 		}
 	}
 
@@ -267,6 +268,7 @@ public sealed class OrpheusMechanics
 			if (spiritState != null)
 			{
 				spiritState.OrpheusModeStates = 0;
+				spiritState.OrpheusEchoEndRound = 0;
 			}
 		}
 		if (qciHHO6LMDf > 0 && P_1 != qciHHO6LMDf)
@@ -275,6 +277,7 @@ public sealed class OrpheusMechanics
 			if (spiritState2 != null)
 			{
 				spiritState2.OrpheusModeStates = 0;
+				spiritState2.OrpheusEchoEndRound = 0;
 			}
 		}
 		if ((jhoHH8jY3f2 > 0 && P_0 != jhoHH8jY3f2) || (qciHHO6LMDf > 0 && P_1 != qciHHO6LMDf))
@@ -293,7 +296,25 @@ public sealed class OrpheusMechanics
 		qciHHO6LMDf = P_1;
 	}
 
-	public void ObserveRound(FightResult result, CombatCatalog? catalog, Action<string>? trace = null)
+	private void ObserveEcho(AttackResInfo attack, uint round, bool followup)
+	{
+		var state = LoKHH5ps6Bu.State;
+		bool mine = attack.OffenseId == state.MyUin;
+		var actor = BattleState.Find(mine ? state.MySpirits : state.RivalSpirits, attack.OffenseIndex);
+		if (actor is not { Id: 3244 } || attack.IsMiss) return;
+		static bool Impaired(SpiritState? pet) => pet != null &&
+			(pet.Stages.Any(stage => stage < 0) || pet.Buffs.Any(buff => BuffNames.Status(buff.Id).Length > 0));
+		if (followup)
+		{
+			if (actor.OrpheusEchoEndRound == round && Impaired(actor)) actor.OrpheusEchoEndRound++;
+			return;
+		}
+		bool movedSecond = CUWHHDhLAGb.TryGetValue(mine ? state.RivalUin : state.MyUin, out var earlier) && earlier.SkillType == 1;
+		if (movedSecond || Impaired(actor) || Impaired(state.ActiveOf(!mine))) actor.OrpheusEchoEndRound = round + 2;
+	}
+
+	public void ObserveRound(FightResult result, CombatCatalog? catalog, Action<string>? trace = null,
+		Func<AttackResInfo, int, bool>? isFollowup = null)
 	{
 		if (result.Round < OlGHHLVvNIN)
 		{
@@ -305,12 +326,16 @@ public sealed class OrpheusMechanics
 			CUWHHDhLAGb.Clear();
 			YQwHHJkQ40O.Clear();
 		}
+		int order = 0;
 		foreach (AttackResInfo item2 in result.Blocks.Select((FightBlock b) => b.Value).OfType<AttackResInfo>())
 		{
+			order++;
 			byte skillType = item2.SkillType;
 			if (skillType >= 1 && skillType <= 4 && (item2.OffenseId == LoKHH5ps6Bu.MyUin || item2.OffenseId == LoKHH5ps6Bu.RivalUin))
 			{
-				CUWHHDhLAGb.TryAdd(item2.OffenseId, item2);
+				bool first = CUWHHDhLAGb.TryAdd(item2.OffenseId, item2);
+				if (skillType == 1 && item2.SkillId == 3455)
+					ObserveEcho(item2, result.Round, !first || isFollowup?.Invoke(item2, order) == true);
 			}
 		}
 		if (!flag)
@@ -616,7 +641,7 @@ public sealed class OrpheusMechanics
 		}
 		if (flag4 && P_0.OrpheusModeStates == 0)
 		{
-			P_0.MIPgiXwUrC4(3452u);
+			P_0.RemoveGuard(3452u);
 			trace?.Invoke($"guard-terminated skill={3452u} by={3453u} round={P_6} caster={P_0.Index}");
 		}
 		if (P_0.OrpheusModeStates != b)
@@ -710,7 +735,7 @@ public sealed class OrpheusMechanics
 					for (int i = P_3.GetValueOrDefault(); i <= (P_3 ?? 2); i++)
 					{
 						int num2 = ((P_2 && num == 0) ? P_1 : 0);
-						int num3 = (P_2 ? (num2 + i) : 0);
+						int num3 = P_2 ? (num == 0 ? num2 : i) : 0;
 						if (!P_4 || P_5)
 						{
 							A7iHHrRMiAQ(num + num3, ref P_6);

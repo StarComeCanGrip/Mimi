@@ -135,7 +135,7 @@ public sealed partial class GameForm
 		if (_windowRuntime?.Memory.EvaluateAutomatic(ShouldDeferMemoryTrim()) is { Trim: true } plan)
 			SetStatus(MemoryPolicy.Describe(plan) + "（内存自动优化）");
 		if (_replayCancellation == null) RefreshLiveSession();
-		WfsqzPjlUT();
+		RefreshScreenRecording();
 		SessionMute.MuteGame();
 	}
 

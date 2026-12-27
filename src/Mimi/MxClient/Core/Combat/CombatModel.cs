@@ -566,129 +566,6 @@ public sealed partial class CombatModel
 		public BuffInfo WA4E6saS5b6;
 	}
 
-	[CompilerGenerated]
-	private sealed class AdjacentIterator : IEnumerable<SpiritState>, IEnumerable, IEnumerator<SpiritState>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private SpiritState _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private List<SpiritState> side;
-
-		public List<SpiritState> _003C_003E3__side;
-
-		private SpiritState self;
-
-		public SpiritState _003C_003E3__self;
-
-		private SpiritState _003Cright_003E5__2;
-
-		SpiritState IEnumerator<SpiritState>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public AdjacentIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-		}
-
-		private bool MoveNext()
-		{
-			switch (_003C_003E1__state)
-			{
-			default:
-				return false;
-			case 0:
-			{
-				_003C_003E1__state = -1;
-				SpiritState spiritState = Find(side, self.Index - 1);
-				_003Cright_003E5__2 = Find(side, self.Index + 1);
-				if (spiritState != null)
-				{
-					_003C_003E2__current = spiritState;
-					_003C_003E1__state = 1;
-					return true;
-				}
-				goto IL_00a0;
-			}
-			case 1:
-				_003C_003E1__state = -1;
-				goto IL_00a0;
-			case 2:
-				{
-					_003C_003E1__state = -1;
-					break;
-				}
-				IL_00a0:
-				if (_003Cright_003E5__2 != null)
-				{
-					_003C_003E2__current = _003Cright_003E5__2;
-					_003C_003E1__state = 2;
-					return true;
-				}
-				break;
-			}
-			return false;
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<SpiritState> IEnumerable<SpiritState>.GetEnumerator()
-		{
-			AdjacentIterator adjacentIterator;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				adjacentIterator = this;
-			}
-			else
-			{
-				adjacentIterator = new AdjacentIterator(0);
-			}
-			adjacentIterator.side = _003C_003E3__side;
-			adjacentIterator.self = _003C_003E3__self;
-			return adjacentIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<SpiritState>)this).GetEnumerator();
-		}
-	}
 
 	public const ushort RuinTalent = 33;
 
@@ -3432,15 +3309,14 @@ public sealed partial class CombatModel
 		return RuleBook.Is(P_0, PassiveKind.KuangShi);
 	}
 
-	[IteratorStateMachine(typeof(AdjacentIterator))]
-	private static IEnumerable<SpiritState> abdgvWgag9O(List<SpiritState> P_0, SpiritState P_1)
+	private static IEnumerable<SpiritState> abdgvWgag9O(List<SpiritState> side, SpiritState self)
 	{
-		//yield-return decompiler failed: Unable to find new state assignment for yield return
-		return new AdjacentIterator(-2)
-		{
-			_003C_003E3__side = P_0,
-			_003C_003E3__self = P_1
-		};
+		var left = Find(side, self.Index - 1);
+		var right = Find(side, self.Index + 1);
+		if (left != null)
+			yield return left;
+		if (right != null)
+			yield return right;
 	}
 
 	private void K5dgvq5iltH(SpiritState? P_0, bool P_1 = true, uint? P_2 = null, SpiritState? P_3 = null, SpiritState? P_4 = null)
@@ -3501,7 +3377,7 @@ public sealed partial class CombatModel
 		MJpgvjT8gF2(CS_0024_003C_003E8__locals36.NfpE62VRKAj);
 		CS_0024_003C_003E8__locals36.NfpE62VRKAj.IntensifyLock = (byte)(State.HolyLocked(MySpirits.Contains(CS_0024_003C_003E8__locals36.NfpE62VRKAj) ? MyUin : RivalUin) ? 255u : 0u);
 		CS_0024_003C_003E8__locals36.NfpE62VRKAj.ImmuneStatus = 0;
-		CS_0024_003C_003E8__locals36.NfpE62VRKAj.qADgi9r8rml(Array.Empty<SummaryGuardReceipt>());
+		CS_0024_003C_003E8__locals36.NfpE62VRKAj.GuardReceipts = Array.Empty<SummaryGuardReceipt>();
 		if (P_1)
 		{
 			CS_0024_003C_003E8__locals36.NfpE62VRKAj.HealingRate = null;
@@ -3510,7 +3386,7 @@ public sealed partial class CombatModel
 		bool flag;
 		if (P_1)
 		{
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.r8GgiCgmaD6();
+			CS_0024_003C_003E8__locals36.NfpE62VRKAj.ImportPrimaryGuard();
 			GuardState[] array = CS_0024_003C_003E8__locals36.NfpE62VRKAj.GuardEffects.Values.ToArray();
 			foreach (GuardState guardState in array)
 			{
@@ -3535,7 +3411,7 @@ public sealed partial class CombatModel
 					guardState.Clear();
 				}
 			}
-			CS_0024_003C_003E8__locals36.NfpE62VRKAj.urqgiRjMxhD();
+			CS_0024_003C_003E8__locals36.NfpE62VRKAj.ProjectPrimaryGuard();
 		}
 		SpiritState spiritState = CS_0024_003C_003E8__locals36.NfpE62VRKAj;
 		SpiritState spiritState2 = CS_0024_003C_003E8__locals36.NfpE62VRKAj;
@@ -3838,6 +3714,7 @@ public sealed partial class CombatModel
 
 	private void OnSpiritFaint(bool mine, SpiritState pet)
 	{
+		pet.RecordFaint(Round, mine ? MyActiveIndex : RivalActiveIndex);
 		OnFrostSwordFaint(mine, pet);
 		(mine ? State.RivalDanceHits : State.MyDanceHits).Remove(pet.Index);
 		State.MyDancePartners = State.MyDancePartners.OnDeath(pet.Index, mine);

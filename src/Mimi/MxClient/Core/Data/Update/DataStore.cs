@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -11,106 +10,74 @@ namespace MxClient.Core.Data.Update;
 
 public sealed partial class DataStore
 {
-	private static readonly object DefaultLock;
+    private static readonly Lazy<DataStore> DefaultStore = new(() => new DataStore(
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tianji", "data")));
+    private readonly object writeLock = new();
 
-	private static DataStore? defaultStore;
+    public static DataStore Default => DefaultStore.Value;
 
-	private readonly object writeLock;
+    public string Root { get; }
 
-	public static DataStore Default
-	{
-		get
-		{
-			lock (DefaultLock)
-			{
-				return defaultStore ?? (defaultStore = new DataStore(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tianji", "data")));
-			}
-		}
-	}
+    public string CurrentDir => Path.Combine(Root, "current");
 
-	public string Root { get; }
+    public string NextDir => Path.Combine(Root, "next");
 
-	public string CurrentDir => Path.Combine(Root, "current");
+    public string PrevDir => Path.Combine(Root, "prev");
 
-	public string NextDir => Path.Combine(Root, "next");
+    public string SourceDir => Path.Combine(Root, "source");
 
-	public string PrevDir => Path.Combine(Root, "prev");
+    public string StatePath => Path.Combine(Root, "update-state.json");
 
-	public string SourceDir => Path.Combine(Root, "source");
+    public string LogPath => Path.Combine(Root, "update.log");
 
-	public string StatePath => Path.Combine(Root, "update-state.json");
+    public static IReadOnlyList<string> DataFileNames => CombatTableWriter.FileNames;
 
-	public string LogPath => Path.Combine(Root, "update.log");
+    public DataStore(string root)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(root, "root");
+        Root = Path.GetFullPath(root);
+    }
 
-	public static IReadOnlyList<string> DataFileNames => CombatTableWriter.FileNames;
+    public static string Sha256File(string path)
+    {
+        using FileStream source = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536);
+        return Convert.ToHexString(SHA256.HashData(source));
+    }
 
-	public DataStore(string root)
-	{
-		writeLock = new object();
-		ArgumentException.ThrowIfNullOrWhiteSpace(root, "root");
-		this.Root = Path.GetFullPath(root);
-	}
+    public static string Sha256Bytes(ReadOnlySpan<byte> bytes)
+    {
+        return Convert.ToHexString(SHA256.HashData(bytes));
+    }
 
-	public static string Sha256File(string path)
-	{
-		using FileStream source = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536);
-		return Convert.ToHexString(SHA256.HashData(source));
-	}
+    public DataManifest? ReadManifest(string dir, out string? error)
+    {
+        return DataManifest.TryRead(dir, out error);
+    }
 
-	public static string Sha256Bytes(ReadOnlySpan<byte> bytes)
-	{
-		return Convert.ToHexString(SHA256.HashData(bytes));
-	}
+    public DataManifest? ReadCurrentManifest(out string? error)
+    {
+        return DataManifest.TryRead(CurrentDir, out error);
+    }
 
-	public DataManifest? ReadManifest(string dir, out string? error)
-	{
-		return DataManifest.TryRead(dir, out error);
-	}
+    public DataManifest? ReadNextManifest(out string? error)
+    {
+        return DataManifest.TryRead(NextDir, out error);
+    }
 
-	public DataManifest? ReadCurrentManifest(out string? error)
-	{
-		return DataManifest.TryRead(CurrentDir, out error);
-	}
+    public bool HasPendingNext()
+    {
+        try { return Directory.Exists(NextDir) && Directory.EnumerateFileSystemEntries(NextDir).Any(); }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
 
-	public DataManifest? ReadNextManifest(out string? error)
-	{
-		return DataManifest.TryRead(NextDir, out error);
-	}
-
-	public bool HasPendingNext()
-	{
-		if (Directory.Exists(NextDir))
-		{
-			try
-			{
-				return Directory.EnumerateFileSystemEntries(NextDir).Any();
-			}
-			catch
-			{
-				return false;
-			}
-		}
-		return false;
-	}
-
-	public string? PendingNote()
-	{
-		if (!HasPendingNext())
-		{
-			return null;
-		}
-		string error;
-		DataManifest dataManifest = ReadNextManifest(out error);
-		if (dataManifest == null)
-		{
-			return "数据待重启";
-		}
-		if (dataManifest.SchemaVersion != 1)
-		{
-			return "请更新奶龙";
-		}
-		return "数据待重启";
-	}
+    public string? PendingNote()
+    {
+        if (!HasPendingNext()) return null;
+        var manifest = ReadNextManifest(out _);
+        return manifest != null && manifest.SchemaVersion != DataManifest.CurrentSchemaVersion
+            ? "请更新奶龙" : "数据待重启";
+    }
 
     private static bool VerifyFileHashes(string directory, DataManifest manifest, out string? error)
     {
@@ -288,182 +255,19 @@ public sealed partial class DataStore
         }
     }
 
-	public string? QuarantineNext(string reason)
-	{
-		return pOHg8CXboeM(NextDir, "next.bad-", reason);
-	}
-
-	private string? pOHg8CXboeM(string P_0, string P_1, string P_2)
-	{
-		lock (writeLock)
-		{
-			if (!Directory.Exists(P_0))
-			{
-				return null;
-			}
-			try
-			{
-				string text = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff", CultureInfo.InvariantCulture);
-				string text2 = Path.Combine(Root, P_1 + text);
-				int num = 1;
-				while (Directory.Exists(text2))
-				{
-					text2 = Path.Combine(Root, P_1 + text + "-" + num.ToString(CultureInfo.InvariantCulture));
-					num++;
-				}
-				Directory.Move(P_0, text2);
-				try
-				{
-					File.AppendAllText(Path.Combine(text2, "quarantine.txt"), DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture) + " " + P_2 + Environment.NewLine);
-				}
-				catch
-				{
-				}
-				return text2;
-			}
-			catch
-			{
-				return null;
-			}
-		}
-	}
-
-	public PromoteResult PromoteIfReady()
-	{
-		lock (writeLock)
-		{
-			try
-			{
-				return tSNg8hhtZik();
-			}
-			catch (Exception ex)
-			{
-				return new PromoteResult(PromoteOutcome.Rejected, "切换失败: " + ex.Message);
-			}
-		}
-	}
-
-	private PromoteResult tSNg8hhtZik()
-	{
-		if (Directory.Exists(NextDir))
-		{
-			string error;
-			DataManifest dataManifest = DataManifest.TryRead(NextDir, out error);
-			if (dataManifest != null)
-			{
-				if (dataManifest.SchemaVersion != 1)
-				{
-					return new PromoteResult(PromoteOutcome.Blocked, $"数据版本 {dataManifest.SchemaVersion} 需要更新奶龙，保留旧数据", dataManifest);
-				}
-				string error2;
-				DataManifest dataManifest2 = DataManifest.TryRead(CurrentDir, out error2);
-				if (dataManifest2 == null || dataManifest2.SchemaVersion == 1)
-				{
-					if (VerifyDataDir(NextDir, dataManifest, out string error3))
-					{
-						bool flag = Directory.Exists(CurrentDir);
-						int num = (flag ? (kxDg8X1Ou8r(CurrentDir) ? 1 : 0) : 0);
-						bool flag2 = (byte)num != 0;
-						object obj = (flag2 ? TryCountsForDirectory(CurrentDir) : null);
-						ManifestCounts baseline = (ManifestCounts)obj;
-						string text = DataUpdatePolicy.Check(dataManifest.Counts, baseline, dataManifest.Counts.Weathers);
-						if (text == null)
-						{
-							if (flag)
-							{
-								if (flag2)
-								{
-									DeleteStagingDirectory(PrevDir);
-									Directory.Move(CurrentDir, PrevDir);
-								}
-								else
-								{
-									if (pOHg8CXboeM(CurrentDir, "current.bad-", "current 不可加载，切换时隔离") == null)
-									{
-										return new PromoteResult(PromoteOutcome.Rejected, "current 不可加载且无法隔离，保留 next", dataManifest);
-									}
-									flag = false;
-								}
-							}
-							try
-							{
-								Directory.Move(NextDir, CurrentDir);
-							}
-							catch (Exception ex)
-							{
-								if (flag && !Directory.Exists(CurrentDir))
-								{
-									try
-									{
-										Directory.Move(PrevDir, CurrentDir);
-									}
-									catch
-									{
-									}
-								}
-								return new PromoteResult(PromoteOutcome.RolledBack, "切换到 current 失败，已回滚: " + ex.Message, dataManifest);
-							}
-							object obj3 = (string.IsNullOrWhiteSpace(dataManifest.SourceVersion) ? "?" : dataManifest.SourceVersion);
-							string text2 = (string)obj3;
-							return new PromoteResult(PromoteOutcome.Promoted, "已切换到新数据（版本 " + text2 + "）", dataManifest);
-						}
-						QuarantineNext(text);
-						return new PromoteResult(PromoteOutcome.Rejected, text, dataManifest);
-					}
-					QuarantineNext(error3 ?? "next 校验失败");
-					return new PromoteResult(PromoteOutcome.Rejected, error3 ?? "next 校验失败", dataManifest);
-				}
-				return new PromoteResult(PromoteOutcome.Blocked, $"当前数据版本 {dataManifest2.SchemaVersion} 需要更新奶龙，不切换", dataManifest);
-			}
-			object obj4 = error;
-			if (obj4 == null)
-			{
-				obj4 = "next 缺少 manifest.json";
-			}
-			string text3 = (string)obj4;
-			QuarantineNext(text3);
-			return new PromoteResult(PromoteOutcome.Rejected, text3);
-		}
-		return new PromoteResult(PromoteOutcome.None, "没有待切换数据");
-	}
-
-	private static bool kxDg8X1Ou8r(string P_0)
-	{
-		if (IsDataDirComplete(P_0, out string error))
-		{
-			bool result;
-			try
-			{
-				CombatCatalog combatCatalog = CombatCatalog.Load(P_0);
-				result = combatCatalog.SkillCount != 0 && combatCatalog.SpiritCount != 0 && ValidateCodexFiles(P_0, out error);
-			}
-			catch
-			{
-				result = false;
-			}
-			return result;
-		}
-		return false;
-	}
-
-	private static bool DeleteStagingDirectory(string P_0)
-	{
-		try
-		{
-			if (Directory.Exists(P_0))
-			{
-				Directory.Delete(P_0, recursive: true);
-			}
-			return true;
-		}
-		catch
-		{
-			return false;
-		}
-	}
-
-	static DataStore()
-	{
-		DefaultLock = new object();
-	}
+    private static bool DeleteStagingDirectory(string directory)
+    {
+        try
+        {
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
 }

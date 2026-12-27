@@ -17,6 +17,36 @@ internal static class Program
             return File.Exists(path) ? AssemblyLoadContext.Default.LoadFromAssemblyPath(path) : null;
         };
         AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directory, "Mimi.dll"));
+        if (args[1] == "--advice-live-synthetic")
+        {
+            BattleAdviceChecks.CheckLiveSynthetic(directory, args.Contains("--turn"));
+            return;
+        }
+        if (args[1] == "--experience")
+        {
+            BattleExperienceChecks.Run();
+            return;
+        }
+        if (args[1] == "--advice-trades")
+        {
+            BattleAdviceChecks.CheckRecordedTrades(directory, args[2]);
+            return;
+        }
+        if (args[1] == "--advice-position")
+        {
+            BattleAdviceChecks.PrintRecordedPosition(directory, args[2], int.Parse(args[3]));
+            return;
+        }
+        if (args[1] == "--advice-replacements")
+        {
+            BattleAdviceChecks.CheckRecordedReplacements(directory, args[2]);
+            return;
+        }
+        if (args[1] == "--advice")
+        {
+            BattleAdviceChecks.Run(directory);
+            return;
+        }
         var computation = Task.Run(CheckComputationRound);
         if (!computation.Wait(TimeSpan.FromSeconds(5)))
         {
@@ -25,6 +55,11 @@ internal static class Program
             return;
         }
         if (args[1] == "--computation") return;
+        if (args[1] == "--marks")
+        {
+            BattleMarkChecks.Run();
+            return;
+        }
         CheckDragonLoopAndClothing();
         if (args[1] == "--dragon-loop") return;
         CheckBattleSkillOverlay(args.Length > 2 ? args[2] : null, Path.ChangeExtension(args[1], "png"));
@@ -248,13 +283,13 @@ internal static class Program
         state.RivalSpirits.RemoveAt(1);
         rival.FrostSwordQi = 0;
         RefreshOverlay();
-        if (!labels[0].StartsWith("非必中 · 强制清强") || !labels[1].Contains("剑意转气") ||
+        if (!labels[0].StartsWith("必中 · 强制清强") || !labels[1].Contains("剑意转气") ||
             !labels[2].Contains("闪避1回合") || !labels[3].Contains("负强减半 · 无减疗"))
             throw new InvalidOperationException("有剑意无敌方剑气时的联动不正确。");
         pet.FrostSwordIntent = 0;
         rival.FrostSwordQi = 6;
         RefreshOverlay();
-        if (!labels[0].StartsWith("必中 · 不清强") || !labels[0].Contains("固伤150") ||
+        if (!labels[0].StartsWith("非必中 · 不清强") || !labels[0].Contains("固伤150") ||
             !labels[1].Contains("剑气转意") || !labels[2].Contains("无额外群删") || !labels[3].Contains("减疗80"))
             throw new InvalidOperationException("无剑意有敌方剑气时的联动不正确。");
         pet.FrostSwordEntrySkillId = 0;
@@ -264,7 +299,7 @@ internal static class Program
             throw new InvalidOperationException("无正面强化时首招基础层数不是1。");
         rival.Stages[0] = 2;
         RefreshOverlay();
-        if (!labels[0].StartsWith("血脉优先结算") || !labels[0].Contains("首招敌气+3") || !labels[0].Contains("必中") || !labels[1].Contains("首招剑意+3") ||
+        if (!labels[0].StartsWith("血脉优先结算") || !labels[0].Contains("首招敌气+3") || !labels[0].Contains("非必中 · 不清强") || !labels[1].Contains("首招剑意+3") ||
             !labels[1].Contains("剑意转气") || !labels[3].StartsWith("血脉优先结算") || !labels[3].Contains("首招剑意+3") || !labels[3].Contains("负强减半") ||
             pet.FrostSwordIntent != 0 || rival.FrostSwordQi != 0)
             throw new InvalidOperationException("登场首招预览和实际层数混淆。");

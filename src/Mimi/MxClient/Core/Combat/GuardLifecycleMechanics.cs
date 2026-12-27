@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -901,183 +899,6 @@ public sealed class GuardLifecycleMechanics
 	}
 
 	[CompilerGenerated]
-	private sealed class PetsIterator : IEnumerable<(Pet Pet, SpiritState Spirit)>, IEnumerable, IEnumerator<(Pet Pet, SpiritState Spirit)>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private (Pet Pet, SpiritState Spirit) _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		public GuardLifecycleMechanics _003C_003E4__this;
-
-		private List<SpiritState>.Enumerator _003C_003E7__wrap1;
-
-		(Pet Pet, SpiritState Spirit) IEnumerator<(Pet Pet, SpiritState Spirit)>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public PetsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			switch (_003C_003E1__state)
-			{
-			case -3:
-			case 1:
-				try
-				{
-					break;
-				}
-				finally
-				{
-					_003C_003Em__Finally1();
-				}
-			case -2:
-			case -1:
-			case 0:
-				break;
-			case -4:
-			case 2:
-				try
-				{
-					break;
-				}
-				finally
-				{
-					_003C_003Em__Finally2();
-				}
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				GuardLifecycleMechanics guardLifecycleMechanics = _003C_003E4__this;
-				SpiritState current;
-				SpiritState current2;
-				switch (num)
-				{
-				case 0:
-					_003C_003E1__state = -1;
-					_003C_003E7__wrap1 = guardLifecycleMechanics.U7igAl2SSha.MySpirits.GetEnumerator();
-					_003C_003E1__state = -3;
-					goto IL_0074;
-				default:
-					return false;
-				case 2:
-					_003C_003E1__state = -4;
-					goto IL_0150;
-				case 1:
-					{
-						_003C_003E1__state = -3;
-						goto IL_0074;
-					}
-					IL_0074:
-					if (!_003C_003E7__wrap1.MoveNext())
-					{
-						_003C_003Em__Finally1();
-						_003C_003E7__wrap1 = default(List<SpiritState>.Enumerator);
-						_003C_003E7__wrap1 = guardLifecycleMechanics.U7igAl2SSha.RivalSpirits.GetEnumerator();
-						_003C_003E1__state = -4;
-						goto IL_0150;
-					}
-					current = _003C_003E7__wrap1.Current;
-					_003C_003E2__current = (Pet: new Pet(guardLifecycleMechanics.U7igAl2SSha.MyUin, (byte)current.Index), Spirit: current);
-					_003C_003E1__state = 1;
-					return true;
-					IL_0150:
-					if (!_003C_003E7__wrap1.MoveNext())
-					{
-						_003C_003Em__Finally2();
-						_003C_003E7__wrap1 = default(List<SpiritState>.Enumerator);
-						return false;
-					}
-					current2 = _003C_003E7__wrap1.Current;
-					_003C_003E2__current = (Pet: new Pet(guardLifecycleMechanics.U7igAl2SSha.RivalUin, (byte)current2.Index), Spirit: current2);
-					_003C_003E1__state = 2;
-					return true;
-				}
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap1).Dispose();
-		}
-
-		private void _003C_003Em__Finally2()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap1).Dispose();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<(Pet Pet, SpiritState Spirit)> IEnumerable<(Pet Pet, SpiritState Spirit)>.GetEnumerator()
-		{
-			PetsIterator result;
-			if (_003C_003E1__state != -2 || _003C_003El__initialThreadId != Environment.CurrentManagedThreadId)
-			{
-				result = new PetsIterator(0)
-				{
-					_003C_003E4__this = _003C_003E4__this
-				};
-			}
-			else
-			{
-				_003C_003E1__state = 0;
-				result = this;
-			}
-			return result;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-	}
-
-	[CompilerGenerated]
 	private CombatModel U7igAl2SSha;
 
 	public const uint EarthEntrySource = 2147486084u;
@@ -1182,14 +1003,17 @@ public sealed class GuardLifecycleMechanics
 		return BattleState.Find(list, P_0.A1XEX0qs83g());
 	}
 
-	[IteratorStateMachine(typeof(PetsIterator))]
 	private IEnumerable<(Pet, SpiritState)> jhCgADr1Dx3()
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new PetsIterator(-2)
+		foreach (SpiritState spirit in U7igAl2SSha.MySpirits)
 		{
-			_003C_003E4__this = this
-		};
+			yield return (new Pet(U7igAl2SSha.MyUin, (byte)spirit.Index), spirit);
+		}
+
+		foreach (SpiritState spirit in U7igAl2SSha.RivalSpirits)
+		{
+			yield return (new Pet(U7igAl2SSha.RivalUin, (byte)spirit.Index), spirit);
+		}
 	}
 
 	private static string? pFhgAJ1HbpR(uint P_0)
@@ -1291,17 +1115,17 @@ public sealed class GuardLifecycleMechanics
 	{
 		foreach (Pet item in qe1gARXWwLn)
 		{
-			BZDgAOG0sNs(item)?.MIPgiXwUrC4(2147487641u);
+			BZDgAOG0sNs(item)?.RemoveGuard(2147487641u);
 		}
 		foreach (Pet key in GabgAQ6vVgY.Keys)
 		{
-			BZDgAOG0sNs(key)?.MIPgiXwUrC4(2147549310u);
+			BZDgAOG0sNs(key)?.RemoveGuard(2147549310u);
 		}
 		qe1gARXWwLn.Clear();
 		GabgAQ6vVgY.Clear();
 		foreach (Pet item2 in NpxgAXy7ZCR)
 		{
-			BZDgAOG0sNs(item2)?.MIPgiXwUrC4(2147486084u);
+			BZDgAOG0sNs(item2)?.RemoveGuard(2147486084u);
 		}
 		NpxgAXy7ZCR.Clear();
 		gWWgAI1Innr.Clear();
@@ -1407,7 +1231,7 @@ public sealed class GuardLifecycleMechanics
 			CS_0024_003C_003E8__locals7.KeYERvSRDKB = new Pet(P_0, P_1);
 			Pet pet = new Pet(P_0, P_2);
 			GabgAQ6vVgY.Remove(CS_0024_003C_003E8__locals7.KeYERvSRDKB);
-			BZDgAOG0sNs(CS_0024_003C_003E8__locals7.KeYERvSRDKB)?.MIPgiXwUrC4(2147549310u);
+			BZDgAOG0sNs(CS_0024_003C_003E8__locals7.KeYERvSRDKB)?.RemoveGuard(2147549310u);
 			msQgABswVW6[P_0] = new Entry(P_1, P_2, P_3, jDXgAWct8GP.TryGetValue(CS_0024_003C_003E8__locals7.KeYERvSRDKB, out var value2) ? value2 : (zJ2gAp8BJ2K ? new int?(0) : ((int?)null)));
 			jDXgAWct8GP[CS_0024_003C_003E8__locals7.KeYERvSRDKB] = 0;
 			sw3gAjb8rjr[P_0] = P_2;
@@ -1525,7 +1349,7 @@ public sealed class GuardLifecycleMechanics
 							while (enumerator2.MoveNext())
 							{
 								Pet current4 = enumerator2.Current;
-								BZDgAOG0sNs(current4)?.MIPgiXwUrC4(2147549310u);
+								BZDgAOG0sNs(current4)?.RemoveGuard(2147549310u);
 							}
 						}
 						finally
@@ -2354,7 +2178,7 @@ public sealed class GuardLifecycleMechanics
 															NpxgAXy7ZCR.Remove(CS_0024_003C_003E8__locals75.PpKERtcdn2H);
 															goto IL_146d;
 															IL_146d:
-															BZDgAOG0sNs(CS_0024_003C_003E8__locals75.PpKERtcdn2H)?.MIPgiXwUrC4(2147486084u);
+															BZDgAOG0sNs(CS_0024_003C_003E8__locals75.PpKERtcdn2H)?.RemoveGuard(2147486084u);
 															goto IL_0518;
 															IL_1657:
 															flag8 = false;
@@ -2635,7 +2459,7 @@ public sealed class GuardLifecycleMechanics
 						return;
 					case 27:
 					{
-						GuardState guardState = spiritState.DhhgihspGPI(2682u);
+						GuardState guardState = spiritState.GetOrCreateGuard(2682u);
 						guardState.Permanent = false;
 						guardState.CountdownUnknown = true;
 						goto case 24;
@@ -2646,7 +2470,7 @@ public sealed class GuardLifecycleMechanics
 							while (enumerator3.MoveNext())
 							{
 								Pet current = enumerator3.Current;
-								BZDgAOG0sNs(current)?.MIPgiXwUrC4(2147486084u);
+								BZDgAOG0sNs(current)?.RemoveGuard(2147486084u);
 							}
 						}
 						finally
@@ -2757,7 +2581,7 @@ public sealed class GuardLifecycleMechanics
 				SpiritState spiritState = BZDgAOG0sNs(P_0);
 				if (spiritState != null)
 				{
-					GuardState guardState = spiritState.DhhgihspGPI(2682u);
+					GuardState guardState = spiritState.GetOrCreateGuard(2682u);
 					if (guardState != null && guardState.CountdownUnknown)
 					{
 						guardState.MinimumTurns = 0;
@@ -2776,9 +2600,9 @@ public sealed class GuardLifecycleMechanics
 		{
 			gWWgAI1Innr.Remove(P_0);
 			SpiritState spiritState2 = BZDgAOG0sNs(P_0);
-			if (spiritState2 != null && spiritState2.DhhgihspGPI(2682u).Permanent)
+			if (spiritState2 != null && spiritState2.GetOrCreateGuard(2682u).Permanent)
 			{
-				spiritState2.MIPgiXwUrC4(2682u);
+				spiritState2.RemoveGuard(2682u);
 			}
 		}
 	}
@@ -2823,11 +2647,11 @@ public sealed class GuardLifecycleMechanics
 			if (spiritState == null || spiritState.Died || sw3gAjb8rjr.GetValueOrDefault(pet.nmaEXyjJepU()) != pet.A1XEX0qs83g() || num > barrierEntry.DvJERORE2eu())
 			{
 				GabgAQ6vVgY.Remove(pet);
-				spiritState?.MIPgiXwUrC4(2147549310u);
+				spiritState?.RemoveGuard(2147549310u);
 				flag = true;
 				continue;
 			}
-			GuardState guardState = spiritState.DhhgihspGPI(2147549310u);
+			GuardState guardState = spiritState.GetOrCreateGuard(2147549310u);
 			flag |= guardState.Turns != ((!barrierEntry.RG8ERdCaFyJ()) ? 1 : 0) || guardState.CountdownUnknown != barrierEntry.RG8ERdCaFyJ();
 			guardState.SkillId = 2147549310u;
 			guardState.Skill = "屏障·入场保护";
@@ -2839,7 +2663,7 @@ public sealed class GuardLifecycleMechanics
 			guardState.MaximumTurns = (barrierEntry.RG8ERdCaFyJ() ? 1 : 0);
 			guardState.LastSettledRound = barrierEntry.DvJERORE2eu();
 			guardState.Source = GuardSource.Inferred;
-			spiritState.urqgiRjMxhD();
+			spiritState.ProjectPrimaryGuard();
 		}
 		return flag;
 	}
@@ -2873,7 +2697,7 @@ public sealed class GuardLifecycleMechanics
 			SpiritState spiritState = BZDgAOG0sNs(item);
 			if (spiritState != null)
 			{
-				GuardState guardState = spiritState.DhhgihspGPI(2147487641u);
+				GuardState guardState = spiritState.GetOrCreateGuard(2147487641u);
 				guardState.SkillId = 2147487641u;
 				guardState.Skill = "招魂引魄·携带";
 				guardState.Scope = "ConfusionAndCurse";
@@ -2891,7 +2715,7 @@ public sealed class GuardLifecycleMechanics
 			SpiritState spiritState2 = BZDgAOG0sNs(item2);
 			if (spiritState2 != null && !spiritState2.Died && sw3gAjb8rjr.GetValueOrDefault(item2.nmaEXyjJepU()) == item2.A1XEX0qs83g())
 			{
-				GuardState guardState2 = spiritState2.DhhgihspGPI(2147486084u);
+				GuardState guardState2 = spiritState2.GetOrCreateGuard(2147486084u);
 				guardState2.SkillId = 2147486084u;
 				guardState2.Skill = "天动地坼·入场保护";
 				guardState2.Scope = "AllAbnormal";
@@ -2913,7 +2737,7 @@ public sealed class GuardLifecycleMechanics
 			SpiritState spiritState3 = BZDgAOG0sNs(p_);
 			if (spiritState3 != null)
 			{
-				GuardState guardState3 = spiritState3.DhhgihspGPI(permanent.yYcEXc2Jest());
+				GuardState guardState3 = spiritState3.GetOrCreateGuard(permanent.yYcEXc2Jest());
 				guardState3.Turns = 0;
 				guardState3.Permanent = true;
 				guardState3.CountdownUnknown = false;
@@ -2938,7 +2762,7 @@ public sealed class GuardLifecycleMechanics
 			{
 				continue;
 			}
-			GuardState guardState4 = spiritState4.DhhgihspGPI(grant.Source);
+			GuardState guardState4 = spiritState4.GetOrCreateGuard(grant.Source);
 			if (!guardState4.Permanent && guardState4.Turns <= num5)
 			{
 				guardState4.Turns = num5;
@@ -2974,9 +2798,9 @@ public sealed class GuardLifecycleMechanics
 			Pet p_3 = key;
 			uint num7 = value3;
 			SpiritState spiritState5 = BZDgAOG0sNs(p_3);
-			if (spiritState5 != null && !spiritState5.Died && !spiritState5.DhhgihspGPI(num7).Permanent)
+			if (spiritState5 != null && !spiritState5.Died && !spiritState5.GetOrCreateGuard(num7).Permanent)
 			{
-				GuardState guardState6 = spiritState5.DhhgihspGPI(num7);
+				GuardState guardState6 = spiritState5.GetOrCreateGuard(num7);
 				guardState6.Turns = 0;
 				guardState6.CountdownUnknown = true;
 				int num = (guardState6.MaximumTurns = 0);
@@ -2990,7 +2814,7 @@ public sealed class GuardLifecycleMechanics
 		}
 		foreach (var item6 in jhCgADr1Dx3())
 		{
-			item6.Item2.urqgiRjMxhD();
+			item6.Item2.ProjectPrimaryGuard();
 		}
 	}
 

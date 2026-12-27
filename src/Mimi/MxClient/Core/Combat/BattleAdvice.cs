@@ -8,15 +8,19 @@ internal sealed record BattleAdvice(int Slot, string Reason, bool FromCodex = fa
 
 internal static class BattleAdvisor
 {
-	internal static bool CanChoose(BattleSnapshot snapshot)
+	internal static bool CanChoose(BattleSnapshot snapshot) => !snapshot.PreviewOnly && CanPlan(snapshot);
+
+	internal static bool CanPlan(BattleSnapshot snapshot)
 	{
 		var state = snapshot.State;
-		if (!snapshot.InBattle || state.Finished != 0 || snapshot.HasSubmittedSkill ||
+		if (snapshot.Phase == DecisionPhase.Resolving || !snapshot.InBattle || state.Finished != 0 || snapshot.HasSubmittedSkill ||
 			snapshot.Delay is { Active: true, AckAt: not null } ||
-			state.MyActive is not { Id: > 0 } pet || state.RivalActive is not { Id: > 0, Died: false })
+			state.MyActive is not { Id: > 0 } pet || state.RivalActive is not { Id: > 0 } rival)
 			return false;
-		if (pet.Died) return state.Bar.CanChangeSpirit && state.MySpirits.Any(candidate => CanEnter(state, candidate));
-		if (!state.Bar.CanAttack && !state.Bar.CanChangeSpirit) return false;
+		if (pet.Died)
+			return state.MySpirits.Any(candidate => CanEnter(state, candidate)) &&
+				(!rival.Died || state.RivalSpirits.Any(candidate => candidate.Index != rival.Index && candidate.Id > 0 && candidate.Hp > 0));
+		if (rival.Died || (!state.Bar.CanAttack && !state.Bar.CanChangeSpirit)) return false;
 		return !Continuing(pet.FrostSwordComboStart, pet.FrostSwordComboLength) &&
 			!Continuing(pet.FrostDragonComboStart, pet.FrostDragonComboLength);
 
@@ -34,10 +38,36 @@ internal static class BattleAdvisor
 		var rival = state.RivalActive!;
 		forecast ??= BattleForecast.Build(state, catalog);
 		if (pet.Died || !state.Bar.CanAttack) return forecast.Switch;
+		if (AdviceMatchup.ContractLine(state, forecast) is { } contract) return contract;
 		if (forecast.Finisher != null) return forecast.Finisher;
+		if (forecast.Control is { PriorityThreat: { } threat } control && catalog != null)
+		{
+			if (control.GuardSlot > 0 && catalog.Skill(pet.SkillIds[control.GuardSlot - 1]) is { } move)
+				return new(control.GuardSlot, $"防{threat}，抢先" + AdviceGuard.For(pet, move, state.Weather.ActiveId)?.Label);
+			if (control.CounterSlot > 0 && (forecast.LethalBeforeMove & (1 << control.CounterSlot)) == 0)
+				return new(control.CounterSlot, $"防{threat}，尝试抢先反控");
+			if (forecast.Switch != null && control.ImmuneSwitches.Contains(-forecast.Switch.Slot)) return forecast.Switch;
+			if (control.TiedGuardSlot > 0) return new(control.TiedGuardSlot, "同先手尝试开防控，仍可能先被控");
+		}
+		if (pet.Id == 3004 && rival.Stages.Any(stage => stage > 0) && catalog != null)
+		{
+			int tome = Array.IndexOf(pet.SkillIds, (ushort)2798);
+			if (tome >= 0 && Available(pet, tome) && forecast.Control?.AtRisk.Contains(tome + 1) != true &&
+				((forecast.LethalBeforeMove & (1 << (tome + 1))) == 0 || forecast.CanContestTome))
+			{
+				string effect = pet.Stages.Skip(1).Any(stage => stage > 0) ? "典籍重置双方正强化" : "典籍先拿对应抗性";
+				return new(tome + 1, effect);
+			}
+		}
+		if (forecast.SafeRecovery > 0) return new(forecast.SafeRecovery, "抢先回血，预计能接住已算伤害");
+		if (forecast.Strategy?.Exchange is { } trade && (forecast.Switch == null || !forecast.Strategy.Preserve(pet.Index))) return trade;
+		if (catalog != null && PriorityAction(state, catalog, forecast) is { } priority) return priority;
+		if (forecast.InDanger && forecast.Switch != null) return forecast.Switch;
 		bool hurt = pet.MaxHp > 0 && pet.Hp * 2 <= pet.MaxHp;
 		var bestScore = 0;
 		BattleAdvice? best = null;
+		BattleAdvice? beforeControl = null;
+		int beforeControlScore = 0;
 		for (int slot = 0; slot < 4; slot++)
 		{
 			if (!Available(pet, slot)) continue;
@@ -66,20 +96,117 @@ internal static class BattleAdvisor
 				_ when skill is { PowerValue: > 0 } => BattleMatchup.Attack(state, catalog!, pet, rival, skill),
 				_ => (0, "")
 			};
+			if (skill != null && AdviceGuard.For(pet, skill, state.Weather.ActiveId) is { Conditional: false } guard)
+			{
+				bool counter = AdviceGuard.CanTriggerCounter(pet, rival, catalog!, skill, state.Weather.ActiveId);
+				bool healing = hurt && AdviceGuard.HealsOnUse(skill);
+				bool needsGuard = forecast.Control?.GuardSlot == slot + 1;
+				if (guard.Direct || counter || healing || needsGuard)
+				{
+					int value = (guard.Direct ? 38 : counter ? 30 : 0) + (healing ? 55 : 0) + (needsGuard ? 28 : 0);
+					if (skill.Id == 3209 && state.LastRivalSkillId is > 0 and <= ushort.MaxValue)
+					{
+						int last = Array.IndexOf(rival.SkillIds, (ushort)state.LastRivalSkillId);
+						if (last >= 0 && rival.KnownPpAt(last) is > 0 and <= 3) value += 15;
+					}
+					if (healing && pet.Hp * 4 <= pet.MaxHp) value += 30;
+					if (value > score) (score, reason) = (value, (healing ? "抢先回复·" : "") + guard.Label);
+				}
+			}
+			if (id == 1768 && PossibleDodge(state)) (score, reason) = (1, "丹成闪避尚未排除");
+			if (pet.Id == 3244 && rival.Id == 3244 && id == 3454 && !forecast.InDanger &&
+				pet.SkillIds.Where((move, index) => move is 3455 or 3456 && pet.KnownPpAt(index) > 0).Any())
+				score = 1;
+			if (score > beforeControlScore && pet.KnownPpAt(slot) > 0 && forecast.Control is { AtRisk.Length: > 0 } risk &&
+				!risk.AtRisk.Contains(slot + 1) && (forecast.LethalBeforeMove & (1 << (slot + 1))) == 0)
+			{
+				beforeControl = new(slot + 1, "慢招可能先被控，抢先" + reason);
+				beforeControlScore = score;
+			}
+			if (score == 0 && pet.KnownPpAt(slot) > 0 && id != 1429) (score, reason) = (1, "可用技能，效果待确认");
 			if (score <= bestScore) continue;
 			bestScore = score;
 			best = new BattleAdvice(slot + 1, reason);
 		}
-		if (best != null && forecast.Control is { } control && control.AtRisk.Contains(best.Slot))
+		if (best != null && forecast.Control?.AtRisk.Contains(best.Slot) == true)
+			return beforeControl ?? best with { Reason = "有先被控风险，" + best.Reason };
+		return best ?? forecast.Switch;
+	}
+
+	internal static bool PossibleDodge(BattleState state) => state.RivalActive?.Id == 2579 &&
+		state.LastRivalSkillId == 2343 && state.RivalActive.Guards.Any(guard => guard.SkillId == 2343 && guard.Turns == 5);
+
+	private static BattleAdvice? PriorityAction(BattleState state, CombatCatalog catalog, BattleForecast forecast)
+	{
+		var pet = state.MyActive!;
+		var rival = state.RivalActive!;
+		int Ready(ushort skill)
 		{
-			if (control.GuardSlot != 0) return new BattleAdvice(control.GuardSlot, "对手可能先控，先开防控");
-			if (forecast.Switch != null && control.ImmuneSwitches.Contains(-forecast.Switch.Slot)) return forecast.Switch;
-			if (control.CounterSlot != 0) return new BattleAdvice(control.CounterSlot, "防控来不及，尝试抢先反控");
-			best = best with { Reason = "有先被控风险，" + best.Reason };
+			int slot = Array.IndexOf(pet.SkillIds, skill);
+			return slot >= 0 && pet.KnownPpAt(slot) > 0 && (forecast.LethalBeforeMove & (1 << (slot + 1))) == 0 &&
+				forecast.Control?.AtRisk.Contains(slot + 1) != true ? slot + 1 : 0;
 		}
-		if (best == null || (forecast.Switch != null && forecast.InDanger && bestScore < 80))
-			return forecast.Switch ?? best;
-		return best;
+		bool hurt = pet.MaxHp > 0 && pet.Hp * 2 <= pet.MaxHp;
+		bool low = pet.MaxHp > 0 && pet.Hp * 3 <= pet.MaxHp;
+		bool urgent = forecast.InDanger || low;
+		if (AdviceMatchup.FragranceLine(state, forecast.InDanger) is { } line &&
+			(forecast.LethalBeforeMove & (1 << line.Slot)) == 0 && forecast.Control?.AtRisk.Contains(line.Slot) != true) return line;
+		if (pet.Id == 3338 && (!urgent || Ready(3744) == 0))
+		{
+			int release = Ready(3748);
+			if (release > 0 && Supply(state, catalog, release) is { } support) return support;
+		}
+		if (urgent || hurt || pet.Id == 3300 && PossibleDodge(state))
+		{
+			for (int slot = 0; slot < 4; slot++)
+			{
+				ushort skill = pet.SkillIds[slot];
+				if (skill is not (2343 or 2590 or 2796 or 3452 or 3650 or 3744 or 3993) || Ready(skill) == 0) continue;
+				if (!urgent && pet.KnownPpAt(slot) == 1 && pet.Guards.Any(guard => guard.SkillId == skill && guard.Turns > 1) && !PossibleDodge(state)) continue;
+				return new(slot + 1, PossibleDodge(state) ? "避开可能的闪避，先回血" : "先回血防控，避免被连续击倒");
+			}
+		}
+		if (forecast.InDanger) return null;
+		if (pet.Id == 3244)
+		{
+			int melody = Ready(3454);
+			if (melody == 0) return null;
+			if (rival.Id == 3446 && rival.Stages[2] >= 2 && !hurt) return new(melody, "尝试后手流徵打断魔攻累积");
+			if (rival.Id == 3244 && state.Weather.ActiveId != 7 && OrpheusMirror.CanBreak(pet, rival))
+				return new(melody, "若敌用含宫，后手流徵断回补");
+		}
+		if (pet.Id == 3338 && rival.Stages.Any(stage => stage >= 2))
+		{
+			int clear = Ready(3747);
+			if (clear > 0) return new(clear, "毫素尝试清强并删最近技能");
+		}
+		return null;
+	}
+
+	private static BattleAdvice? Supply(BattleState state, CombatCatalog catalog, int slot)
+	{
+		var pet = state.MyActive!;
+		var (layers, bench, smallest, sketch) = AdviceMatchup.SupplyTargets(state, slot - 1);
+		bool Empty(SpiritState? ally)
+		{
+			if (ally == null) return false;
+			bool depleted = false, usable = false;
+			for (int index = 0; index < 4; index++)
+			{
+				ushort skillId = ally.SkillIds[index];
+				if (skillId == 0) continue;
+				if (ally.KnownPpAt(index) != 0) { usable = true; continue; }
+				if (skillId == 3748) continue;
+				depleted = true;
+				if (catalog.Skill(skillId) is { } skill && AdviceGuard.For(ally, skill, state.Weather.ActiveId) is { Conditional: false }) return true;
+			}
+			return depleted && !usable;
+		}
+		if (layers >= 5 && Empty(sketch)) return new(slot, sketch == smallest ? "雕龙两档叠加，救回写生队友" : "雕龙给写生队友补关键PP");
+		if (layers >= 3 && Empty(smallest)) return new(slot, "雕龙给低上限队友补关键PP");
+		if (bench.Length <= 2 && pet.Hp * 2 <= pet.MaxHp && bench.Count(ally => ally.MaxHp > 0 && ally.Hp * 2 <= ally.MaxHp) >= 2)
+			return new(slot, "雕龙救急，回复自己和场下");
+		return null;
 	}
 
 	private static (int, string) EntryAttack(BattleState state, SpiritState rival)

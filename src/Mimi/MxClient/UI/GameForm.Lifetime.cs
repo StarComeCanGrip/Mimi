@@ -1,5 +1,4 @@
 using System;
-using System.Net.NetworkInformation;
 using System.Windows.Forms;
 using MxClient.Core.Net;
 using MxClient.Core.Net.Recovered;
@@ -17,8 +16,7 @@ public sealed partial class GameForm
         TryReleaseWindowResource(() => _frostSwordSkillOverlay?.Dispose());
         _fastVideoCancellation?.Cancel();
         _databaseUpdateCancellation?.Cancel();
-        if (_networkEventsSubscribed)
-            NetworkChange.NetworkAvailabilityChanged -= jbrnUTY7N1;
+        UnsubscribeFromNetworkAvailability();
 
         StopMusic();
         CloseChatSession("form-closed");

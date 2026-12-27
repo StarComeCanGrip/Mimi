@@ -18,9 +18,11 @@ internal sealed record AdvicePet(int Index, bool Active, uint Species, string? S
 	public int StageLockTurns { get; init; }
 	public int Level { get; init; }
 	public ushort? PanelSpeed { get; init; }
+	public double? BaseSpeed { get; init; }
 	public int PowerBonus { get; init; }
 	public byte? HealingRate { get; init; }
 	public string? Guards { get; init; }
+	public uint? ControlledFaintRound { get; init; }
 
 	internal IEnumerable<AdviceMove> Moves()
 	{
@@ -46,20 +48,17 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 	private static bool SameLead(AdvicePet before, AdvicePet after) => before.Index == after.Index &&
 		before.Species == after.Species && (before.Hp == 0 && before.MaxHp > 0) == (after.Hp == 0 && after.MaxHp > 0);
 
-	internal bool StillLegal(AdviceBoard original, int action)
-	{
-		if (!Allows(action) || !original.Allows(action) || !SameTurn(original)) return false;
-		if (action < 0) return Mine.FirstOrDefault(pet => pet.Index == -action)?.Species ==
-			original.Mine.FirstOrDefault(pet => pet.Index == -action)?.Species;
-		if (Forecast?.Control?.AtRisk.Contains(action) == true && original.Forecast?.Control?.AtRisk.Contains(action) != true) return false;
-		return Skill(Mine[0]) == Skill(original.Mine[0]);
+	internal bool StillLegal(AdviceBoard original, int action) => AdviceEligibility.Allows(this, original, action);
 
-		ushort? Skill(AdvicePet pet) => action switch { 1 => pet.Slot1?.Id, 2 => pet.Slot2?.Id, 3 => pet.Slot3?.Id, _ => pet.Slot4?.Id };
-	}
+	internal bool SameBattleState(AdviceBoard other) => SameTurn(other) && Weather == other.Weather &&
+		WeatherLeft == other.WeatherLeft && LastRivalSkill == other.LastRivalSkill && MyBud == other.MyBud &&
+		RivalBud == other.RivalBud && Mine[0] == other.Mine[0] && Rival[0] == other.Rival[0];
 
-	internal bool SameDecision(AdviceBoard other) => BattleStart == other.BattleStart && Round == other.Round &&
+	internal bool SameDecision(AdviceBoard other) => Local == other.Local && Forecast == other.Forecast && SamePosition(other);
+
+	internal bool SamePosition(AdviceBoard other) => BattleStart == other.BattleStart && Round == other.Round &&
 		Weather == other.Weather && WeatherLeft == other.WeatherLeft && FieldEffect == other.FieldEffect && LastRivalSkill == other.LastRivalSkill &&
-		MyBud == other.MyBud && RivalBud == other.RivalBud && Local == other.Local && Forecast == other.Forecast &&
+		MyBud == other.MyBud && RivalBud == other.RivalBud && Forecast?.ControlRisk == other.Forecast?.ControlRisk &&
 		AllowedSwitches.AsSpan().SequenceEqual(other.AllowedSwitches) &&
 		AllowedSlots.AsSpan().SequenceEqual(other.AllowedSlots) && Mine.AsSpan().SequenceEqual(other.Mine) &&
 		Rival.AsSpan().SequenceEqual(other.Rival);
@@ -83,10 +82,10 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 		};
 
 		AdvicePet[] Team(List<SpiritState> team, SpiritState lead) => team.Where(pet => pet.Id != 0 && pet.Index != lead.Index)
-			.Prepend(lead).Take(6).Select(pet => Project(pet, pet.Index == lead.Index, catalog)).ToArray();
+			.Prepend(lead).Take(6).Select(pet => Project(pet, pet.Index == lead.Index, catalog, state.Round)).ToArray();
 	}
 
-	internal static AdvicePet Project(SpiritState pet, bool active, CombatCatalog? catalog)
+	internal static AdvicePet Project(SpiritState pet, bool active, CombatCatalog? catalog, uint round)
 	{
 		var species = catalog?.Spirit(pet.Id);
 		return new AdvicePet(pet.Index, active, pet.Id, species?.Name, species?.Element,
@@ -99,7 +98,9 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 			Move(0), Move(1), Move(2), Move(3))
 		{
 			Level = pet.Level, PanelSpeed = pet.OwnPanelSpeed, PowerBonus = pet.PowerBonus,
-			HealingRate = pet.HealingRate, StageLockTurns = pet.StageLockTurns, Growth = GrowthMarks(pet),
+			ControlledFaintRound = pet.Died && pet.ControlledFaintRound == round ? round : null,
+			BaseSpeed = active && species?.Stats.Spd is > 0 ? species.Stats.Spd : null,
+			HealingRate = pet.HealingRate, StageLockTurns = pet.StageLockTurns, Growth = GrowthMarks(pet, round),
 			Guards = string.Join(',', pet.Guards.Where(guard => guard.Active).Select(guard =>
 				$"{guard.SkillId}:{(guard.Permanent ? "永久" : guard.CountdownUnknown ? "未知" : guard.Turns.ToString())}"))
 		};
@@ -115,9 +116,17 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 		}
 	}
 
-	internal static string? GrowthMarks(SpiritState pet)
+	private static string? GrowthMarks(SpiritState pet, uint round)
 	{
 		var marks = new List<string>();
+		if (pet.ContractSelfDamage > 0 && pet.Hp > 0)
+			marks.Add($"契约自伤{pet.ContractSelfDamage}，下次出招前闪避非必中，血脉增威{pet.ContractPower:0.#}已计入估伤");
+		if (pet.OrpheusEchoEndRound > round && pet.Hp > 0)
+			marks.Add($"刻角续段预计余{pet.OrpheusEchoEndRound - round}回合，跟随主动招");
+		if (OrpheusMechanics.DescribeMode(pet) is { } mode)
+			marks.Add(mode.Count == "?" ? "移调/转调待确认" : mode.Key == "yidiao" ? "移调（推算）" : "转调（推算）");
+		if (OrpheusMechanics.Describe(pet) is { } music)
+			marks.Add((music.Summary ?? (music.Key == "orpheus_concerto" ? "协奏" : "音阶" + music.Count)) + "（推算）");
 		if (pet.Id == 3447) marks.Add($"霜契{pet.FrostPact} 进场档{pet.FrostDragonEntryTier} 冰霜{(pet.FrostDragonIceFrost ? "有" : "无")}");
 		if (pet.FrostSwordQi > 0 || pet.FrostSwordIntent > 0) marks.Add($"剑气{pet.FrostSwordQi} 剑意{pet.FrostSwordIntent}");
 		if (pet.LingNeng > 0 || pet.LingLu > 0) marks.Add($"灵能{pet.LingNeng} 灵露{pet.LingLu}");
@@ -128,7 +137,9 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 		if (pet.FireFeathers > 0) marks.Add($"火羽{pet.FireFeathers}");
 		foreach (var entry in pet.TalentDisplayMarks)
 		{
-			if (entry.Key is not ("computation/self" or "crane/self" or "crane/hunt" or "yak/self" or "time_rewind/self" or "time_rewind/rewound" or "twin/self" or "twin/ice")) continue;
+			if (entry.Key is not ("computation/self" or "crane/self" or "crane/hunt" or "yak/self" or "time_rewind/self" or "time_rewind/rewound" or "twin/self" or "twin/ice" or "morpheus/self") &&
+				!entry.Key.StartsWith("morpheus/color/", StringComparison.Ordinal) &&
+				!entry.Key.StartsWith("morpheus/sketch/", StringComparison.Ordinal)) continue;
 			if (entry.Value.Summary is { Length: > 0 and <= 48 } summary && !summary.Any(char.IsControl)) marks.Add(summary);
 		}
 		return marks.Count > 0 ? string.Join("，", marks) : null;

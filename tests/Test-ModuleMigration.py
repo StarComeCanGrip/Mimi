@@ -33,7 +33,8 @@ def main():
                 project = ROOT / 'tests' / name
                 output = workspace / name
                 subprocess.run(['dotnet', 'build', project, '-c', 'Release', '-o', output, '--source', project,
-                                '--nologo', '-v:q', '-p:NuGetAudit=false'], cwd=ROOT, env=environment, check=True)
+                                '--nologo', '-v:q', '-p:NuGetAudit=false', f'-p:MimiDirectory={builds[0]}'],
+                               cwd=ROOT, env=environment, check=True)
                 compiled[name] = output / (name + '.dll')
             print(f'Running {name}', flush=True)
             return subprocess.run(['dotnet', compiled[name], *arguments], check=True, env=environment,
@@ -45,8 +46,26 @@ def main():
             print(f'Matched {name}', flush=True)
 
         compare('DesktopRuntimeChecks', [run('DesktopRuntimeChecks', path, capture=True) for path in assemblies])
-        for name in ('GameDataChecks', 'DataDirectoryChecks', 'BitmapCacheChecks'):
+        for name in ('GameDataChecks', 'DataDirectoryChecks', 'BitmapCacheChecks',
+                     'AppConfigMigrationChecks', 'TheaterPolicyChecks', 'TeamCarryChecks', 'EquipmentMigrationChecks',
+                     'BattleCardProjectionChecks', 'HealPolicyChecks', 'RecorderSettingsChecks', 'VideoRetentionChecks',
+                     'RecordingStorageChecks', 'SimulationPanelChecks', 'SpecialRoutinePanelChecks', 'RecruitBoardChecks',
+                     'BanPickFormChecks', 'GangQiChecks', 'GuardRulesChecks', 'ControlGuardChecks',
+                     'GuardInterruptionChecks', 'SummaryGuardChecks', 'ImplicitCatalogChecks',
+                     'ImplicitLifecycleChecks', 'ExplicitContinuationChecks', 'BroadcastLifecycleChecks',
+                     'EmergencyActionsChecks', 'ReplayListingChecks'):
             compare(name, [run(name, path, capture=True) for path in assemblies])
+        common_states = []
+        for path in assemblies:
+            observations = [json.loads(line) for line in run('MicroOperationFormChecks', path, capture=True).splitlines()]
+            faults = {'throw', 'throw-hint', 'faulted-task', 'faulted-task-hint'}
+            if not faults.issubset(row['name'] for row in observations):
+                raise SystemExit('Missing refresh failure scenarios')
+            common_states.append([row for row in observations if row['name'] not in faults])
+        compare('MicroOperationFormChecks normal flow', common_states)
+        # The legacy build may skip the startup order assertion.
+        for path in assemblies:
+            run('WindowStartupChecks', path)
         run('GameDataChecks', '--reload', assemblies[1])
         run('IconPathChecks', assemblies[1])
         for name in ('ReplayCoreChecks', 'ReplayAssemblyChecks', 'CombatHpChecks', 'ProtocolAndUpdateChecks'):
@@ -64,7 +83,21 @@ def main():
 
         run('DesktopRuntimeChecks', '--controller', assemblies[1], capture=True)
         run('ReplayAssemblyChecks', '--delete-many', builds[1])
-        run('TeamOrderChecks', assemblies[1])
+        run('ReplayAssemblyChecks', '--cancellation', builds[1])
+        run('RecordedHistoryChecks', assemblies[1])
+        for path in assemblies:
+            run('TeamOrderChecks', path)
+            run('SpiritTrainingChecks', path)
+            run('CombatSessionChecks', path)
+            run('RoutineGuardChecks', path)
+            run('RoundMigrationChecks', path)
+            run('PpSettlementChecks', path)
+            run('FrostSwordChecks', path)
+            run('FrostDragonChecks', path)
+        run('VideoPublicationChecks', assemblies[1])
+        run('RecordingPolicyChecks', assemblies[1])
+        run('RecordingStorageChecks', assemblies[1], '--merge')
+        run('RoutineCleanupChecks', ROOT / 'src/Mimi/MxClient/UI/GameForm.BattleRoutines.cs')
         run('HoverAnimationChecks', assemblies[1])
         run('PpMigrationChecks', *assemblies, *records)
         for path in assemblies:

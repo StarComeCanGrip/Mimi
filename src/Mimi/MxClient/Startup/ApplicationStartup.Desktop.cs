@@ -36,7 +36,7 @@ internal static partial class ApplicationStartup
             }
         }
 
-        AppConfig.BoRyIjJES3W(windowSlot);
+        AppConfig.WindowSlot = windowSlot;
         startupStage = "读取本机配置";
         ExceptionDiagnostics.NTCgx3IsmQo(AppConfig.OwnPath("diagnostics"), windowSlot);
         UnhandledExceptionReporter.OesdKCrd6d();

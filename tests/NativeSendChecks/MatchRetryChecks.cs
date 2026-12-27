@@ -75,6 +75,33 @@ internal static class MatchRetryChecks
             Check(ServerFrame(Handle(false, 722201, timeout)) != null, "ladder: canceled rank query does not block a new match");
         }
 
+        using (var delivered = new ManualResetEventSlim())
+        using (var hold = (IDisposable)Activator.CreateInstance(Type("Core.Net.InboundHoldQueue"), (Action<byte[]>)(_ => delivered.Set()), null)!)
+        {
+            object policy = Activator.CreateInstance(Type("Core.Combat.Recovered.LadderMatchRetryPolicy"),
+                (Func<uint, uint, int>)((_, _) => 1), hold, (Action<string>)(_ => { }))!;
+            object? Handle(bool fromClient, object frame) => handle.Invoke(policy, [fromClient, frame]);
+            Handle(true, Frame(722201, [8, 1, 16, 0]));
+            Handle(false, Frame(722201, timeout));
+            bool shownEarly = delivered.Wait(2000);
+            var next = ServerFrame(Handle(false, Frame(722196, rank, 1297633346)));
+            Check(!shownEarly && next != null && Command(next) == 722201 && !delivered.IsSet,
+                "ladder: a two-second rank lookup continues instead of showing the no-opponent dialog");
+            Check(Handle(false, Frame(722196, rank, 1297633346)) == null, "ladder: repeated rank reply cannot queue twice");
+            Handle(false, Frame(722201, timeout));
+            Handle(true, Frame(722199, []));
+            Check(Handle(false, Frame(722196, rank, 1297633346)) == null && !(bool)Get(hold, "HasPending")!,
+                "ladder: cancel during rank lookup stops the delayed retry");
+            delivered.Reset();
+            Handle(true, Frame(722201, [8, 1, 16, 0]));
+            Handle(false, Frame(722201, timeout));
+            Check(delivered.Wait(6500) && ServerFrame(Handle(false, Frame(722196, rank, 1297633346))) == null,
+                "ladder: rank timeout restores the original dialog and a late result cannot requeue");
+            Handle(true, Frame(722201, [8, 1, 16, 0]));
+            Check(ServerFrame(Handle(false, Frame(722201, timeout))) != null,
+                "ladder: a timed-out lookup does not block the next manual match");
+        }
+
         object watcher = RuntimeHelpers.GetUninitializedObject(Type("Core.Sniff.BattleWatcher"));
         object tap = RuntimeHelpers.GetUninitializedObject(Type("Core.Sniff.SocketTap"));
         object form = RuntimeHelpers.GetUninitializedObject(Type("UI.GameForm"));
@@ -86,7 +113,12 @@ internal static class MatchRetryChecks
         Set(form, "_battleWatcher", watcher);
         Set(callback, "d3r00k5qmsb", form);
         Set(callback, "eUM002UpnRb", watcher);
-        bool Allowed() => (bool)callback.GetType().GetMethod("CanRetryMatchViaRelay", all)!.Invoke(callback, [42u])!;
+        var canRetry = callback.GetType().GetMethod("CanRetryMatchViaRelay", all)!.CreateDelegate<Func<uint, bool, bool>>(callback);
+        Property(tap, "CanRetryMatch", canRetry);
+        Set(tap, "_autoContinueMatch", true);
+        Set(tap, "_matchRetryGeneration", 1);
+        int Generation(uint mode) => (int)tap.GetType().GetMethod("GetMatchRetryGeneration", all)!.Invoke(tap, [42u, mode])!;
+        bool Allowed() => Generation(722201) != 0;
         Check(Allowed(), "relay permission: idle scene allows matching");
         Property(watcher, "MatchRequestAt", Environment.TickCount64);
         Check(Allowed(), "relay permission: pending match does not block its own retry");
@@ -96,8 +128,19 @@ internal static class MatchRetryChecks
         Set(watcher, "Ow0yCdw8Fa8", true);
         Check(!Allowed(), "relay permission: pending battle start blocks retries");
         Set(watcher, "Ow0yCdw8Fa8", false);
-        Set(form, "_flashHandlesMatchRetry", true);
-        Check(!Allowed(), "relay permission: Flash ownership blocks relay retries");
+        Set(form, "_flashHandlesLadderRetry", true);
+        Check(!Allowed() && Generation(722514) == 1, "ladder ownership does not disable element retries");
+        Set(form, "_flashHandlesElementRetry", true);
+        Check(!Allowed() && Generation(722514) == 0, "Flash ownership prevents duplicate matching in both modes");
+        form.GetType().GetMethod("ResetMatchRetryForGameLoad", all)!.Invoke(form, null);
+        Check(Generation(722201) == 2 && Generation(722514) == 2, "reload clears stale ownership and invalidates prior requests");
+        Set(form, "_flashHandlesElementRetry", true);
+        Check(Allowed() && Generation(722514) == 0, "element ownership does not disable ladder retries");
+        Set(form, "_changingRoom", true);
+        Check(!Allowed(), "room changes block retries");
+        Set(form, "_changingRoom", false);
+        tap.GetType().GetMethod("SetAutoContinueMatch", all)!.Invoke(tap, [false]);
+        Check(!Allowed() && Generation(722514) == 0, "turning off matching blocks both modes");
         GC.SuppressFinalize(form);
         GC.SuppressFinalize(tap);
         GC.SuppressFinalize(watcher);

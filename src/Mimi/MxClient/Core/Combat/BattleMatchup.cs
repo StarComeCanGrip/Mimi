@@ -1,9 +1,14 @@
 using System;
+using System.Linq;
 
 namespace MxClient.Core.Combat;
 
 internal static class BattleMatchup
 {
+	internal static int? PerHitCap(SpiritState target) => target.MaxHp > 0 && target.Guards.Any(guard =>
+		guard.Active && guard.SkillId == 3991 && (!guard.CountdownUnknown || guard.MinimumTurns > 0))
+		? target.MaxHp * 35 / 100 : null;
+
 	internal static int Relation(int element, int? primary, int? secondary, int field, bool aria)
 	{
 		return Against(primary) + Against(secondary);

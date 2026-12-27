@@ -37,11 +37,19 @@ internal static class AdviceSummary
 		if (board.AllowedSwitches.Length > 0) text.AppendLine("可换宠物：" + string.Join("  ", board.Mine.Where(pet => board.AllowedSwitches.Contains(pet.Index)).Select(pet => $"[{pet.Index}]{Pet(pet)}")));
 		if (board.Forecast is { } forecast)
 		{
+			if (forecast.Strategy is { } plan)
+			{
+				text.AppendLine("全队对位：" + plan.Teams);
+				text.AppendLine("防控窗口：" + plan.Guards);
+				if (plan.Trade != null) text.AppendLine("换子判断：" + plan.Trade);
+			}
+			text.AppendLine("保宠判断：" + forecast.Survival);
+			if (forecast.Matchup != null) text.AppendLine("对位推演：" + forecast.Matchup);
 			if (forecast.ControlRisk != null) text.AppendLine("控制预警：" + forecast.ControlRisk);
-			if (forecast.Outgoing.Length > 0) text.AppendLine("我方单段估伤：" + forecast.Outgoing);
-			if (forecast.Incoming.Length > 0) text.AppendLine("对方单段估伤：" + forecast.Incoming);
+			if (forecast.Outgoing.Length > 0) text.AppendLine("我方单招估伤（含已计固伤）：" + forecast.Outgoing);
+			if (forecast.Incoming.Length > 0) text.AppendLine("对方单招估伤（含已计固伤）：" + forecast.Incoming);
 			if (forecast.Race.Length > 0) text.AppendLine("抢速判断：" + forecast.Race);
-			if (forecast.SwitchRisk.Length > 0) text.AppendLine("换入单段估伤/精力含盾：" + forecast.SwitchRisk);
+			if (forecast.SwitchRisk.Length > 0) text.AppendLine("换入单招估伤/精力含盾：" + forecast.SwitchRisk);
 		}
 		return text.Append("本地建议：").Append(board.Local == null ? "暂无" : Choice(board, board.Local)).ToString();
 	}

@@ -149,15 +149,22 @@ internal static class Program
         string defaultInvitation = (string)Call(community, "ResolveInvitation", null, settings)!;
         Check(defaultInvitation.Contains("uin=1084767128&") &&
               (string)Get(settingsType, "QqGroup", settings)! == "1084767128", "fresh configuration invites the new QQ group");
+        const BindingFlags privateStatic = BindingFlags.NonPublic | BindingFlags.Static;
+        Type[] profileSignature = [typeof(string)];
+        var parseProfile = settingsType.GetMethod("ParseProfile", privateStatic, null, profileSignature, null)
+            ?? settingsType.GetMethod("a9vyIvU9bh1", privateStatic, null, profileSignature, null)
+            ?? throw new MissingMethodException(settingsType.FullName, "ParseProfile");
         foreach (string oldLink in new[] { "https://qm.qq.com/q/UvdB0sNTyK", "https://qm.qq.com/q/IicIrycziU" })
         {
             string oldJson = JsonSerializer.Serialize(new { config = new { QqGroup = "1125266802", QqGroupUrl = oldLink, QqGroupKey = "old-key" } });
-            object migrated = Call(settingsType, "a9vyIvU9bh1", null, oldJson)!;
+            object migrated = parseProfile.Invoke(null, new object[] { oldJson })!;
             Check((string)Call(community, "ResolveInvitation", null, migrated)! == defaultInvitation,
                 "legacy QQ invitation migrates: " + oldLink);
         }
-        object customCommunity = Call(settingsType, "a9vyIvU9bh1", null,
-            "{\"config\":{\"QqGroup\":\"123456789\",\"QqGroupUrl\":\"https://example.invalid/community\"}}")!;
+        object customCommunity = parseProfile.Invoke(null, new object[]
+        {
+            "{\"config\":{\"QqGroup\":\"123456789\",\"QqGroupUrl\":\"https://example.invalid/community\"}}"
+        })!;
         Check((string)Call(community, "ResolveInvitation", null, customCommunity)! == "https://example.invalid/community",
             "custom community link remains configurable for forks");
         settingsType.GetProperty("QqGroupUrl")!.SetValue(customCommunity, "");
@@ -322,7 +329,12 @@ internal static class Program
         Check((string)Get(editedSpirit.GetType(), "Name", editedSpirit)! == "External pet test", "external pet changes take effect");
         Check((string)Get(gameData, "SourceDir")! == editableData, "actual loaded data directory reported");
         File.WriteAllText(skillsFile, "{invalid json");
-        Check(!(bool)Call(gameData, "Initialize", null, editableData, true, null)! && Get(gameData, "Current") is null && ((string)Get(gameData, "StatusText")!).Contains("spirit_skills.json"), "invalid JSON names the file and does not use stale catalog");
+        Check(!(bool)Call(gameData, "Initialize", null, editableData, true, null)!
+            && ReferenceEquals(Get(gameData, "Current"), catalog)
+            && (string)Get(gameData, "SourceDir")! == editableData
+            && ((string)Get(gameData, "StatusText")!).Contains("spirit_skills.json")
+            && ((string)Get(gameData, "UpdateNote")!).Contains("沿用原资料"),
+            "invalid skill reload identifies the file and retains the last complete catalog");
         File.Delete(skillsFile);
         Check((bool)Call(gameData, "Initialize", null, editableData, true, null)!, "missing external table uses embedded data");
         catalog = Get(gameData, "Current")!;
@@ -360,10 +372,16 @@ internal static class Program
             && Directory.GetFiles(partialData).Order().SequenceEqual(externalFiles)
             && externalFiles.Select((file, i) => File.ReadAllBytes(file).SequenceEqual(externalContents[i])).All(equal => equal),
             "loading neither overwrites overrides nor materializes missing tables");
+        catalog = Get(gameData, "Current")!;
+        description = Call(codex, "SkillDesc", null, uint.Parse(descriptionId))!;
+        talent = Call(codex, "TalentDesc", null, ushort.Parse(talentId))!;
         File.WriteAllText(Path.Combine(partialData, "talents.json"), "{broken");
         Check(!(bool)Call(gameData, "Initialize", null, partialData, true, null)!
-            && Get(gameData, "Current") is null && ((string)Get(gameData, "StatusText")!).Contains("talents.json"),
-            "malformed external talent table reports its filename instead of falling back");
+            && ReferenceEquals(Get(gameData, "Current"), catalog)
+            && ReferenceEquals(Call(codex, "SkillDesc", null, uint.Parse(descriptionId)), description)
+            && ReferenceEquals(Call(codex, "TalentDesc", null, ushort.Parse(talentId)), talent)
+            && ((string)Get(gameData, "StatusText")!).Contains("talents.json"),
+            "malformed talent reload identifies the file without replacing any part of the active generation");
         string absentData = Path.Combine(temporary, "no-data");
         Check((bool)Call(gameData, "Initialize", null, absentData, true, null)! && !Directory.Exists(absentData),
             "missing override directory loads embedded data without disk writes");

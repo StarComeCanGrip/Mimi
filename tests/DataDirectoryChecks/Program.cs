@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Runtime.Loader;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 if (args.Length != 1)
 {
@@ -53,7 +54,147 @@ sealed class DirectoryChecks(Assembly assembly)
         CheckRejected(NewDirectory(root, "cancel"), new CancellationToken(true));
         CheckRejected(NewDirectory(root, "invalid"), CancellationToken.None);
         CheckWriteFailure(NewDirectory(root, "write-failure"));
+        CheckPromotion(NewDirectory(root, "no-next"), "None");
+        CheckPromotion(NewDirectory(root, "broken-manifest"), "Rejected");
+        CheckPromotion(NewDirectory(root, "next-schema"), "Blocked");
+        CheckPromotion(NewDirectory(root, "current-schema"), "Blocked", blockCurrent: true);
+        CheckPromotion(NewDirectory(root, "promote"), "Promoted");
+        CheckPromotion(NewDirectory(root, "rollback"), "RolledBack");
+        CheckPromotion(NewDirectory(root, "locked-first-install"), "RolledBack", firstInstall: true);
+        CheckPromotion(NewDirectory(root, "broken-current"), "Promoted", brokenCurrent: true);
+        CheckPromotion(NewDirectory(root, "weather-policy"), "Rejected", invalidWeather: true);
+        CheckQuarantine(NewDirectory(root, "quarantine"));
     }
+
+    private void CheckPromotion(string root, string outcome, bool blockCurrent = false,
+        bool firstInstall = false, bool brokenCurrent = false, bool invalidWeather = false)
+    {
+        string current = firstInstall ? Path.Combine(root, "current") : SeedCurrent(root);
+        string previous = Path.Combine(root, "prev");
+        string next = Path.Combine(root, "next");
+        Replace(previous, 99, CancellationToken.None);
+        if (outcome != "None")
+            Replace(next, 202, CancellationToken.None, weatherRows: invalidWeather ? 25 : 26);
+        if (outcome == "Rejected" && !invalidWeather)
+            File.WriteAllText(Path.Combine(next, "manifest.json"), "{");
+        if (brokenCurrent)
+            File.WriteAllText(Path.Combine(current, Skills), "{");
+        if (invalidWeather)
+            CheckCatalog(next, 202);
+        if (outcome == "Blocked")
+        {
+            string path = Path.Combine(blockCurrent ? current : next, "manifest.json");
+            var json = JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+            json["schemaVersion"] = 999;
+            File.WriteAllText(path, json.ToJsonString());
+        }
+
+        var original = firstInstall ? null : Snapshot(current);
+        var oldPrevious = Snapshot(previous);
+        var pending = Directory.Exists(next) ? Snapshot(next) : null;
+        object store = CreateStore(root);
+        object? result;
+        if (outcome == "RolledBack")
+        {
+            using var locked = File.Open(Path.Combine(next, Skills), FileMode.Open, FileAccess.Read, FileShare.Read);
+            result = InstanceCall(store, "PromoteIfReady");
+        }
+        else
+        {
+            result = InstanceCall(store, "PromoteIfReady");
+        }
+        string? actual = result?.GetType().GetProperty("Outcome")?.GetValue(result)?.ToString();
+        string expected = firstInstall && store.GetType().GetMethod("PromotePendingDirectory",
+            BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) != null
+            ? "Rejected" : outcome;
+        Require(actual == expected, $"Expected promotion outcome {expected}, got {result}.");
+
+        if (firstInstall)
+        {
+            CheckSnapshot(previous, oldPrevious);
+            CheckSnapshot(next, pending!);
+            CheckEntries(root, "prev", "next");
+            Console.WriteLine("PASS PromoteIfReady locked-first-install");
+            return;
+        }
+
+        switch (outcome)
+        {
+            case "Promoted":
+                CheckCatalog(current, 202);
+                CheckSnapshot(current, pending!);
+                if (brokenCurrent)
+                {
+                    string quarantinedCurrent = Directory.EnumerateDirectories(root, "current.bad-*").Single();
+                    CheckQuarantined(quarantinedCurrent, original!);
+                    CheckSnapshot(previous, oldPrevious);
+                    CheckEntries(root, "current", "prev", Path.GetFileName(quarantinedCurrent));
+                }
+                else
+                {
+                    CheckSnapshot(previous, original!);
+                    CheckEntries(root, "current", "prev");
+                }
+                break;
+            case "RolledBack":
+                CheckSnapshot(current, original!);
+                CheckSnapshot(next, pending!);
+                CheckEntries(root, "current", "next");
+                break;
+            case "Rejected":
+                string quarantine = Directory.EnumerateDirectories(root, "next.bad-*").Single();
+                CheckQuarantined(quarantine, pending!);
+                CheckSnapshot(current, original!);
+                CheckSnapshot(previous, oldPrevious);
+                CheckEntries(root, "current", "prev", Path.GetFileName(quarantine));
+                break;
+            default:
+                CheckSnapshot(current, original!);
+                CheckSnapshot(previous, oldPrevious);
+                if (pending != null)
+                    CheckSnapshot(next, pending);
+                CheckEntries(root, pending == null ? ["current", "prev"] : ["current", "prev", "next"]);
+                break;
+        }
+        Console.WriteLine($"PASS PromoteIfReady {Path.GetFileName(root)} ({outcome})");
+    }
+
+    private void CheckQuarantine(string root)
+    {
+        string current = SeedCurrent(root);
+        var original = Snapshot(current);
+        object store = CreateStore(root);
+        const string reason = "synthetic quarantine reason";
+        Require(InstanceCall(store, "QuarantineNext", reason) is null, "Absent next was quarantined.");
+        CheckEntries(root, "current");
+        string next = NewDirectory(root, "next");
+        File.WriteAllText(Path.Combine(next, "payload.txt"), "synthetic pending file");
+        var pending = Snapshot(next);
+        string quarantine = (string?)InstanceCall(store, "QuarantineNext", reason)
+            ?? throw new InvalidOperationException("Quarantine did not return a path.");
+        Require(Path.GetDirectoryName(quarantine) == root &&
+            Path.GetFileName(quarantine).StartsWith("next.bad-", StringComparison.Ordinal), "Unexpected quarantine path.");
+        CheckQuarantined(quarantine, pending, reason);
+        CheckSnapshot(current, original);
+        CheckEntries(root, "current", Path.GetFileName(quarantine));
+        Require(InstanceCall(store, "QuarantineNext", reason) is null, "Quarantine consumed next twice.");
+        Console.WriteLine("PASS QuarantineNext");
+    }
+
+    private static void CheckQuarantined(string directory, Dictionary<string, byte[]> pending, string? reason = null)
+    {
+        var actual = Snapshot(directory);
+        Require(actual.Remove("quarantine.txt", out byte[]? log), "Quarantine diagnostic is missing.");
+        string message = System.Text.Encoding.UTF8.GetString(log!);
+        Require(!string.IsNullOrWhiteSpace(message) && (reason == null || message.Contains(reason, StringComparison.Ordinal)),
+            "Quarantine diagnostic did not record the reason.");
+        CheckSnapshot(actual, pending);
+    }
+
+    private object CreateStore(string root) => Activator.CreateInstance(DataType("Update.DataStore"), root)!;
+
+    private static object? InstanceCall(object instance, string name, params object?[] arguments) =>
+        instance.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.Public)!.Invoke(instance, arguments);
 
     private void CheckValidation(string directory)
     {
@@ -174,7 +315,7 @@ sealed class DirectoryChecks(Assembly assembly)
             $"{method} expected {expected}, diagnostic: {arguments[1]}");
     }
 
-    private object? Replace(string directory, uint id, CancellationToken cancellation, string? hash = null)
+    private object? Replace(string directory, uint id, CancellationToken cancellation, string? hash = null, int weatherRows = 1)
     {
         object manifest = Create("Update.DataManifest",
             ("SourceVersion", $"synthetic-{id}"), ("SourceSha256", hash ?? new string('A', 64)));
@@ -185,11 +326,19 @@ sealed class DirectoryChecks(Assembly assembly)
             Row("CombatSpiritRow", ("Id", id), ("Name", $"spirit-{id}"), ("Features", Array.Empty<int>()),
                 ("Group", Array.Empty<int>())),
             Row("CombatItemRow", ("Id", id), ("Name", "item"), ("Type", 1), ("SubType", 1)),
-            Row("CombatWeatherRow", ("Id", (int)id), ("Tooltip", "weather")),
+            WeatherRows(id, weatherRows),
             Row("CodexSkillRow", ("Id", id), ("Name", "skill"), ("Description", "description")),
             Row("CodexTalentRow", ("Id", (int)id), ("Name", "talent"), ("Des", "description"))
         ])!;
         return StoreCall("ReplaceDirectory", directory, tables, manifest, cancellation);
+    }
+
+    private Array WeatherRows(uint firstId, int count)
+    {
+        Array rows = Array.CreateInstance(DataType("CombatWeatherRow"), count);
+        for (int index = 0; index < count; index++)
+            rows.SetValue(Create("CombatWeatherRow", ("Id", (int)firstId + index), ("Tooltip", "weather")), index);
+        return rows;
     }
 
     private Type DataType(string name) => assembly.GetType(DataNamespace + name, throwOnError: true)!;
@@ -244,9 +393,11 @@ sealed class DirectoryChecks(Assembly assembly)
         Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories).ToDictionary(
             path => Path.GetRelativePath(directory, path).Replace('\\', '/'), File.ReadAllBytes);
 
-    private static void CheckSnapshot(string directory, Dictionary<string, byte[]> expected)
+    private static void CheckSnapshot(string directory, Dictionary<string, byte[]> expected) =>
+        CheckSnapshot(Snapshot(directory), expected);
+
+    private static void CheckSnapshot(Dictionary<string, byte[]> actual, Dictionary<string, byte[]> expected)
     {
-        var actual = Snapshot(directory);
         Require(actual.Count == expected.Count, "Snapshot file count changed.");
         foreach (var (relativePath, bytes) in expected)
             Require(actual.TryGetValue(relativePath, out byte[]? contents) && contents.SequenceEqual(bytes),

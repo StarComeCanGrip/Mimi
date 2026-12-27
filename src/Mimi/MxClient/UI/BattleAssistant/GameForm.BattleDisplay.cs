@@ -55,25 +55,33 @@ public sealed partial class GameForm
 
 	private BattleAdvice? GetBattleAdvice(BattleSnapshot snapshot, AppConfig config)
 	{
-		if (!config.ShowBattleAdvice || !config.UseCodexAdvice || _battleWatcher is not { ReplayActive: false })
-			_adviceSession?.Update(null);
-		if (!config.ShowBattleAdvice || !BattleAdvisor.CanChoose(snapshot))
+		if (!config.ShowBattleAdvice || snapshot.HasSubmittedSkill || snapshot.Delay is { Active: true, AckAt: not null })
 		{
 			_adviceSession?.Pause();
+			return null;
+		}
+		bool useModel = config.UseCodexAdvice && _battleWatcher is { InBattle: true, ReplayActive: false };
+		if (!useModel) _adviceSession?.Pause();
+		if (!BattleAdvisor.CanPlan(snapshot) || snapshot.PreviewOnly && !useModel)
+		{
+			_adviceSession?.SuspendPresentation();
 			return null;
 		}
 		var catalog = _battleWatcher?.Catalog;
 		var forecast = BattleForecast.Build(snapshot.State, catalog);
 		var local = BattleAdvisor.Recommend(snapshot.State, catalog, forecast);
-		if (!config.UseCodexAdvice || _battleWatcher is not { InBattle: true, ReplayActive: false })
+		if (!useModel) return local;
+		_adviceInBattle = true;
+		if (_linkedBattle != null && snapshot.State.MyActive is { Died: true } && local is { Slot: < 0 } &&
+			!snapshot.State.MySpirits.Any(pet => pet.Index != -local.Slot && BattleAdvisor.CanEnter(snapshot.State, pet)))
 		{
-			_adviceSession?.Pause();
+			_adviceSession?.Update(null);
 			return local;
 		}
-		_adviceInBattle = true;
 		_adviceSession ??= new AdviceSession(CodexBattleAdvisor.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
-			() => SetStatus("AI 推荐超时或不可用，仅使用本地判断"), report: message => _adviceConsole?.Write(message));
-		return _adviceSession.Update(AdviceBoard.Capture(snapshot.State, catalog, local, forecast)) ?? local;
+			() => { SetStatus("AI 推荐超时或不可用，仅使用本地判断"); RefreshBattleAdvice(); }, report: message => _adviceConsole?.Write(message));
+		var answer = _adviceSession.Update(AdviceBoard.Capture(snapshot.State, catalog, local, forecast), snapshot.PreviewOnly);
+		return snapshot.PreviewOnly ? null : answer ?? local;
 	}
 
 	private void ApplyBattleSnapshot(BattleSnapshot snapshot)
@@ -82,6 +90,7 @@ public sealed partial class GameForm
 		{
 			if (SnapshotMode || IsDisposed) return;
 			_lastBattleSnapshot = snapshot;
+			if (snapshot.Phase == DecisionPhase.Loading) UpdateFrostSwordSkillOverlay(snapshot);
 			if (_battleWatcher != null)
 			{
 				_battleWatcher.CardProbeEnabled = ApplicationStartup.GetConfig().IsCardModelProbe;
@@ -115,7 +124,7 @@ public sealed partial class GameForm
 			{
 				kxH7ssoiLG();
 			}
-			UpdateFrostSwordSkillOverlay(snapshot);
+			if (snapshot.Phase != DecisionPhase.Loading) UpdateFrostSwordSkillOverlay(snapshot);
 			try
 			{
 				UpdateBattleDisplay(snapshot);
@@ -124,6 +133,9 @@ public sealed partial class GameForm
 			}
 			catch (Exception ex)
 			{
+				_shownAdvice = null;
+				_adviceSession?.Pause();
+				StopAdviceLink("对战显示更新失败，联动停止");
 				qtOILAAUid("battle-apply failed v=" + snapshot.Version + ": " + ex.Message);
 			}
 		}
@@ -161,8 +173,8 @@ public sealed partial class GameForm
 				if (_adviceInBattle) _adviceConsole?.Write("本局推荐结束，等待下一场对战。");
 				_adviceInBattle = false;
 			}
-			else if (!live) _adviceSession?.Pause();
-			var advice = live ? GetBattleAdvice(snapshot, config) : null;
+			else if (!live && !snapshot.PreviewOnly) _adviceSession?.SuspendPresentation();
+			var advice = snapshot.InBattle && state.Finished == 0 && (live || snapshot.PreviewOnly) ? GetBattleAdvice(snapshot, config) : null;
 			if (!live || (!showMarks && advice == null && (_frostSwordSkillOverlay == null || _frostSwordSkillOverlay.Host != host)))
 			{
 				_frostSwordSkillOverlay?.Dispose();
@@ -174,8 +186,14 @@ public sealed partial class GameForm
 				_frostSwordSkillOverlay?.Dispose();
 				_frostSwordSkillOverlay = new MxClient.UI.Controls.BattleSkillEffectOverlay(host);
 			}
-			_frostSwordSkillOverlay.UpdatePresentation(state, showXiaoyu, showEnergy, showDew, showSword, showDragon, advice);
-			if (advice != null && config.UseCodexAdvice) _shownAdvice = (snapshot, advice);
+			_frostSwordSkillOverlay.UpdatePresentation(state, showXiaoyu, showEnergy, showDew, showSword, showDragon, advice,
+				config.ShowBattleAdvice ? _battleWatcher?.Catalog : null);
+			if (advice != null && config.UseCodexAdvice)
+			{
+				_shownAdvice = (snapshot, advice);
+				if (_linkedBattle != null && (advice.FromCodex || _adviceSession?.WaitingForModel != true))
+					QueueAdviceClick();
+			}
 		}
 		catch (Exception ex)
 		{

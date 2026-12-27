@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -789,871 +788,6 @@ public sealed class WuShengMechanics
 
 		public CallbackScope62_1()
 		{
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class ActiveOutcomeIterator : IEnumerable<Counter>, IEnumerable, IEnumerator<Counter>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private Counter _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private AttackResInfo a;
-
-		public AttackResInfo _003C_003E3__a;
-
-		private Counter s;
-
-		public Counter _003C_003E3__s;
-
-		private AttackResInfo enemy;
-
-		public AttackResInfo _003C_003E3__enemy;
-
-		private bool enemyBefore;
-
-		public bool _003C_003E3__enemyBefore;
-
-		private SpiritState caster;
-
-		public SpiritState _003C_003E3__caster;
-
-		private SpiritState target;
-
-		public SpiritState _003C_003E3__target;
-
-		private byte[] targetPps;
-
-		public byte[] _003C_003E3__targetPps;
-
-		private CombatCatalog cat;
-
-		public CombatCatalog _003C_003E3__cat;
-
-		private bool npcTarget;
-
-		public bool _003C_003E3__npcTarget;
-
-		private bool observedGlow;
-
-		public bool _003C_003E3__observedGlow;
-
-		private Counter _003Cgained_003E5__2;
-
-		private IEnumerator<Counter> _003C_003E7__wrap2;
-
-		Counter IEnumerator<Counter>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public ActiveOutcomeIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			switch (_003C_003E1__state)
-			{
-			case -2:
-			case -1:
-			case 0:
-				return;
-			case -4:
-			case 2:
-				try
-				{
-					return;
-				}
-				finally
-				{
-					_003C_003Em__Finally2();
-				}
-			default:
-				return;
-			case -5:
-			case 3:
-				break;
-			case -3:
-			case 1:
-				{
-					int num = 11;
-					while (true)
-					{
-						switch (num)
-						{
-						case 991:
-							break;
-						case 11:
-							try
-							{
-								return;
-							}
-							finally
-							{
-								_003C_003Em__Finally1();
-							}
-						default:
-							goto end_IL_0003;
-						case 0:
-							goto end_IL_0050;
-						case 2:
-							return;
-						}
-						continue;
-						end_IL_0003:
-						break;
-					}
-					goto case -4;
-				}
-				end_IL_0050:
-				break;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally3();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			bool result;
-			try
-			{
-				Counter current2;
-				Counter current3;
-				switch (_003C_003E1__state)
-				{
-				case 1:
-					_003C_003E1__state = -3;
-					goto IL_009d;
-				default:
-				{
-					result = false;
-					break;
-				}
-				case 0:
-				{
-					_003C_003E1__state = -1;
-					uint skillId = a.SkillId;
-					if ((skillId == 3695 || skillId == 3698) ? true : false)
-					{
-						_003C_003E7__wrap2 = sTvHiqJvMhY(s, a, enemy, enemyBefore, caster, target, targetPps, cat, npcTarget, observedGlow).GetEnumerator();
-						_003C_003E1__state = -3;
-						goto IL_009d;
-					}
-					_003Cgained_003E5__2 = tJFHiDInjEU(s);
-					_003C_003E7__wrap2 = sTvHiqJvMhY(_003Cgained_003E5__2, a, enemy, enemyBefore, caster, target, targetPps, cat, npcTarget).GetEnumerator();
-					_003C_003E1__state = -4;
-					goto IL_006d;
-				}
-				case 2:
-					_003C_003E1__state = -4;
-					goto IL_006d;
-				case 3:
-					{
-						_003C_003E1__state = -5;
-						goto IL_01ac;
-					}
-					IL_00d1:
-					result = false;
-					break;
-					IL_009d:
-					if (!_003C_003E7__wrap2.MoveNext())
-					{
-						_003C_003Em__Finally1();
-						_003C_003E7__wrap2 = null;
-						result = false;
-					}
-					else
-					{
-						Counter current = _003C_003E7__wrap2.Current;
-						_003C_003E2__current = tJFHiDInjEU(current);
-						_003C_003E1__state = 1;
-						result = true;
-					}
-					break;
-					IL_006d:
-					if (!_003C_003E7__wrap2.MoveNext())
-					{
-						_003C_003Em__Finally2();
-						_003C_003E7__wrap2 = null;
-						if (_003Cgained_003E5__2.aOEuAvWTSo3() == s.aOEuAvWTSo3() || a.SkillId != 3697)
-						{
-							goto IL_00d1;
-						}
-						_003C_003E7__wrap2 = sTvHiqJvMhY(s, a, enemy, enemyBefore, caster, target, targetPps, cat, npcTarget).GetEnumerator();
-						_003C_003E1__state = -5;
-						goto IL_01ac;
-					}
-					current2 = _003C_003E7__wrap2.Current;
-					_003C_003E2__current = current2;
-					_003C_003E1__state = 2;
-					result = true;
-					break;
-					IL_01ac:
-					if (!_003C_003E7__wrap2.MoveNext())
-					{
-						_003C_003Em__Finally3();
-						_003C_003E7__wrap2 = null;
-						goto IL_00d1;
-					}
-					current3 = _003C_003E7__wrap2.Current;
-					_003C_003E2__current = tJFHiDInjEU(current3);
-					_003C_003E1__state = 3;
-					result = true;
-					break;
-				}
-			}
-			catch
-			{
-				//try-fault
-				((IDisposable)this).Dispose();
-				throw;
-			}
-			return result;
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			return this.MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap2 != null)
-			{
-				_003C_003E7__wrap2.Dispose();
-			}
-		}
-
-		private void _003C_003Em__Finally2()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap2 != null)
-			{
-				_003C_003E7__wrap2.Dispose();
-			}
-		}
-
-		private void _003C_003Em__Finally3()
-		{
-			_003C_003E1__state = -1;
-			if (_003C_003E7__wrap2 != null)
-			{
-				_003C_003E7__wrap2.Dispose();
-			}
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<Counter> IEnumerable<Counter>.GetEnumerator()
-		{
-			ActiveOutcomeIterator _003CActiveOutcome_003Ed__60;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				_003CActiveOutcome_003Ed__60 = this;
-			}
-			else
-			{
-				_003CActiveOutcome_003Ed__60 = new ActiveOutcomeIterator(0);
-			}
-			_003CActiveOutcome_003Ed__60.s = _003C_003E3__s;
-			_003CActiveOutcome_003Ed__60.a = _003C_003E3__a;
-			_003CActiveOutcome_003Ed__60.enemy = _003C_003E3__enemy;
-			_003CActiveOutcome_003Ed__60.enemyBefore = _003C_003E3__enemyBefore;
-			_003CActiveOutcome_003Ed__60.caster = _003C_003E3__caster;
-			_003CActiveOutcome_003Ed__60.target = _003C_003E3__target;
-			_003CActiveOutcome_003Ed__60.targetPps = _003C_003E3__targetPps;
-			_003CActiveOutcome_003Ed__60.cat = _003C_003E3__cat;
-			_003CActiveOutcome_003Ed__60.npcTarget = _003C_003E3__npcTarget;
-			_003CActiveOutcome_003Ed__60.observedGlow = _003C_003E3__observedGlow;
-			return _003CActiveOutcome_003Ed__60;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<Counter>)this).GetEnumerator();
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class ConsumeIterator : IEnumerable<Counter>, IEnumerable, IEnumerator<Counter>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private Counter _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private AttackResInfo a;
-
-		public AttackResInfo _003C_003E3__a;
-
-		private Counter s;
-
-		public Counter _003C_003E3__s;
-
-		private AttackResInfo enemy;
-
-		public AttackResInfo _003C_003E3__enemy;
-
-		private CombatCatalog cat;
-
-		public CombatCatalog _003C_003E3__cat;
-
-		private bool enemyBefore;
-
-		public bool _003C_003E3__enemyBefore;
-
-		private bool npcTarget;
-
-		public bool _003C_003E3__npcTarget;
-
-		private SpiritState target;
-
-		public SpiritState _003C_003E3__target;
-
-		private byte[] targetPps;
-
-		public byte[] _003C_003E3__targetPps;
-
-		private bool observedGlow;
-
-		public bool _003C_003E3__observedGlow;
-
-		private int? _003CenemyKind_003E5__2;
-
-		private bool? _003Cenough_003E5__3;
-
-		Counter IEnumerator<Counter>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public ConsumeIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-		}
-
-		private bool MoveNext()
-		{
-			int num = 47;
-			byte? b = default(byte?);
-			bool flag3 = default(bool);
-			while (true)
-			{
-				int num2 = _003C_003E1__state;
-				while (true)
-				{
-					IL_0147:
-					switch (num2)
-					{
-					case 6:
-						_003C_003E1__state = -1;
-						goto IL_03a0;
-					case 5:
-						_003C_003E1__state = -1;
-						goto IL_0264;
-					case 9:
-						_003C_003E1__state = -1;
-						goto IL_03db;
-					case 3:
-						_003C_003E1__state = -1;
-						goto IL_00f9;
-					case 2:
-						_003C_003E1__state = -1;
-						goto IL_0451;
-					case 7:
-						_003C_003E1__state = -1;
-						goto IL_02bf;
-					case 1:
-						_003C_003E1__state = -1;
-						goto IL_0198;
-					case 8:
-						_003C_003E1__state = -1;
-						goto IL_0463;
-					default:
-						goto IL_049e;
-					case 0:
-						_003C_003E1__state = -1;
-						while (true)
-						{
-							IL_0311:
-							if (a.SkillType == 1)
-							{
-								while (!a.IsMiss)
-								{
-									while (a.DefenseId != a.OffenseId && a.DefenseIndex != 0)
-									{
-										bool flag = enemy != null && enemy.OffenseId == a.DefenseId && enemy.OffenseIndex == a.DefenseIndex;
-										while (true)
-										{
-											IL_0575:
-											int? num3;
-											int? num4;
-											if (flag)
-											{
-												b = enemy?.SkillType;
-												num3 = b;
-												if (num3 == 1)
-												{
-													CombatCatalog combatCatalog = cat;
-													if (combatCatalog == null)
-													{
-														num3 = null;
-														num4 = num3;
-													}
-													else
-													{
-														CombatSkill? combatSkill = combatCatalog.Skill(enemy.SkillId);
-														if (combatSkill == null)
-														{
-															num3 = null;
-															num4 = num3;
-														}
-														else
-														{
-															num4 = combatSkill.DamageType;
-														}
-													}
-													goto IL_0615;
-												}
-											}
-											num3 = null;
-											num4 = num3;
-											goto IL_0615;
-											IL_0615:
-											_003CenemyKind_003E5__2 = num4;
-											while (true)
-											{
-												IL_03dd:
-												if (!(((a.SkillId == 3697) & enemyBefore) && flag))
-												{
-													goto IL_00fb;
-												}
-												b = enemy?.SkillType;
-												goto IL_0425;
-												IL_0115:
-												if (s.FDZuAQgMdPO())
-												{
-													goto IL_00fb;
-												}
-												goto IL_0279;
-												IL_01a7:
-												_003C_003E1__state = 2;
-												goto IL_033e;
-												IL_033e:
-												return true;
-												IL_0279:
-												if (s.aOEuAvWTSo3() > 0)
-												{
-													if (_003CenemyKind_003E5__2 == 3)
-													{
-														goto IL_0233;
-													}
-													goto IL_02fc;
-												}
-												num = 7;
-												goto IL_00fb;
-												IL_00fb:
-												Counter jejAoQuAIbNdU51kWjL10;
-												while (true)
-												{
-													IL_00fb_2:
-													if (a.SkillId != 3698)
-													{
-														goto IL_03a2;
-													}
-													goto IL_03c8;
-													IL_03a2:
-													bool? flag2;
-													if (a.SkillId == 3695)
-													{
-														num = 28;
-														while (s.aOEuAvWTSo3() == 4)
-														{
-															_003Cenough_003E5__3 = (observedGlow ? new bool?(true) : uSSHilY3TXM(a, enemy, cat));
-															flag2 = _003Cenough_003E5__3;
-															num = 15;
-															while (true)
-															{
-																switch (num)
-																{
-																case 1036:
-																	break;
-																case 31:
-																	goto end_IL_000b;
-																case 5:
-																	goto end_IL_00fb;
-																case 7:
-																	goto IL_00fb_2;
-																case 27:
-																	goto IL_0115;
-																case 40:
-																	goto IL_0127;
-																case 46:
-																	goto IL_0147;
-																case 43:
-																	goto IL_017a;
-																case 14:
-																	goto IL_0198;
-																case 1:
-																	goto IL_01a7;
-																case 3:
-																	goto IL_01bb;
-																case 35:
-																	if (flag2 == flag3)
-																	{
-																		goto IL_02bf;
-																	}
-																	goto case 32;
-																case 30:
-																	_003C_003E1__state = 7;
-																	goto case 16;
-																case 34:
-																case 38:
-																	goto IL_0264;
-																case 45:
-																	goto IL_0279;
-																case 28:
-																	goto IL_028e;
-																case 29:
-																	goto IL_02b1;
-																case 0:
-																case 2:
-																	goto IL_02bf;
-																case 47:
-																	goto end_IL_0148;
-																default:
-																	goto IL_02fc;
-																case 36:
-																	goto IL_0311;
-																case 39:
-																	goto IL_0321;
-																case 24:
-																	goto IL_033e;
-																case 16:
-																	return true;
-																case 18:
-																	goto IL_035a;
-																case 9:
-																	goto IL_0366;
-																case 26:
-																	goto IL_0380;
-																case 37:
-																	goto end_IL_0127;
-																case 44:
-																	goto IL_03bf;
-																case 41:
-																	goto IL_03c8;
-																case 42:
-																	goto IL_03db;
-																case 12:
-																	goto IL_03dd;
-																case 22:
-																	goto IL_0417;
-																case 6:
-																	goto IL_0425;
-																case 48:
-																	goto IL_0446;
-																case 8:
-																	goto IL_0451;
-																case 25:
-																	goto IL_0463;
-																case 19:
-																	goto IL_0476;
-																case 33:
-																	goto IL_049e;
-																case 10:
-																	goto IL_04ac;
-																case 13:
-																	goto IL_04bc;
-																case 21:
-																	goto IL_04ea;
-																case 20:
-																	goto IL_0504;
-																case 23:
-																	goto IL_0521;
-																case 15:
-																	flag3 = false;
-																	goto case 35;
-																case 32:
-																	jejAoQuAIbNdU51kWjL10 = s;
-																	jejAoQuAIbNdU51kWjL10.AgGuAB7364M(0);
-																	_003C_003E2__current = jejAoQuAIbNdU51kWjL10;
-																	goto case 30;
-																case 11:
-																	goto IL_0575;
-																case 55:
-																	goto IL_0633;
-																case 4:
-																	goto IL_0646;
-																}
-																continue;
-																end_IL_000b:
-																break;
-															}
-															goto IL_00ed;
-															IL_028e:;
-														}
-													}
-													_003C_003E2__current = s;
-													goto IL_0521;
-													IL_00ed:
-													_003C_003E1__state = 4;
-													return true;
-													IL_0321:
-													_003C_003E2__current = s;
-													goto IL_00ed;
-													IL_03c8:
-													if (s.aOEuAvWTSo3() != 4)
-													{
-														goto IL_03a2;
-													}
-													goto IL_04ac;
-													IL_04ac:
-													if (npcTarget)
-													{
-														goto IL_0321;
-													}
-													_003Cenough_003E5__3 = ((target != null && target.SkillIds.All((ushort id) => id != 0) && targetPps != null && targetPps.Length >= 4) ? new bool?(targetPps.Take(4).Count((byte pp) => pp == 0) >= 2) : ((bool?)null));
-													flag2 = _003Cenough_003E5__3;
-													flag3 = false;
-													goto IL_0504;
-													IL_02b1:
-													return true;
-													IL_0521:
-													_003C_003E1__state = 9;
-													goto IL_02b1;
-													IL_0366:
-													jejAoQuAIbNdU51kWjL10 = s;
-													jejAoQuAIbNdU51kWjL10.AgGuAB7364M(2);
-													_003C_003E2__current = jejAoQuAIbNdU51kWjL10;
-													_003C_003E1__state = 5;
-													return true;
-													IL_0504:
-													if (flag2 == flag3)
-													{
-														goto IL_0264;
-													}
-													goto IL_0366;
-													end_IL_00fb:
-													break;
-												}
-												break;
-												IL_0425:
-												if (!b.HasValue)
-												{
-													num3 = null;
-													goto IL_0476;
-												}
-												num = 55;
-												goto IL_0633;
-												IL_02fc:
-												if (_003CenemyKind_003E5__2.HasValue)
-												{
-													goto IL_00fb;
-												}
-												goto IL_0233;
-												IL_0633:
-												int? num5 = b.GetValueOrDefault();
-												goto IL_063f;
-												IL_0233:
-												jejAoQuAIbNdU51kWjL10 = s;
-												jejAoQuAIbNdU51kWjL10.AgGuAB7364M(s.aOEuAvWTSo3() - 1);
-												jejAoQuAIbNdU51kWjL10.QYeuANYckC5(true);
-												_003C_003E2__current = jejAoQuAIbNdU51kWjL10;
-												goto IL_01a7;
-												IL_0476:
-												num5 = num3;
-												goto IL_063f;
-												IL_063f:
-												num3 = num5;
-												if (num3 != 1)
-												{
-													goto IL_00fb;
-												}
-												goto IL_0115;
-											}
-											break;
-										}
-										goto end_IL_0311;
-										end_IL_0127:
-										break;
-										IL_0127:;
-									}
-									break;
-									IL_0380:;
-								}
-							}
-							_003C_003E2__current = s;
-							goto IL_03bf;
-							IL_0417:
-							return true;
-							IL_03bf:
-							_003C_003E1__state = 1;
-							goto IL_0417;
-							end_IL_0311:
-							break;
-						}
-						goto IL_00f9;
-					case 4:
-						{
-							_003C_003E1__state = -1;
-							goto IL_0646;
-						}
-						IL_01bb:
-						return true;
-						IL_0646:
-						return false;
-						IL_049e:
-						return false;
-						IL_0198:
-						return false;
-						IL_02bf:
-						if (_003Cenough_003E5__3 == true)
-						{
-							goto IL_0463;
-						}
-						_003C_003E2__current = s;
-						goto IL_017a;
-						IL_0463:
-						return false;
-						IL_017a:
-						_003C_003E1__state = 8;
-						goto IL_0446;
-						IL_0446:
-						return true;
-						IL_0451:
-						if (_003CenemyKind_003E5__2.HasValue)
-						{
-							goto IL_00f9;
-						}
-						goto IL_04bc;
-						IL_04bc:
-						_003C_003E2__current = s;
-						goto IL_035a;
-						IL_035a:
-						_003C_003E1__state = 3;
-						return true;
-						IL_00f9:
-						return false;
-						IL_03db:
-						return false;
-						IL_0264:
-						if (_003Cenough_003E5__3 == true)
-						{
-							goto IL_03a0;
-						}
-						_003C_003E2__current = s;
-						goto IL_04ea;
-						IL_03a0:
-						return false;
-						IL_04ea:
-						_003C_003E1__state = 6;
-						goto IL_01bb;
-						end_IL_0148:
-						break;
-					}
-					break;
-				}
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			return this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<Counter> IEnumerable<Counter>.GetEnumerator()
-		{
-			ConsumeIterator _003CConsume_003Ed__61;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				_003CConsume_003Ed__61 = this;
-			}
-			else
-			{
-				_003CConsume_003Ed__61 = new ConsumeIterator(0);
-			}
-			_003CConsume_003Ed__61.s = _003C_003E3__s;
-			_003CConsume_003Ed__61.a = _003C_003E3__a;
-			_003CConsume_003Ed__61.enemy = _003C_003E3__enemy;
-			_003CConsume_003Ed__61.enemyBefore = _003C_003E3__enemyBefore;
-			_003CConsume_003Ed__61.target = _003C_003E3__target;
-			_003CConsume_003Ed__61.targetPps = _003C_003E3__targetPps;
-			_003CConsume_003Ed__61.cat = _003C_003E3__cat;
-			_003CConsume_003Ed__61.npcTarget = _003C_003E3__npcTarget;
-			_003CConsume_003Ed__61.observedGlow = _003C_003E3__observedGlow;
-			return _003CConsume_003Ed__61;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<Counter>)this).GetEnumerator();
 		}
 	}
 
@@ -3006,41 +2140,90 @@ public sealed class WuShengMechanics
 		});
 	}
 
-	[IteratorStateMachine(typeof(ActiveOutcomeIterator))]
 	private static IEnumerable<Counter> wbLHiWnVLjJ(Counter P_0, AttackResInfo a, AttackResInfo? P_2, bool P_3, SpiritState? P_4, SpiritState? P_5, byte[]? P_6, CombatCatalog? P_7, bool P_8, bool P_9)
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new ActiveOutcomeIterator(-2)
+		if (a.SkillId is 3695u or 3698u)
 		{
-			_003C_003E3__s = P_0,
-			_003C_003E3__a = a,
-			_003C_003E3__enemy = P_2,
-			_003C_003E3__enemyBefore = P_3,
-			_003C_003E3__caster = P_4,
-			_003C_003E3__target = P_5,
-			_003C_003E3__targetPps = P_6,
-			_003C_003E3__cat = P_7,
-			_003C_003E3__npcTarget = P_8,
-			_003C_003E3__observedGlow = P_9
-		};
+			foreach (Counter outcome in sTvHiqJvMhY(P_0, a, P_2, P_3, P_4, P_5, P_6, P_7, P_8, P_9))
+			{
+				yield return tJFHiDInjEU(outcome);
+			}
+			yield break;
+		}
+
+		Counter gained = tJFHiDInjEU(P_0);
+		foreach (Counter outcome in sTvHiqJvMhY(gained, a, P_2, P_3, P_4, P_5, P_6, P_7, P_8))
+		{
+			yield return outcome;
+		}
+		if (gained.aOEuAvWTSo3() != P_0.aOEuAvWTSo3() && a.SkillId == 3697)
+		{
+			foreach (Counter outcome in sTvHiqJvMhY(P_0, a, P_2, P_3, P_4, P_5, P_6, P_7, P_8))
+			{
+				yield return tJFHiDInjEU(outcome);
+			}
+		}
 	}
 
-	[IteratorStateMachine(typeof(ConsumeIterator))]
 	private static IEnumerable<Counter> sTvHiqJvMhY(Counter P_0, AttackResInfo a, AttackResInfo? P_2, bool P_3, SpiritState? P_4, SpiritState? P_5, byte[]? P_6, CombatCatalog? P_7, bool P_8, bool P_9 = false)
 	{
-		//yield-return decompiler failed: Unable to find new state assignment for yield return
-		return new ConsumeIterator(-2)
+		if (a.SkillType != 1 || a.IsMiss || a.DefenseId == a.OffenseId || a.DefenseIndex == 0)
 		{
-			_003C_003E3__s = P_0,
-			_003C_003E3__a = a,
-			_003C_003E3__enemy = P_2,
-			_003C_003E3__enemyBefore = P_3,
-			_003C_003E3__target = P_5,
-			_003C_003E3__targetPps = P_6,
-			_003C_003E3__cat = P_7,
-			_003C_003E3__npcTarget = P_8,
-			_003C_003E3__observedGlow = P_9
-		};
+			yield return P_0;
+			yield break;
+		}
+
+		bool enemyMatches = P_2 != null && P_2.OffenseId == a.DefenseId && P_2.OffenseIndex == a.DefenseIndex;
+		int? enemyKind = enemyMatches && P_2?.SkillType == 1 ? P_7?.Skill(P_2.SkillId)?.DamageType : null;
+		if (a.SkillId == 3697 && P_3 && enemyMatches && P_2?.SkillType == 1
+			&& !P_0.FDZuAQgMdPO() && P_0.aOEuAvWTSo3() > 0 && (enemyKind is null or 3))
+		{
+			Counter outcome = P_0;
+			outcome.AgGuAB7364M(P_0.aOEuAvWTSo3() - 1);
+			outcome.QYeuANYckC5(true);
+			yield return outcome;
+			if (!enemyKind.HasValue)
+			{
+				yield return P_0;
+			}
+			yield break;
+		}
+
+		if (a.SkillId == 3698 && P_0.aOEuAvWTSo3() == 4 && !P_8)
+		{
+			bool? enough = P_5 != null && P_5.SkillIds.All(id => id != 0) && P_6 != null && P_6.Length >= 4
+				? P_6.Take(4).Count(pp => pp == 0) >= 2
+				: null;
+			if (enough != false)
+			{
+				Counter outcome = P_0;
+				outcome.AgGuAB7364M(2);
+				yield return outcome;
+			}
+			if (enough != true)
+			{
+				yield return P_0;
+			}
+			yield break;
+		}
+
+		if (a.SkillId == 3695 && P_0.aOEuAvWTSo3() == 4)
+		{
+			bool? enough = P_9 ? true : uSSHilY3TXM(a, P_2, P_7);
+			if (enough != false)
+			{
+				Counter outcome = P_0;
+				outcome.AgGuAB7364M(0);
+				yield return outcome;
+			}
+			if (enough != true)
+			{
+				yield return P_0;
+			}
+			yield break;
+		}
+
+		yield return P_0;
 	}
 
 	public static Readout? Describe(SpiritState sp)

@@ -2885,7 +2885,7 @@ public sealed partial class BattleWatcher : IDisposable
 		}
 	}
 
-	internal EmergencyActionWindow? qE8yUfep33I(int P_0, ushort P_1, int P_2 = 0)
+	internal EmergencyActionWindow? qE8yUfep33I(int P_0, ushort P_1, int P_2 = 0, bool replacement = false)
 	{
 		lock (_stateLock)
 		{
@@ -2899,7 +2899,9 @@ public sealed partial class BattleWatcher : IDisposable
 			if (!flag)
 			{
 				SpiritState myActive = jSnywPdjHxo.MyActive;
-				if (myActive != null && myActive.Hp > 0 && !myActive.Died)
+				if (myActive != null && (replacement
+					? myActive.Died && P_1 == 0 && P_2 != 0 && jSnywPdjHxo.State.Bar.CanChangeSpirit
+					: myActive.Hp > 0 && !myActive.Died))
 				{
 					p_ = 0u;
 					if (P_2 != 0)

@@ -1265,7 +1265,7 @@ internal sealed class ImplicitContinuationTracker
 
 		internal void IPvuXCXZAdP(Pet source, Cycle window, int afterOrder)
 		{
-			if (WrmuRuBAPkL.D5CHJuBwjRN(source) && WrmuRuBAPkL.jj1HdVNt0Do > window.nsIumVvLU2F() && WrmuRuBAPkL.jj1HdVNt0Do - window.nsIumVvLU2F() <= window.Windows[0].BjduZR6jWPa() && window.LyaumCmUiXL() != WrmuRuBAPkL.jj1HdVNt0Do)
+			if (WrmuRuBAPkL.D5CHJuBwjRN(source) && WrmuRuBAPkL.jj1HdVNt0Do > window.nsIumVvLU2F() && WrmuRuBAPkL.jj1HdVNt0Do - window.nsIumVvLU2F() <= window.Windows[0].Turns && window.LyaumCmUiXL() != WrmuRuBAPkL.jj1HdVNt0Do)
 			{
 				WrmuRuBAPkL.lcWHd3NQSMB.Add(new ContinuationEffectNotice(WrmuRuBAPkL.jj1HdVNt0Do, afterOrder, source.E7RuUfi7sG6(), source.PR4umyUGuao(), 3666u, (int)(WrmuRuBAPkL.jj1HdVNt0Do - window.nsIumVvLU2F()), Permanent: false, IsGuard: false, IsExpiry: false, OnDeath: false, BroadcastContinuationKind.ConditionalSettlement));
 				Dictionary<(Pet, uint), Cycle> mHoHJ9tR8jk = WrmuRuBAPkL.mHoHJ9tR8jk;
@@ -1324,7 +1324,7 @@ internal sealed class ImplicitContinuationTracker
 			if (WrmuRuBAPkL.mHoHJ9tR8jk.TryGetValue((source, 2565u), out var value) && !(value.Target != receiver) && value.nsIumVvLU2F() < WrmuRuBAPkL.jj1HdVNt0Do)
 			{
 				CS_0024_003C_003E8__locals3.BDVuQ3YUtx1 = (int)(WrmuRuBAPkL.jj1HdVNt0Do - value.nsIumVvLU2F());
-				if (value.Windows.Any((ImplicitContinuationCatalog.Window w) => w.MEUuZpasecd() && CS_0024_003C_003E8__locals3.BDVuQ3YUtx1 <= w.BjduZR6jWPa()))
+				if (value.Windows.Any((ImplicitContinuationCatalog.Window w) => w.TargetBound && CS_0024_003C_003E8__locals3.BDVuQ3YUtx1 <= w.Turns))
 				{
 					(IutuRKhlIa8 ?? (IutuRKhlIa8 = new Dictionary<Pet, (int, int, Pet, AttackResInfo)>())).TryAdd(source, (a6tuRP0sHdO, CS_0024_003C_003E8__locals3.BDVuQ3YUtx1, value.Target, cause));
 				}
@@ -1351,15 +1351,15 @@ internal sealed class ImplicitContinuationTracker
 			CS_0024_003C_003E8__locals20.lMXuQUbnXGR = this;
 			CS_0024_003C_003E8__locals20.DXXuQZ4454N = a;
 			Pet pet = new Pet(CS_0024_003C_003E8__locals20.DXXuQZ4454N.OffenseId, CS_0024_003C_003E8__locals20.DXXuQZ4454N.OffenseIndex);
-			if (WrmuRuBAPkL.mHoHJ9tR8jk.TryGetValue((pet, CS_0024_003C_003E8__locals20.DXXuQZ4454N.SkillId), out CS_0024_003C_003E8__locals20.oYFuQjUxKVU) && CS_0024_003C_003E8__locals20.oYFuQjUxKVU.nsIumVvLU2F() < WrmuRuBAPkL.jj1HdVNt0Do && WrmuRuBAPkL.D5CHJuBwjRN(pet) && !ImplicitContinuationCatalog.bS9HDRgDG7c(CS_0024_003C_003E8__locals20.DXXuQZ4454N) && !ImplicitContinuationCatalog.O6gHDthHPC4(CS_0024_003C_003E8__locals20.DXXuQZ4454N) && !sZhuXQFeMge(CS_0024_003C_003E8__locals20.DXXuQZ4454N) && (pet.E7RuUfi7sG6() != jgVuR0qj55e.MyUin || !jgVuR0qj55e.GetActionRequestTracker().HasMatchingAck(WrmuRuBAPkL.jj1HdVNt0Do, pet.PR4umyUGuao(), CS_0024_003C_003E8__locals20.DXXuQZ4454N.SkillId)))
+			if (WrmuRuBAPkL.mHoHJ9tR8jk.TryGetValue((pet, CS_0024_003C_003E8__locals20.DXXuQZ4454N.SkillId), out CS_0024_003C_003E8__locals20.oYFuQjUxKVU) && CS_0024_003C_003E8__locals20.oYFuQjUxKVU.nsIumVvLU2F() < WrmuRuBAPkL.jj1HdVNt0Do && WrmuRuBAPkL.D5CHJuBwjRN(pet) && !ImplicitContinuationCatalog.HasThoughtWeather(CS_0024_003C_003E8__locals20.DXXuQZ4454N) && !ImplicitContinuationCatalog.HasHit1805(CS_0024_003C_003E8__locals20.DXXuQZ4454N) && !sZhuXQFeMge(CS_0024_003C_003E8__locals20.DXXuQZ4454N) && (pet.E7RuUfi7sG6() != jgVuR0qj55e.MyUin || !jgVuR0qj55e.GetActionRequestTracker().HasMatchingAck(WrmuRuBAPkL.jj1HdVNt0Do, pet.PR4umyUGuao(), CS_0024_003C_003E8__locals20.DXXuQZ4454N.SkillId)))
 			{
 				return CS_0024_003C_003E8__locals20.oYFuQjUxKVU.Windows.Any(delegate(ImplicitContinuationCatalog.Window w)
 				{
-					if (CS_0024_003C_003E8__locals20.lMXuQUbnXGR.WrmuRuBAPkL.jj1HdVNt0Do - CS_0024_003C_003E8__locals20.oYFuQjUxKVU.nsIumVvLU2F() > w.BjduZR6jWPa())
+					if (CS_0024_003C_003E8__locals20.lMXuQUbnXGR.WrmuRuBAPkL.jj1HdVNt0Do - CS_0024_003C_003E8__locals20.oYFuQjUxKVU.nsIumVvLU2F() > w.Turns)
 					{
 						return false;
 					}
-					return k9YHJivacNr(w, CS_0024_003C_003E8__locals20.DXXuQZ4454N) || (w.jm1uZAAbV8u() && CS_0024_003C_003E8__locals20.oYFuQjUxKVU.FySumjyMXFt() > 0 && CS_0024_003C_003E8__locals20.DXXuQZ4454N.OtherDetreat == CS_0024_003C_003E8__locals20.oYFuQjUxKVU.FySumjyMXFt()) || ImplicitContinuationCatalog.sudHDCQYNIJ(CS_0024_003C_003E8__locals20.DXXuQZ4454N) || qraHJaQ9jyT(CS_0024_003C_003E8__locals20.DXXuQZ4454N);
+					return k9YHJivacNr(w, CS_0024_003C_003E8__locals20.DXXuQZ4454N) || (w.HealingReceipt && CS_0024_003C_003E8__locals20.oYFuQjUxKVU.FySumjyMXFt() > 0 && CS_0024_003C_003E8__locals20.DXXuQZ4454N.OtherDetreat == CS_0024_003C_003E8__locals20.oYFuQjUxKVU.FySumjyMXFt()) || ImplicitContinuationCatalog.HasHeal2134(CS_0024_003C_003E8__locals20.DXXuQZ4454N) || qraHJaQ9jyT(CS_0024_003C_003E8__locals20.DXXuQZ4454N);
 				});
 			}
 			return false;
@@ -1454,7 +1454,7 @@ internal sealed class ImplicitContinuationTracker
 
 		internal bool iZMuXTvyrAr(uint left, uint right)
 		{
-			return ImplicitContinuationCatalog.aa1HDsuIWdC(x7auREHDk8J?.Skill(LsHuXAEFwid(left))?.DamageType, x7auREHDk8J?.Skill(LsHuXAEFwid(right))?.DamageType);
+			return ImplicitContinuationCatalog.SameDamageType(x7auREHDk8J?.Skill(LsHuXAEFwid(left))?.DamageType, x7auREHDk8J?.Skill(LsHuXAEFwid(right))?.DamageType);
 		}
 
 		internal uint LsHuXAEFwid(uint uid)
@@ -1671,23 +1671,23 @@ internal sealed class ImplicitContinuationTracker
 
 		internal bool B39uRlJPck9(ImplicitContinuationCatalog.Window w)
 		{
-			return P7DuRRTbPVk > w.BjduZR6jWPa();
+			return P7DuRRTbPVk > w.Turns;
 		}
 
 		internal bool OLmuRIj66qv(ImplicitContinuationCatalog.Window w)
 		{
-			if (!w.MEUuZpasecd())
+			if (!w.TargetBound)
 			{
-				return P7DuRRTbPVk <= w.BjduZR6jWPa();
+				return P7DuRRTbPVk <= w.Turns;
 			}
 			return false;
 		}
 
 		internal bool nmIuRW0OLYX(ImplicitContinuationCatalog.Window w)
 		{
-			if (w.MEUuZpasecd())
+			if (w.TargetBound)
 			{
-				return P7DuRRTbPVk <= w.BjduZR6jWPa();
+				return P7DuRRTbPVk <= w.Turns;
 			}
 			return false;
 		}
@@ -1737,7 +1737,7 @@ internal sealed class ImplicitContinuationTracker
 			{
 				return false;
 			}
-			if (tlauRXujYia.Windows[0].K6buZ2HK8y7() != ImplicitContinuationCatalog.ActivationCondition.ShirleyFogWeakness)
+			if (tlauRXujYia.Windows[0].Trigger != ImplicitContinuationCatalog.ActivationCondition.ShirleyFogWeakness)
 			{
 				if (tlauRXujYia.FySumjyMXFt() > 0)
 				{
@@ -1776,11 +1776,11 @@ internal sealed class ImplicitContinuationTracker
 
 		internal bool x6luRm7ns42(ImplicitContinuationCatalog.Window w)
 		{
-			if (P7DuRRTbPVk <= w.BjduZR6jWPa())
+			if (P7DuRRTbPVk <= w.Turns)
 			{
-				if (!w.TouuUSQ3Rsl())
+				if (!w.TargetActionReceipt)
 				{
-					if (w.jm1uZAAbV8u() && tlauRXujYia.FySumjyMXFt() > 0)
+					if (w.HealingReceipt && tlauRXujYia.FySumjyMXFt() > 0)
 					{
 						return rLvuR2QDcnh.MyDetreat == tlauRXujYia.FySumjyMXFt();
 					}
@@ -1793,20 +1793,20 @@ internal sealed class ImplicitContinuationTracker
 
 		internal bool KkLuRtfp14I(ImplicitContinuationCatalog.Window w)
 		{
-			if (w.BoXuUrt98D5())
+			if (w.IncomingDamageReceipt)
 			{
-				return P7DuRRTbPVk < w.BjduZR6jWPa();
+				return P7DuRRTbPVk < w.Turns;
 			}
 			return false;
 		}
 
 		internal bool HpwuRwecSvp(ImplicitContinuationCatalog.Window w)
 		{
-			if (!w.nItuUJrU9hc() || P7DuRRTbPVk > w.BjduZR6jWPa())
+			if (!w.CanSettleImplicitly() || P7DuRRTbPVk > w.Turns)
 			{
 				return false;
 			}
-			if (w.MEUuZpasecd())
+			if (w.TargetBound)
 			{
 				return uqEuR9nVCf0.WrmuRuBAPkL.D5CHJuBwjRN(tlauRXujYia.Target);
 			}
@@ -2273,12 +2273,12 @@ internal sealed class ImplicitContinuationTracker
 		}
 		else
 		{
-			if (!cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.MEUuZpasecd()))
+			if (!cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.TargetBound))
 			{
 				return;
 			}
 			T2yHdHMs6bA.Add(P_0);
-			if (P_2 && cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.MEUuZpasecd() && w.Effect.StartsWith("weakness", StringComparison.Ordinal)))
+			if (P_2 && cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.TargetBound && w.Effect.StartsWith("weakness", StringComparison.Ordinal)))
 			{
 				ybfHdEaTBoe.Add(P_0);
 				if (!cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.Effect == "self-weakness"))
@@ -2287,7 +2287,7 @@ internal sealed class ImplicitContinuationTracker
 					return;
 				}
 			}
-			ImplicitContinuationCatalog.Window[] array = cycle.Windows.Where((ImplicitContinuationCatalog.Window w) => !w.MEUuZpasecd()).ToArray();
+			ImplicitContinuationCatalog.Window[] array = cycle.Windows.Where((ImplicitContinuationCatalog.Window w) => !w.TargetBound).ToArray();
 			if (array.Length == 0)
 			{
 				mHoHJ9tR8jk.Remove(P_0);
@@ -2303,7 +2303,7 @@ internal sealed class ImplicitContinuationTracker
 
 	private static bool GT1HJGilTnx(Cycle P_0)
 	{
-		return P_0.Windows.Any((ImplicitContinuationCatalog.Window w) => w.K6buZ2HK8y7() == ImplicitContinuationCatalog.ActivationCondition.ShirleyFogWeakness);
+		return P_0.Windows.Any((ImplicitContinuationCatalog.Window w) => w.Trigger == ImplicitContinuationCatalog.ActivationCondition.ShirleyFogWeakness);
 	}
 
 	private void XQrHJ6K2j63(Pet P_0, int P_1, int? P_2 = null, int? P_3 = null, object? P_4 = null, bool P_5 = false)
@@ -2323,7 +2323,7 @@ internal sealed class ImplicitContinuationTracker
 		if (P_1 == 0 && P_2.HasValue)
 		{
 			int valueOrDefault = P_2.GetValueOrDefault();
-			if (D5CHJuBwjRN(P_0) && mHoHJ9tR8jk.TryGetValue((P_0, 2675u), out var value2) && !value2.RjyumAITCYQ() && jj1HdVNt0Do - value2.nsIumVvLU2F() <= value2.Windows[0].BjduZR6jWPa() && D5CHJuBwjRN(value2.Target))
+			if (D5CHJuBwjRN(P_0) && mHoHJ9tR8jk.TryGetValue((P_0, 2675u), out var value2) && !value2.RjyumAITCYQ() && jj1HdVNt0Do - value2.nsIumVvLU2F() <= value2.Windows[0].Turns && D5CHJuBwjRN(value2.Target))
 			{
 				lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, valueOrDefault, P_0.E7RuUfi7sG6(), P_0.PR4umyUGuao(), 2675u, 1, Permanent: false, IsGuard: false, IsExpiry: false, OnDeath: true));
 			}
@@ -2331,7 +2331,7 @@ internal sealed class ImplicitContinuationTracker
 		if (P_1 == 0 && P_3.HasValue)
 		{
 			int valueOrDefault2 = P_3.GetValueOrDefault();
-			if (D5CHJuBwjRN(P_0) && mHoHJ9tR8jk.TryGetValue((P_0, 2625u), out var value3) && GT1HJGilTnx(value3) && !value3.RjyumAITCYQ() && jj1HdVNt0Do - value3.nsIumVvLU2F() <= value3.Windows[0].BjduZR6jWPa() && D5CHJuBwjRN(value3.Target))
+			if (D5CHJuBwjRN(P_0) && mHoHJ9tR8jk.TryGetValue((P_0, 2625u), out var value3) && GT1HJGilTnx(value3) && !value3.RjyumAITCYQ() && jj1HdVNt0Do - value3.nsIumVvLU2F() <= value3.Windows[0].Turns && D5CHJuBwjRN(value3.Target))
 			{
 				lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, valueOrDefault2, P_0.E7RuUfi7sG6(), P_0.PR4umyUGuao(), 2625u, 0, Permanent: false, IsGuard: false, IsExpiry: false, OnDeath: true));
 			}
@@ -2376,7 +2376,7 @@ internal sealed class ImplicitContinuationTracker
 						}
 						CallbackScope65_0 CS_0024_003C_003E8__locals3 = new CallbackScope65_0();
 						CS_0024_003C_003E8__locals3.Ekjuh9x86Bq = (int)(jj1HdVNt0Do - cycle.nsIumVvLU2F());
-						if (cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.MEUuZpasecd() && w.Effect.StartsWith("weakness", StringComparison.Ordinal) && CS_0024_003C_003E8__locals3.Ekjuh9x86Bq <= w.BjduZR6jWPa()))
+						if (cycle.Windows.Any((ImplicitContinuationCatalog.Window w) => w.TargetBound && w.Effect.StartsWith("weakness", StringComparison.Ordinal) && CS_0024_003C_003E8__locals3.Ekjuh9x86Bq <= w.Turns))
 						{
 							lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, valueOrDefault3, tuple.Item1.E7RuUfi7sG6(), tuple.Item1.PR4umyUGuao(), tuple.Item2, CS_0024_003C_003E8__locals3.Ekjuh9x86Bq));
 						}
@@ -2468,7 +2468,7 @@ internal sealed class ImplicitContinuationTracker
 				IEnumerable<GuardState> enumerable = BattleState.Find((pet.E7RuUfi7sG6() == P_1.MyUin) ? P_1.MySpirits : P_1.RivalSpirits, pet.PR4umyUGuao())?.Guards;
 				if (!uulHdYHZ3Y2.TryGetValue((CS_0024_003C_003E8__locals26.sVNuhps61OJ.Order, pet, CS_0024_003C_003E8__locals26.sVNuhps61OJ.SkillId), out var value))
 				{
-					if (CS_0024_003C_003E8__locals26.sVNuhps61OJ.ImplicitContinuation || CS_0024_003C_003E8__locals26.sVNuhps61OJ.IsImplicitExpiry || CS_0024_003C_003E8__locals26.sVNuhps61OJ.SuppressContinuationCast || ImplicitContinuationCatalog.JGaHDTjZE9m(CS_0024_003C_003E8__locals26.sVNuhps61OJ) || (!CS_0024_003C_003E8__locals26.sVNuhps61OJ.ImplicitPhase.HasValue && enumerable != null && enumerable.Any((GuardState g) => g.SkillId == CS_0024_003C_003E8__locals26.sVNuhps61OJ.SkillId && g.ElapsedTurns > 0 && g.StartedAtRound != 0 && g.StartedAtRound < CS_0024_003C_003E8__locals26.eQvuhs2n44H.jj1HdVNt0Do)))
+					if (CS_0024_003C_003E8__locals26.sVNuhps61OJ.ImplicitContinuation || CS_0024_003C_003E8__locals26.sVNuhps61OJ.IsImplicitExpiry || CS_0024_003C_003E8__locals26.sVNuhps61OJ.SuppressContinuationCast || ImplicitContinuationCatalog.IsEmptyFollowUp(CS_0024_003C_003E8__locals26.sVNuhps61OJ) || (!CS_0024_003C_003E8__locals26.sVNuhps61OJ.ImplicitPhase.HasValue && enumerable != null && enumerable.Any((GuardState g) => g.SkillId == CS_0024_003C_003E8__locals26.sVNuhps61OJ.SkillId && g.ElapsedTurns > 0 && g.StartedAtRound != 0 && g.StartedAtRound < CS_0024_003C_003E8__locals26.eQvuhs2n44H.jj1HdVNt0Do)))
 					{
 						continue;
 					}
@@ -2751,14 +2751,14 @@ internal sealed class ImplicitContinuationTracker
 
 	private bool IsWindowActivated(ImplicitContinuationCatalog.Window window, AttackResInfo attack, Pet source, Pet target, CombatModel model, CombatCatalog? catalog, GuardFormulaObserver? guardFormula = null)
 	{
-		if (attack.IsMiss && window.K6buZ2HK8y7() != ImplicitContinuationCatalog.ActivationCondition.Always && !window.T2HuZzXT2U6())
+		if (attack.IsMiss && window.Trigger != ImplicitContinuationCatalog.ActivationCondition.Always && !window.MissApplies)
 		{
 			return false;
 		}
 		SpiritState sourceSpirit = BattleState.Find(source.E7RuUfi7sG6() == model.MyUin ? model.MySpirits : model.RivalSpirits, source.PR4umyUGuao());
 		SpiritState targetSpirit = BattleState.Find(target.E7RuUfi7sG6() == model.MyUin ? model.MySpirits : model.RivalSpirits, target.PR4umyUGuao());
 		CombatSpirit targetSpecies = targetSpirit != null ? catalog?.Spirit(targetSpirit.Id) : null;
-		switch (window.K6buZ2HK8y7())
+		switch (window.Trigger)
 		{
 		case ImplicitContinuationCatalog.ActivationCondition.ExtraPp:
 		{
@@ -2771,7 +2771,7 @@ internal sealed class ImplicitContinuationTracker
 		case ImplicitContinuationCatalog.ActivationCondition.OwnNegativeGuard:
 			return attack.MyImdebuff == 1 && CkPHJeKcC6x(source, attack);
 		case ImplicitContinuationCatalog.ActivationCondition.DawnFlowOpening:
-			return ImplicitContinuationCatalog.uJeHD9qdSCR(attack);
+			return ImplicitContinuationCatalog.HasHit2105(attack);
 		case ImplicitContinuationCatalog.ActivationCondition.PuppetMaskOpening:
 			return (attack != null && attack.Weather == 15 && attack.SkillBgFlag == 4)
 				|| attack.AttackAffects.Any(effect => effect.Id == source.E7RuUfi7sG6() && effect.Index == source.PR4umyUGuao()
@@ -2809,7 +2809,7 @@ internal sealed class ImplicitContinuationTracker
 			return (previous.HasValue && previous.Value < byte.MaxValue) || gOYHJ8Oe05H(attack);
 		}
 		case ImplicitContinuationCatalog.ActivationCondition.PotionHealingReduction:
-			return D8DHJLYQl38(window.MEUuZpasecd() ? target : source, window.MEUuZpasecd() ? attack.OtherDetreat : attack.MyDetreat);
+			return D8DHJLYQl38(window.TargetBound ? target : source, window.TargetBound ? attack.OtherDetreat : attack.MyDetreat);
 		case ImplicitContinuationCatalog.ActivationCondition.KaliArgumentOpening:
 			return attack != null && attack.SkillType == 1 && !attack.IsMiss && D5CHJuBwjRN(target);
 		case ImplicitContinuationCatalog.ActivationCondition.FirePowerBoost:
@@ -2839,7 +2839,7 @@ internal sealed class ImplicitContinuationTracker
 			return observation != null && observation.VTZutpgEQNT[2] > 2;
 		}
 		case ImplicitContinuationCatalog.ActivationCondition.DemonShieldDefense:
-			return ImplicitContinuationCatalog.iw1HDh6SkMv(attack, 3);
+			return ImplicitContinuationCatalog.HasDefenseShift(attack, 3);
 		case ImplicitContinuationCatalog.ActivationCondition.HealingDrops25:
 		{
 			byte? previous = dCIHdKHiPKW.GetValueOrDefault(target)?.FBWutNGfuRt;
@@ -2848,7 +2848,7 @@ internal sealed class ImplicitContinuationTracker
 				return IccHdI21hY0 && jj1HdVNt0Do == 1 && DxmHdiOpVBY.Count == 1 && source.E7RuUfi7sG6() == model.MyUin
 					&& D5CHJuBwjRN(target) && attack != null && attack.SkillType == 1 && attack.OtherDetreat == 75
 					&& model.GetActionRequestTracker().HasMatchingAck(jj1HdVNt0Do, source.PR4umyUGuao(), attack.SkillId)
-					&& ImplicitContinuationCatalog.R9nHDm9Mgi4(attack);
+					&& ImplicitContinuationCatalog.HasWeather2684(attack);
 			}
 			int previousRate = previous.Value == 0 ? 100 : previous.Value;
 			return attack.OtherDetreat > 0 && attack.OtherDetreat < previousRate && Math.Abs(4 * attack.OtherDetreat - 3 * previousRate) <= 3;
@@ -3074,7 +3074,7 @@ internal sealed class ImplicitContinuationTracker
 
 	private static bool k9YHJivacNr(ImplicitContinuationCatalog.Window P_0, AttackResInfo P_1)
 	{
-		if (P_0.acAuUEp9k0n())
+		if (P_0.GuardReceipt)
 		{
 			if (!(P_0.Effect == "negative-immunity"))
 			{
@@ -3202,16 +3202,16 @@ internal sealed class ImplicitContinuationTracker
 
 	private static bool XYwHJ3VK46S(uint P_0, ImplicitContinuationCatalog.Window P_1)
 	{
-		ImplicitContinuationCatalog.ActivationCondition activationCondition = P_1.K6buZ2HK8y7();
+		ImplicitContinuationCatalog.ActivationCondition activationCondition = P_1.Trigger;
 		bool flag = ((activationCondition == ImplicitContinuationCatalog.ActivationCondition.RhythmExtraPp || activationCondition == ImplicitContinuationCatalog.ActivationCondition.PurpleBarrierExtraPp) ? true : false);
 		bool flag2 = flag;
 		if (!flag2)
 		{
-			bool flag3 = P_1.K6buZ2HK8y7() == ImplicitContinuationCatalog.ActivationCondition.ExtraPp;
+			bool flag3 = P_1.Trigger == ImplicitContinuationCatalog.ActivationCondition.ExtraPp;
 			if (flag3)
 			{
 				bool flag4 = ((P_0 == 1842 || P_0 == 2398) ? true : false);
-				int num = (flag4 ? 1 : (ImplicitContinuationCatalog.LZqHD2L9Lr4(P_0) ? 1 : 0));
+				int num = (flag4 ? 1 : (ImplicitContinuationCatalog.HasTargetExpiry(P_0) ? 1 : 0));
 				flag3 = (byte)num != 0;
 			}
 			flag2 = flag3;
@@ -3602,7 +3602,7 @@ internal sealed class ImplicitContinuationTracker
 					keyValuePair.Deconstruct(out key, out value2);
 					tuple5 = key;
 					Cycle XuHuQKBQQQq = value2;
-					if (XuHuQKBQQQq.nsIumVvLU2F() < jj1HdVNt0Do && !zTEHd0lsHK8.Contains(tuple5) && XuHuQKBQQQq.Windows.Any((ImplicitContinuationCatalog.Window w) => N0QuQPEsVbr.WrmuRuBAPkL.jj1HdVNt0Do - XuHuQKBQQQq.nsIumVvLU2F() <= w.BjduZR6jWPa()))
+					if (XuHuQKBQQQq.nsIumVvLU2F() < jj1HdVNt0Do && !zTEHd0lsHK8.Contains(tuple5) && XuHuQKBQQQq.Windows.Any((ImplicitContinuationCatalog.Window w) => N0QuQPEsVbr.WrmuRuBAPkL.jj1HdVNt0Do - XuHuQKBQQQq.nsIumVvLU2F() <= w.Turns))
 					{
 						Dictionary<(Pet, uint), Cycle> dictionary8 = mHoHJ9tR8jk;
 						(Pet, uint) key2 = tuple5;
@@ -3659,7 +3659,7 @@ internal sealed class ImplicitContinuationTracker
 					cycle5.JBmums9BqdG(num24);
 					dictionary9[key3] = cycle5;
 				}
-				num25 = ((tuple6.Item2 == 3228) ? 1 : cycle3.Windows[0].BjduZR6jWPa());
+				num25 = ((tuple6.Item2 == 3228) ? 1 : cycle3.Windows[0].Turns);
 				if (num24 != 0 && num23 > 0 && num23 <= num25)
 				{
 					Dictionary<(Pet, uint), DueInduction> dictionary10 = sZKHJAmorZs;
@@ -3859,7 +3859,7 @@ internal sealed class ImplicitContinuationTracker
 				(int, Pet, uint) key6 = (CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO, CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId);
 				value3 = value19;
 				value3.lFhutl8Be9C(P_0: true);
-				value3.NxxutqjokLO(value19.eF4utWvI7Ac() || T2yHdHMs6bA.Contains((CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId)) || (!value19.FUNutVCsVRU() && (CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 3909 || ImplicitContinuationCatalog.LZqHD2L9Lr4(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId))));
+				value3.NxxutqjokLO(value19.eF4utWvI7Ac() || T2yHdHMs6bA.Contains((CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId)) || (!value19.FUNutVCsVRU() && (CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 3909 || ImplicitContinuationCatalog.HasTargetExpiry(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId))));
 				dictionary12[key6] = value3;
 				continue;
 			}
@@ -3873,7 +3873,7 @@ internal sealed class ImplicitContinuationTracker
 			}
 			continue;
 			IL_66a4:
-			if (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 2625 && (object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null && GT1HJGilTnx(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL) && num4 == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows[0].BjduZR6jWPa())
+			if (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 2625 && (object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null && GT1HJGilTnx(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL) && num4 == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows[0].Turns)
 			{
 				mHoHJ9tR8jk.Remove(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.lkduNEuY3oo);
 			}
@@ -3890,7 +3890,7 @@ internal sealed class ImplicitContinuationTracker
 					iFpHdJSA6hV.Add(CS_0024_003C_003E8__locals783.lkduNEuY3oo);
 					mHoHJ9tR8jk[CS_0024_003C_003E8__locals783.lkduNEuY3oo] = new Cycle(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.yvDuNHkSnbZ, new ImplicitContinuationCatalog.Window[1]
 					{
-						new ImplicitContinuationCatalog.Window("belch-immunity", 2, ImplicitContinuationCatalog.ActivationCondition.Hit, P_3: false)
+						new ImplicitContinuationCatalog.Window("belch-immunity", 2, ImplicitContinuationCatalog.ActivationCondition.Hit, TargetBound: false)
 					}, 0);
 					Dictionary<(int, Pet, uint), Readout> dictionary13 = uulHdYHZ3Y2;
 					(int, Pet, uint) key7 = (CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO, CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId);
@@ -3915,14 +3915,14 @@ internal sealed class ImplicitContinuationTracker
 			}
 			if (CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 2997 && D5CHJuBwjRN(CS_0024_003C_003E8__locals783.UDsuNyZFaA6))
 			{
-				if (ImplicitContinuationCatalog.z8BHDkR6kBM(CS_0024_003C_003E8__locals783.x8muNg57OdJ, CS_0024_003C_003E8__locals783.WGuuNPEN18v) && CS_0024_003C_003E8__locals783.DsNuN0BBRaL?.nsIumVvLU2F() != jj1HdVNt0Do)
+				if (ImplicitContinuationCatalog.HasGuard2997(CS_0024_003C_003E8__locals783.x8muNg57OdJ, CS_0024_003C_003E8__locals783.WGuuNPEN18v) && CS_0024_003C_003E8__locals783.DsNuN0BBRaL?.nsIumVvLU2F() != jj1HdVNt0Do)
 				{
 					mHoHJ9tR8jk[CS_0024_003C_003E8__locals783.lkduNEuY3oo] = new Cycle(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.yvDuNHkSnbZ, new ImplicitContinuationCatalog.Window[1]
 					{
-						new ImplicitContinuationCatalog.Window("fox-bell-control", 3, ImplicitContinuationCatalog.ActivationCondition.Hit, P_3: false)
+						new ImplicitContinuationCatalog.Window("fox-bell-control", 3, ImplicitContinuationCatalog.ActivationCondition.Hit, TargetBound: false)
 					}, 0);
 				}
-				else if (CS_0024_003C_003E8__locals783.x8muNg57OdJ != null && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillType == 5 && !CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss && CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsHurt && !flag58 && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && jj1HdVNt0Do == CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + 3 && !ImplicitContinuationCatalog.Gu5HDXOEXsO(CS_0024_003C_003E8__locals783.x8muNg57OdJ.MyImbuff))
+				else if (CS_0024_003C_003E8__locals783.x8muNg57OdJ != null && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillType == 5 && !CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss && CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsHurt && !flag58 && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && jj1HdVNt0Do == CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + 3 && !ImplicitContinuationCatalog.HasGuardMask(CS_0024_003C_003E8__locals783.x8muNg57OdJ.MyImbuff))
 				{
 					Readout value21 = new Readout((int)(jj1HdVNt0Do - CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F()), P_1: true);
 					in4Hded3EHN[(text2, valueOrDefault)] = value21;
@@ -3950,7 +3950,7 @@ internal sealed class ImplicitContinuationTracker
 				num5 = 0;
 			}
 			ImplicitContinuationCatalog.Window[] array8;
-			int num41 = ((array8.Length != 0 && !ImplicitContinuationCatalog.jPcHDlID8rx(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId)) ? 1 : 0);
+			int num41 = ((array8.Length != 0 && !ImplicitContinuationCatalog.IsContinuousSkill(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId)) ? 1 : 0);
 			flag8 = (byte)num41 != 0;
 			if (flag8)
 			{
@@ -3990,16 +3990,16 @@ internal sealed class ImplicitContinuationTracker
 			{
 				if (flag15)
 				{
-					array = array8.Where((ImplicitContinuationCatalog.Window w) => (!w.MEUuZpasecd() || CS_0024_003C_003E8__locals783.uPkuNGh2iBn.WrmuRuBAPkL.D5CHJuBwjRN(CS_0024_003C_003E8__locals783.yvDuNHkSnbZ)) && CS_0024_003C_003E8__locals783.uPkuNGh2iBn.WrmuRuBAPkL.IsWindowActivated(w, CS_0024_003C_003E8__locals783.x8muNg57OdJ, CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.yvDuNHkSnbZ, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.x7auREHDk8J, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.foxuR6YbkgY)).ToArray();
+					array = array8.Where((ImplicitContinuationCatalog.Window w) => (!w.TargetBound || CS_0024_003C_003E8__locals783.uPkuNGh2iBn.WrmuRuBAPkL.D5CHJuBwjRN(CS_0024_003C_003E8__locals783.yvDuNHkSnbZ)) && CS_0024_003C_003E8__locals783.uPkuNGh2iBn.WrmuRuBAPkL.IsWindowActivated(w, CS_0024_003C_003E8__locals783.x8muNg57OdJ, CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.yvDuNHkSnbZ, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.x7auREHDk8J, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.foxuR6YbkgY)).ToArray();
 					if (array.Length != 0)
 					{
 						T2yHdHMs6bA.Remove(CS_0024_003C_003E8__locals783.lkduNEuY3oo);
 						ybfHdEaTBoe.Remove(CS_0024_003C_003E8__locals783.lkduNEuY3oo);
 					}
-					if (!CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss && (CS_0024_003C_003E8__locals783.PFnuNuInuD7 | CS_0024_003C_003E8__locals783.WGuuNPEN18v) && array.Any((ImplicitContinuationCatalog.Window w) => w.acAuUEp9k0n()))
+					if (!CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss && (CS_0024_003C_003E8__locals783.PFnuNuInuD7 | CS_0024_003C_003E8__locals783.WGuuNPEN18v) && array.Any((ImplicitContinuationCatalog.Window w) => w.GuardReceipt))
 					{
 						gWtHdgXavVQ.Remove(CS_0024_003C_003E8__locals783.lkduNEuY3oo);
-						array3 = mHoHJ9tR8jk.Where((KeyValuePair<(Pet, uint), Cycle> row) => row.Key.Item1 == CS_0024_003C_003E8__locals783.UDsuNyZFaA6 && row.Value.Windows.Any((ImplicitContinuationCatalog.Window w) => w.acAuUEp9k0n()) && ControlGuard.ReplacesGuard(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId, row.Key.Item2)).Select(delegate(KeyValuePair<(Pet, uint), Cycle> row)
+						array3 = mHoHJ9tR8jk.Where((KeyValuePair<(Pet, uint), Cycle> row) => row.Key.Item1 == CS_0024_003C_003E8__locals783.UDsuNyZFaA6 && row.Value.Windows.Any((ImplicitContinuationCatalog.Window w) => w.GuardReceipt) && ControlGuard.ReplacesGuard(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId, row.Key.Item2)).Select(delegate(KeyValuePair<(Pet, uint), Cycle> row)
 						{
 							KeyValuePair<(Pet, uint), Cycle> keyValuePair2 = row;
 							return keyValuePair2.Key;
@@ -4044,7 +4044,7 @@ internal sealed class ImplicitContinuationTracker
 						_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH = CS_0024_003C_003E8__locals783;
 						if (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 2711 && !_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss && D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6) && (object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.E4eum2EVMlD() != 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Target == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ && D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ) && !CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ))
 						{
-							num15 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows[0].BjduZR6jWPa();
+							num15 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows[0].Turns;
 							if (jj1HdVNt0Do > _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.nsIumVvLU2F() + num15 && jj1HdVNt0Do <= _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.E4eum2EVMlD() + num15 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt())
 							{
 								CallbackScope96_6 callbackScope96_5 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH;
@@ -4070,7 +4070,7 @@ internal sealed class ImplicitContinuationTracker
 						_003C_003Ec__DisplayClass96_25.inpuN867ipd = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 3665 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && !flag58 && D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6);
 						object obj2 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL?.Windows.Where(delegate(ImplicitContinuationCatalog.Window w)
 						{
-							bool flag91 = _003C_003Ec__DisplayClass96_25.qYIuN53YUTB > 0 && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB <= w.BjduZR6jWPa() && (!w.MEUuZpasecd() || (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Target == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.WrmuRuBAPkL.D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ)));
+							bool flag91 = _003C_003Ec__DisplayClass96_25.qYIuN53YUTB > 0 && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB <= w.Turns && (!w.TargetBound || (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Target == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.WrmuRuBAPkL.D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ)));
 							if (flag91)
 							{
 								uint skillId = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId;
@@ -4134,7 +4134,7 @@ internal sealed class ImplicitContinuationTracker
 																						bool flag95;
 																						if (w.Kind == BroadcastContinuationKind.DelayedSettlement)
 																						{
-																							flag95 = (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.BjduZR6jWPa()) & _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.PFnuNuInuD7;
+																							flag95 = (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.Turns) & _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.PFnuNuInuD7;
 																						}
 																						else
 																						{
@@ -4142,19 +4142,19 @@ internal sealed class ImplicitContinuationTracker
 																							if (!XYwHJ3VK46S(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId, w))
 																							{
 																								bool flag104;
-																								if (w.K6buZ2HK8y7() != ImplicitContinuationCatalog.ActivationCondition.ExtraPp)
+																								if (w.Trigger != ImplicitContinuationCatalog.ActivationCondition.ExtraPp)
 																								{
 																									bool flag96;
 																									if (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 2684)
 																									{
-																										flag96 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && !CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt() || (!_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.BjduZR6jWPa() && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == 0));
+																										flag96 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && !CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt() || (!_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.Turns && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == 0));
 																									}
 																									else
 																									{
 																										bool flag97;
 																										if (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 2152)
 																										{
-																											flag97 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && !_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss && !CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && ((w.jm1uZAAbV8u() && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt() > 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt()) || (((_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.BjduZR6jWPa()) & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == 0));
+																											flag97 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && !_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss && !CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && ((w.HealingReceipt && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt() > 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt()) || (((_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.Turns) & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == 0));
 																										}
 																										else
 																										{
@@ -4164,7 +4164,7 @@ internal sealed class ImplicitContinuationTracker
 																												bool flag98;
 																												if (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 3309)
 																												{
-																													flag98 = (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.noquNKDY0mS || _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5) && (k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) || (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.BjduZR6jWPa() && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.MyImdebuff == 0));
+																													flag98 = (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.noquNKDY0mS || _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5) && (k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) || (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.Turns && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.MyImdebuff == 0));
 																												}
 																												else
 																												{
@@ -4183,7 +4183,7 @@ internal sealed class ImplicitContinuationTracker
 																																	uint skillId5 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId;
 																																	flag99 = (skillId5 != 3494 && skillId5 != 3915) || k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ);
 																																}
-																																flag100 = flag99 || (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 1426 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss) || (w.jm1uZAAbV8u() && (!CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) || _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss) && ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt() > 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt()) || _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss)) || (k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) & _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.PFnuNuInuD7);
+																																flag100 = flag99 || (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 1426 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss) || (w.HealingReceipt && (!CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) || _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss) && ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt() > 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherDetreat == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.FySumjyMXFt()) || _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss)) || (k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) & _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.PFnuNuInuD7);
 																															}
 																															else
 																															{
@@ -4199,7 +4199,7 @@ internal sealed class ImplicitContinuationTracker
 																													}
 																													else
 																													{
-																														flag102 = ((!w.MEUuZpasecd()) ? (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == 1 && !_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.WGuuNPEN18v && CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.vPLuRyFh8S8(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6)) : ((_003C_003Ec__DisplayClass96_25.YevuNLTd2CP && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5) || (((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows.Length == 1 && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB == 1) & _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.noquNKDY0mS) && CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.vPLuRyFh8S8(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6))));
+																														flag102 = ((!w.TargetBound) ? (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == 1 && !_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.WGuuNPEN18v && CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.vPLuRyFh8S8(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6)) : ((_003C_003Ec__DisplayClass96_25.YevuNLTd2CP && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5) || (((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows.Length == 1 && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB == 1) & _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.noquNKDY0mS) && CombatModel.t4ggvr3bS3v(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.vPLuRyFh8S8(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6))));
 																													}
 																													flag98 = flag102;
 																												}
@@ -4207,7 +4207,7 @@ internal sealed class ImplicitContinuationTracker
 																											}
 																											else
 																											{
-																												flag103 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && (k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) || (((_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.BjduZR6jWPa()) & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.WrmuRuBAPkL.s61HdnFXhll.GetValueOrDefault(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6).Item2 | _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.WrmuRuBAPkL.Li5HdalU8TS.GetValueOrDefault(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6).Item2) & 0x8000) != 0));
+																												flag103 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && (k9YHJivacNr(w, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ) || (((_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.Turns) & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.WrmuRuBAPkL.s61HdnFXhll.GetValueOrDefault(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6).Item2 | _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.WrmuRuBAPkL.Li5HdalU8TS.GetValueOrDefault(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6).Item2) & 0x8000) != 0));
 																											}
 																											flag97 = flag103;
 																										}
@@ -4224,7 +4224,7 @@ internal sealed class ImplicitContinuationTracker
 																							else
 																							{
 																								uint skillId6 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId;
-																								flag105 = ((skillId6 == 1842 || skillId6 == 2437) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherUsePp != 0) || (((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt) & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherUsePp != 0 || (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.BjduZR6jWPa() && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.N72uRo1XVca.Take(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.a6tuRP0sHdO - 1).Any((AttackResInfo head) => LAiHJVYstcs(head, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ)))));
+																								flag105 = ((skillId6 == 1842 || skillId6 == 2437) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherUsePp != 0) || (((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt) & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && (_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherUsePp != 0 || (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB == w.Turns && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.N72uRo1XVca.Take(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.a6tuRP0sHdO - 1).Any((AttackResInfo head) => LAiHJVYstcs(head, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ)))));
 																							}
 																							flag95 = flag105;
 																						}
@@ -4257,7 +4257,7 @@ internal sealed class ImplicitContinuationTracker
 																	}
 																	else
 																	{
-																		flag110 = ImplicitContinuationCatalog.sudHDCQYNIJ(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ);
+																		flag110 = ImplicitContinuationCatalog.HasHeal2134(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ);
 																	}
 																	flag94 = flag110;
 																}
@@ -4310,7 +4310,7 @@ internal sealed class ImplicitContinuationTracker
 							obj2 = Array.Empty<ImplicitContinuationCatalog.Window>();
 						}
 						array2 = (ImplicitContinuationCatalog.Window[])obj2;
-						int num44 = (((object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null) ? ((_003C_003Ec__DisplayClass96_25.qYIuN53YUTB > _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows.Max((ImplicitContinuationCatalog.Window w) => w.BjduZR6jWPa())) ? 1 : 0) : 0);
+						int num44 = (((object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null) ? ((_003C_003Ec__DisplayClass96_25.qYIuN53YUTB > _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows.Max((ImplicitContinuationCatalog.Window w) => w.Turns)) ? 1 : 0) : 0);
 						flag21 = (byte)num44 != 0;
 						num4 = ((D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6) && array2.Length != 0) ? _003C_003Ec__DisplayClass96_25.qYIuN53YUTB : 0);
 						int num45 = ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 1252 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && !_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsMiss) ? 1 : 0);
@@ -4323,7 +4323,7 @@ internal sealed class ImplicitContinuationTracker
 							dictionary16[key10] = cycle8;
 						}
 						int num46 = ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 1842 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.OtherUsePp == 0) ? 1 : 0);
-						if ((num46 & (_003C_003Ec__DisplayClass96_25.YevuNLTd2CP ? 1 : 0)) != 0 && (object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Target == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows[0].BjduZR6jWPa())
+						if ((num46 & (_003C_003Ec__DisplayClass96_25.YevuNLTd2CP ? 1 : 0)) != 0 && (object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Target == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.yvDuNHkSnbZ && _003C_003Ec__DisplayClass96_25.qYIuN53YUTB == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows[0].Turns)
 						{
 							mHoHJ9tR8jk.Remove(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.lkduNEuY3oo);
 						}
@@ -4363,7 +4363,7 @@ internal sealed class ImplicitContinuationTracker
 								num48 = 0;
 							}
 							flag33 = (byte)num48 != 0;
-							if (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB >= 5 && (flag33 || ImplicitContinuationCatalog.iw1HDh6SkMv(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ, -3)))
+							if (_003C_003Ec__DisplayClass96_25.qYIuN53YUTB >= 5 && (flag33 || ImplicitContinuationCatalog.HasDefenseShift(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ, -3)))
 							{
 								num4 = 5;
 								flag21 = false;
@@ -4613,12 +4613,12 @@ internal sealed class ImplicitContinuationTracker
 			flag13 = (byte)num57 != 0;
 			goto IL_196a;
 			IL_1794:
-			int num58 = (CS_0024_003C_003E8__locals783.WGuuNPEN18v ? (ImplicitContinuationCatalog.R9nHDm9Mgi4(CS_0024_003C_003E8__locals783.x8muNg57OdJ) ? 1 : 0) : 0);
+			int num58 = (CS_0024_003C_003E8__locals783.WGuuNPEN18v ? (ImplicitContinuationCatalog.HasWeather2684(CS_0024_003C_003E8__locals783.x8muNg57OdJ) ? 1 : 0) : 0);
 			flag9 = (byte)num58 != 0;
 			int num59 = ((CS_0024_003C_003E8__locals783.WGuuNPEN18v && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 2565 && CS_0024_003C_003E8__locals783.x8muNg57OdJ != null && CS_0024_003C_003E8__locals783.x8muNg57OdJ.Weather == 1 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillBgFlag == 5) ? 1 : 0);
 			flag10 = (byte)num59 != 0;
-			flag11 = (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && jj1HdVNt0Do > CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Windows.Max((ImplicitContinuationCatalog.Window w) => w.BjduZR6jWPa());
-			int num60 = ((!flag58 && !CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss) ? (array8.Any((ImplicitContinuationCatalog.Window w) => w.owLuUgstFs4()) ? 1 : 0) : 0);
+			flag11 = (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && jj1HdVNt0Do > CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Windows.Max((ImplicitContinuationCatalog.Window w) => w.Turns);
+			int num60 = ((!flag58 && !CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss) ? (array8.Any((ImplicitContinuationCatalog.Window w) => w.EmptyStart) ? 1 : 0) : 0);
 			flag12 = (byte)num60 != 0;
 			flag8 = num40 == 1;
 			if (!flag8)
@@ -4826,9 +4826,9 @@ internal sealed class ImplicitContinuationTracker
 				if (readOnlySet2 == null || !readOnlySet2.Contains(CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6()))
 				{
 					value3 = uulHdYHZ3Y2.GetValueOrDefault((CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO, CS_0024_003C_003E8__locals783.UDsuNyZFaA6, CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId));
-					if (value3.cfLutn0xs8u() == 1 && !value3.eF4utWvI7Ac() && (CS_0024_003C_003E8__locals783.uPkuNGh2iBn.i3PuX2xOBGQ(s61HdnFXhll.GetValueOrDefault(CS_0024_003C_003E8__locals783.UDsuNyZFaA6)) || CS_0024_003C_003E8__locals783.uPkuNGh2iBn.i3PuX2xOBGQ(Li5HdalU8TS.GetValueOrDefault(CS_0024_003C_003E8__locals783.UDsuNyZFaA6))) && mHoHJ9tR8jk.TryGetValue((CS_0024_003C_003E8__locals783.UDsuNyZFaA6, 1593u), out Cycle value24) && jj1HdVNt0Do == value24.nsIumVvLU2F() + value24.Windows[0].BjduZR6jWPa())
+					if (value3.cfLutn0xs8u() == 1 && !value3.eF4utWvI7Ac() && (CS_0024_003C_003E8__locals783.uPkuNGh2iBn.i3PuX2xOBGQ(s61HdnFXhll.GetValueOrDefault(CS_0024_003C_003E8__locals783.UDsuNyZFaA6)) || CS_0024_003C_003E8__locals783.uPkuNGh2iBn.i3PuX2xOBGQ(Li5HdalU8TS.GetValueOrDefault(CS_0024_003C_003E8__locals783.UDsuNyZFaA6))) && mHoHJ9tR8jk.TryGetValue((CS_0024_003C_003E8__locals783.UDsuNyZFaA6, 1593u), out Cycle value24) && jj1HdVNt0Do == value24.nsIumVvLU2F() + value24.Windows[0].Turns)
 					{
-						lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO - 1, CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6(), CS_0024_003C_003E8__locals783.UDsuNyZFaA6.PR4umyUGuao(), 1593u, value24.Windows[0].BjduZR6jWPa()));
+						lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO - 1, CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6(), CS_0024_003C_003E8__locals783.UDsuNyZFaA6.PR4umyUGuao(), 1593u, value24.Windows[0].Turns));
 					}
 				}
 			}
@@ -4853,7 +4853,7 @@ internal sealed class ImplicitContinuationTracker
 					if (LAiHJVYstcs(CS_0024_003C_003E8__locals783.x8muNg57OdJ, CS_0024_003C_003E8__locals784.mNkuNdCWbUg.Item1, cycle11.Target) && cycle11.nsIumVvLU2F() < jj1HdVNt0Do && D5CHJuBwjRN(CS_0024_003C_003E8__locals784.mNkuNdCWbUg.Item1) && D5CHJuBwjRN(cycle11.Target))
 					{
 						CS_0024_003C_003E8__locals784.m7ruNYXtaPC = (int)(jj1HdVNt0Do - cycle11.nsIumVvLU2F());
-						if (cycle11.Windows.Any((ImplicitContinuationCatalog.Window w) => XYwHJ3VK46S(CS_0024_003C_003E8__locals784.mNkuNdCWbUg.Item2, w) && CS_0024_003C_003E8__locals784.m7ruNYXtaPC <= w.BjduZR6jWPa()))
+						if (cycle11.Windows.Any((ImplicitContinuationCatalog.Window w) => XYwHJ3VK46S(CS_0024_003C_003E8__locals784.mNkuNdCWbUg.Item2, w) && CS_0024_003C_003E8__locals784.m7ruNYXtaPC <= w.Turns))
 						{
 							(dictionary6 ?? (dictionary6 = new Dictionary<(Pet, uint), (int, int, Pet, AttackResInfo)>())).TryAdd(CS_0024_003C_003E8__locals784.mNkuNdCWbUg, (CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO, CS_0024_003C_003E8__locals784.m7ruNYXtaPC, cycle11.Target, CS_0024_003C_003E8__locals783.x8muNg57OdJ));
 						}
@@ -4979,7 +4979,7 @@ internal sealed class ImplicitContinuationTracker
 										continue;
 									}
 									CS_0024_003C_003E8__locals785.dyCuNx5DNJ6 = (int)(jj1HdVNt0Do - cycle12.nsIumVvLU2F());
-									if (cycle12.Windows.Any((ImplicitContinuationCatalog.Window w) => w.MEUuZpasecd() && w.TouuUSQ3Rsl() && CS_0024_003C_003E8__locals785.dyCuNx5DNJ6 <= w.BjduZR6jWPa()))
+									if (cycle12.Windows.Any((ImplicitContinuationCatalog.Window w) => w.TargetBound && w.TargetActionReceipt && CS_0024_003C_003E8__locals785.dyCuNx5DNJ6 <= w.Turns))
 									{
 										ContinuationEffectNotice continuationEffectNotice2 = new ContinuationEffectNotice(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.uPkuNGh2iBn.a6tuRP0sHdO, item.E7RuUfi7sG6(), item.PR4umyUGuao(), item2, CS_0024_003C_003E8__locals785.dyCuNx5DNJ6);
 										if (fightSettlementContext.KI5gUvN5i5W(continuationEffectNotice2))
@@ -5143,7 +5143,7 @@ internal sealed class ImplicitContinuationTracker
 			{
 				num73 = ((!flag73 && !flag14 && !qraHJaQ9jyT(CS_0024_003C_003E8__locals783.x8muNg57OdJ) && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillType == 1 && D5CHJuBwjRN(CS_0024_003C_003E8__locals783.UDsuNyZFaA6) && (!CS_0024_003C_003E8__locals783.noquNKDY0mS || flag13 || flag9 || flag10) && (num40 == 1 || flag7) && (!gWtHdgXavVQ.Contains(CS_0024_003C_003E8__locals783.lkduNEuY3oo) | CS_0024_003C_003E8__locals783.PFnuNuInuD7 | CS_0024_003C_003E8__locals783.WGuuNPEN18v) && (CS_0024_003C_003E8__locals783.PFnuNuInuD7 || flag12 || CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss || flag13 || flag4 || flag9 || flag10 || flag74 || (flag5 && (CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 1749 || !CombatModel.t4ggvr3bS3v(CS_0024_003C_003E8__locals783.x8muNg57OdJ)))) && ((((object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL == null || flag7) | CS_0024_003C_003E8__locals783.WGuuNPEN18v) || flag11 || flag13 || flag74 || flag4 || (CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId != 1097 && (CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss || (CS_0024_003C_003E8__locals783.PFnuNuInuD7 && !array8.Any(delegate(ImplicitContinuationCatalog.Window w)
 				{
-					bool flag91 = w.acAuUEp9k0n();
+					bool flag91 = w.GuardReceipt;
 					if (!flag91)
 					{
 						BroadcastContinuationKind kind = w.Kind;
@@ -5151,7 +5151,7 @@ internal sealed class ImplicitContinuationTracker
 						flag91 = flag92;
 					}
 					return flag91;
-				})) || (CS_0024_003C_003E8__locals783.PFnuNuInuD7 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 3665) || (CS_0024_003C_003E8__locals783.PFnuNuInuD7 && ImplicitContinuationCatalog.WGBHDZiuZxy(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId) > 0))))) ? 1 : 0);
+				})) || (CS_0024_003C_003E8__locals783.PFnuNuInuD7 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 3665) || (CS_0024_003C_003E8__locals783.PFnuNuInuD7 && ImplicitContinuationCatalog.GuardDuration(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId) > 0))))) ? 1 : 0);
 			}
 			else if (!D5CHJuBwjRN(CS_0024_003C_003E8__locals783.UDsuNyZFaA6) || flag56)
 			{
@@ -5266,7 +5266,7 @@ internal sealed class ImplicitContinuationTracker
 							fKgHd4scq9d[CS_0024_003C_003E8__locals783.x8muNg57OdJ] = (num13, jj1HdVNt0Do);
 							array = array8;
 						}
-						else if (flag26 && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && jj1HdVNt0Do == CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Windows[0].BjduZR6jWPa() && CS_0024_003C_003E8__locals783.x8muNg57OdJ.OtherDetreat == CS_0024_003C_003E8__locals783.DsNuN0BBRaL.FySumjyMXFt() && CS_0024_003C_003E8__locals783.DsNuN0BBRaL.hG4umRBA8tb() == num13)
+						else if (flag26 && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && jj1HdVNt0Do == CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Windows[0].Turns && CS_0024_003C_003E8__locals783.x8muNg57OdJ.OtherDetreat == CS_0024_003C_003E8__locals783.DsNuN0BBRaL.FySumjyMXFt() && CS_0024_003C_003E8__locals783.DsNuN0BBRaL.hG4umRBA8tb() == num13)
 						{
 							Dictionary<(Pet, uint), Cycle> dictionary20 = mHoHJ9tR8jk;
 							(Pet, uint) key14 = CS_0024_003C_003E8__locals783.lkduNEuY3oo;
@@ -5281,7 +5281,7 @@ internal sealed class ImplicitContinuationTracker
 			flag27 = (byte)num78 != 0;
 			int num79 = ((CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 2675 && array.Length == 0) ? (((object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null) ? (CS_0024_003C_003E8__locals783.DsNuN0BBRaL.RjyumAITCYQ() ? 1 : 0) : 0) : 0);
 			flag28 = (byte)num79 != 0;
-			int num80 = ((ImplicitContinuationCatalog.LZqHD2L9Lr4(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId) && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Target == CS_0024_003C_003E8__locals783.yvDuNHkSnbZ) ? (CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Windows.Any((ImplicitContinuationCatalog.Window w) => XYwHJ3VK46S(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId, w) && CS_0024_003C_003E8__locals783.uPkuNGh2iBn.WrmuRuBAPkL.jj1HdVNt0Do <= CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + w.BjduZR6jWPa()) ? 1 : 0) : 0);
+			int num80 = ((ImplicitContinuationCatalog.HasTargetExpiry(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId) && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Target == CS_0024_003C_003E8__locals783.yvDuNHkSnbZ) ? (CS_0024_003C_003E8__locals783.DsNuN0BBRaL.Windows.Any((ImplicitContinuationCatalog.Window w) => XYwHJ3VK46S(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId, w) && CS_0024_003C_003E8__locals783.uPkuNGh2iBn.WrmuRuBAPkL.jj1HdVNt0Do <= CS_0024_003C_003E8__locals783.DsNuN0BBRaL.nsIumVvLU2F() + w.Turns) ? 1 : 0) : 0);
 			flag29 = (byte)num80 != 0;
 			flag30 = CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 2625 && array.Length == 0 && (object)CS_0024_003C_003E8__locals783.DsNuN0BBRaL != null && GT1HJGilTnx(CS_0024_003C_003E8__locals783.DsNuN0BBRaL) && (CS_0024_003C_003E8__locals783.DsNuN0BBRaL.RjyumAITCYQ() || !flag11);
 			if (!flag26 && !flag27 && !flag28 && !flag30 && !flag29 && CS_0024_003C_003E8__locals783.DsNuN0BBRaL?.nsIumVvLU2F() != jj1HdVNt0Do)
@@ -5357,7 +5357,7 @@ internal sealed class ImplicitContinuationTracker
 						}
 					}
 				}
-				cycle = new Cycle(P_3: (byte)(array.Any((ImplicitContinuationCatalog.Window w) => w.jm1uZAAbV8u() || w.K6buZ2HK8y7() == ImplicitContinuationCatalog.ActivationCondition.ShirleyFogReduction) ? ((CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId != 2436) ? CS_0024_003C_003E8__locals783.x8muNg57OdJ.OtherDetreat : 65) : 0), P_0: jj1HdVNt0Do, P_1: CS_0024_003C_003E8__locals783.yvDuNHkSnbZ, P_2: array, P_4: 0, P_5: 0u, P_6: num3);
+				cycle = new Cycle(P_3: (byte)(array.Any((ImplicitContinuationCatalog.Window w) => w.HealingReceipt || w.Trigger == ImplicitContinuationCatalog.ActivationCondition.ShirleyFogReduction) ? ((CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId != 2436) ? CS_0024_003C_003E8__locals783.x8muNg57OdJ.OtherDetreat : 65) : 0), P_0: jj1HdVNt0Do, P_1: CS_0024_003C_003E8__locals783.yvDuNHkSnbZ, P_2: array, P_4: 0, P_5: 0u, P_6: num3);
 				if (CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 3228)
 				{
 					List<SpiritState> list8 = ((CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6() == CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.MyUin) ? CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.MySpirits : CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.RivalSpirits);
@@ -5391,10 +5391,10 @@ internal sealed class ImplicitContinuationTracker
 			goto IL_211e;
 			IL_915a:
 			flag25 = !iFpHdJSA6hV.Add(CS_0024_003C_003E8__locals783.lkduNEuY3oo);
-			readout = new Readout(0, flag25, flag25 && ImplicitContinuationCatalog.LZqHD2L9Lr4(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId));
+			readout = new Readout(0, flag25, flag25 && ImplicitContinuationCatalog.HasTargetExpiry(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId));
 			goto IL_9482;
 			IL_31fa:
-			if ((flag21 & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6) && ImplicitContinuationCatalog.cDjHDUv3Zhx(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId) == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.MyImbuff)
+			if ((flag21 & _003C_003Ec__DisplayClass96_25.YevuNLTd2CP) && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ != null && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.IsHurt && D5CHJuBwjRN(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6) && ImplicitContinuationCatalog.ExpectedImmunity(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId) == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.MyImbuff)
 			{
 				List<SpiritState> list10 = ((_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6.E7RuUfi7sG6() != _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.jgVuR0qj55e.MyUin) ? _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.jgVuR0qj55e.RivalSpirits : _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.uPkuNGh2iBn.jgVuR0qj55e.MySpirits);
 				spiritState4 = BattleState.Find(list10, _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.UDsuNyZFaA6.PR4umyUGuao());
@@ -5403,7 +5403,7 @@ internal sealed class ImplicitContinuationTracker
 					guardState3 = spiritState4.GuardEffects.GetValueOrDefault(_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId);
 					if (guardState3 != null && guardState3.Turns == 1 && !guardState3.Permanent && !guardState3.CountdownUnknown && guardState3.ElapsedTurns > 0 && guardState3.StartedAtRound == _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.BOrutoP1rO1() && guardState3.LastSettledRound < jj1HdVNt0Do)
 					{
-						num4 = ImplicitContinuationCatalog.OTFHDqtTUMT(guardState3) + 1;
+						num4 = ImplicitContinuationCatalog.GuardPhase(guardState3) + 1;
 						flag21 = false;
 					}
 				}
@@ -5428,7 +5428,7 @@ internal sealed class ImplicitContinuationTracker
 			}
 			flag24 = _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillType == 5 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.x8muNg57OdJ.SkillId == 3228 && (object)_003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL != null;
 			_003C_003Ec__DisplayClass96_25.anfuNONjZTw = (int)(flag24 ? (jj1HdVNt0Do - _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.nsIumVvLU2F()) : 0);
-			if (_003C_003Ec__DisplayClass96_25.anfuNONjZTw > 0 && num4 == 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows.Any((ImplicitContinuationCatalog.Window w) => _003C_003Ec__DisplayClass96_25.anfuNONjZTw <= w.BjduZR6jWPa()))
+			if (_003C_003Ec__DisplayClass96_25.anfuNONjZTw > 0 && num4 == 0 && _003C_003Ec__DisplayClass96_25.CcLuNDu2UvH.DsNuN0BBRaL.Windows.Any((ImplicitContinuationCatalog.Window w) => _003C_003Ec__DisplayClass96_25.anfuNONjZTw <= w.Turns))
 			{
 				num4 = _003C_003Ec__DisplayClass96_25.anfuNONjZTw;
 			}
@@ -5587,7 +5587,7 @@ internal sealed class ImplicitContinuationTracker
 			num40 = CS_0024_003C_003E8__locals783.uPkuNGh2iBn.N72uRo1XVca.Count((AttackResInfo x) => x.OffenseId == CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6() && x.OffenseIndex == CS_0024_003C_003E8__locals783.UDsuNyZFaA6.PR4umyUGuao() && x.SkillId == CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId && x.SkillType == 1);
 			CS_0024_003C_003E8__locals783.WGuuNPEN18v = CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6() == CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.MyUin && num40 == 1 && CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.GetActionRequestTracker().HasMatchingAck(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.UDsuNyZFaA6.PR4umyUGuao(), CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId);
 			flag75 = CS_0024_003C_003E8__locals783.x8muNg57OdJ.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals783.yvDuNHkSnbZ.E7RuUfi7sG6() && f.Index == CS_0024_003C_003E8__locals783.yvDuNHkSnbZ.PR4umyUGuao() && f.IsPp);
-			bool flag84 = num40 == 1 && ImplicitContinuationCatalog.O6gHDthHPC4(CS_0024_003C_003E8__locals783.x8muNg57OdJ);
+			bool flag84 = num40 == 1 && ImplicitContinuationCatalog.HasHit1805(CS_0024_003C_003E8__locals783.x8muNg57OdJ);
 			int num86 = ((CS_0024_003C_003E8__locals783.x8muNg57OdJ != null && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 2037 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillType == 1 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.Weather == 9 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillBgFlag == 6 && !CS_0024_003C_003E8__locals783.x8muNg57OdJ.IsMiss && num40 == 1) ? (((CS_0024_003C_003E8__locals783.x8muNg57OdJ.MyImbuff & 0x8000) != 0) ? 1 : 0) : 0);
 			bool flag85 = (byte)num86 != 0;
 			CS_0024_003C_003E8__locals783.PFnuNuInuD7 = flag85 || flag84 || (flag58 && (!CombatModel.t4ggvr3bS3v(CS_0024_003C_003E8__locals783.x8muNg57OdJ) || flag75)) || (flag58 && CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId == 1762);
@@ -5607,13 +5607,13 @@ internal sealed class ImplicitContinuationTracker
 				return false;
 			}) ? 1 : 0) : 0)) : 0);
 			bool flag87 = (byte)num88 != 0;
-			flag74 = num40 == 1 && ImplicitContinuationCatalog.bS9HDRgDG7c(CS_0024_003C_003E8__locals783.x8muNg57OdJ);
+			flag74 = num40 == 1 && ImplicitContinuationCatalog.HasThoughtWeather(CS_0024_003C_003E8__locals783.x8muNg57OdJ);
 			int num89;
 			if (num40 != 1)
 			{
 				num89 = 0;
 			}
-			else if (!ImplicitContinuationCatalog.uJeHD9qdSCR(CS_0024_003C_003E8__locals783.x8muNg57OdJ))
+			else if (!ImplicitContinuationCatalog.HasHit2105(CS_0024_003C_003E8__locals783.x8muNg57OdJ))
 			{
 				num89 = 0;
 			}
@@ -5645,7 +5645,7 @@ internal sealed class ImplicitContinuationTracker
 					flag = CS_0024_003C_003E8__locals783.WGuuNPEN18v;
 					if (flag)
 					{
-						flag18 = ImplicitContinuationCatalog.WGBHDZiuZxy(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId) > 0;
+						flag18 = ImplicitContinuationCatalog.GuardDuration(CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId) > 0;
 						if (!flag18)
 						{
 							num2 = CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId;
@@ -5659,7 +5659,7 @@ internal sealed class ImplicitContinuationTracker
 				flag2 = flag8;
 			}
 			flag5 = flag2;
-			int num91 = ((num40 == 1 && !B55HdDCcydT.ContainsKey(CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6()) && (ImplicitContinuationCatalog.IKCHDpgPRS6(CS_0024_003C_003E8__locals783.x8muNg57OdJ) || gPUHJJl4BOv(CS_0024_003C_003E8__locals783.x8muNg57OdJ)) && (CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6() != CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.MyUin || !CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.GetActionRequestTracker().HasDifferentAck(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.UDsuNyZFaA6.PR4umyUGuao(), CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId))) ? 1 : 0);
+			int num91 = ((num40 == 1 && !B55HdDCcydT.ContainsKey(CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6()) && (ImplicitContinuationCatalog.HasRecovery3673(CS_0024_003C_003E8__locals783.x8muNg57OdJ) || gPUHJJl4BOv(CS_0024_003C_003E8__locals783.x8muNg57OdJ)) && (CS_0024_003C_003E8__locals783.UDsuNyZFaA6.E7RuUfi7sG6() != CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.MyUin || !CS_0024_003C_003E8__locals783.uPkuNGh2iBn.jgVuR0qj55e.GetActionRequestTracker().HasDifferentAck(jj1HdVNt0Do, CS_0024_003C_003E8__locals783.UDsuNyZFaA6.PR4umyUGuao(), CS_0024_003C_003E8__locals783.x8muNg57OdJ.SkillId))) ? 1 : 0);
 			flag6 = (byte)num91 != 0;
 			flag5 = flag5 || flag6;
 			if (flag85 && D5CHJuBwjRN(CS_0024_003C_003E8__locals783.UDsuNyZFaA6))
@@ -5983,7 +5983,7 @@ internal sealed class ImplicitContinuationTracker
 				ContinuationEffectNotice continuationEffectNotice5 = new ContinuationEffectNotice(jj1HdVNt0Do, num19, cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6(), cycleContext.Oc1uRQkxN5W.PR4umyUGuao(), cycleContext.gqAuRNmDEjW, cycleContext.P7DuRRTbPVk);
 				continuationEffectNotice5.s6Gg2MYUQ9c(flag38);
 				list13.Add(continuationEffectNotice5);
-				if (cycleContext.gqAuRNmDEjW == 2137 || (cycleContext.gqAuRNmDEjW == 2625 && GT1HJGilTnx(cycleContext.tlauRXujYia) && cycleContext.P7DuRRTbPVk == cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa()))
+				if (cycleContext.gqAuRNmDEjW == 2137 || (cycleContext.gqAuRNmDEjW == 2625 && GT1HJGilTnx(cycleContext.tlauRXujYia) && cycleContext.P7DuRRTbPVk == cycleContext.tlauRXujYia.Windows[0].Turns))
 				{
 					mHoHJ9tR8jk.Remove(tuple);
 				}
@@ -5993,7 +5993,7 @@ internal sealed class ImplicitContinuationTracker
 			CallbackScope96_17 callbackScope96_8;
 			int num101;
 			callbackScope96_8.r0huRAwdgxT = (byte)num101 != 0;
-			if (!_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.acAuUEp9k0n() && (w.iW8uUPHH6ek() > _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.P7DuRRTbPVk || (_003C_003Ec__DisplayClass96_27.r0huRAwdgxT && _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.P7DuRRTbPVk == w.BjduZR6jWPa())) && ((!(w.Effect == "negative-immunity")) ? ((_003C_003Ec__DisplayClass96_27.VFluRTRSJxI.Item2 & 0x8000) != 0) : (_003C_003Ec__DisplayClass96_27.VFluRTRSJxI.Item3 == 1))))
+			if (!_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.GuardReceipt && (w.MinimumTurns > _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.P7DuRRTbPVk || (_003C_003Ec__DisplayClass96_27.r0huRAwdgxT && _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.P7DuRRTbPVk == w.Turns)) && ((!(w.Effect == "negative-immunity")) ? ((_003C_003Ec__DisplayClass96_27.VFluRTRSJxI.Item2 & 0x8000) != 0) : (_003C_003Ec__DisplayClass96_27.VFluRTRSJxI.Item3 == 1))))
 			{
 				continue;
 			}
@@ -6049,7 +6049,7 @@ internal sealed class ImplicitContinuationTracker
 			{
 				if (cycleContext.gqAuRNmDEjW == 3697)
 				{
-					if (cycleContext.P7DuRRTbPVk > cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa())
+					if (cycleContext.P7DuRRTbPVk > cycleContext.tlauRXujYia.Windows[0].Turns)
 					{
 						mHoHJ9tR8jk.Remove(tuple);
 					}
@@ -6064,7 +6064,7 @@ internal sealed class ImplicitContinuationTracker
 						int num103;
 						if (wCHHdu4c5Ur6 != null)
 						{
-							num103 = ((wCHHdu4c5Ur6.ghFgUQqgkFF() && hWJuRp6cjBO != null && !hWJuRp6cjBO.IsMiss && hWJuRp6cjBO.SkillType == 1 && hWJuRp6cjBO.OffenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao() && ImplicitContinuationCatalog.aj1HDwRww10(hWJuRp6cjBO.SkillId)) ? (hWJuRp6cjBO.AttackAffects.Any(delegate(AttackAffect f)
+							num103 = ((wCHHdu4c5Ur6.ghFgUQqgkFF() && hWJuRp6cjBO != null && !hWJuRp6cjBO.IsMiss && hWJuRp6cjBO.SkillType == 1 && hWJuRp6cjBO.OffenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao() && ImplicitContinuationCatalog.IsInductionSkill(hWJuRp6cjBO.SkillId)) ? (hWJuRp6cjBO.AttackAffects.Any(delegate(AttackAffect f)
 							{
 								if (f.Id == hWJuRp6cjBO.OffenseId && f.Index == hWJuRp6cjBO.OffenseIndex)
 								{
@@ -6098,7 +6098,7 @@ internal sealed class ImplicitContinuationTracker
 						if (frame.CombatResInfo != null && (cycleContext.uqEuR9nVCf0.aMFuRMp8dGQ || cycleContext.uqEuR9nVCf0.N72uRo1XVca.Any((AttackResInfo a) => a.SkillType == 1)))
 						{
 							cycleContext.uqEuR9nVCf0.IPvuXCXZAdP(cycleContext.Oc1uRQkxN5W, cycleContext.tlauRXujYia, cycleContext.uqEuR9nVCf0.N72uRo1XVca.Length);
-							if (cycleContext.P7DuRRTbPVk >= cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa())
+							if (cycleContext.P7DuRRTbPVk >= cycleContext.tlauRXujYia.Windows[0].Turns)
 							{
 								mHoHJ9tR8jk.Remove(tuple);
 							}
@@ -6107,7 +6107,7 @@ internal sealed class ImplicitContinuationTracker
 					}
 					if (HipHJgbLOQw(cycleContext.gqAuRNmDEjW, cycleContext.tlauRXujYia))
 					{
-						if (cycleContext.gqAuRNmDEjW != 1757 || cycleContext.P7DuRRTbPVk >= cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa())
+						if (cycleContext.gqAuRNmDEjW != 1757 || cycleContext.P7DuRRTbPVk >= cycleContext.tlauRXujYia.Windows[0].Turns)
 						{
 							mHoHJ9tR8jk.Remove(tuple);
 						}
@@ -6148,7 +6148,7 @@ internal sealed class ImplicitContinuationTracker
 					}
 					if (cycleContext.gqAuRNmDEjW == 1734)
 					{
-						num29 = cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa();
+						num29 = cycleContext.tlauRXujYia.Windows[0].Turns;
 						if (cycleContext.uqEuR9nVCf0.aMFuRMp8dGQ && cycleContext.P7DuRRTbPVk <= num29 && cycleContext.tlauRXujYia.LyaumCmUiXL() != jj1HdVNt0Do && !cycleContext.uqEuR9nVCf0.Q82uXfYNbFB(cycleContext.Oc1uRQkxN5W, cycleContext.gqAuRNmDEjW))
 						{
 							lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, cycleContext.uqEuR9nVCf0.s4ouXphmTyi(cycleContext.Oc1uRQkxN5W, cycleContext.gqAuRNmDEjW), cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6(), cycleContext.Oc1uRQkxN5W.PR4umyUGuao(), cycleContext.gqAuRNmDEjW, cycleContext.P7DuRRTbPVk));
@@ -6193,7 +6193,7 @@ internal sealed class ImplicitContinuationTracker
 												if ((cycleContext.gqAuRNmDEjW == 1596 && cycleContext.P7DuRRTbPVk == 1) & cycleContext.uqEuR9nVCf0.aMFuRMp8dGQ)
 												{
 													IReadOnlySet<uint> readOnlySet4 = cycleContext.uqEuR9nVCf0.G4juRSGawAH;
-													if ((readOnlySet4 == null || !readOnlySet4.Contains(cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6())) && mHoHJ9tR8jk.TryGetValue((cycleContext.Oc1uRQkxN5W, 1593u), out value14) && jj1HdVNt0Do <= value14.nsIumVvLU2F() + value14.Windows[0].BjduZR6jWPa() && ((s61HdnFXhll.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2 | Li5HdalU8TS.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2) & 0x8000) != 0)
+													if ((readOnlySet4 == null || !readOnlySet4.Contains(cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6())) && mHoHJ9tR8jk.TryGetValue((cycleContext.Oc1uRQkxN5W, 1593u), out value14) && jj1HdVNt0Do <= value14.nsIumVvLU2F() + value14.Windows[0].Turns && ((s61HdnFXhll.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2 | Li5HdalU8TS.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2) & 0x8000) != 0)
 													{
 														num19 = cycleContext.uqEuR9nVCf0.N72uRo1XVca.Length;
 														goto IL_d3fe;
@@ -6208,7 +6208,7 @@ internal sealed class ImplicitContinuationTracker
 														goto IL_d3fe;
 													}
 												}
-												int num107 = ((cycleContext.gqAuRNmDEjW == 2625) ? ((cycleContext.P7DuRRTbPVk <= cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa()) ? 1 : 0) : 0);
+												int num107 = ((cycleContext.gqAuRNmDEjW == 2625) ? ((cycleContext.P7DuRRTbPVk <= cycleContext.tlauRXujYia.Windows[0].Turns) ? 1 : 0) : 0);
 												if ((num107 & (cycleContext.uqEuR9nVCf0.aMFuRMp8dGQ ? 1 : 0)) != 0 && !cycleContext.tlauRXujYia.RjyumAITCYQ() && D5CHJuBwjRN(cycleContext.tlauRXujYia.Target))
 												{
 													IReadOnlySet<uint> readOnlySet6 = cycleContext.uqEuR9nVCf0.G4juRSGawAH;
@@ -6219,7 +6219,7 @@ internal sealed class ImplicitContinuationTracker
 														{
 															return false;
 														}
-														return cycleContext.tlauRXujYia.Windows[0].K6buZ2HK8y7() == ImplicitContinuationCatalog.ActivationCondition.ShirleyFogWeakness || (cycleContext.tlauRXujYia.FySumjyMXFt() > 0 && ((a.OffenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6()) ? a.OtherDetreat : a.MyDetreat) == cycleContext.tlauRXujYia.FySumjyMXFt());
+														return cycleContext.tlauRXujYia.Windows[0].Trigger == ImplicitContinuationCatalog.ActivationCondition.ShirleyFogWeakness || (cycleContext.tlauRXujYia.FySumjyMXFt() > 0 && ((a.OffenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6()) ? a.OtherDetreat : a.MyDetreat) == cycleContext.tlauRXujYia.FySumjyMXFt());
 													}))
 													{
 														num19 = cycleContext.uqEuR9nVCf0.N72uRo1XVca.Length;
@@ -6235,15 +6235,15 @@ internal sealed class ImplicitContinuationTracker
 													num27 = Array.FindIndex(cycleContext.uqEuR9nVCf0.N72uRo1XVca, (AttackResInfo a) => a.OffenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6() && a.OffenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao() && a.SkillId == cycleContext.gqAuRNmDEjW && a.SkillType == 5);
 													num19 = ((num27 >= 0) ? (num27 + 1) : cycleContext.uqEuR9nVCf0.s4ouXphmTyi(cycleContext.Oc1uRQkxN5W, cycleContext.gqAuRNmDEjW));
 												}
-												else if (cycleContext.gqAuRNmDEjW != 2674 || cycleContext.P7DuRRTbPVk > cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa() || !D5CHJuBwjRN(cycleContext.tlauRXujYia.Target) || !cycleContext.uqEuR9nVCf0.N72uRo1XVca.Any((AttackResInfo a) => a != null && a.SkillType == 1 && a.MyUsePp != 0 && a.OtherUsePp != 0 && !CombatModel.t4ggvr3bS3v(a) && ((a.OffenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6() && a.OffenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao() && a.DefenseId == cycleContext.tlauRXujYia.Target.E7RuUfi7sG6() && a.DefenseIndex == cycleContext.tlauRXujYia.Target.PR4umyUGuao()) || (a.OffenseId == cycleContext.tlauRXujYia.Target.E7RuUfi7sG6() && a.OffenseIndex == cycleContext.tlauRXujYia.Target.PR4umyUGuao() && a.DefenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6() && a.DefenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao()))))
+												else if (cycleContext.gqAuRNmDEjW != 2674 || cycleContext.P7DuRRTbPVk > cycleContext.tlauRXujYia.Windows[0].Turns || !D5CHJuBwjRN(cycleContext.tlauRXujYia.Target) || !cycleContext.uqEuR9nVCf0.N72uRo1XVca.Any((AttackResInfo a) => a != null && a.SkillType == 1 && a.MyUsePp != 0 && a.OtherUsePp != 0 && !CombatModel.t4ggvr3bS3v(a) && ((a.OffenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6() && a.OffenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao() && a.DefenseId == cycleContext.tlauRXujYia.Target.E7RuUfi7sG6() && a.DefenseIndex == cycleContext.tlauRXujYia.Target.PR4umyUGuao()) || (a.OffenseId == cycleContext.tlauRXujYia.Target.E7RuUfi7sG6() && a.OffenseIndex == cycleContext.tlauRXujYia.Target.PR4umyUGuao() && a.DefenseId == cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6() && a.DefenseIndex == cycleContext.Oc1uRQkxN5W.PR4umyUGuao()))))
 												{
 													if (flag35)
 													{
-														window = cycleContext.tlauRXujYia.Windows.FirstOrDefault((ImplicitContinuationCatalog.Window w) => cycleContext.P7DuRRTbPVk <= w.BjduZR6jWPa() && (w.TouuUSQ3Rsl() || (w.jm1uZAAbV8u() && cycleContext.tlauRXujYia.FySumjyMXFt() > 0 && cycleContext.rLvuR2QDcnh.MyDetreat == cycleContext.tlauRXujYia.FySumjyMXFt())));
+														window = cycleContext.tlauRXujYia.Windows.FirstOrDefault((ImplicitContinuationCatalog.Window w) => cycleContext.P7DuRRTbPVk <= w.Turns && (w.TargetActionReceipt || (w.HealingReceipt && cycleContext.tlauRXujYia.FySumjyMXFt() > 0 && cycleContext.rLvuR2QDcnh.MyDetreat == cycleContext.tlauRXujYia.FySumjyMXFt())));
 														if ((object)window != null)
 														{
 															num19 = Array.IndexOf(cycleContext.uqEuR9nVCf0.N72uRo1XVca, cycleContext.rLvuR2QDcnh) + 1;
-															int num108 = ((window.jm1uZAAbV8u() && cycleContext.gqAuRNmDEjW != 2152) ? 1 : 0);
+															int num108 = ((window.HealingReceipt && cycleContext.gqAuRNmDEjW != 2152) ? 1 : 0);
 															flag38 = (byte)num108 != 0;
 															goto IL_d3fe;
 														}
@@ -6255,20 +6255,20 @@ internal sealed class ImplicitContinuationTracker
 													}
 													else
 													{
-														int num110 = ((cycleContext.gqAuRNmDEjW == 1426 && cycleContext.tlauRXujYia.Windows.All((ImplicitContinuationCatalog.Window w) => !w.MEUuZpasecd())) ? ((cycleContext.P7DuRRTbPVk <= cycleContext.tlauRXujYia.Windows[0].BjduZR6jWPa()) ? 1 : 0) : 0);
+														int num110 = ((cycleContext.gqAuRNmDEjW == 1426 && cycleContext.tlauRXujYia.Windows.All((ImplicitContinuationCatalog.Window w) => !w.TargetBound)) ? ((cycleContext.P7DuRRTbPVk <= cycleContext.tlauRXujYia.Windows[0].Turns) ? 1 : 0) : 0);
 														if ((num110 & (cycleContext.uqEuR9nVCf0.aMFuRMp8dGQ ? 1 : 0)) != 0 && s61HdnFXhll.TryGetValue(cycleContext.Oc1uRQkxN5W, out value))
 														{
 															(num19, _, _) = value;
 														}
-														else if (!dictionary4.TryGetValue(cycleContext.Oc1uRQkxN5W, out value13) || !cycleContext.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.BoXuUrt98D5() && cycleContext.P7DuRRTbPVk < w.BjduZR6jWPa()))
+														else if (!dictionary4.TryGetValue(cycleContext.Oc1uRQkxN5W, out value13) || !cycleContext.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.IncomingDamageReceipt && cycleContext.P7DuRRTbPVk < w.Turns))
 														{
 															if (!flag36 || cycleContext.tlauRXujYia.RjyumAITCYQ() || !cycleContext.uqEuR9nVCf0.DKuuXw4p6fw(cycleContext.gqAuRNmDEjW, cycleContext.tlauRXujYia) || !cycleContext.tlauRXujYia.Windows.Any(delegate(ImplicitContinuationCatalog.Window w)
 															{
-																if (!w.nItuUJrU9hc() || cycleContext.P7DuRRTbPVk > w.BjduZR6jWPa())
+																if (!w.CanSettleImplicitly() || cycleContext.P7DuRRTbPVk > w.Turns)
 																{
 																	return false;
 																}
-																return !w.MEUuZpasecd() || cycleContext.uqEuR9nVCf0.WrmuRuBAPkL.D5CHJuBwjRN(cycleContext.tlauRXujYia.Target);
+																return !w.TargetBound || cycleContext.uqEuR9nVCf0.WrmuRuBAPkL.D5CHJuBwjRN(cycleContext.tlauRXujYia.Target);
 															}))
 															{
 																_003C_003Ec__DisplayClass96_27 = new CallbackScope96_17();
@@ -6281,12 +6281,12 @@ internal sealed class ImplicitContinuationTracker
 																if (_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.uqEuR9nVCf0.aMFuRMp8dGQ)
 																{
 																	FightSettlementContext wCHHdu4c5Ur7 = WCHHdu4c5Ur;
-																	if ((wCHHdu4c5Ur7 == null || !wCHHdu4c5Ur7.ghFgUQqgkFF()) && _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.HGfuU8a0beG() && _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.P7DuRRTbPVk <= w.BjduZR6jWPa()) && (!ControlGuard.PausesAfterMiss(_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.gqAuRNmDEjW) || !_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.uqEuR9nVCf0.N72uRo1XVca.Any((AttackResInfo a) => a.OffenseId == _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.Oc1uRQkxN5W.E7RuUfi7sG6() && a.OffenseIndex == _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.Oc1uRQkxN5W.PR4umyUGuao() && a.IsMiss)))
+																	if ((wCHHdu4c5Ur7 == null || !wCHHdu4c5Ur7.ghFgUQqgkFF()) && _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.UseGuardDuration && _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.P7DuRRTbPVk <= w.Turns) && (!ControlGuard.PausesAfterMiss(_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.gqAuRNmDEjW) || !_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.uqEuR9nVCf0.N72uRo1XVca.Any((AttackResInfo a) => a.OffenseId == _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.Oc1uRQkxN5W.E7RuUfi7sG6() && a.OffenseIndex == _003C_003Ec__DisplayClass96_27.SZJuR1KowLC.Oc1uRQkxN5W.PR4umyUGuao() && a.IsMiss)))
 																	{
 																		goto IL_c41b;
 																	}
 																}
-																if (flag39 || !ImplicitContinuationCatalog.HLyHDQhpaKY(_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.gqAuRNmDEjW))
+																if (flag39 || !ImplicitContinuationCatalog.IsPaired3146(_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.gqAuRNmDEjW))
 																{
 																	flag41 = false;
 																	goto IL_c4f4;
@@ -6308,7 +6308,7 @@ internal sealed class ImplicitContinuationTracker
 											}
 											goto IL_d3fe;
 										}
-										flag37 = ImplicitContinuationCatalog.Gu5HDXOEXsO(s61HdnFXhll.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2) || ImplicitContinuationCatalog.Gu5HDXOEXsO(Li5HdalU8TS.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2);
+										flag37 = ImplicitContinuationCatalog.HasGuardMask(s61HdnFXhll.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2) || ImplicitContinuationCatalog.HasGuardMask(Li5HdalU8TS.GetValueOrDefault(cycleContext.Oc1uRQkxN5W).Item2);
 										if (cycleContext.P7DuRRTbPVk < 3 && flag37 && !cycleContext.uqEuR9nVCf0.tMEuX1naNQI(cycleContext.Oc1uRQkxN5W, cycleContext.gqAuRNmDEjW))
 										{
 											lcWHd3NQSMB.Add(new ContinuationEffectNotice(jj1HdVNt0Do, cycleContext.uqEuR9nVCf0.N72uRo1XVca.Length, cycleContext.Oc1uRQkxN5W.E7RuUfi7sG6(), cycleContext.Oc1uRQkxN5W.PR4umyUGuao(), cycleContext.gqAuRNmDEjW, cycleContext.P7DuRRTbPVk));
@@ -6378,10 +6378,10 @@ internal sealed class ImplicitContinuationTracker
 					}
 					mHoHJ9tR8jk.Remove(tuple);
 				}
-				else if (!cycleContext.tlauRXujYia.Windows.All((ImplicitContinuationCatalog.Window w) => cycleContext.P7DuRRTbPVk > w.BjduZR6jWPa()))
+				else if (!cycleContext.tlauRXujYia.Windows.All((ImplicitContinuationCatalog.Window w) => cycleContext.P7DuRRTbPVk > w.Turns))
 				{
-					flag42 = cycleContext.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => !w.MEUuZpasecd() && cycleContext.P7DuRRTbPVk <= w.BjduZR6jWPa()) && (flag36 || s61HdnFXhll.ContainsKey(cycleContext.Oc1uRQkxN5W) || Li5HdalU8TS.ContainsKey(cycleContext.Oc1uRQkxN5W));
-					int num113 = ((D5CHJuBwjRN(cycleContext.tlauRXujYia.Target) && (flag36 || s61HdnFXhll.ContainsKey(cycleContext.tlauRXujYia.Target))) ? (cycleContext.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.MEUuZpasecd() && cycleContext.P7DuRRTbPVk <= w.BjduZR6jWPa()) ? 1 : 0) : 0);
+					flag42 = cycleContext.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => !w.TargetBound && cycleContext.P7DuRRTbPVk <= w.Turns) && (flag36 || s61HdnFXhll.ContainsKey(cycleContext.Oc1uRQkxN5W) || Li5HdalU8TS.ContainsKey(cycleContext.Oc1uRQkxN5W));
+					int num113 = ((D5CHJuBwjRN(cycleContext.tlauRXujYia.Target) && (flag36 || s61HdnFXhll.ContainsKey(cycleContext.tlauRXujYia.Target))) ? (cycleContext.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.TargetBound && cycleContext.P7DuRRTbPVk <= w.Turns) ? 1 : 0) : 0);
 					flag43 = (byte)num113 != 0;
 					if (cycleContext.uqEuR9nVCf0.aMFuRMp8dGQ && !cycleContext.uqEuR9nVCf0.Q82uXfYNbFB(cycleContext.Oc1uRQkxN5W, cycleContext.gqAuRNmDEjW) && !cycleContext.uqEuR9nVCf0.tMEuX1naNQI(cycleContext.Oc1uRQkxN5W, cycleContext.gqAuRNmDEjW) && (flag42 || flag43) && (dictionary6 == null || !dictionary6.ContainsKey(tuple)))
 					{
@@ -6410,7 +6410,7 @@ internal sealed class ImplicitContinuationTracker
 			num19 = num114;
 			goto IL_d3fe;
 			IL_c4f4:
-			if ((!flag39 && !flag41) || !_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.acAuUEp9k0n()))
+			if ((!flag39 && !flag41) || !_003C_003Ec__DisplayClass96_27.SZJuR1KowLC.tlauRXujYia.Windows.Any((ImplicitContinuationCatalog.Window w) => w.GuardReceipt))
 			{
 				continue;
 			}
@@ -7147,7 +7147,7 @@ internal sealed class ImplicitContinuationTracker
 		CS_0024_003C_003E8__locals5.agmuhh8qbAd = P_1;
 		if (P_0.BJhutZ2vSCH() && CS_0024_003C_003E8__locals5.agmuhh8qbAd.SkillType == 1)
 		{
-			return guards?.Any((GuardState g) => g.SkillId == CS_0024_003C_003E8__locals5.agmuhh8qbAd.SkillId && g.StartedAtRound == CS_0024_003C_003E8__locals5.agmuhh8qbAd.Round && g.LastSettledRound == CS_0024_003C_003E8__locals5.agmuhh8qbAd.Round && g.ElapsedTurns == 1 && ImplicitContinuationCatalog.W8JHDIracP0(g)) ?? false;
+			return guards?.Any((GuardState g) => g.SkillId == CS_0024_003C_003E8__locals5.agmuhh8qbAd.SkillId && g.StartedAtRound == CS_0024_003C_003E8__locals5.agmuhh8qbAd.Round && g.LastSettledRound == CS_0024_003C_003E8__locals5.agmuhh8qbAd.Round && g.ElapsedTurns == 1 && ImplicitContinuationCatalog.HasKnownGuardPhase(g)) ?? false;
 		}
 		return false;
 	}
@@ -7254,7 +7254,7 @@ internal sealed class ImplicitContinuationTracker
 		flag4 = (byte)num3 != 0;
 		goto IL_051b;
 		IL_051b:
-		if (flag4 && enumerable != null && enumerable.Any((GuardState g) => g.SkillId == CS_0024_003C_003E8__locals33.IdGuhRrfVdQ.SkillId && g.ElapsedTurns > 1 && g.LastSettledRound == CS_0024_003C_003E8__locals33.IdGuhRrfVdQ.Round && ImplicitContinuationCatalog.W8JHDIracP0(g)))
+		if (flag4 && enumerable != null && enumerable.Any((GuardState g) => g.SkillId == CS_0024_003C_003E8__locals33.IdGuhRrfVdQ.SkillId && g.ElapsedTurns > 1 && g.LastSettledRound == CS_0024_003C_003E8__locals33.IdGuhRrfVdQ.Round && ImplicitContinuationCatalog.HasKnownGuardPhase(g)))
 		{
 			return CS_0024_003C_003E8__locals33.IdGuhRrfVdQ with
 			{

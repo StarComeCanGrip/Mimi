@@ -1,37 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Text;
-
-
 namespace MxClient.Core.Combat;
 
-public readonly record struct RoutineGate(
-    bool Ok,
-    string Reason)
+public readonly record struct RoutineGate(bool Ok, string Reason)
 {
-
-	public static readonly RoutineGate Pass;
-
+	public static readonly RoutineGate Pass = new(true, "");
 	public bool Blocked => !Ok;
-
-	public static RoutineGate Block(string reason)
-	{
-		return new RoutineGate(Ok: false, reason);
-	}
-
-	public override string ToString()
-	{
-		if (!Ok)
-		{
-			return "block:" + Reason;
-		}
-		return "pass";
-	}
-
-	static RoutineGate()
-	{
-		Pass = new RoutineGate(Ok: true, "");
-	}
+	public static RoutineGate Block(string reason) => new(false, reason);
+	public override string ToString() => Ok ? "pass" : "block:" + Reason;
 }
-

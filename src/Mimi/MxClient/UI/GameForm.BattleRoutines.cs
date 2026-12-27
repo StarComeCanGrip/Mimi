@@ -65,7 +65,6 @@ public sealed partial class GameForm
             selectedSlot = matches[0].Slot;
         }
 
-        l9NZGLksA6(P_0: true);
         using IDisposable lease = _battleWatcher.TakeRoutineBattleLease();
         var recovery = new ScheduledBattleRoutine(this, _battleWatcher);
         BattleWatcher routineBattle = _battleWatcher;
@@ -74,6 +73,7 @@ public sealed partial class GameForm
         ushort fallbackReturnScene = 0;
         try
         {
+            l9NZGLksA6(P_0: true);
             try
             {
                 if (name == "压防控" && !await ClearStuckBattleIfAnyAsync(name))
@@ -206,18 +206,25 @@ public sealed partial class GameForm
         {
             try
             {
-                if (CanEscapeRoutineBattle(out _) && !await RoutineEscapeOrSkipAsync(name))
-                    SetStatus(name + "：未收到脱战结算");
+                try
+                {
+                    if (CanEscapeRoutineBattle(out _) && !await RoutineEscapeOrSkipAsync(name))
+                        SetStatus(name + "：未收到脱战结算");
+                }
+                catch (Exception error)
+                {
+                    cl5atN1WIo(name + "：脱战确认失败 " + error.Message);
+                }
+                string? recoveryMessage = await recovery.RestoreVipRecoveryAsync();
+                if (recoveryMessage != null)
+                    SetStatus(name + "：" + recoveryMessage);
+                if (routineIdentity == (routineBattle.MyUin, routineBattle.Room))
+                    await RestoreRoutineFallbackSceneAsync(name, routineBattle, routineTicket, fallbackReturnScene);
             }
-            catch
+            finally
             {
+                l9NZGLksA6(P_0: false);
             }
-            string? recoveryMessage = await recovery.RestoreVipRecoveryAsync();
-            if (recoveryMessage != null)
-                SetStatus(name + "：" + recoveryMessage);
-            if (routineIdentity == (routineBattle.MyUin, routineBattle.Room))
-                await RestoreRoutineFallbackSceneAsync(name, routineBattle, routineTicket, fallbackReturnScene);
-            l9NZGLksA6(P_0: false);
         }
     }
 
@@ -305,13 +312,9 @@ public sealed partial class GameForm
                 return "当前状态已变化，请脱战后重新打开自定义压血。";
         }
 
-        j32whrlev0 = true;
-        x65wXKKFis = theaterDestination.HasValue && !toolbarPressure;
-        l9NZGLksA6(true);
         using var cancellation = new CancellationTokenSource();
-        bustDIvOYT = cancellation;
         using IDisposable lease = battle.TakeRoutineBattleLease();
-        ScheduledBattleRoutine? recovery = theaterDestination.HasValue | pauseVipRecovery ? new ScheduledBattleRoutine(this, battle) : null;
+        ScheduledBattleRoutine? recovery = theaterDestination.HasValue || pauseVipRecovery ? new ScheduledBattleRoutine(this, battle) : null;
         using var fight = new BattleRoutineSession(this, battle, toolbarPressure ? 1200 : 0, theaterDestination.HasValue);
         ushort initialScene = battle.Scene;
         bool moved = false;
@@ -319,6 +322,10 @@ public sealed partial class GameForm
         bool ok = false;
         try
         {
+            j32whrlev0 = true;
+            x65wXKKFis = theaterDestination.HasValue && !toolbarPressure;
+            bustDIvOYT = cancellation;
+            l9NZGLksA6(true);
             try
             {
                 ahqVYRokSN(battle.MyUin);
@@ -336,7 +343,7 @@ public sealed partial class GameForm
                     throw new InvalidOperationException("未能核实当前背包，请刷新后重试");
                 if (theaterDestination.HasValue && battle.Scene == 144)
                     initialScene = 144;
-                if ((initialScene == 144 | requireDestination) && theaterDestination.HasValue && initialScene != theaterDestination.Value)
+                if ((initialScene == 144 || requireDestination) && theaterDestination.HasValue && initialScene != theaterDestination.Value)
                 {
                     if (battle.InBattle || battle.MatchRequestAt != 0)
                         throw new InvalidOperationException("当前正在匹配或战斗");
@@ -356,6 +363,24 @@ public sealed partial class GameForm
             }
         }
         finally
+        {
+            try
+            {
+                await FinishRoutineAsync();
+            }
+            finally
+            {
+                bustDIvOYT = null;
+                try { l9NZGLksA6(false); }
+                finally
+                {
+                    x65wXKKFis = false;
+                    j32whrlev0 = false;
+                }
+            }
+        }
+
+        async Task FinishRoutineAsync()
         {
             try
             {
@@ -387,10 +412,6 @@ public sealed partial class GameForm
                     ok = false;
                 }
             }
-            bustDIvOYT = null;
-            l9NZGLksA6(false);
-            x65wXKKFis = false;
-            j32whrlev0 = false;
         }
         cl5atN1WIo($"{title} ok={ok} {message.Replace('\n', ' ')}");
         if (!IsDisposed && !Disposing)

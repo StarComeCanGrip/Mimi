@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -413,119 +411,6 @@ public sealed class ThunderAngelMechanics
 	}
 
 	[CompilerGenerated]
-	private sealed class OptionsIterator : IEnumerable<bool>, IEnumerable, IEnumerator<bool>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private bool _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		private byte mask;
-
-		public byte _003C_003E3__mask;
-
-		bool IEnumerator<bool>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public OptionsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-		}
-
-		private bool MoveNext()
-		{
-			switch (_003C_003E1__state)
-			{
-			case 1:
-				_003C_003E1__state = -1;
-				goto IL_006e;
-			case 2:
-				_003C_003E1__state = -1;
-				break;
-			case 0:
-				_003C_003E1__state = -1;
-				if ((mask & 1) == 0)
-				{
-					goto IL_006e;
-				}
-				_003C_003E2__current = false;
-				_003C_003E1__state = 1;
-				return true;
-			default:
-				{
-					return false;
-				}
-				IL_006e:
-				if ((mask & 2) != 0)
-				{
-					_003C_003E2__current = true;
-					_003C_003E1__state = 2;
-					return true;
-				}
-				break;
-			}
-			return false;
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<bool> IEnumerable<bool>.GetEnumerator()
-		{
-			OptionsIterator optionsIterator;
-			if (_003C_003E1__state != -2 || _003C_003El__initialThreadId != Environment.CurrentManagedThreadId)
-			{
-				optionsIterator = new OptionsIterator(0);
-			}
-			else
-			{
-				_003C_003E1__state = 0;
-				optionsIterator = this;
-			}
-			optionsIterator.mask = _003C_003E3__mask;
-			return optionsIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<bool>)this).GetEnumerator();
-		}
-	}
-
-	[CompilerGenerated]
 	private CombatModel G0VHDcvlDyp;
 
 	public const uint Species = 3220u;
@@ -636,14 +521,16 @@ public sealed class ThunderAngelMechanics
 		return true;
 	}
 
-	[IteratorStateMachine(typeof(OptionsIterator))]
 	private static IEnumerable<bool> jG6HOT0PXrI(byte P_0)
 	{
-		//yield-return decompiler failed: Unable to find 'return true' for yield return
-		return new OptionsIterator(-2)
+		if ((P_0 & 1) != 0)
 		{
-			_003C_003E3__mask = P_0
-		};
+			yield return false;
+		}
+		if ((P_0 & 2) != 0)
+		{
+			yield return true;
+		}
 	}
 
 	private byte dyyHOAZtqYu(SpiritState P_0, uint P_1)

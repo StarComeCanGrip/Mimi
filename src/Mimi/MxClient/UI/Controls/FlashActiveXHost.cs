@@ -445,8 +445,12 @@ internal sealed partial class FlashActiveXHost : AxHost
 		case "<number>2</number>":
 			result = CombatBarClickResult.Waiting;
 			break;
-		default:
+		case "<number>0</number>":
+		case "<number>3</number>":
 			result = CombatBarClickResult.Unavailable;
+			break;
+		default:
+			result = CombatBarClickResult.Unknown;
 			break;
 		case "<number>1</number>":
 			result = CombatBarClickResult.Clicked;

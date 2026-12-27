@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -854,470 +852,12 @@ public sealed class ContinuationMechanics
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class CallbackScope100_0
-	{
-		public Pet QTAE8Wr6PGi;
 
-		public AttackResInfo RKDE8qGZoAf;
 
-		public ContinuationMechanics Tm8E8vAmTiB;
-	}
 
-	[CompilerGenerated]
-	private sealed class CallbackScope101_0
-	{
-		public AttackResInfo IoKE8ZpjIhH;
 
-		public Pet BJZE8UgdQXr;
 
-		public int Pu3E8mVxoC0;
 
-		public byte[] Iu9E8tkxUKn;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope102_0
-	{
-		public int zN3E8h32K7t;
-
-		public Pet K6iE8XdcOuc;
-
-		public int QHWE8RwbpHO;
-
-		public SpiritState Ss4E8QY5qLh;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope104_0
-	{
-		public ContinuationMechanics b2UE8ku6SlA;
-
-		public SpiritState KodE8p5rOHo;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope106_0
-	{
-		public AttackResInfo ofFE8TJ7Mgg;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope106_1
-	{
-		public AttackResInfo NmoE8fns0OG;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope107_0
-	{
-		public Pet JYOEObQ72O7;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope108_0
-	{
-		public AttackResInfo lOeEOgEYkYf;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope109_0
-	{
-		public AttackResInfo jAeEOEB3juF;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope110_0
-	{
-		public AttackResInfo CJtEOKA0lJj;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope110_1
-	{
-		public Pet qq1EOGJlKHk;
-
-		public (uint, int, byte[]) jJrEO63CKro;
-
-		public int ECSEOo57DIb;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope110_2
-	{
-		public AttackAffect byHEOSERpJX;
-
-		public CallbackScope110_1 elcEOxr0PSR;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope111_0
-	{
-		public AttackResInfo a4PEOLq63qD;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope114_0
-	{
-		public Pet zlFEOYGpurq;
-
-		public bool QMsEO4s0J2e;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope119_0
-	{
-		public AttackResInfo WCCEO3E2DlV;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope122_0
-	{
-		public AttackResInfo z4xEOl9Vn0b;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope122_1
-	{
-		public Pet FqgEOwEPELh;
-
-		public AttackResInfo mmBEOCO4Mi3;
-
-		public ContinuationMechanics uyTEOhHdT6M;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope122_2
-	{
-		public AttackResInfo KpFEORLowfC;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope130_0
-	{
-		public uint a1eEONnZK4J;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope136_0
-	{
-		public AttackResInfo bH0EOkaH3cX;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope138_0
-	{
-		public AttackResInfo KnlEO107KMn;
-
-		public ContinuationMechanics tYuEOfdvvcB;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope60_0
-	{
-		public AttackResInfo N9kEDbQg22s;
-
-		public ContinuationMechanics j0qEDyJYNiG;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope64_0
-	{
-		public AttackResInfo VFnED0W9kBw;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope65_0
-	{
-		public AttackResInfo JF6EDK3vjNa;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope70_0
-	{
-		public AttackResInfo vVAEDGL8tm8;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope75_0
-	{
-		public ContinuationMechanics WXwEDMgIq3g;
-
-		public Pet yhcEDSIZhSd;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope76_0
-	{
-		public AttackResInfo Q4cEDcFL5hl;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope78_0
-	{
-		public AttackResInfo rOcEDOXfvly;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope79_0
-	{
-		public AttackResInfo gnbEDdJEJZr;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope82_0
-	{
-		public AttackResInfo WsCEDepoWVY;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope83_0
-	{
-		public AttackResInfo svDEDFZxPcD;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope85_0
-	{
-		public AttackResInfo tTiEDnEG2YQ;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope87_0
-	{
-		public AttackResInfo I8GED3mtARv;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope88_0
-	{
-		public AttackResInfo kvIEDl8V3cs;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope89_0
-	{
-		public AttackResInfo OwSEDW9ZeJt;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope91_0
-	{
-		public AttackResInfo xJJEDBMrgha;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope93_0
-	{
-		public AttackResInfo oQZEDtpjCAf;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope93_1
-	{
-		public AttackResInfo F91EDhy2gKS;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope95_0
-	{
-		public AttackResInfo Pa0EDQCadI0;
-
-		public SpiritState VQdEDNUquJu;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope96_0
-	{
-		public Pet DfdEDsRTmkT;
-
-		public int l7HEDTwkMNF;
-
-		public byte[] Mp1EDApHJT0;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope97_0
-	{
-		public AttackResInfo UgMEJgWQisy;
-
-		public Pet x0nEJHNShKF;
-
-		public AttackAffect KLuEJ068pF0;
-
-		public byte[] K0bEJEVxpta;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope98_0
-	{
-		public AttackResInfo zjlEJr8elAE;
-	}
-
-	[CompilerGenerated]
-	private sealed class CallbackScope99_0
-	{
-		public AttackResInfo GBOEJO3U24o;
-	}
-
-	[CompilerGenerated]
-	private sealed class FarCloudEndingsIterator : IEnumerable<ContinuationEffectNotice>, IEnumerable, IEnumerator<ContinuationEffectNotice>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private ContinuationEffectNotice _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		public ContinuationMechanics _003C_003E4__this;
-
-		private int order;
-
-		public int _003C_003E3__order;
-
-		private bool roundClosed;
-
-		public bool _003C_003E3__roundClosed;
-
-		private Dictionary<uint, byte>.Enumerator _003C_003E7__wrap1;
-
-		ContinuationEffectNotice IEnumerator<ContinuationEffectNotice>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public FarCloudEndingsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			int num = _003C_003E1__state;
-			if (num != -3 && num != 1)
-			{
-				return;
-			}
-			try
-			{
-			}
-			finally
-			{
-				_003C_003Em__Finally1();
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				ContinuationMechanics continuationMechanics = _003C_003E4__this;
-				switch (num)
-				{
-				case 0:
-					_003C_003E1__state = -1;
-					if (continuationMechanics.Or5gCO4gyWT)
-					{
-						FightSettlementContext dbmgCdBY10V = continuationMechanics.dbmgCdBY10V;
-						if (dbmgCdBY10V == null || !dbmgCdBY10V.ghFgUQqgkFF())
-						{
-							_003C_003E7__wrap1 = continuationMechanics.v3EgC0ndTdd.GetEnumerator();
-							_003C_003E1__state = -3;
-							break;
-						}
-					}
-					return false;
-				case 1:
-					_003C_003E1__state = -3;
-					break;
-				default:
-					return false;
-				}
-				while (_003C_003E7__wrap1.MoveNext())
-				{
-					_003C_003E7__wrap1.Current.Deconstruct(out var key, out var value);
-					uint p_ = key;
-					byte p_2 = value;
-					ContinuationEffectNotice continuationEffectNotice = continuationMechanics.I5ggwtSLa6Q(new Pet(p_, p_2), order, roundClosed);
-					if ((object)continuationEffectNotice != null)
-					{
-						_003C_003E2__current = continuationEffectNotice;
-						_003C_003E1__state = 1;
-						return true;
-					}
-				}
-				_003C_003Em__Finally1();
-				_003C_003E7__wrap1 = default(Dictionary<uint, byte>.Enumerator);
-				return false;
-			}
-			catch
-			{
-				((IDisposable)this).Dispose();
-				throw;
-			}
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap1).Dispose();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<ContinuationEffectNotice> IEnumerable<ContinuationEffectNotice>.GetEnumerator()
-		{
-			FarCloudEndingsIterator farCloudEndingsIterator;
-			if (_003C_003E1__state == -2 && _003C_003El__initialThreadId == Environment.CurrentManagedThreadId)
-			{
-				_003C_003E1__state = 0;
-				farCloudEndingsIterator = this;
-			}
-			else
-			{
-				farCloudEndingsIterator = new FarCloudEndingsIterator(0)
-				{
-					_003C_003E4__this = _003C_003E4__this
-				};
-			}
-			farCloudEndingsIterator.order = _003C_003E3__order;
-			farCloudEndingsIterator.roundClosed = _003C_003E3__roundClosed;
-			return farCloudEndingsIterator;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<ContinuationEffectNotice>)this).GetEnumerator();
-		}
-	}
 
 	[CompilerGenerated]
 	private CombatModel mg7gwsyPyhx;
@@ -1456,12 +996,9 @@ public sealed class ContinuationMechanics
 
 	private bool spvgtUy0MTh(AttackResInfo P_0)
 	{
-		CallbackScope60_0 CS_0024_003C_003E8__locals7 = new CallbackScope60_0();
-		CS_0024_003C_003E8__locals7.N9kEDbQg22s = P_0;
-		CS_0024_003C_003E8__locals7.j0qEDyJYNiG = this;
-		if (!CS_0024_003C_003E8__locals7.N9kEDbQg22s.IsMiss)
+		if (!P_0.IsMiss)
 		{
-			return CS_0024_003C_003E8__locals7.N9kEDbQg22s.AttackAffects.Any((AttackAffect f) => f.HpVar.HitTimes > 0 || (!f.IsPp && f.HpVar.HpV != 0) || (f.HasAllHp && (CS_0024_003C_003E8__locals7.N9kEDbQg22s.SkillId != 2683 || CS_0024_003C_003E8__locals7.N9kEDbQg22s.SkillType != 5 || CS_0024_003C_003E8__locals7.j0qEDyJYNiG.peugtmudqpZ(f, P_1: true))) || f.BuffVars.Count > 0 || f.ImmunityVars.Count > 0 || f.ProVars != new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0));
+			return P_0.AttackAffects.Any((AttackAffect f) => f.HpVar.HitTimes > 0 || (!f.IsPp && f.HpVar.HpV != 0) || (f.HasAllHp && (P_0.SkillId != 2683 || P_0.SkillType != 5 || this.peugtmudqpZ(f, P_1: true))) || f.BuffVars.Count > 0 || f.ImmunityVars.Count > 0 || f.ProVars != new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0));
 		}
 		return true;
 	}
@@ -1520,22 +1057,18 @@ public sealed class ContinuationMechanics
 
 	private static bool HIWgtCEv9ZR(AttackResInfo P_0)
 	{
-		CallbackScope64_0 CS_0024_003C_003E8__locals14 = new CallbackScope64_0();
-		CS_0024_003C_003E8__locals14.VFnED0W9kBw = P_0;
-		if (CS_0024_003C_003E8__locals14.VFnED0W9kBw != null && CS_0024_003C_003E8__locals14.VFnED0W9kBw.SkillId == 2106 && CS_0024_003C_003E8__locals14.VFnED0W9kBw.SkillType == 1 && CS_0024_003C_003E8__locals14.VFnED0W9kBw.IsHurt && CS_0024_003C_003E8__locals14.VFnED0W9kBw.Weather == 22 && (CS_0024_003C_003E8__locals14.VFnED0W9kBw.SkillBgFlag == 6 || (CS_0024_003C_003E8__locals14.VFnED0W9kBw.SkillBgFlag == 3 && CS_0024_003C_003E8__locals14.VFnED0W9kBw.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals14.VFnED0W9kBw.OffenseId && f.Index == CS_0024_003C_003E8__locals14.VFnED0W9kBw.OffenseIndex && f.IsPp && f.PpVar.Length == 4))))
+		if (P_0 != null && P_0.SkillId == 2106 && P_0.SkillType == 1 && P_0.IsHurt && P_0.Weather == 22 && (P_0.SkillBgFlag == 6 || (P_0.SkillBgFlag == 3 && P_0.AttackAffects.Any((AttackAffect f) => f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex && f.IsPp && f.PpVar.Length == 4))))
 		{
-			return CS_0024_003C_003E8__locals14.VFnED0W9kBw.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals14.VFnED0W9kBw.DefenseId && f.Index == CS_0024_003C_003E8__locals14.VFnED0W9kBw.DefenseIndex && f.IsPp && f.PpVar.Length == 4);
+			return P_0.AttackAffects.Any((AttackAffect f) => f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex && f.IsPp && f.PpVar.Length == 4);
 		}
 		return false;
 	}
 
 	private static bool gHGgthKxA5Q(AttackResInfo P_0)
 	{
-		CallbackScope65_0 CS_0024_003C_003E8__locals11 = new CallbackScope65_0();
-		CS_0024_003C_003E8__locals11.JF6EDK3vjNa = P_0;
-		if (CS_0024_003C_003E8__locals11.JF6EDK3vjNa.SkillType == 1 && CS_0024_003C_003E8__locals11.JF6EDK3vjNa.SkillId == 1581 && CS_0024_003C_003E8__locals11.JF6EDK3vjNa.MyIntensify == byte.MaxValue && CS_0024_003C_003E8__locals11.JF6EDK3vjNa.OtherIntensify == byte.MaxValue && CS_0024_003C_003E8__locals11.JF6EDK3vjNa.AttackAffects.Any((AttackAffect f) => !f.IsPp && f.Id == CS_0024_003C_003E8__locals11.JF6EDK3vjNa.OffenseId && f.Index == CS_0024_003C_003E8__locals11.JF6EDK3vjNa.OffenseIndex))
+		if (P_0.SkillType == 1 && P_0.SkillId == 1581 && P_0.MyIntensify == byte.MaxValue && P_0.OtherIntensify == byte.MaxValue && P_0.AttackAffects.Any((AttackAffect f) => !f.IsPp && f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex))
 		{
-			return CS_0024_003C_003E8__locals11.JF6EDK3vjNa.AttackAffects.Any((AttackAffect f) => !f.IsPp && f.Id == CS_0024_003C_003E8__locals11.JF6EDK3vjNa.DefenseId && f.Index == CS_0024_003C_003E8__locals11.JF6EDK3vjNa.DefenseIndex);
+			return P_0.AttackAffects.Any((AttackAffect f) => !f.IsPp && f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex);
 		}
 		return false;
 	}
@@ -1589,23 +1122,21 @@ public sealed class ContinuationMechanics
 
 	private bool Y3Ggt2Twnrc(AttackResInfo P_0)
 	{
-		CallbackScope70_0 CS_0024_003C_003E8__locals24 = new CallbackScope70_0();
-		CS_0024_003C_003E8__locals24.vVAEDGL8tm8 = P_0;
-		int num = ((vqJgCr12klh.Contains(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) || HIWgtCEv9ZR(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) || (CS_0024_003C_003E8__locals24.vVAEDGL8tm8.SkillId == 3496 && to6gwLfkXdj(CS_0024_003C_003E8__locals24.vVAEDGL8tm8))) ? 1 : (ImplicitContinuationCatalog.O6gHDthHPC4(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) ? 1 : 0));
+		int num = ((vqJgCr12klh.Contains(P_0) || HIWgtCEv9ZR(P_0) || (P_0.SkillId == 3496 && to6gwLfkXdj(P_0))) ? 1 : (ImplicitContinuationCatalog.HasHit1805(P_0) ? 1 : 0));
 		bool flag = (byte)num != 0;
 		if (!flag)
 		{
-			bool flag2 = TK7gtNmqH78(CS_0024_003C_003E8__locals24.vVAEDGL8tm8);
+			bool flag2 = TK7gtNmqH78(P_0);
 			if (flag2)
 			{
-				bool flag3 = spvgtUy0MTh(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) || (CS_0024_003C_003E8__locals24.vVAEDGL8tm8.SkillId == 3911 && !CS_0024_003C_003E8__locals24.vVAEDGL8tm8.IsMiss && (CS_0024_003C_003E8__locals24.vVAEDGL8tm8.AttackAffects.Count == 0 || (CS_0024_003C_003E8__locals24.vVAEDGL8tm8.IsHurt && CombatModel.t4ggvr3bS3v(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) && CS_0024_003C_003E8__locals24.vVAEDGL8tm8.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals24.vVAEDGL8tm8.OffenseId && f.Index == CS_0024_003C_003E8__locals24.vVAEDGL8tm8.OffenseIndex && f.PpVar.Length == 4))));
+				bool flag3 = spvgtUy0MTh(P_0) || (P_0.SkillId == 3911 && !P_0.IsMiss && (P_0.AttackAffects.Count == 0 || (P_0.IsHurt && CombatModel.t4ggvr3bS3v(P_0) && P_0.AttackAffects.Any((AttackAffect f) => f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex && f.PpVar.Length == 4))));
 				if (!flag3)
 				{
-					uint skillId = CS_0024_003C_003E8__locals24.vVAEDGL8tm8.SkillId;
+					uint skillId = P_0.SkillId;
 					bool flag4 = ((skillId == 1805 || skillId == 1840 || skillId == 2385) ? true : false);
-					flag3 = flag4 && QlagtpL8PAN(CS_0024_003C_003E8__locals24.vVAEDGL8tm8);
+					flag3 = flag4 && QlagtpL8PAN(P_0);
 				}
-				flag2 = flag3 || (CS_0024_003C_003E8__locals24.vVAEDGL8tm8.SkillId == 1426 && CS_0024_003C_003E8__locals24.vVAEDGL8tm8.AttackAffects.Count == 0 && !CS_0024_003C_003E8__locals24.vVAEDGL8tm8.IsMiss) || j26gtwEmxlo(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) || ImplicitContinuationCatalog.R9nHDm9Mgi4(CS_0024_003C_003E8__locals24.vVAEDGL8tm8) || (ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(CS_0024_003C_003E8__locals24.vVAEDGL8tm8.SkillId)?.z9wgtccb3MF() ?? false);
+				flag2 = flag3 || (P_0.SkillId == 1426 && P_0.AttackAffects.Count == 0 && !P_0.IsMiss) || j26gtwEmxlo(P_0) || ImplicitContinuationCatalog.HasWeather2684(P_0) || (ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(P_0.SkillId)?.z9wgtccb3MF() ?? false);
 			}
 			flag = flag2;
 		}
@@ -1716,20 +1247,18 @@ public sealed class ContinuationMechanics
 
 	private bool xYBgtT3Q4Ec(AttackResInfo P_0)
 	{
-		CallbackScope75_0 CS_0024_003C_003E8__locals8 = new CallbackScope75_0();
-		CS_0024_003C_003E8__locals8.WXwEDMgIq3g = this;
 		if (!TK7gtNmqH78(P_0))
 		{
 			return false;
 		}
 		if (!Y3Ggt2Twnrc(P_0))
 		{
-			CS_0024_003C_003E8__locals8.yhcEDSIZhSd = new Pet(P_0.DefenseId, P_0.DefenseIndex);
-			if (P_0.IsHurt && Cbqgtj10kyl(CS_0024_003C_003E8__locals8.yhcEDSIZhSd.mwPErNYnf7U()) && CS_0024_003C_003E8__locals8.yhcEDSIZhSd.mwPErNYnf7U() != P_0.OffenseId && P_0.AttackAffects.Any((AttackAffect e) => e.IsPp && e.PpVar.Length == 4 && e.Id == CS_0024_003C_003E8__locals8.yhcEDSIZhSd.mwPErNYnf7U() && e.Index == CS_0024_003C_003E8__locals8.yhcEDSIZhSd.VBQErkZ1GMD()))
+			var defender = new Pet(P_0.DefenseId, P_0.DefenseIndex);
+			if (P_0.IsHurt && Cbqgtj10kyl(defender.mwPErNYnf7U()) && defender.mwPErNYnf7U() != P_0.OffenseId && P_0.AttackAffects.Any((AttackAffect e) => e.IsPp && e.PpVar.Length == 4 && e.Id == defender.mwPErNYnf7U() && e.Index == defender.VBQErkZ1GMD()))
 			{
 				if (P_0.SkillId != 1841)
 				{
-					return kpBgttksG68(P_0, CS_0024_003C_003E8__locals8.yhcEDSIZhSd, P_2: true);
+					return kpBgttksG68(P_0, defender, P_2: true);
 				}
 				return true;
 			}
@@ -1737,21 +1266,19 @@ public sealed class ContinuationMechanics
 		}
 		if (!P_0.IsMiss && P_0.AttackAffects.Count != 0)
 		{
-			return P_0.AttackAffects.Any((AttackAffect e) => !e.HasAllHp || e.HpVar.HitTimes > 0 || e.BuffVars.Count > 0 || e.ImmunityVars.Count > 0 || e.ProVars != new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0) || CS_0024_003C_003E8__locals8.WXwEDMgIq3g.peugtmudqpZ(e));
+			return P_0.AttackAffects.Any((AttackAffect e) => !e.HasAllHp || e.HpVar.HitTimes > 0 || e.BuffVars.Count > 0 || e.ImmunityVars.Count > 0 || e.ProVars != new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0) || this.peugtmudqpZ(e));
 		}
 		return true;
 	}
 
 	private static bool p2KgtAmFcKI(AttackResInfo P_0)
 	{
-		CallbackScope76_0 CS_0024_003C_003E8__locals7 = new CallbackScope76_0();
-		CS_0024_003C_003E8__locals7.Q4cEDcFL5hl = P_0;
-		AttackAffect attackAffect = CS_0024_003C_003E8__locals7.Q4cEDcFL5hl.AttackAffects.FirstOrDefault();
-		if (attackAffect != null && attackAffect.IsPp && attackAffect.Id == CS_0024_003C_003E8__locals7.Q4cEDcFL5hl.OffenseId && attackAffect.Index == CS_0024_003C_003E8__locals7.Q4cEDcFL5hl.OffenseIndex)
+		AttackAffect attackAffect = P_0.AttackAffects.FirstOrDefault();
+		if (attackAffect != null && attackAffect.IsPp && attackAffect.Id == P_0.OffenseId && attackAffect.Index == P_0.OffenseIndex)
 		{
-			AttackAffect[] array = CS_0024_003C_003E8__locals7.Q4cEDcFL5hl.AttackAffects.Where(delegate(AttackAffect e)
+			AttackAffect[] array = P_0.AttackAffects.Where(delegate(AttackAffect e)
 			{
-				if (e.Id == CS_0024_003C_003E8__locals7.Q4cEDcFL5hl.DefenseId && e.Index == CS_0024_003C_003E8__locals7.Q4cEDcFL5hl.DefenseIndex)
+				if (e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex)
 				{
 					HpVar hpVar = e.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -1804,11 +1331,9 @@ public sealed class ContinuationMechanics
 
 	private static bool XfggtfwTDCZ(AttackResInfo P_0)
 	{
-		CallbackScope78_0 CS_0024_003C_003E8__locals16 = new CallbackScope78_0();
-		CS_0024_003C_003E8__locals16.rOcEDOXfvly = P_0;
-		if (CS_0024_003C_003E8__locals16.rOcEDOXfvly != null && CS_0024_003C_003E8__locals16.rOcEDOXfvly.SkillId == 2045 && CS_0024_003C_003E8__locals16.rOcEDOXfvly.SkillType == 1 && !CS_0024_003C_003E8__locals16.rOcEDOXfvly.IsMiss && CS_0024_003C_003E8__locals16.rOcEDOXfvly.IsHurt && CS_0024_003C_003E8__locals16.rOcEDOXfvly.AttackAffects.Any(delegate(AttackAffect e)
+		if (P_0 != null && P_0.SkillId == 2045 && P_0.SkillType == 1 && !P_0.IsMiss && P_0.IsHurt && P_0.AttackAffects.Any(delegate(AttackAffect e)
 		{
-			if (e.Id == CS_0024_003C_003E8__locals16.rOcEDOXfvly.OffenseId && e.Index == CS_0024_003C_003E8__locals16.rOcEDOXfvly.OffenseIndex)
+			if (e.Id == P_0.OffenseId && e.Index == P_0.OffenseIndex)
 			{
 				HpVar hpVar = e.HpVar;
 				if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -1818,22 +1343,20 @@ public sealed class ContinuationMechanics
 				return false;
 			}
 			return false;
-		}) && CS_0024_003C_003E8__locals16.rOcEDOXfvly.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals16.rOcEDOXfvly.DefenseId && e.Index == CS_0024_003C_003E8__locals16.rOcEDOXfvly.DefenseIndex && e.HpVar.HpV < 0) && CS_0024_003C_003E8__locals16.rOcEDOXfvly.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals16.rOcEDOXfvly.OffenseId && e.HasAllHp))
+		}) && P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex && e.HpVar.HpV < 0) && P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.OffenseId && e.HasAllHp))
 		{
-			return CS_0024_003C_003E8__locals16.rOcEDOXfvly.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals16.rOcEDOXfvly.DefenseId && e.HasAllHp);
+			return P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.DefenseId && e.HasAllHp);
 		}
 		return false;
 	}
 
 	private static bool H3agtzVyIB7(AttackResInfo P_0)
 	{
-		CallbackScope79_0 CS_0024_003C_003E8__locals16 = new CallbackScope79_0();
-		CS_0024_003C_003E8__locals16.gnbEDdJEJZr = P_0;
-		if (CS_0024_003C_003E8__locals16.gnbEDdJEJZr != null && CS_0024_003C_003E8__locals16.gnbEDdJEJZr.SkillType == 1 && CS_0024_003C_003E8__locals16.gnbEDdJEJZr.SkillId == 3496 && CS_0024_003C_003E8__locals16.gnbEDdJEJZr.Weather == 0 && !CS_0024_003C_003E8__locals16.gnbEDdJEJZr.IsMiss && CS_0024_003C_003E8__locals16.gnbEDdJEJZr.OffenseId != CS_0024_003C_003E8__locals16.gnbEDdJEJZr.DefenseId && !to6gwLfkXdj(CS_0024_003C_003E8__locals16.gnbEDdJEJZr))
+		if (P_0 != null && P_0.SkillType == 1 && P_0.SkillId == 3496 && P_0.Weather == 0 && !P_0.IsMiss && P_0.OffenseId != P_0.DefenseId && !to6gwLfkXdj(P_0))
 		{
-			int num = CS_0024_003C_003E8__locals16.gnbEDdJEJZr.AttackAffects.FindIndex(delegate(AttackAffect f)
+			int num = P_0.AttackAffects.FindIndex(delegate(AttackAffect f)
 			{
-				if (f.Id == CS_0024_003C_003E8__locals16.gnbEDdJEJZr.DefenseId && f.Index == CS_0024_003C_003E8__locals16.gnbEDdJEJZr.DefenseIndex)
+				if (f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex)
 				{
 					HpVar hpVar = f.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -1844,8 +1367,8 @@ public sealed class ContinuationMechanics
 				}
 				return false;
 			});
-			IEnumerable<AttackAffect> source = from f in CS_0024_003C_003E8__locals16.gnbEDdJEJZr.AttackAffects.Take((num < 0) ? CS_0024_003C_003E8__locals16.gnbEDdJEJZr.AttackAffects.Count : num)
-				where f.Id == CS_0024_003C_003E8__locals16.gnbEDdJEJZr.OffenseId && f.Index == CS_0024_003C_003E8__locals16.gnbEDdJEJZr.OffenseIndex
+			IEnumerable<AttackAffect> source = from f in P_0.AttackAffects.Take((num < 0) ? P_0.AttackAffects.Count : num)
+				where f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex
 				select f;
 			if (source.Any(delegate(AttackAffect f)
 			{
@@ -1880,28 +1403,24 @@ public sealed class ContinuationMechanics
 
 	private static bool F05gwgqutVa(AttackResInfo P_0)
 	{
-		CallbackScope82_0 CS_0024_003C_003E8__locals12 = new CallbackScope82_0();
-		CS_0024_003C_003E8__locals12.WsCEDepoWVY = P_0;
-		if (CS_0024_003C_003E8__locals12.WsCEDepoWVY != null && CS_0024_003C_003E8__locals12.WsCEDepoWVY.SkillId == 1818 && CS_0024_003C_003E8__locals12.WsCEDepoWVY.SkillType == 1 && !CS_0024_003C_003E8__locals12.WsCEDepoWVY.IsMiss && CS_0024_003C_003E8__locals12.WsCEDepoWVY.MyProxy == 100 && CS_0024_003C_003E8__locals12.WsCEDepoWVY.AttackAffects.Any((AttackAffect effect) => effect.Id == CS_0024_003C_003E8__locals12.WsCEDepoWVY.OffenseId && effect.Index == CS_0024_003C_003E8__locals12.WsCEDepoWVY.OffenseIndex && effect.ProVars.Pd == 2))
+		if (P_0 != null && P_0.SkillId == 1818 && P_0.SkillType == 1 && !P_0.IsMiss && P_0.MyProxy == 100 && P_0.AttackAffects.Any((AttackAffect effect) => effect.Id == P_0.OffenseId && effect.Index == P_0.OffenseIndex && effect.ProVars.Pd == 2))
 		{
-			return CS_0024_003C_003E8__locals12.WsCEDepoWVY.AttackAffects.Any((AttackAffect effect) => effect.Id == CS_0024_003C_003E8__locals12.WsCEDepoWVY.OffenseId && effect.Index == CS_0024_003C_003E8__locals12.WsCEDepoWVY.OffenseIndex && effect.ProVars.Md == 1);
+			return P_0.AttackAffects.Any((AttackAffect effect) => effect.Id == P_0.OffenseId && effect.Index == P_0.OffenseIndex && effect.ProVars.Md == 1);
 		}
 		return false;
 	}
 
 	private bool lWbgwH2bin1(AttackResInfo P_0)
 	{
-		CallbackScope83_0 CS_0024_003C_003E8__locals15 = new CallbackScope83_0();
-		CS_0024_003C_003E8__locals15.svDEDFZxPcD = P_0;
-		if (CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseId == CS_0024_003C_003E8__locals15.svDEDFZxPcD.OffenseId || v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseId) != CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseIndex || olvgCETFpRv.GetValueOrDefault(new Pet(CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseId, CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseIndex)) <= 0)
+		if (P_0.DefenseId == P_0.OffenseId || v3EgC0ndTdd.GetValueOrDefault(P_0.DefenseId) != P_0.DefenseIndex || olvgCETFpRv.GetValueOrDefault(new Pet(P_0.DefenseId, P_0.DefenseIndex)) <= 0)
 		{
 			return false;
 		}
-		if (CS_0024_003C_003E8__locals15.svDEDFZxPcD.AttackAffects.Count > 0)
+		if (P_0.AttackAffects.Count > 0)
 		{
-			return CS_0024_003C_003E8__locals15.svDEDFZxPcD.AttackAffects.All(delegate(AttackAffect effect)
+			return P_0.AttackAffects.All(delegate(AttackAffect effect)
 			{
-				if (effect.Id == CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseId && effect.Index == CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseIndex && !effect.IsPp)
+				if (effect.Id == P_0.DefenseId && effect.Index == P_0.DefenseIndex && !effect.IsPp)
 				{
 					HpVar hpVar = effect.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes == 1)
@@ -1913,9 +1432,9 @@ public sealed class ContinuationMechanics
 				return false;
 			});
 		}
-		if (CS_0024_003C_003E8__locals15.svDEDFZxPcD.IsHurt && !CS_0024_003C_003E8__locals15.svDEDFZxPcD.IsMiss)
+		if (P_0.IsHurt && !P_0.IsMiss)
 		{
-			SpiritState spiritState = gRRgtZ5hfbe(new Pet(CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseId, CS_0024_003C_003E8__locals15.svDEDFZxPcD.DefenseIndex));
+			SpiritState spiritState = gRRgtZ5hfbe(new Pet(P_0.DefenseId, P_0.DefenseIndex));
 			if (spiritState != null)
 			{
 				CombatCatalog combatCatalog = sTjgCYyKNIA;
@@ -1952,15 +1471,13 @@ public sealed class ContinuationMechanics
 
 	private static bool Bo9gwENiKF2(AttackResInfo P_0)
 	{
-		CallbackScope85_0 CS_0024_003C_003E8__locals5 = new CallbackScope85_0();
-		CS_0024_003C_003E8__locals5.tTiEDnEG2YQ = P_0;
-		return CS_0024_003C_003E8__locals5.tTiEDnEG2YQ.AttackAffects.Any(delegate(AttackAffect affect)
+		return P_0.AttackAffects.Any(delegate(AttackAffect affect)
 		{
-			bool flag = !affect.IsPp && affect.Id == CS_0024_003C_003E8__locals5.tTiEDnEG2YQ.DefenseId && affect.Index == CS_0024_003C_003E8__locals5.tTiEDnEG2YQ.DefenseIndex && affect.HpVar.HitTimes > 0;
+			bool flag = !affect.IsPp && affect.Id == P_0.DefenseId && affect.Index == P_0.DefenseIndex && affect.HpVar.HitTimes > 0;
 			if (flag)
 			{
 				bool flag2;
-				if (CS_0024_003C_003E8__locals5.tTiEDnEG2YQ.SkillId != 2733)
+				if (P_0.SkillId != 2733)
 				{
 					short hpV = affect.HpVar.HpV;
 					flag2 = hpV >= -120 && hpV <= -50 && affect.HpVar.HpV % 10 == 0;
@@ -1988,13 +1505,11 @@ public sealed class ContinuationMechanics
 
 	private static bool VregwKgZGLw(AttackResInfo P_0)
 	{
-		CallbackScope87_0 CS_0024_003C_003E8__locals10 = new CallbackScope87_0();
-		CS_0024_003C_003E8__locals10.I8GED3mtARv = P_0;
-		if (CS_0024_003C_003E8__locals10.I8GED3mtARv != null && CS_0024_003C_003E8__locals10.I8GED3mtARv.SkillId == 3405 && CS_0024_003C_003E8__locals10.I8GED3mtARv.SkillType == 5 && CS_0024_003C_003E8__locals10.I8GED3mtARv.IsHurt && !CS_0024_003C_003E8__locals10.I8GED3mtARv.IsMiss && CS_0024_003C_003E8__locals10.I8GED3mtARv.Weather == 0 && CS_0024_003C_003E8__locals10.I8GED3mtARv.SkillBgFlag == 0)
+		if (P_0 != null && P_0.SkillId == 3405 && P_0.SkillType == 5 && P_0.IsHurt && !P_0.IsMiss && P_0.Weather == 0 && P_0.SkillBgFlag == 0)
 		{
-			return CS_0024_003C_003E8__locals10.I8GED3mtARv.AttackAffects.All(delegate(AttackAffect effect)
+			return P_0.AttackAffects.All(delegate(AttackAffect effect)
 			{
-				if (U8Sgwu0csxY(CS_0024_003C_003E8__locals10.I8GED3mtARv, effect) && effect.ProVars == new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0))
+				if (U8Sgwu0csxY(P_0, effect) && effect.ProVars == new SpiritProps(0, 0, 0, 0, 0, 0, 0, 0))
 				{
 					HpVar hpVar;
 					if (effect.IsPp)
@@ -2025,20 +1540,18 @@ public sealed class ContinuationMechanics
 
 	private static bool jZPgwPVnXO9(AttackResInfo P_0, IEnumerable<AttackResInfo> P_1)
 	{
-		CallbackScope88_0 CS_0024_003C_003E8__locals11 = new CallbackScope88_0();
-		CS_0024_003C_003E8__locals11.kvIEDl8V3cs = P_0;
-		if (CS_0024_003C_003E8__locals11.kvIEDl8V3cs != null && CS_0024_003C_003E8__locals11.kvIEDl8V3cs.SkillId == 3813 && CS_0024_003C_003E8__locals11.kvIEDl8V3cs.SkillType == 5 && CS_0024_003C_003E8__locals11.kvIEDl8V3cs.Weather == 0 && CS_0024_003C_003E8__locals11.kvIEDl8V3cs.SkillBgFlag == 0)
+		if (P_0 != null && P_0.SkillId == 3813 && P_0.SkillType == 5 && P_0.Weather == 0 && P_0.SkillBgFlag == 0)
 		{
-			List<AttackAffect> attackAffects = CS_0024_003C_003E8__locals11.kvIEDl8V3cs.AttackAffects;
+			List<AttackAffect> attackAffects = P_0.AttackAffects;
 			if (attackAffects != null && attackAffects.Count == 1)
 			{
-				AttackAffect attackAffect = CS_0024_003C_003E8__locals11.kvIEDl8V3cs.AttackAffects[0];
+				AttackAffect attackAffect = P_0.AttackAffects[0];
 				if (attackAffect != null && !attackAffect.IsPp)
 				{
 					HpVar hpVar = attackAffect.HpVar;
-					if ((object)hpVar != null && hpVar.HitTimes == 0 && hpVar.HpV == 0 && U8Sgwu0csxY(CS_0024_003C_003E8__locals11.kvIEDl8V3cs, attackAffect) && attackAffect.ProVars == new SpiritProps(0, 0, 0, 0, -1, 0, 0, 0))
+					if ((object)hpVar != null && hpVar.HitTimes == 0 && hpVar.HpV == 0 && U8Sgwu0csxY(P_0, attackAffect) && attackAffect.ProVars == new SpiritProps(0, 0, 0, 0, -1, 0, 0, 0))
 					{
-						return P_1.Any((AttackResInfo head) => head.OffenseId == CS_0024_003C_003E8__locals11.kvIEDl8V3cs.OffenseId && head.OffenseIndex == CS_0024_003C_003E8__locals11.kvIEDl8V3cs.OffenseIndex && Ye2gwGnkdGw(head));
+						return P_1.Any((AttackResInfo head) => head.OffenseId == P_0.OffenseId && head.OffenseIndex == P_0.OffenseIndex && Ye2gwGnkdGw(head));
 					}
 				}
 			}
@@ -2048,11 +1561,9 @@ public sealed class ContinuationMechanics
 
 	private static bool Ye2gwGnkdGw(AttackResInfo P_0)
 	{
-		CallbackScope89_0 CS_0024_003C_003E8__locals6 = new CallbackScope89_0();
-		CS_0024_003C_003E8__locals6.OwSEDW9ZeJt = P_0;
-		if (CS_0024_003C_003E8__locals6.OwSEDW9ZeJt.SkillType == 1 && CS_0024_003C_003E8__locals6.OwSEDW9ZeJt.SkillId != 3813)
+		if (P_0.SkillType == 1 && P_0.SkillId != 3813)
 		{
-			return CS_0024_003C_003E8__locals6.OwSEDW9ZeJt.AttackAffects.Any((AttackAffect effect) => effect.Id == CS_0024_003C_003E8__locals6.OwSEDW9ZeJt.OffenseId && effect.Index == CS_0024_003C_003E8__locals6.OwSEDW9ZeJt.OffenseIndex && effect.ProVars.Ve == 1);
+			return P_0.AttackAffects.Any((AttackAffect effect) => effect.Id == P_0.OffenseId && effect.Index == P_0.OffenseIndex && effect.ProVars.Ve == 1);
 		}
 		return false;
 	}
@@ -2072,19 +1583,17 @@ public sealed class ContinuationMechanics
 
 	private static bool F2SgwoKQOhX(AttackResInfo P_0, Cycle? cycle, uint P_2)
 	{
-		CallbackScope91_0 CS_0024_003C_003E8__locals14 = new CallbackScope91_0();
-		CS_0024_003C_003E8__locals14.xJJEDBMrgha = P_0;
-		if (CS_0024_003C_003E8__locals14.xJJEDBMrgha != null && CS_0024_003C_003E8__locals14.xJJEDBMrgha.SkillId == 2997 && CS_0024_003C_003E8__locals14.xJJEDBMrgha.SkillType == 1 && CS_0024_003C_003E8__locals14.xJJEDBMrgha.IsHurt && !CS_0024_003C_003E8__locals14.xJJEDBMrgha.IsMiss && CS_0024_003C_003E8__locals14.xJJEDBMrgha.Weather == 4 && CS_0024_003C_003E8__locals14.xJJEDBMrgha.SkillBgFlag == 6)
+		if (P_0 != null && P_0.SkillId == 2997 && P_0.SkillType == 1 && P_0.IsHurt && !P_0.IsMiss && P_0.Weather == 4 && P_0.SkillBgFlag == 6)
 		{
-			if (CS_0024_003C_003E8__locals14.xJJEDBMrgha.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals14.xJJEDBMrgha.OffenseId && f.Index == CS_0024_003C_003E8__locals14.xJJEDBMrgha.OffenseIndex && f.ProVars.Pa == -1))
+			if (P_0.AttackAffects.Any((AttackAffect f) => f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex && f.ProVars.Pa == -1))
 			{
 				return true;
 			}
 			if ((object)cycle != null && cycle.DasE5G47ULA() == 2 && !cycle.nOKE5cbLWer() && cycle.kvkE5ujx5JF() + 1 == P_2)
 			{
-				return CS_0024_003C_003E8__locals14.xJJEDBMrgha.AttackAffects.Any(delegate(AttackAffect f)
+				return P_0.AttackAffects.Any(delegate(AttackAffect f)
 				{
-					if (f.Id == CS_0024_003C_003E8__locals14.xJJEDBMrgha.DefenseId && f.Index == CS_0024_003C_003E8__locals14.xJJEDBMrgha.DefenseIndex)
+					if (f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex)
 					{
 						HpVar hpVar = f.HpVar;
 						if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2141,13 +1650,11 @@ public sealed class ContinuationMechanics
 
 	private static bool sFegwSDgtHn(AttackResInfo P_0, IEnumerable<AttackResInfo> P_1)
 	{
-		CallbackScope93_0 CS_0024_003C_003E8__locals34 = new CallbackScope93_0();
-		CS_0024_003C_003E8__locals34.oQZEDtpjCAf = P_0;
-		if (CS_0024_003C_003E8__locals34.oQZEDtpjCAf != null && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.SkillId == 3676 && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.SkillType == 1 && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.IsHurt && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.AttackAffects.Any(delegate(AttackAffect e)
+		if (P_0 != null && P_0.SkillId == 3676 && P_0.SkillType == 1 && P_0.IsHurt && P_0.AttackAffects.Any(delegate(AttackAffect e)
 		{
-			if (e.Id != CS_0024_003C_003E8__locals34.oQZEDtpjCAf.OffenseId || e.Index != CS_0024_003C_003E8__locals34.oQZEDtpjCAf.OffenseIndex || !e.IsPp)
+			if (e.Id != P_0.OffenseId || e.Index != P_0.OffenseIndex || !e.IsPp)
 			{
-				if (e.Id == CS_0024_003C_003E8__locals34.oQZEDtpjCAf.DefenseId && e.Index == CS_0024_003C_003E8__locals34.oQZEDtpjCAf.DefenseIndex)
+				if (e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex)
 				{
 					HpVar hpVar = e.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2161,13 +1668,11 @@ public sealed class ContinuationMechanics
 			return true;
 		}))
 		{
-			return P_1.TakeWhile((AttackResInfo h) => h != CS_0024_003C_003E8__locals34.oQZEDtpjCAf).Any(delegate(AttackResInfo h)
+			return P_1.TakeWhile((AttackResInfo h) => h != P_0).Any(delegate(AttackResInfo h)
 			{
-				CallbackScope93_1 CS_0024_003C_003E8__locals35 = new CallbackScope93_1();
-				CS_0024_003C_003E8__locals35.F91EDhy2gKS = h;
-				return CS_0024_003C_003E8__locals35.F91EDhy2gKS.OffenseId == CS_0024_003C_003E8__locals34.oQZEDtpjCAf.OffenseId && CS_0024_003C_003E8__locals35.F91EDhy2gKS.OffenseIndex == CS_0024_003C_003E8__locals34.oQZEDtpjCAf.OffenseIndex && CS_0024_003C_003E8__locals35.F91EDhy2gKS != null && CS_0024_003C_003E8__locals35.F91EDhy2gKS.SkillId == 3673 && CS_0024_003C_003E8__locals35.F91EDhy2gKS.SkillType == 1 && !CS_0024_003C_003E8__locals35.F91EDhy2gKS.IsMiss && (ImplicitContinuationCatalog.IKCHDpgPRS6(CS_0024_003C_003E8__locals35.F91EDhy2gKS) || (CS_0024_003C_003E8__locals35.F91EDhy2gKS != null && CS_0024_003C_003E8__locals35.F91EDhy2gKS.Weather == 22 && CS_0024_003C_003E8__locals35.F91EDhy2gKS.SkillBgFlag == 6 && CS_0024_003C_003E8__locals34.oQZEDtpjCAf != null && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.Weather == 22 && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.SkillBgFlag == 3 && CS_0024_003C_003E8__locals35.F91EDhy2gKS.AttackAffects.Any(delegate(AttackAffect e)
+				return h.OffenseId == P_0.OffenseId && h.OffenseIndex == P_0.OffenseIndex && h != null && h.SkillId == 3673 && h.SkillType == 1 && !h.IsMiss && (ImplicitContinuationCatalog.HasRecovery3673(h) || (h != null && h.Weather == 22 && h.SkillBgFlag == 6 && P_0 != null && P_0.Weather == 22 && P_0.SkillBgFlag == 3 && h.AttackAffects.Any(delegate(AttackAffect e)
 				{
-					if (e.Id == CS_0024_003C_003E8__locals35.F91EDhy2gKS.OffenseId && e.Index == CS_0024_003C_003E8__locals35.F91EDhy2gKS.OffenseIndex)
+					if (e.Id == h.OffenseId && e.Index == h.OffenseIndex)
 					{
 						HpVar hpVar = e.HpVar;
 						if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2177,7 +1682,7 @@ public sealed class ContinuationMechanics
 						return false;
 					}
 					return false;
-				}) && CS_0024_003C_003E8__locals34.oQZEDtpjCAf.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals34.oQZEDtpjCAf.OffenseId && e.Index == CS_0024_003C_003E8__locals34.oQZEDtpjCAf.OffenseIndex && e.IsPp)));
+				}) && P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.OffenseId && e.Index == P_0.OffenseIndex && e.IsPp)));
 			});
 		}
 		return false;
@@ -2212,17 +1717,15 @@ public sealed class ContinuationMechanics
 
 	private bool A0wgwcUC5vr(AttackResInfo P_0)
 	{
-		CallbackScope95_0 CS_0024_003C_003E8__locals19 = new CallbackScope95_0();
-		CS_0024_003C_003E8__locals19.Pa0EDQCadI0 = P_0;
-		if (CS_0024_003C_003E8__locals19.Pa0EDQCadI0 != null && CS_0024_003C_003E8__locals19.Pa0EDQCadI0.SkillId == 2103 && CS_0024_003C_003E8__locals19.Pa0EDQCadI0.SkillType == 1 && CS_0024_003C_003E8__locals19.Pa0EDQCadI0.IsHurt)
+		if (P_0 != null && P_0.SkillId == 2103 && P_0.SkillType == 1 && P_0.IsHurt)
 		{
-			CS_0024_003C_003E8__locals19.VQdEDNUquJu = gRRgtZ5hfbe(new Pet(CS_0024_003C_003E8__locals19.Pa0EDQCadI0.OffenseId, CS_0024_003C_003E8__locals19.Pa0EDQCadI0.OffenseIndex));
-			if (CS_0024_003C_003E8__locals19.VQdEDNUquJu != null && CS_0024_003C_003E8__locals19.VQdEDNUquJu.MaxHp > 0 && !CS_0024_003C_003E8__locals19.Pa0EDQCadI0.AttackAffects.Any((AttackAffect e) => e.Id != CS_0024_003C_003E8__locals19.Pa0EDQCadI0.OffenseId || e.Index != CS_0024_003C_003E8__locals19.Pa0EDQCadI0.OffenseIndex || e.IsPp))
+			var attackerState = gRRgtZ5hfbe(new Pet(P_0.OffenseId, P_0.OffenseIndex));
+			if (attackerState != null && attackerState.MaxHp > 0 && !P_0.AttackAffects.Any((AttackAffect e) => e.Id != P_0.OffenseId || e.Index != P_0.OffenseIndex || e.IsPp))
 			{
-				return CS_0024_003C_003E8__locals19.Pa0EDQCadI0.AttackAffects.Any(delegate(AttackAffect e)
+				return P_0.AttackAffects.Any(delegate(AttackAffect e)
 				{
 					HpVar hpVar = e.HpVar;
-					return (object)hpVar != null && hpVar.HitTimes > 0 && hpVar.HpV > 0 && ((CS_0024_003C_003E8__locals19.Pa0EDQCadI0 != null && CS_0024_003C_003E8__locals19.Pa0EDQCadI0.Weather == 22 && CS_0024_003C_003E8__locals19.Pa0EDQCadI0.SkillBgFlag == 6) || e.HpVar.HpV == CS_0024_003C_003E8__locals19.VQdEDNUquJu.MaxHp * 2 / 5 || e.HpVar.HpV == CS_0024_003C_003E8__locals19.VQdEDNUquJu.MaxHp / 4);
+					return (object)hpVar != null && hpVar.HitTimes > 0 && hpVar.HpV > 0 && ((P_0 != null && P_0.Weather == 22 && P_0.SkillBgFlag == 6) || e.HpVar.HpV == attackerState.MaxHp * 2 / 5 || e.HpVar.HpV == attackerState.MaxHp / 4);
 				});
 			}
 		}
@@ -2231,23 +1734,22 @@ public sealed class ContinuationMechanics
 
 	private bool MDGgwr43373(AttackResInfo P_0, IEnumerable<AttackResInfo> P_1)
 	{
-		CallbackScope96_0 CS_0024_003C_003E8__locals20 = new CallbackScope96_0();
 		if (P_0 != null && P_0.SkillId == 2106 && P_0.SkillType == 1 && P_0.IsHurt)
 		{
-			CS_0024_003C_003E8__locals20.DfdEDsRTmkT = new Pet(P_0.OffenseId, P_0.OffenseIndex);
+			var attacker = new Pet(P_0.OffenseId, P_0.OffenseIndex);
 			if (!HIWgtCEv9ZR(P_0))
 			{
-				if (VjwgCuvnKKZ.TryGetValue(CS_0024_003C_003E8__locals20.DfdEDsRTmkT, out CS_0024_003C_003E8__locals20.Mp1EDApHJT0))
+				if (VjwgCuvnKKZ.TryGetValue(attacker, out var previousPp))
 				{
-					SpiritState spiritState = gRRgtZ5hfbe(CS_0024_003C_003E8__locals20.DfdEDsRTmkT);
+					SpiritState spiritState = gRRgtZ5hfbe(attacker);
 					if (spiritState != null)
 					{
-						CS_0024_003C_003E8__locals20.l7HEDTwkMNF = Array.IndexOf(spiritState.SkillIds, (ushort)P_0.SkillId);
-						if (CS_0024_003C_003E8__locals20.l7HEDTwkMNF < 0 || CS_0024_003C_003E8__locals20.Mp1EDApHJT0[CS_0024_003C_003E8__locals20.l7HEDTwkMNF] == 0 || !P_0.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals20.DfdEDsRTmkT.mwPErNYnf7U() && e.Index == CS_0024_003C_003E8__locals20.DfdEDsRTmkT.VBQErkZ1GMD() && e.IsPp && e.PpVar.Length == 4 && e.PpVar[CS_0024_003C_003E8__locals20.l7HEDTwkMNF] + 1 == CS_0024_003C_003E8__locals20.Mp1EDApHJT0[CS_0024_003C_003E8__locals20.l7HEDTwkMNF]))
+						var skillSlot = Array.IndexOf(spiritState.SkillIds, (ushort)P_0.SkillId);
+						if (skillSlot < 0 || previousPp[skillSlot] == 0 || !P_0.AttackAffects.Any((AttackAffect e) => e.Id == attacker.mwPErNYnf7U() && e.Index == attacker.VBQErkZ1GMD() && e.IsPp && e.PpVar.Length == 4 && e.PpVar[skillSlot] + 1 == previousPp[skillSlot]))
 						{
 							return false;
 						}
-						return P_1.Any((AttackResInfo h) => h != null && h.SkillId == 2103 && h.SkillType == 1 && h.OffenseId == CS_0024_003C_003E8__locals20.DfdEDsRTmkT.mwPErNYnf7U() && h.OffenseIndex == CS_0024_003C_003E8__locals20.DfdEDsRTmkT.VBQErkZ1GMD() && h.AttackAffects.All((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals20.DfdEDsRTmkT.mwPErNYnf7U() && e.Index == CS_0024_003C_003E8__locals20.DfdEDsRTmkT.VBQErkZ1GMD()) && h.AttackAffects.Any((AttackAffect e) => e.HpVar.HpV > 0) && h.AttackAffects.Any((AttackAffect e) => e.IsPp && e.PpVar.Length == 4 && e.PpVar[CS_0024_003C_003E8__locals20.l7HEDTwkMNF] == CS_0024_003C_003E8__locals20.Mp1EDApHJT0[CS_0024_003C_003E8__locals20.l7HEDTwkMNF]));
+						return P_1.Any((AttackResInfo h) => h != null && h.SkillId == 2103 && h.SkillType == 1 && h.OffenseId == attacker.mwPErNYnf7U() && h.OffenseIndex == attacker.VBQErkZ1GMD() && h.AttackAffects.All((AttackAffect e) => e.Id == attacker.mwPErNYnf7U() && e.Index == attacker.VBQErkZ1GMD()) && h.AttackAffects.Any((AttackAffect e) => e.HpVar.HpV > 0) && h.AttackAffects.Any((AttackAffect e) => e.IsPp && e.PpVar.Length == 4 && e.PpVar[skillSlot] == previousPp[skillSlot]));
 					}
 				}
 				return false;
@@ -2259,28 +1761,26 @@ public sealed class ContinuationMechanics
 
 	private bool xLJgw55ge4l(AttackResInfo P_0, IEnumerable<AttackResInfo> P_1)
 	{
-		CallbackScope97_0 CS_0024_003C_003E8__locals27 = new CallbackScope97_0();
-		CS_0024_003C_003E8__locals27.UgMEJgWQisy = P_0;
-		if (CS_0024_003C_003E8__locals27.UgMEJgWQisy == null || CS_0024_003C_003E8__locals27.UgMEJgWQisy.SkillId != 2103 || CS_0024_003C_003E8__locals27.UgMEJgWQisy.SkillType != 1 || !CS_0024_003C_003E8__locals27.UgMEJgWQisy.IsHurt || !CS_0024_003C_003E8__locals27.UgMEJgWQisy.AttackAffects.Any((AttackAffect e) => e.HpVar.HpV > 0) || CS_0024_003C_003E8__locals27.UgMEJgWQisy.AttackAffects.Any((AttackAffect e) => e.Id != CS_0024_003C_003E8__locals27.UgMEJgWQisy.OffenseId || e.Index != CS_0024_003C_003E8__locals27.UgMEJgWQisy.OffenseIndex || e.IsPp))
+		if (P_0 == null || P_0.SkillId != 2103 || P_0.SkillType != 1 || !P_0.IsHurt || !P_0.AttackAffects.Any((AttackAffect e) => e.HpVar.HpV > 0) || P_0.AttackAffects.Any((AttackAffect e) => e.Id != P_0.OffenseId || e.Index != P_0.OffenseIndex || e.IsPp))
 		{
 			return false;
 		}
-		CS_0024_003C_003E8__locals27.x0nEJHNShKF = new Pet(CS_0024_003C_003E8__locals27.UgMEJgWQisy.OffenseId, CS_0024_003C_003E8__locals27.UgMEJgWQisy.OffenseIndex);
-		Pet key = new Pet(CS_0024_003C_003E8__locals27.UgMEJgWQisy.DefenseId, CS_0024_003C_003E8__locals27.UgMEJgWQisy.DefenseIndex);
-		if (v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals27.x0nEJHNShKF.mwPErNYnf7U()) != CS_0024_003C_003E8__locals27.x0nEJHNShKF.VBQErkZ1GMD() || v3EgC0ndTdd.GetValueOrDefault(key.mwPErNYnf7U()) != key.VBQErkZ1GMD() || !VjwgCuvnKKZ.TryGetValue(key, out CS_0024_003C_003E8__locals27.K0bEJEVxpta))
+		var attacker = new Pet(P_0.OffenseId, P_0.OffenseIndex);
+		Pet key = new Pet(P_0.DefenseId, P_0.DefenseIndex);
+		if (v3EgC0ndTdd.GetValueOrDefault(attacker.mwPErNYnf7U()) != attacker.VBQErkZ1GMD() || v3EgC0ndTdd.GetValueOrDefault(key.mwPErNYnf7U()) != key.VBQErkZ1GMD() || !VjwgCuvnKKZ.TryGetValue(key, out var previousPp))
 		{
 			return false;
 		}
-		AttackResInfo attackResInfo = P_1.FirstOrDefault((AttackResInfo h) => h.OffenseId == CS_0024_003C_003E8__locals27.x0nEJHNShKF.mwPErNYnf7U() && h.OffenseIndex == CS_0024_003C_003E8__locals27.x0nEJHNShKF.VBQErkZ1GMD() && h.SkillType == 1);
+		AttackResInfo attackResInfo = P_1.FirstOrDefault((AttackResInfo h) => h.OffenseId == attacker.mwPErNYnf7U() && h.OffenseIndex == attacker.VBQErkZ1GMD() && h.SkillType == 1);
 		if (attackResInfo != null && attackResInfo.SkillId == 2106 && attackResInfo.Weather == 0)
 		{
 			List<AttackAffect> attackAffects = attackResInfo.AttackAffects;
 			if (attackAffects != null && attackAffects.Count == 1)
 			{
-				CS_0024_003C_003E8__locals27.KLuEJ068pF0 = attackAffects[0];
-				if (CS_0024_003C_003E8__locals27.KLuEJ068pF0.IsPp && CS_0024_003C_003E8__locals27.KLuEJ068pF0.Id == key.mwPErNYnf7U() && CS_0024_003C_003E8__locals27.KLuEJ068pF0.Index == key.VBQErkZ1GMD() && CS_0024_003C_003E8__locals27.KLuEJ068pF0.PpVar.Length == 4)
+				var firstEffect = attackAffects[0];
+				if (firstEffect.IsPp && firstEffect.Id == key.mwPErNYnf7U() && firstEffect.Index == key.VBQErkZ1GMD() && firstEffect.PpVar.Length == 4)
 				{
-					return Enumerable.Range(0, 4).Count((int i) => CS_0024_003C_003E8__locals27.KLuEJ068pF0.PpVar[i] > 0 && CS_0024_003C_003E8__locals27.K0bEJEVxpta[i] - CS_0024_003C_003E8__locals27.KLuEJ068pF0.PpVar[i] == 1) >= 2;
+					return Enumerable.Range(0, 4).Count((int i) => firstEffect.PpVar[i] > 0 && previousPp[i] - firstEffect.PpVar[i] == 1) >= 2;
 				}
 			}
 		}
@@ -2289,58 +1789,56 @@ public sealed class ContinuationMechanics
 
 	private static bool to6gwLfkXdj(AttackResInfo P_0)
 	{
-		CallbackScope98_0 CS_0024_003C_003E8__locals61 = new CallbackScope98_0();
-		CS_0024_003C_003E8__locals61.zjlEJr8elAE = P_0;
-		bool flag = CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillType == 1;
+		bool flag = P_0.SkillType == 1;
 		if (flag)
 		{
-			int num = ((HIWgtCEv9ZR(CS_0024_003C_003E8__locals61.zjlEJr8elAE) || (CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillId == 2628 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseIndex && f.ProVars.Md > 0))) ? 1 : ((CS_0024_003C_003E8__locals61.zjlEJr8elAE != null && CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillId == 2322 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.IsHurt && CS_0024_003C_003E8__locals61.zjlEJr8elAE.Weather == 5 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillBgFlag == 6 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && e.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex && e.HasAllHp)) ? 1 : 0));
+			int num = ((HIWgtCEv9ZR(P_0) || (P_0.SkillId == 2628 && P_0.AttackAffects.Any((AttackAffect f) => f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex && f.ProVars.Md > 0))) ? 1 : ((P_0 != null && P_0.SkillId == 2322 && P_0.IsHurt && P_0.Weather == 5 && P_0.SkillBgFlag == 6 && P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex && e.HasAllHp)) ? 1 : 0));
 			bool flag2 = (byte)num != 0;
 			if (!flag2)
 			{
-				bool flag3 = !CS_0024_003C_003E8__locals61.zjlEJr8elAE.IsMiss;
+				bool flag3 = !P_0.IsMiss;
 				if (flag3)
 				{
 					bool flag4;
-					switch (CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillId)
+					switch (P_0.SkillId)
 					{
 					default:
 						flag4 = false;
 						break;
 					case 3805u:
-						flag4 = HfNgw8kJu8k(CS_0024_003C_003E8__locals61.zjlEJr8elAE);
+						flag4 = HfNgw8kJu8k(P_0);
 						break;
 					case 3768u:
-						flag4 = TwinIceMechanics.M27HeyomTyr(CS_0024_003C_003E8__locals61.zjlEJr8elAE);
+						flag4 = TwinIceMechanics.M27HeyomTyr(P_0);
 						break;
 					case 3913u:
-						flag4 = PandoraMechanics.RneHHjin4Cy(CS_0024_003C_003E8__locals61.zjlEJr8elAE, CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseIndex);
+						flag4 = PandoraMechanics.RneHHjin4Cy(P_0, P_0.OffenseIndex);
 						break;
 					case 3813u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect f) => f.IsPp && f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex);
+						flag4 = P_0.AttackAffects.Any((AttackAffect f) => f.IsPp && f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex);
 						break;
 					case 3496u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex && f.IsPp) || (CS_0024_003C_003E8__locals61.zjlEJr8elAE != null && CS_0024_003C_003E8__locals61.zjlEJr8elAE.Weather == 2 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillBgFlag == 3);
+						flag4 = P_0.AttackAffects.Any((AttackAffect f) => f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex && f.IsPp) || (P_0 != null && P_0.Weather == 2 && P_0.SkillBgFlag == 3);
 						break;
 					case 3491u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE != null && CS_0024_003C_003E8__locals61.zjlEJr8elAE.IsHurt && CS_0024_003C_003E8__locals61.zjlEJr8elAE.Weather == 16 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillBgFlag == 3;
+						flag4 = P_0 != null && P_0.IsHurt && P_0.Weather == 16 && P_0.SkillBgFlag == 3;
 						break;
 					case 3676u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && e.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex && e.BuffVars.Any((BuffInfo b) => b.Id == 11 && b.BuffType == 1));
+						flag4 = P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex && e.BuffVars.Any((BuffInfo b) => b.Id == 11 && b.BuffType == 1));
 						break;
 					case 3700u:
-						flag4 = p2KgtAmFcKI(CS_0024_003C_003E8__locals61.zjlEJr8elAE);
+						flag4 = p2KgtAmFcKI(P_0);
 						break;
 					case 2385u:
-						flag4 = WtRgwbUiFSg(CS_0024_003C_003E8__locals61.zjlEJr8elAE);
+						flag4 = WtRgwbUiFSg(P_0);
 						break;
 					case 2856u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE.IsHurt && CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect f) => f.IsPp && f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex);
+						flag4 = P_0.IsHurt && P_0.AttackAffects.Any((AttackAffect f) => f.IsPp && f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex);
 						break;
 					case 3268u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE.MyImbuff == 32768 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any(delegate(AttackAffect f)
+						flag4 = P_0.MyImbuff == 32768 && P_0.AttackAffects.Any(delegate(AttackAffect f)
 						{
-							if (f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseIndex)
+							if (f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex)
 							{
 								HpVar hpVar = f.HpVar;
 								if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2350,9 +1848,9 @@ public sealed class ContinuationMechanics
 								return false;
 							}
 							return false;
-						}) && !CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any(delegate(AttackAffect f)
+						}) && !P_0.AttackAffects.Any(delegate(AttackAffect f)
 						{
-							if (f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex)
+							if (f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex)
 							{
 								HpVar hpVar = f.HpVar;
 								if ((object)hpVar == null || hpVar.HitTimes <= 0)
@@ -2365,13 +1863,13 @@ public sealed class ContinuationMechanics
 						});
 						break;
 					case 2997u:
-						flag4 = ImplicitContinuationCatalog.z8BHDkR6kBM(CS_0024_003C_003E8__locals61.zjlEJr8elAE, P_1: false);
+						flag4 = ImplicitContinuationCatalog.HasGuard2997(P_0, primary: false);
 						break;
 					case 2103u:
 					{
-						int num2 = ((CS_0024_003C_003E8__locals61.zjlEJr8elAE != null && CS_0024_003C_003E8__locals61.zjlEJr8elAE.Weather == 22 && CS_0024_003C_003E8__locals61.zjlEJr8elAE.SkillBgFlag == 6) ? (CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any(delegate(AttackAffect f)
+						int num2 = ((P_0 != null && P_0.Weather == 22 && P_0.SkillBgFlag == 6) ? (P_0.AttackAffects.Any(delegate(AttackAffect f)
 						{
-							if (f.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseId && f.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.OffenseIndex)
+							if (f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex)
 							{
 								HpVar hpVar = f.HpVar;
 								if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2386,10 +1884,10 @@ public sealed class ContinuationMechanics
 						break;
 					}
 					case 2045u:
-						flag4 = CS_0024_003C_003E8__locals61.zjlEJr8elAE.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseId && e.Index == CS_0024_003C_003E8__locals61.zjlEJr8elAE.DefenseIndex && e.BuffVars.Any((BuffInfo b) => b.Id == 8 && b.BuffType == 1));
+						flag4 = P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex && e.BuffVars.Any((BuffInfo b) => b.Id == 8 && b.BuffType == 1));
 						break;
 					case 1818u:
-						flag4 = F05gwgqutVa(CS_0024_003C_003E8__locals61.zjlEJr8elAE);
+						flag4 = F05gwgqutVa(P_0);
 						break;
 					}
 					flag3 = flag4;
@@ -2403,11 +1901,9 @@ public sealed class ContinuationMechanics
 
 	private static bool HfNgw8kJu8k(AttackResInfo P_0)
 	{
-		CallbackScope99_0 CS_0024_003C_003E8__locals11 = new CallbackScope99_0();
-		CS_0024_003C_003E8__locals11.GBOEJO3U24o = P_0;
-		int num = CS_0024_003C_003E8__locals11.GBOEJO3U24o.AttackAffects.FindIndex(delegate(AttackAffect f)
+		int num = P_0.AttackAffects.FindIndex(delegate(AttackAffect f)
 		{
-			if (f.Id == CS_0024_003C_003E8__locals11.GBOEJO3U24o.DefenseId && f.Index == CS_0024_003C_003E8__locals11.GBOEJO3U24o.DefenseIndex)
+			if (f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex)
 			{
 				HpVar hpVar = f.HpVar;
 				if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2422,10 +1918,10 @@ public sealed class ContinuationMechanics
 		{
 			return false;
 		}
-		IEnumerable<AttackAffect> source = CS_0024_003C_003E8__locals11.GBOEJO3U24o.AttackAffects.Take(num);
+		IEnumerable<AttackAffect> source = P_0.AttackAffects.Take(num);
 		if (source.Any(delegate(AttackAffect f)
 		{
-			if (f.Id == CS_0024_003C_003E8__locals11.GBOEJO3U24o.OffenseId && f.Index == CS_0024_003C_003E8__locals11.GBOEJO3U24o.OffenseIndex)
+			if (f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex)
 			{
 				HpVar hpVar = f.HpVar;
 				if ((object)hpVar != null && hpVar.HitTimes == 1)
@@ -2437,23 +1933,20 @@ public sealed class ContinuationMechanics
 			return false;
 		}))
 		{
-			return source.Any((AttackAffect f) => (f.Id == CS_0024_003C_003E8__locals11.GBOEJO3U24o.OffenseId && f.Index == CS_0024_003C_003E8__locals11.GBOEJO3U24o.OffenseIndex && f.ProVars.Ve < 0) || (f.Id == CS_0024_003C_003E8__locals11.GBOEJO3U24o.DefenseId && f.Index == CS_0024_003C_003E8__locals11.GBOEJO3U24o.DefenseIndex && f.ProVars.Ve > 0));
+			return source.Any((AttackAffect f) => (f.Id == P_0.OffenseId && f.Index == P_0.OffenseIndex && f.ProVars.Ve < 0) || (f.Id == P_0.DefenseId && f.Index == P_0.DefenseIndex && f.ProVars.Ve > 0));
 		}
 		return false;
 	}
 
 	private bool swxgwO93Pgl(AttackResInfo P_0, IEnumerable<AttackResInfo> P_1)
 	{
-		CallbackScope100_0 CS_0024_003C_003E8__locals19 = new CallbackScope100_0();
-		CS_0024_003C_003E8__locals19.RKDE8qGZoAf = P_0;
-		CS_0024_003C_003E8__locals19.Tm8E8vAmTiB = this;
-		if (CS_0024_003C_003E8__locals19.RKDE8qGZoAf != null && CS_0024_003C_003E8__locals19.RKDE8qGZoAf.SkillId == 3409 && CS_0024_003C_003E8__locals19.RKDE8qGZoAf.SkillType == 1 && !CS_0024_003C_003E8__locals19.RKDE8qGZoAf.IsMiss && CS_0024_003C_003E8__locals19.RKDE8qGZoAf.IsHurt && CS_0024_003C_003E8__locals19.RKDE8qGZoAf.Weather == 7 && CS_0024_003C_003E8__locals19.RKDE8qGZoAf.SkillBgFlag == 2)
+		if (P_0 != null && P_0.SkillId == 3409 && P_0.SkillType == 1 && !P_0.IsMiss && P_0.IsHurt && P_0.Weather == 7 && P_0.SkillBgFlag == 2)
 		{
-			List<AttackAffect> attackAffects = CS_0024_003C_003E8__locals19.RKDE8qGZoAf.AttackAffects;
+			List<AttackAffect> attackAffects = P_0.AttackAffects;
 			if (attackAffects != null && attackAffects.Count == 0)
 			{
-				CS_0024_003C_003E8__locals19.QTAE8Wr6PGi = new Pet(CS_0024_003C_003E8__locals19.RKDE8qGZoAf.OffenseId, CS_0024_003C_003E8__locals19.RKDE8qGZoAf.OffenseIndex);
-				Cycle valueOrDefault = FSVgwTxZ0VL.GetValueOrDefault((CS_0024_003C_003E8__locals19.QTAE8Wr6PGi, 3633u));
+				var attacker = new Pet(P_0.OffenseId, P_0.OffenseIndex);
+				Cycle valueOrDefault = FSVgwTxZ0VL.GetValueOrDefault((attacker, 3633u));
 				if ((object)valueOrDefault != null && valueOrDefault.DasE5G47ULA() == 1)
 				{
 					if (!valueOrDefault.rUmE5YrV6FY())
@@ -2466,10 +1959,10 @@ public sealed class ContinuationMechanics
 						{
 							return P_1.Any(delegate(AttackResInfo tail)
 							{
-								if (tail.OffenseId == CS_0024_003C_003E8__locals19.QTAE8Wr6PGi.mwPErNYnf7U() && tail.OffenseIndex == CS_0024_003C_003E8__locals19.QTAE8Wr6PGi.VBQErkZ1GMD() && tail != null && tail.SkillId == 3633 && tail.SkillType == 1 && tail.IsHurt && !tail.IsMiss && tail.Weather == 0)
+								if (tail.OffenseId == attacker.mwPErNYnf7U() && tail.OffenseIndex == attacker.VBQErkZ1GMD() && tail != null && tail.SkillId == 3633 && tail.SkillType == 1 && tail.IsHurt && !tail.IsMiss && tail.Weather == 0)
 								{
 									List<AttackAffect> attackAffects2 = tail.AttackAffects;
-									if (attackAffects2 != null && attackAffects2.Count == 1 && tail.MyProxy == CS_0024_003C_003E8__locals19.RKDE8qGZoAf.MyProxy && tail.MyProxy > 0 && !CS_0024_003C_003E8__locals19.Tm8E8vAmTiB.abbgt9aOLJ3(tail) && !CS_0024_003C_003E8__locals19.Tm8E8vAmTiB.JgvgwDsmdNa(tail))
+									if (attackAffects2 != null && attackAffects2.Count == 1 && tail.MyProxy == P_0.MyProxy && tail.MyProxy > 0 && !this.abbgt9aOLJ3(tail) && !this.JgvgwDsmdNa(tail))
 									{
 										AttackAffect attackAffect = tail.AttackAffects[0];
 										if (attackAffect != null && !attackAffect.IsPp)
@@ -2496,50 +1989,46 @@ public sealed class ContinuationMechanics
 
 	private bool JgvgwDsmdNa(AttackResInfo P_0)
 	{
-		CallbackScope101_0 CS_0024_003C_003E8__locals20 = new CallbackScope101_0();
-		CS_0024_003C_003E8__locals20.IoKE8ZpjIhH = P_0;
-		ContinuationDefinition valueOrDefault = ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.SkillId);
+		ContinuationDefinition valueOrDefault = ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(P_0.SkillId);
 		if ((object)valueOrDefault != null && valueOrDefault.V0mgtb5Vjgi())
 		{
 			return false;
 		}
-		CS_0024_003C_003E8__locals20.BJZE8UgdQXr = new Pet(CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.OffenseId, CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.OffenseIndex);
-		SpiritState spiritState = gRRgtZ5hfbe(CS_0024_003C_003E8__locals20.BJZE8UgdQXr);
-		CS_0024_003C_003E8__locals20.Pu3E8mVxoC0 = ((spiritState != null) ? Array.FindIndex(spiritState.SkillIds, (ushort id) => id == CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.SkillId) : (-1));
-		if (CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.SkillType == 1 && CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.MyUsePp == 0 && CS_0024_003C_003E8__locals20.Pu3E8mVxoC0 >= 0 && VjwgCuvnKKZ.TryGetValue(CS_0024_003C_003E8__locals20.BJZE8UgdQXr, out CS_0024_003C_003E8__locals20.Iu9E8tkxUKn))
+		var attacker = new Pet(P_0.OffenseId, P_0.OffenseIndex);
+		SpiritState spiritState = gRRgtZ5hfbe(attacker);
+		var skillSlot = ((spiritState != null) ? Array.FindIndex(spiritState.SkillIds, (ushort id) => id == P_0.SkillId) : (-1));
+		if (P_0.SkillType == 1 && P_0.MyUsePp == 0 && skillSlot >= 0 && VjwgCuvnKKZ.TryGetValue(attacker, out var previousPp))
 		{
-			return CS_0024_003C_003E8__locals20.IoKE8ZpjIhH.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals20.BJZE8UgdQXr.mwPErNYnf7U() && f.Index == CS_0024_003C_003E8__locals20.BJZE8UgdQXr.VBQErkZ1GMD() && f.IsPp && CS_0024_003C_003E8__locals20.Pu3E8mVxoC0 < f.PpVar.Length && f.PpVar[CS_0024_003C_003E8__locals20.Pu3E8mVxoC0] < CS_0024_003C_003E8__locals20.Iu9E8tkxUKn[CS_0024_003C_003E8__locals20.Pu3E8mVxoC0]);
+			return P_0.AttackAffects.Any((AttackAffect f) => f.Id == attacker.mwPErNYnf7U() && f.Index == attacker.VBQErkZ1GMD() && f.IsPp && skillSlot < f.PpVar.Length && f.PpVar[skillSlot] < previousPp[skillSlot]);
 		}
 		return false;
 	}
 
 	private bool IQSgwJt8c7w(AttackResInfo P_0, Pet P_1, Cycle P_2, ContinuationDefinition P_3, uint P_4)
 	{
-		CallbackScope102_0 CS_0024_003C_003E8__locals21 = new CallbackScope102_0();
-		CS_0024_003C_003E8__locals21.K6iE8XdcOuc = P_1;
-		if (P_0.SkillType == 1 && CS_0024_003C_003E8__locals21.K6iE8XdcOuc.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && P_2.kvkE5ujx5JF() + 1 == P_4 && !mg7gwsyPyhx.GetActionRequestTracker().HasMatchingRequestOrAck(P_4, CS_0024_003C_003E8__locals21.K6iE8XdcOuc.VBQErkZ1GMD(), P_0.SkillId) && !to6gwLfkXdj(P_0))
+		if (P_0.SkillType == 1 && P_1.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && P_2.kvkE5ujx5JF() + 1 == P_4 && !mg7gwsyPyhx.GetActionRequestTracker().HasMatchingRequestOrAck(P_4, P_1.VBQErkZ1GMD(), P_0.SkillId) && !to6gwLfkXdj(P_0))
 		{
-			CS_0024_003C_003E8__locals21.Ss4E8QY5qLh = gRRgtZ5hfbe(CS_0024_003C_003E8__locals21.K6iE8XdcOuc);
-			if (CS_0024_003C_003E8__locals21.Ss4E8QY5qLh != null && CS_0024_003C_003E8__locals21.Ss4E8QY5qLh.PpKnown)
+			var spirit = gRRgtZ5hfbe(P_1);
+			if (spirit != null && spirit.PpKnown)
 			{
-				CS_0024_003C_003E8__locals21.zN3E8h32K7t = P_2.DasE5G47ULA() + 1;
+				var nextPhase = P_2.DasE5G47ULA() + 1;
 				if (!P_3.EU7gtLS1yyi().Any(delegate(ContinuationRefund r)
 				{
 					ContinuationRefundScope continuationRefundScope = r.H22gmofafPs();
 					bool flag = ((continuationRefundScope == ContinuationRefundScope.Self || continuationRefundScope == ContinuationRefundScope.OwnSkill) ? true : false);
-					if (!flag || CS_0024_003C_003E8__locals21.zN3E8h32K7t < r.ePVgmxeYF2b())
+					if (!flag || nextPhase < r.ePVgmxeYF2b())
 					{
 						return false;
 					}
-					return r.D5wgm5jvvHW() == 0 || CS_0024_003C_003E8__locals21.zN3E8h32K7t <= r.D5wgm5jvvHW();
+					return r.D5wgm5jvvHW() == 0 || nextPhase <= r.D5wgm5jvvHW();
 				}))
 				{
 					return false;
 				}
-				CS_0024_003C_003E8__locals21.QHWE8RwbpHO = Array.IndexOf(CS_0024_003C_003E8__locals21.Ss4E8QY5qLh.SkillIds, (ushort)P_0.SkillId);
-				if (CS_0024_003C_003E8__locals21.QHWE8RwbpHO >= 0 && CS_0024_003C_003E8__locals21.Ss4E8QY5qLh.Pps[CS_0024_003C_003E8__locals21.QHWE8RwbpHO] > 0)
+				var skillSlot = Array.IndexOf(spirit.SkillIds, (ushort)P_0.SkillId);
+				if (skillSlot >= 0 && spirit.Pps[skillSlot] > 0)
 				{
-					return P_0.AttackAffects.Any((AttackAffect f) => f.IsPp && f.Id == CS_0024_003C_003E8__locals21.K6iE8XdcOuc.mwPErNYnf7U() && f.Index == CS_0024_003C_003E8__locals21.K6iE8XdcOuc.VBQErkZ1GMD() && CS_0024_003C_003E8__locals21.QHWE8RwbpHO < f.PpVar.Length && f.PpVar[CS_0024_003C_003E8__locals21.QHWE8RwbpHO] > CS_0024_003C_003E8__locals21.Ss4E8QY5qLh.Pps[CS_0024_003C_003E8__locals21.QHWE8RwbpHO]);
+					return P_0.AttackAffects.Any((AttackAffect f) => f.IsPp && f.Id == P_1.mwPErNYnf7U() && f.Index == P_1.VBQErkZ1GMD() && skillSlot < f.PpVar.Length && f.PpVar[skillSlot] > spirit.Pps[skillSlot]);
 				}
 				return false;
 			}
@@ -2760,16 +2249,13 @@ public sealed class ContinuationMechanics
 
 	private int mNlgwYyYHYd(SpiritState P_0)
 	{
-		CallbackScope104_0 CS_0024_003C_003E8__locals7 = new CallbackScope104_0();
-		CS_0024_003C_003E8__locals7.b2UE8ku6SlA = this;
-		CS_0024_003C_003E8__locals7.KodE8p5rOHo = P_0;
-		if (sTjgCYyKNIA == null || CS_0024_003C_003E8__locals7.KodE8p5rOHo.SkillIds.Any((ushort id) => id != 0 && CS_0024_003C_003E8__locals7.b2UE8ku6SlA.sTjgCYyKNIA.Skill(id) == null))
+		if (sTjgCYyKNIA == null || P_0.SkillIds.Any((ushort id) => id != 0 && this.sTjgCYyKNIA.Skill(id) == null))
 		{
 			return -1;
 		}
 		return (from i in Enumerable.Range(0, 4)
-			where CS_0024_003C_003E8__locals7.KodE8p5rOHo.SkillIds[i] != 0
-			orderby CS_0024_003C_003E8__locals7.b2UE8ku6SlA.sTjgCYyKNIA.Skill(CS_0024_003C_003E8__locals7.KodE8p5rOHo.SkillIds[i]).Speed descending
+			where P_0.SkillIds[i] != 0
+			orderby this.sTjgCYyKNIA.Skill(P_0.SkillIds[i]).Speed descending
 			select i).DefaultIfEmpty(-1).First();
 	}
 
@@ -2801,24 +2287,20 @@ public sealed class ContinuationMechanics
 
 	private bool ggigweEKRyF(AttackResInfo P_0, IEnumerable<AttackResInfo> P_1)
 	{
-		CallbackScope106_0 CS_0024_003C_003E8__locals27 = new CallbackScope106_0();
-		CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg = P_0;
-		if (CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg != null && CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.SkillId == 2038 && CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.SkillType == 1 && CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.IsHurt && !CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.IsMiss)
+		if (P_0 != null && P_0.SkillId == 2038 && P_0.SkillType == 1 && P_0.IsHurt && !P_0.IsMiss)
 		{
-			List<AttackAffect> attackAffects = CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.AttackAffects;
-			if (attackAffects != null && attackAffects.Count == 1 && (CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OtherImbuff & 0x8000) != 0)
+			List<AttackAffect> attackAffects = P_0.AttackAffects;
+			if (attackAffects != null && attackAffects.Count == 1 && (P_0.OtherImbuff & 0x8000) != 0)
 			{
-				SpiritState spiritState = gRRgtZ5hfbe(new Pet(CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OffenseId, CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OffenseIndex));
+				SpiritState spiritState = gRRgtZ5hfbe(new Pet(P_0.OffenseId, P_0.OffenseIndex));
 				if (spiritState != null && spiritState.Id == 2560)
 				{
-					AttackAffect attackAffect = CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.AttackAffects[0];
-					if (attackAffect.IsPp && attackAffect.Id == CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OffenseId && attackAffect.Index == CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OffenseIndex && attackAffect.PpVar.Length == 4 && attackAffect.PpVar.Any((byte value) => value > 0))
+					AttackAffect attackAffect = P_0.AttackAffects[0];
+					if (attackAffect.IsPp && attackAffect.Id == P_0.OffenseId && attackAffect.Index == P_0.OffenseIndex && attackAffect.PpVar.Length == 4 && attackAffect.PpVar.Any((byte value) => value > 0))
 					{
 						return P_1.Any(delegate(AttackResInfo hit)
 						{
-							CallbackScope106_1 CS_0024_003C_003E8__locals33 = new CallbackScope106_1();
-							CS_0024_003C_003E8__locals33.NmoE8fns0OG = hit;
-							return CS_0024_003C_003E8__locals33.NmoE8fns0OG != null && CS_0024_003C_003E8__locals33.NmoE8fns0OG.SkillId == 2041 && CS_0024_003C_003E8__locals33.NmoE8fns0OG.SkillType == 1 && CS_0024_003C_003E8__locals33.NmoE8fns0OG.IsHurt && CS_0024_003C_003E8__locals33.NmoE8fns0OG.OffenseId == CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OffenseId && CS_0024_003C_003E8__locals33.NmoE8fns0OG.OffenseIndex == CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.OffenseIndex && CS_0024_003C_003E8__locals33.NmoE8fns0OG.DefenseId == CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.DefenseId && CS_0024_003C_003E8__locals33.NmoE8fns0OG.DefenseIndex == CS_0024_003C_003E8__locals27.ofFE8TJ7Mgg.DefenseIndex && CS_0024_003C_003E8__locals33.NmoE8fns0OG.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals33.NmoE8fns0OG.DefenseId && e.Index == CS_0024_003C_003E8__locals33.NmoE8fns0OG.DefenseIndex && e.HpVar.HpV < 0) && CS_0024_003C_003E8__locals33.NmoE8fns0OG.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals33.NmoE8fns0OG.OffenseId && e.Index == CS_0024_003C_003E8__locals33.NmoE8fns0OG.OffenseIndex && e.HpVar.HpV > 0);
+							return hit != null && hit.SkillId == 2041 && hit.SkillType == 1 && hit.IsHurt && hit.OffenseId == P_0.OffenseId && hit.OffenseIndex == P_0.OffenseIndex && hit.DefenseId == P_0.DefenseId && hit.DefenseIndex == P_0.DefenseIndex && hit.AttackAffects.Any((AttackAffect e) => e.Id == hit.DefenseId && e.Index == hit.DefenseIndex && e.HpVar.HpV < 0) && hit.AttackAffects.Any((AttackAffect e) => e.Id == hit.OffenseId && e.Index == hit.OffenseIndex && e.HpVar.HpV > 0);
 						});
 					}
 					return false;
@@ -2830,17 +2312,15 @@ public sealed class ContinuationMechanics
 
 	private int? pjMgwiQ23Ys(AttackResInfo P_0, AttackResInfo[] P_1, Pet P_2, Cycle? prior, bool P_4, bool P_5)
 	{
-		CallbackScope107_0 CS_0024_003C_003E8__locals5 = new CallbackScope107_0();
-		CS_0024_003C_003E8__locals5.JYOEObQ72O7 = P_2;
-		if (!(P_0.SkillId != 2041 || (object)prior == null || P_4 || prior.kvkE5ujx5JF() + 1 != Qk1gC4l4I8c || !xBFgC5WDdI6.Contains(P_0) || P_5) && !TK7gtNmqH78(P_0) && !to6gwLfkXdj(P_0) && VjwgCuvnKKZ.TryGetValue(CS_0024_003C_003E8__locals5.JYOEObQ72O7, out var value))
+		if (!(P_0.SkillId != 2041 || (object)prior == null || P_4 || prior.kvkE5ujx5JF() + 1 != Qk1gC4l4I8c || !xBFgC5WDdI6.Contains(P_0) || P_5) && !TK7gtNmqH78(P_0) && !to6gwLfkXdj(P_0) && VjwgCuvnKKZ.TryGetValue(P_2, out var value))
 		{
-			SpiritState spiritState = gRRgtZ5hfbe(CS_0024_003C_003E8__locals5.JYOEObQ72O7);
+			SpiritState spiritState = gRRgtZ5hfbe(P_2);
 			if (spiritState != null)
 			{
 				int num = spiritState.QCogiQBbtDU(P_0.SkillId);
 				if (num >= 0 && num < value.Length)
 				{
-					if (P_1.Skip(Array.IndexOf(P_1, P_0)).SelectMany((AttackResInfo a) => a.AttackAffects).Any((AttackAffect e) => e.IsPp && e.Id == CS_0024_003C_003E8__locals5.JYOEObQ72O7.mwPErNYnf7U() && e.Index == CS_0024_003C_003E8__locals5.JYOEObQ72O7.VBQErkZ1GMD()))
+					if (P_1.Skip(Array.IndexOf(P_1, P_0)).SelectMany((AttackResInfo a) => a.AttackAffects).Any((AttackAffect e) => e.IsPp && e.Id == P_2.mwPErNYnf7U() && e.Index == P_2.VBQErkZ1GMD()))
 					{
 						return null;
 					}
@@ -2854,9 +2334,7 @@ public sealed class ContinuationMechanics
 
 	private bool G82gwFVDul3(AttackResInfo P_0, AttackResInfo[] P_1, Pet P_2, Cycle P_3)
 	{
-		CallbackScope108_0 CS_0024_003C_003E8__locals5 = new CallbackScope108_0();
-		CS_0024_003C_003E8__locals5.lOeEOgEYkYf = P_0;
-		if (CS_0024_003C_003E8__locals5.lOeEOgEYkYf.SkillId == 2041)
+		if (P_0.SkillId == 2041)
 		{
 			int? num = P_3.VxdE5BPuYoK();
 			if (num.HasValue)
@@ -2864,18 +2342,18 @@ public sealed class ContinuationMechanics
 				int valueOrDefault = num.GetValueOrDefault();
 				if (P_3.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c)
 				{
-					CombatSkill combatSkill = sTjgCYyKNIA?.Skill(CS_0024_003C_003E8__locals5.lOeEOgEYkYf.SkillId);
+					CombatSkill combatSkill = sTjgCYyKNIA?.Skill(P_0.SkillId);
 					if (combatSkill != null && combatSkill.PpMax > 0 && valueOrDefault > 0 && valueOrDefault - 1 + 5 >= combatSkill.PpMax)
 					{
 						SpiritState spiritState = gRRgtZ5hfbe(P_2);
 						if (spiritState != null)
 						{
-							int num2 = spiritState.QCogiQBbtDU(CS_0024_003C_003E8__locals5.lOeEOgEYkYf.SkillId);
+							int num2 = spiritState.QCogiQBbtDU(P_0.SkillId);
 							if (num2 < 0)
 							{
 								return false;
 							}
-							foreach (AttackResInfo item in P_1.TakeWhile((AttackResInfo a) => a != CS_0024_003C_003E8__locals5.lOeEOgEYkYf))
+							foreach (AttackResInfo item in P_1.TakeWhile((AttackResInfo a) => a != P_0))
 							{
 								foreach (AttackAffect attackAffect in item.AttackAffects)
 								{
@@ -2901,13 +2379,11 @@ public sealed class ContinuationMechanics
 
 	private static int? dFfgw7OqBo2(AttackResInfo P_0)
 	{
-		CallbackScope109_0 CS_0024_003C_003E8__locals5 = new CallbackScope109_0();
-		CS_0024_003C_003E8__locals5.jAeEOEB3juF = P_0;
-		if (!CS_0024_003C_003E8__locals5.jAeEOEB3juF.IsMiss)
+		if (!P_0.IsMiss)
 		{
-			AttackAffect[] array = CS_0024_003C_003E8__locals5.jAeEOEB3juF.AttackAffects.Where(delegate(AttackAffect e)
+			AttackAffect[] array = P_0.AttackAffects.Where(delegate(AttackAffect e)
 			{
-				if (e.Id == CS_0024_003C_003E8__locals5.jAeEOEB3juF.DefenseId && e.Index == CS_0024_003C_003E8__locals5.jAeEOEB3juF.DefenseIndex)
+				if (e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex)
 				{
 					HpVar hpVar = e.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -2929,35 +2405,28 @@ public sealed class ContinuationMechanics
 
 	private void OUugwnWc2pa(AttackResInfo[] P_0)
 	{
-		using IEnumerator<AttackResInfo> enumerator = P_0.Where((AttackResInfo a) => a != null && a.SkillId == 2041 && a.SkillType == 1 && a.IsHurt).GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (var action in P_0.Where(a => a != null && a.SkillId == 2041 && a.SkillType == 1 && a.IsHurt))
 		{
-			CallbackScope110_0 CS_0024_003C_003E8__locals47 = new CallbackScope110_0();
-			CS_0024_003C_003E8__locals47.CJtEOKA0lJj = enumerator.Current;
-			CallbackScope110_1 CS_0024_003C_003E8__locals48 = new CallbackScope110_1();
-			CS_0024_003C_003E8__locals48.qq1EOGJlKHk = new Pet(CS_0024_003C_003E8__locals47.CJtEOKA0lJj.OffenseId, CS_0024_003C_003E8__locals47.CJtEOKA0lJj.OffenseIndex);
-			SpiritState spiritState = gRRgtZ5hfbe(CS_0024_003C_003E8__locals48.qq1EOGJlKHk);
+			var pet = new Pet(action.OffenseId, action.OffenseIndex);
+			SpiritState spiritState = gRRgtZ5hfbe(pet);
 			if (spiritState == null || spiritState.Id != 2560)
 			{
 				continue;
 			}
-			if (wBogCLWog25.TryGetValue(CS_0024_003C_003E8__locals48.qq1EOGJlKHk, out CS_0024_003C_003E8__locals48.jJrEO63CKro) && CS_0024_003C_003E8__locals48.jJrEO63CKro.Item1 + 1 == Qk1gC4l4I8c && P_0 != null && P_0.Length == 3)
+			if (wBogCLWog25.TryGetValue(pet, out var previous) && previous.Item1 + 1 == Qk1gC4l4I8c && P_0 != null && P_0.Length == 3)
 			{
 				AttackResInfo attackResInfo = P_0[0];
 				AttackResInfo p_ = P_0[1];
 				AttackResInfo attackResInfo2 = P_0[2];
-				if (attackResInfo2 == CS_0024_003C_003E8__locals47.CJtEOKA0lJj && attackResInfo != null && attackResInfo.SkillId == 3490 && attackResInfo.SkillType == 1 && attackResInfo.DefenseId == CS_0024_003C_003E8__locals48.qq1EOGJlKHk.mwPErNYnf7U() && attackResInfo.DefenseIndex == CS_0024_003C_003E8__locals48.qq1EOGJlKHk.VBQErkZ1GMD() && ggigweEKRyF(p_, new SingleItemListAdapter<AttackResInfo>(CS_0024_003C_003E8__locals47.CJtEOKA0lJj)) && v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals48.qq1EOGJlKHk.mwPErNYnf7U()) == CS_0024_003C_003E8__locals48.qq1EOGJlKHk.VBQErkZ1GMD())
+				if (attackResInfo2 == action && attackResInfo != null && attackResInfo.SkillId == 3490 && attackResInfo.SkillType == 1 && attackResInfo.DefenseId == pet.mwPErNYnf7U() && attackResInfo.DefenseIndex == pet.VBQErkZ1GMD() && ggigweEKRyF(p_, new SingleItemListAdapter<AttackResInfo>(action)) && v3EgC0ndTdd.GetValueOrDefault(pet.mwPErNYnf7U()) == pet.VBQErkZ1GMD())
 				{
-					CS_0024_003C_003E8__locals48.ECSEOo57DIb = Array.IndexOf(spiritState.SkillIds, (ushort)2038);
-					if (CS_0024_003C_003E8__locals48.ECSEOo57DIb >= 0 && attackResInfo.AttackAffects.Any(delegate(AttackAffect e)
+					int skillSlot = Array.IndexOf(spiritState.SkillIds, (ushort)2038);
+					if (skillSlot >= 0 && attackResInfo.AttackAffects.Any(delegate(AttackAffect e)
 					{
-						CallbackScope110_2 CS_0024_003C_003E8__locals52 = new CallbackScope110_2();
-						CS_0024_003C_003E8__locals52.elcEOxr0PSR = CS_0024_003C_003E8__locals48;
-						CS_0024_003C_003E8__locals52.byHEOSERpJX = e;
-						return CS_0024_003C_003E8__locals52.byHEOSERpJX.IsPp && CS_0024_003C_003E8__locals52.byHEOSERpJX.Id == CS_0024_003C_003E8__locals48.qq1EOGJlKHk.mwPErNYnf7U() && CS_0024_003C_003E8__locals52.byHEOSERpJX.Index == CS_0024_003C_003E8__locals48.qq1EOGJlKHk.VBQErkZ1GMD() && CS_0024_003C_003E8__locals52.byHEOSERpJX.PpVar.Length == 4 && CS_0024_003C_003E8__locals48.jJrEO63CKro.Item3[CS_0024_003C_003E8__locals48.jJrEO63CKro.Item2] >= 3 && CS_0024_003C_003E8__locals48.jJrEO63CKro.Item3[CS_0024_003C_003E8__locals48.ECSEOo57DIb] >= 3 && CS_0024_003C_003E8__locals48.jJrEO63CKro.Item3[CS_0024_003C_003E8__locals48.jJrEO63CKro.Item2] - CS_0024_003C_003E8__locals52.byHEOSERpJX.PpVar[CS_0024_003C_003E8__locals48.jJrEO63CKro.Item2] == 3 && CS_0024_003C_003E8__locals48.jJrEO63CKro.Item3[CS_0024_003C_003E8__locals48.ECSEOo57DIb] - CS_0024_003C_003E8__locals52.byHEOSERpJX.PpVar[CS_0024_003C_003E8__locals48.ECSEOo57DIb] == 3 && Enumerable.Range(0, 4).Any((int i) => i != CS_0024_003C_003E8__locals52.elcEOxr0PSR.jJrEO63CKro.Item2 && i != CS_0024_003C_003E8__locals52.elcEOxr0PSR.ECSEOo57DIb && CS_0024_003C_003E8__locals52.byHEOSERpJX.PpVar[i] > 0 && CS_0024_003C_003E8__locals52.elcEOxr0PSR.jJrEO63CKro.Item3[i] - CS_0024_003C_003E8__locals52.byHEOSERpJX.PpVar[i] == 2);
+						return e.IsPp && e.Id == pet.mwPErNYnf7U() && e.Index == pet.VBQErkZ1GMD() && e.PpVar.Length == 4 && previous.Item3[previous.Item2] >= 3 && previous.Item3[skillSlot] >= 3 && previous.Item3[previous.Item2] - e.PpVar[previous.Item2] == 3 && previous.Item3[skillSlot] - e.PpVar[skillSlot] == 3 && Enumerable.Range(0, 4).Any((int i) => i != previous.Item2 && i != skillSlot && e.PpVar[i] > 0 && previous.Item3[i] - e.PpVar[i] == 2);
 					}))
 					{
-						FSVgwTxZ0VL[(CS_0024_003C_003E8__locals48.qq1EOGJlKHk, 2041u)] = new Cycle(CS_0024_003C_003E8__locals48.jJrEO63CKro.Item1, CS_0024_003C_003E8__locals48.jJrEO63CKro.Item1, 1);
+						FSVgwTxZ0VL[(pet, 2041u)] = new Cycle(previous.Item1, previous.Item1, 1);
 					}
 				}
 			}
@@ -2965,9 +2434,9 @@ public sealed class ContinuationMechanics
 			if (num >= 0)
 			{
 				FightSettlementContext fightSettlementContext = dbmgCdBY10V;
-				if (fightSettlementContext != null && fightSettlementContext.ghFgUQqgkFF() && P_0.Length == 1 && VjwgCuvnKKZ.TryGetValue(CS_0024_003C_003E8__locals48.qq1EOGJlKHk, out var value) && CS_0024_003C_003E8__locals47.CJtEOKA0lJj.AttackAffects.Any(delegate(AttackAffect e)
+				if (fightSettlementContext != null && fightSettlementContext.ghFgUQqgkFF() && P_0.Length == 1 && VjwgCuvnKKZ.TryGetValue(pet, out var value) && action.AttackAffects.Any(delegate(AttackAffect e)
 				{
-					if (e.Id == CS_0024_003C_003E8__locals47.CJtEOKA0lJj.DefenseId && e.Index == CS_0024_003C_003E8__locals47.CJtEOKA0lJj.DefenseIndex)
+					if (e.Id == action.DefenseId && e.Index == action.DefenseIndex)
 					{
 						HpVar hpVar = e.HpVar;
 						if ((object)hpVar != null && hpVar.HpV < 0)
@@ -2979,7 +2448,7 @@ public sealed class ContinuationMechanics
 					return false;
 				}))
 				{
-					wBogCLWog25[CS_0024_003C_003E8__locals48.qq1EOGJlKHk] = (Qk1gC4l4I8c, num, value);
+					wBogCLWog25[pet] = (Qk1gC4l4I8c, num, value);
 				}
 			}
 		}
@@ -2987,20 +2456,18 @@ public sealed class ContinuationMechanics
 
 	private bool O5ngwaDXfju(AttackResInfo P_0, AttackResInfo[] P_1, FightResult P_2)
 	{
-		CallbackScope111_0 CS_0024_003C_003E8__locals25 = new CallbackScope111_0();
-		CS_0024_003C_003E8__locals25.a4PEOLq63qD = P_0;
-		if (CS_0024_003C_003E8__locals25.a4PEOLq63qD != null)
+		if (P_0 != null)
 		{
-			uint skillId = CS_0024_003C_003E8__locals25.a4PEOLq63qD.SkillId;
-			if ((skillId == 2041 || skillId == 2322 || skillId == 3676) && CS_0024_003C_003E8__locals25.a4PEOLq63qD.SkillType == 1 && CS_0024_003C_003E8__locals25.a4PEOLq63qD.IsHurt)
+			uint skillId = P_0.SkillId;
+			if ((skillId == 2041 || skillId == 2322 || skillId == 3676) && P_0.SkillType == 1 && P_0.IsHurt)
 			{
 				CombatResultInfo combatResInfo = P_2.CombatResInfo;
 				if (combatResInfo != null && combatResInfo.Finished == 0)
 				{
 					FightSettlementContext fightSettlementContext = dbmgCdBY10V;
-					if ((fightSettlementContext == null || !fightSettlementContext.ghFgUQqgkFF()) && CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseId != CS_0024_003C_003E8__locals25.a4PEOLq63qD.DefenseId && ((CS_0024_003C_003E8__locals25.a4PEOLq63qD.MyImbuff & 0x8000) != 0 || ImplicitContinuationCatalog.Gu5HDXOEXsO(CS_0024_003C_003E8__locals25.a4PEOLq63qD.MyImbuff)) && !BxbgwkQxXTx().tt9gCjyVH0G(CS_0024_003C_003E8__locals25.a4PEOLq63qD) && (CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseId != mg7gwsyPyhx.MyUin || !mg7gwsyPyhx.GetActionRequestTracker().HasDifferentAck(Qk1gC4l4I8c, CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseIndex, CS_0024_003C_003E8__locals25.a4PEOLq63qD.SkillId)))
+					if ((fightSettlementContext == null || !fightSettlementContext.ghFgUQqgkFF()) && P_0.OffenseId != P_0.DefenseId && ((P_0.MyImbuff & 0x8000) != 0 || ImplicitContinuationCatalog.HasGuardMask(P_0.MyImbuff)) && !BxbgwkQxXTx().tt9gCjyVH0G(P_0) && (P_0.OffenseId != mg7gwsyPyhx.MyUin || !mg7gwsyPyhx.GetActionRequestTracker().HasDifferentAck(Qk1gC4l4I8c, P_0.OffenseIndex, P_0.SkillId)))
 					{
-						Pet pet = new Pet(CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseId, CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseIndex);
+						Pet pet = new Pet(P_0.OffenseId, P_0.OffenseIndex);
 						SpiritState spiritState = gRRgtZ5hfbe(pet);
 						if (spiritState == null || spiritState.Died || spiritState.Buffs.Any(delegate(BuffInfo b)
 						{
@@ -3023,10 +2490,10 @@ public sealed class ContinuationMechanics
 						{
 							return false;
 						}
-						int num = Array.IndexOf(spiritState.SkillIds, (ushort)CS_0024_003C_003E8__locals25.a4PEOLq63qD.SkillId);
+						int num = Array.IndexOf(spiritState.SkillIds, (ushort)P_0.SkillId);
 						if (num < 0 || num >= value.Length || value[num] == 0 || P_1.Any(delegate(AttackResInfo h)
 						{
-							if (h != CS_0024_003C_003E8__locals25.a4PEOLq63qD && h.OffenseId == CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseId)
+							if (h != P_0 && h.OffenseId == P_0.OffenseId)
 							{
 								byte skillType = h.SkillType;
 								if (skillType >= 1)
@@ -3040,13 +2507,13 @@ public sealed class ContinuationMechanics
 						{
 							return false;
 						}
-						if (!CS_0024_003C_003E8__locals25.a4PEOLq63qD.AttackAffects.Any((AttackAffect e) => e.Id == CS_0024_003C_003E8__locals25.a4PEOLq63qD.DefenseId && e.Index == CS_0024_003C_003E8__locals25.a4PEOLq63qD.DefenseIndex && e.HpVar.HitTimes > 0))
+						if (!P_0.AttackAffects.Any((AttackAffect e) => e.Id == P_0.DefenseId && e.Index == P_0.DefenseIndex && e.HpVar.HitTimes > 0))
 						{
-							if (CS_0024_003C_003E8__locals25.a4PEOLq63qD.IsMiss)
+							if (P_0.IsMiss)
 							{
-								return CS_0024_003C_003E8__locals25.a4PEOLq63qD.AttackAffects.Any(delegate(AttackAffect e)
+								return P_0.AttackAffects.Any(delegate(AttackAffect e)
 								{
-									if (e.Id == CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseId && e.Index == CS_0024_003C_003E8__locals25.a4PEOLq63qD.OffenseIndex)
+									if (e.Id == P_0.OffenseId && e.Index == P_0.OffenseIndex)
 									{
 										HpVar hpVar = e.HpVar;
 										if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -3125,85 +2592,42 @@ public sealed class ContinuationMechanics
 		}
 	}
 
-	private void pdmgw3Bl55x(Pet P_0, bool P_1 = false)
+	private void pdmgw3Bl55x(Pet pet, bool P_1 = false)
 	{
-		CallbackScope114_0 CS_0024_003C_003E8__locals15 = new CallbackScope114_0();
-		CS_0024_003C_003E8__locals15.zlFEOYGpurq = P_0;
-		CS_0024_003C_003E8__locals15.QMsEO4s0J2e = P_1;
-		wBogCLWog25.Remove(CS_0024_003C_003E8__locals15.zlFEOYGpurq);
-		P2PgwfNvDim.Remove(CS_0024_003C_003E8__locals15.zlFEOYGpurq);
-		(Pet, uint)[] array = SIWgw1qKjSW.Keys.Where<(Pet, uint)>(((Pet Owner, uint Skill) k) => k.Owner == CS_0024_003C_003E8__locals15.zlFEOYGpurq).ToArray();
-		foreach ((Pet, uint) key in array)
-		{
-			SIWgw1qKjSW.Remove(key);
-		}
-		(Pet, uint)[] array2 = VdHgwA1tdgS.Keys.Where(((Pet, uint) k) => k.Item1 == CS_0024_003C_003E8__locals15.zlFEOYGpurq).ToArray();
-		foreach ((Pet, uint) key2 in array2)
-		{
-			VdHgwA1tdgS.Remove(key2);
-		}
-		ref(Pet, uint)? reference = ref enCgwztMXtA;
-		if (reference.HasValue && reference.GetValueOrDefault().Item1 == CS_0024_003C_003E8__locals15.zlFEOYGpurq)
-		{
+		wBogCLWog25.Remove(pet);
+		P2PgwfNvDim.Remove(pet);
+		RemovePetEntries(SIWgw1qKjSW, pet);
+		RemovePetEntries(VdHgwA1tdgS, pet);
+		if (enCgwztMXtA is { } pending && pending.Item1 == pet)
 			enCgwztMXtA = null;
-		}
-		array2 = nMegCbQ6ADd.Keys.Where(((Pet, uint) k) => k.Item1 == CS_0024_003C_003E8__locals15.zlFEOYGpurq).ToArray();
-		foreach ((Pet, uint) key3 in array2)
-		{
-			nMegCbQ6ADd.Remove(key3);
-		}
-		array2 = DjbgCyvCiiS.Keys.Where(((Pet, uint) k) => k.Item1 == CS_0024_003C_003E8__locals15.zlFEOYGpurq).ToArray();
-		foreach ((Pet, uint) key4 in array2)
-		{
-			DjbgCyvCiiS.Remove(key4);
-		}
-		array2 = FSVgwTxZ0VL.Keys.Where(delegate((Pet, uint) k)
-		{
-			if (k.Item1 == CS_0024_003C_003E8__locals15.zlFEOYGpurq)
-			{
-				if (!CS_0024_003C_003E8__locals15.QMsEO4s0J2e)
-				{
-					ContinuationDefinition valueOrDefault = ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(k.Item2);
-					if ((object)valueOrDefault == null)
-					{
-						return true;
-					}
-					return !valueOrDefault.p9dgtHlCEYR();
-				}
-				return true;
-			}
-			return false;
-		}).ToArray();
-		foreach ((Pet, uint) key5 in array2)
-		{
-			FSVgwTxZ0VL.Remove(key5);
-		}
-		IbigCgnD89N.Remove(CS_0024_003C_003E8__locals15.zlFEOYGpurq);
-		FUWgCHKpmD1.Remove(CS_0024_003C_003E8__locals15.zlFEOYGpurq);
-		if (CS_0024_003C_003E8__locals15.zlFEOYGpurq.mwPErNYnf7U() == mg7gwsyPyhx.MyUin)
-		{
-			mg7gwsyPyhx.GetActionRequestTracker().ClearForPet(CS_0024_003C_003E8__locals15.zlFEOYGpurq.VBQErkZ1GMD());
-		}
+		RemovePetEntries(nMegCbQ6ADd, pet);
+		RemovePetEntries(DjbgCyvCiiS, pet);
+		foreach (var key in FSVgwTxZ0VL.Keys.Where(key => key.Item1 == pet &&
+			(P_1 || ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(key.Item2)?.p9dgtHlCEYR() != true)).ToArray())
+			FSVgwTxZ0VL.Remove(key);
+		IbigCgnD89N.Remove(pet);
+		FUWgCHKpmD1.Remove(pet);
+		if (pet.mwPErNYnf7U() == mg7gwsyPyhx.MyUin)
+			mg7gwsyPyhx.GetActionRequestTracker().ClearForPet(pet.VBQErkZ1GMD());
 	}
 
-	private void wNcgwVLZVSZ(uint P_0, byte P_1)
+	private static void RemovePetEntries<T>(Dictionary<(Pet, uint), T> entries, Pet pet)
 	{
-		bool flag = !Cbqgtj10kyl(P_0);
-		if (!flag)
-		{
-			bool flag2 = ((P_1 < 1 || P_1 > 6) ? true : false);
-			flag = flag2;
-		}
-		if (!flag && gRRgtZ5hfbe(new Pet(P_0, P_1)) != null)
-		{
-			byte valueOrDefault = v3EgC0ndTdd.GetValueOrDefault(P_0);
-			if (valueOrDefault != P_1)
-			{
-				pdmgw3Bl55x(new Pet(P_0, valueOrDefault));
-				v3EgC0ndTdd[P_0] = P_1;
-				FUWgCHKpmD1[new Pet(P_0, P_1)] = Qk1gC4l4I8c;
-			}
-		}
+		foreach (var key in entries.Keys.Where(key => key.Item1 == pet).ToArray())
+			entries.Remove(key);
+	}
+
+	private void wNcgwVLZVSZ(uint owner, byte index)
+	{
+		var incoming = new Pet(owner, index);
+		if (!Cbqgtj10kyl(owner) || index is < 1 or > 6 || gRRgtZ5hfbe(incoming) == null)
+			return;
+		byte previous = v3EgC0ndTdd.GetValueOrDefault(owner);
+		if (previous == index)
+			return;
+		pdmgw3Bl55x(new Pet(owner, previous));
+		v3EgC0ndTdd[owner] = index;
+		FUWgCHKpmD1[incoming] = Qk1gC4l4I8c;
 	}
 
 	private bool BougwlhmBld(uint P_0, byte P_1, uint P_2)
@@ -3260,81 +2684,81 @@ public sealed class ContinuationMechanics
 		}
 	}
 
-	private static bool rffgwWRyMZB(AttackResInfo P_0, Pet P_1)
+	private static bool rffgwWRyMZB(AttackResInfo action, Pet target)
 	{
-		CallbackScope119_0 CS_0024_003C_003E8__locals8 = new CallbackScope119_0();
-		CS_0024_003C_003E8__locals8.WCCEO3E2DlV = P_0;
-		byte skillType = CS_0024_003C_003E8__locals8.WCCEO3E2DlV.SkillType;
-		if ((skillType == 1 || skillType == 5) && CS_0024_003C_003E8__locals8.WCCEO3E2DlV.OffenseId != P_1.mwPErNYnf7U() && CS_0024_003C_003E8__locals8.WCCEO3E2DlV.DefenseId == P_1.mwPErNYnf7U() && CS_0024_003C_003E8__locals8.WCCEO3E2DlV.DefenseIndex == P_1.VBQErkZ1GMD())
-		{
-			IEnumerable<AttackAffect> source = CS_0024_003C_003E8__locals8.WCCEO3E2DlV.AttackAffects.Where((AttackAffect affect) => affect.Id == CS_0024_003C_003E8__locals8.WCCEO3E2DlV.OffenseId && affect.Index == CS_0024_003C_003E8__locals8.WCCEO3E2DlV.OffenseIndex);
-			if (source.Any((AttackAffect affect) => affect.ProVars.Pa != 0))
-			{
-				return source.Any((AttackAffect affect) => affect.ProVars.Ma != 0);
-			}
+		if (action.SkillType is not (1 or 5) || action.OffenseId == target.mwPErNYnf7U() ||
+			action.DefenseId != target.mwPErNYnf7U() || action.DefenseIndex != target.VBQErkZ1GMD())
 			return false;
-		}
-		return false;
+		var source = action.AttackAffects.Where(affect => affect.Id == action.OffenseId && affect.Index == action.OffenseIndex);
+		return source.Any(affect => affect.ProVars.Pa != 0) && source.Any(affect => affect.ProVars.Ma != 0);
 	}
 
-	private void pWCgwqgfPMO(BuffAffect P_0, int P_1)
+	private void pWCgwqgfPMO(BuffAffect buff, int order)
 	{
-		if (P_0.HpVar.HitTimes > 0 || P_0.HpVar.HpLeft > 0)
+		for (BuffAffect? current = buff; current != null; current = current.Other)
 		{
-			AifgwIVOv2Q(new Pet(P_0.Id, P_0.Index), P_0.HpVar.HpLeft, P_1, P_0);
-		}
-		BuffAffect other = P_0.Other;
-		if (other != null)
-		{
-			pWCgwqgfPMO(other, P_1);
+			if (current.HpVar.HitTimes > 0 || current.HpVar.HpLeft > 0)
+				AifgwIVOv2Q(new Pet(current.Id, current.Index), current.HpVar.HpLeft, order, current);
 		}
 	}
 
-	internal void zIxgwvC2J93(uint P_0)
+	internal void zIxgwvC2J93(uint nextRound)
 	{
-		FightSettlementContext fightSettlementContext = dbmgCdBY10V;
-		if (fightSettlementContext == null || !fightSettlementContext.ghFgUQqgkFF() || P_0 != Qk1gC4l4I8c + 1)
-		{
+		if (dbmgCdBY10V?.ghFgUQqgkFF() != true || nextRound != Qk1gC4l4I8c + 1)
 			return;
-		}
-		KeyValuePair<(Pet, uint), Cycle>[] array = FSVgwTxZ0VL.ToArray();
-		int i = 0;
-		ContinuationDefinition value = null;
-		for (; i < array.Length; i++)
+
+		foreach (var (key, cycle) in FSVgwTxZ0VL.ToArray())
 		{
-			KeyValuePair<(Pet, uint), Cycle> keyValuePair = array[i];
-			keyValuePair.Deconstruct(out var key, out var value2);
-			(Pet, uint) tuple = key;
-			Cycle cycle = value2;
-			bool flag = cycle.kvkE5ujx5JF() < Qk1gC4l4I8c && !cycle.Ya7E5LbiSRO() && ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(tuple.Item2, out value);
-			if (flag)
-			{
-				bool flag2 = !N28gtQnwnYa(cycle, value, Qk1gC4l4I8c);
-				if (!flag2)
-				{
-					bool flag3 = cycle.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c;
-					if (flag3)
-					{
-						uint item = tuple.Item2;
-						bool flag4 = ((item == 2856 || item == 2997 || item == 3268) ? true : false);
-						flag3 = flag4;
-					}
-					flag2 = flag3;
-				}
-				flag = flag2;
-			}
-			if (flag)
-			{
-				Dictionary<(Pet, uint), Cycle> fSVgwTxZ0VL = FSVgwTxZ0VL;
-				(Pet, uint) key2 = tuple;
-				Cycle cycle2 = cycle.zjZErz08mu1();
-				cycle2.iPJE50YWkX3(cycle.DDEE5HcO9vh() + 1);
-				cycle2.uMgE5Kig3V2(cycle.kvkE5ujx5JF() + 1);
-				fSVgwTxZ0VL[key2] = cycle2;
-			}
+			uint lastRound = cycle.kvkE5ujx5JF();
+			if (lastRound >= Qk1gC4l4I8c || cycle.Ya7E5LbiSRO() ||
+				!ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(key.Item2, out var definition))
+				continue;
+			if (N28gtQnwnYa(cycle, definition, Qk1gC4l4I8c) &&
+				!(lastRound + 1 == Qk1gC4l4I8c && key.Item2 is 2856 or 2997 or 3268))
+				continue;
+
+			var shifted = cycle.zjZErz08mu1();
+			shifted.iPJE50YWkX3(cycle.DDEE5HcO9vh() + 1);
+			shifted.uMgE5Kig3V2(lastRound + 1);
+			FSVgwTxZ0VL[key] = shifted;
 		}
 		dbmgCdBY10V = null;
 	}
+
+	private void AdvanceRound(uint round)
+	{
+		hgsgCDVLCB9 = 0;
+		if (Or5gCO4gyWT && Qk1gC4l4I8c + 1 == round &&
+			mg7gwsyPyhx.Result is { Finished: 0 } previousResult &&
+			!CombatBar.From(previousResult.CanCombat).CanAttack && !mg7gwsyPyhx.Bar.CanAttack &&
+			mg7gwsyPyhx.MyActive is { Died: false } active && active.Buffs.Any(buff => buff.Id == 11))
+			hgsgCDVLCB9 = active.Index;
+
+		zIxgwvC2J93(round);
+		jdbgCPZZttN.Clear();
+		if (Qk1gC4l4I8c != 0 && round > Qk1gC4l4I8c + 1)
+		{
+			FSVgwTxZ0VL.Clear();
+			IbigCgnD89N.Clear();
+			P2PgwfNvDim.Clear();
+		}
+		else
+		{
+			foreach (var (owner, action) in DmNgCK7ZCmd)
+				jdbgCPZZttN[owner] = action;
+		}
+
+		Qk1gC4l4I8c = round;
+		DmNgCK7ZCmd.Clear();
+		ogggCoQqABO.Clear();
+		C6MgCMlcRbJ.Clear();
+		enCgwztMXtA = null;
+		SIWgw1qKjSW.Clear();
+		foreach (var (key, _) in VdHgwA1tdgS.Where(entry => round - entry.Value > 1).ToArray())
+			VdHgwA1tdgS.Remove(key);
+		Or5gCO4gyWT = false;
+	}
+
 
 	public void ObserveRound(FightResult result, CombatCatalog? catalog = null, Func<AttackResInfo, int, bool>? isTimedContinuation = null, Func<AttackResInfo, int, bool>? isTimedStart = null, Func<AttackResInfo, int?>? qiYunLength = null)
 	{
@@ -3347,68 +2771,8 @@ public sealed class ContinuationMechanics
 		{
 			Begin();
 		}
-		if (Qk1gC4l4I8c == result.Round)
-		{
-			goto IL_02af;
-		}
-		int num;
-		if (Or5gCO4gyWT && Qk1gC4l4I8c + 1 == result.Round)
-		{
-			CombatResultInfo result2 = mg7gwsyPyhx.Result;
-			if (result2 != null && result2.Finished == 0 && !CombatBar.From(result2.CanCombat).CanAttack && !mg7gwsyPyhx.Bar.CanAttack)
-			{
-				SpiritState myActive = mg7gwsyPyhx.MyActive;
-				if (myActive != null && !myActive.Died && myActive.Buffs.Any((BuffInfo buffInfo) => buffInfo.Id == 11))
-				{
-					num = myActive.Index;
-					goto IL_0144;
-				}
-			}
-		}
-		num = 0;
-		goto IL_0144;
-		IL_0144:
-		hgsgCDVLCB9 = num;
-		zIxgwvC2J93(result.Round);
-		jdbgCPZZttN.Clear();
-		if (Qk1gC4l4I8c != 0 && result.Round > Qk1gC4l4I8c + 1)
-		{
-			FSVgwTxZ0VL.Clear();
-			IbigCgnD89N.Clear();
-			P2PgwfNvDim.Clear();
-		}
-		else
-		{
-			foreach (KeyValuePair<uint, (Pet, uint, byte)> item3 in DmNgCK7ZCmd)
-			{
-				jdbgCPZZttN[item3.Key] = item3.Value;
-			}
-		}
-		Qk1gC4l4I8c = result.Round;
-		DmNgCK7ZCmd.Clear();
-		ogggCoQqABO.Clear();
-		C6MgCMlcRbJ.Clear();
-		enCgwztMXtA = null;
-		SIWgw1qKjSW.Clear();
-		(Pet, uint)[] array = VdHgwA1tdgS.Where(delegate(KeyValuePair<(Pet, uint), uint> k)
-		{
-			uint qk1gC4l4I8c7 = Qk1gC4l4I8c;
-			KeyValuePair<(Pet, uint), uint> keyValuePair6 = k;
-			return qk1gC4l4I8c7 - keyValuePair6.Value > 1;
-		}).Select(delegate(KeyValuePair<(Pet, uint), uint> k)
-		{
-			KeyValuePair<(Pet, uint), uint> keyValuePair6 = k;
-			return keyValuePair6.Key;
-		}).ToArray();
-		(Pet, uint)[] array2 = array;
-		(Pet, uint)[] array3 = array2;
-		foreach ((Pet, uint) key in array3)
-		{
-			VdHgwA1tdgS.Remove(key);
-		}
-		Or5gCO4gyWT = false;
-		goto IL_02af;
-		IL_02af:
+		if (Qk1gC4l4I8c != result.Round)
+			AdvanceRound(result.Round);
 		dbmgCdBY10V = result.wi2gqyHa9Yj;
 		MkigC6aFiMM.Clear();
 		t3CgC8L2Af4.Clear();
@@ -3482,14 +2846,13 @@ public sealed class ContinuationMechanics
 		int num5 = ((mg7gwsyPyhx.State.WeatherEndRound > Qk1gC4l4I8c) ? mg7gwsyPyhx.State.WeatherId : 0);
 		for (int num6 = 0; num6 < array4.Length; num6++)
 		{
-			CallbackScope122_0 CS_0024_003C_003E8__locals369 = new CallbackScope122_0();
-			CS_0024_003C_003E8__locals369.z4xEOl9Vn0b = array4[num6];
-			if (xYBgtT3Q4Ec(CS_0024_003C_003E8__locals369.z4xEOl9Vn0b) && !array4.Take(num6).Any((AttackResInfo prev) => prev.SkillType == 2 && prev.OffenseId == CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.OffenseId))
+			var action = array4[num6];
+			if (xYBgtT3Q4Ec(action) && !array4.Take(num6).Any((AttackResInfo prev) => prev.SkillType == 2 && prev.OffenseId == action.OffenseId))
 			{
 				FightSettlementContext fightSettlementContext = dbmgCdBY10V;
-				if (fightSettlementContext == null || fightSettlementContext.xrRgUqoOviR(num6 + 1, CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.OffenseId, CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.OffenseIndex, CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.SkillId))
+				if (fightSettlementContext == null || fightSettlementContext.xrRgUqoOviR(num6 + 1, action.OffenseId, action.OffenseIndex, action.SkillId))
 				{
-					enCgwztMXtA = (new Pet(CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.OffenseId, CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.OffenseIndex), CS_0024_003C_003E8__locals369.z4xEOl9Vn0b.SkillId);
+					enCgwztMXtA = (new Pet(action.OffenseId, action.OffenseIndex), action.SkillId);
 					break;
 				}
 			}
@@ -3592,8 +2955,8 @@ public sealed class ContinuationMechanics
 		Readout readout = default(Readout);
 		foreach (FightBlock block in result.Blocks)
 		{
-			CallbackScope122_1 CS_0024_003C_003E8__locals400 = new CallbackScope122_1();
-			CS_0024_003C_003E8__locals400.uyTEOhHdT6M = this;
+			AttackResInfo? currentAction = null;
+			Pet currentPet = default;
 			int num16;
 			string text;
 			int valueOrDefault;
@@ -3603,8 +2966,8 @@ public sealed class ContinuationMechanics
 			if (!(block.Value is BuffAffect p_))
 			{
 				object value13 = block.Value;
-				CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 = value13 as AttackResInfo;
-				if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 == null)
+				currentAction = value13 as AttackResInfo;
+				if (currentAction == null)
 				{
 					continue;
 				}
@@ -3615,55 +2978,55 @@ public sealed class ContinuationMechanics
 					continue;
 				}
 				num16 = num5;
-				if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather != 0)
+				if (currentAction.Weather != 0)
 				{
-					num5 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather;
+					num5 = currentAction.Weather;
 				}
-				CS_0024_003C_003E8__locals400.FqgEOwEPELh = new Pet(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.OffenseId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.OffenseIndex);
-				if (!Cbqgtj10kyl(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 2 && (!BougwlhmBld(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U(), CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD(), CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId) || mg7gwsyPyhx.pgCgvcQMYPb(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U(), v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U())) != CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)))
+				currentPet = new Pet(currentAction.OffenseId, currentAction.OffenseIndex);
+				if (!Cbqgtj10kyl(currentPet.mwPErNYnf7U()) || (currentAction.SkillType == 2 && (!BougwlhmBld(currentPet.mwPErNYnf7U(), currentPet.VBQErkZ1GMD(), currentAction.SkillId) || mg7gwsyPyhx.pgCgvcQMYPb(currentAction, currentPet.mwPErNYnf7U(), v3EgC0ndTdd.GetValueOrDefault(currentPet.mwPErNYnf7U())) != currentAction.SkillId)))
 				{
 					continue;
 				}
-				text = JsonSerializer.Serialize(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+				text = JsonSerializer.Serialize(currentAction);
 				valueOrDefault = dictionary.GetValueOrDefault(text);
 				dictionary[text] = valueOrDefault + 1;
-				if (C6MgCMlcRbJ.Contains((text, valueOrDefault)) && Ye2gwGnkdGw(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+				if (C6MgCMlcRbJ.Contains((text, valueOrDefault)) && Ye2gwGnkdGw(currentAction))
 				{
-					(list ?? (list = new List<(AttackResInfo, int)>())).Add((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, num3));
+					(list ?? (list = new List<(AttackResInfo, int)>())).Add((currentAction, num3));
 				}
 				if (!ogggCoQqABO.TryGetValue((text, valueOrDefault), out var value14))
 				{
-					flag43 = jZPgwPVnXO9(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, array4.Take(num3 - 1));
-					if (!flag43 && !CraneResonanceMechanics.GJbghMV18fA(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && !VregwKgZGLw(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+					flag43 = jZPgwPVnXO9(currentAction, array4.Take(num3 - 1));
+					if (!flag43 && !CraneResonanceMechanics.GJbghMV18fA(currentAction) && !VregwKgZGLw(currentAction))
 					{
-						if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3496 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5 && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss)
+						if (currentAction != null && currentAction.SkillId == 3496 && currentAction.SkillType == 5 && !currentAction.IsMiss)
 						{
-							list2 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects;
+							list2 = currentAction.AttackAffects;
 							if (list2 != null && list2.Count == 0)
 							{
 								goto IL_589b;
 							}
 						}
-						if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3599 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5 && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss)
+						if (currentAction != null && currentAction.SkillId == 3599 && currentAction.SkillType == 5 && !currentAction.IsMiss)
 						{
-							list2 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects;
+							list2 = currentAction.AttackAffects;
 							if (list2 != null && list2.Count == 0)
 							{
 								goto IL_589b;
 							}
 						}
-						int num17 = ((v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()) == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD() && olvgCETFpRv.GetValueOrDefault(CS_0024_003C_003E8__locals400.FqgEOwEPELh) > 0) ? 1 : 0);
+						int num17 = ((v3EgC0ndTdd.GetValueOrDefault(currentPet.mwPErNYnf7U()) == currentPet.VBQErkZ1GMD() && olvgCETFpRv.GetValueOrDefault(currentPet) > 0) ? 1 : 0);
 						flag44 = (byte)num17 != 0;
 						if (flag44)
 						{
-							flag36 = DawnGuardMechanics.McDgRmMJH3j(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, sTjgCYyKNIA);
+							flag36 = DawnGuardMechanics.McDgRmMJH3j(currentAction, sTjgCYyKNIA);
 							if (flag36.HasValue)
 							{
 								flag37 = flag36 == true;
-								if (FSVgwTxZ0VL.TryGetValue((CS_0024_003C_003E8__locals400.FqgEOwEPELh, 2106u), out value12))
+								if (FSVgwTxZ0VL.TryGetValue((currentPet, 2106u), out value12))
 								{
 									Dictionary<(Pet, uint), Cycle> fSVgwTxZ0VL2 = FSVgwTxZ0VL;
-									(Pet, uint) key7 = (CS_0024_003C_003E8__locals400.FqgEOwEPELh, 2106u);
+									(Pet, uint) key7 = (currentPet, 2106u);
 									Cycle cycle2 = value12.zjZErz08mu1();
 									cycle2.zJkE5qTCFfs(!flag37);
 									fSVgwTxZ0VL2[key7] = cycle2;
@@ -3674,9 +3037,9 @@ public sealed class ContinuationMechanics
 						int num18 = ((combatResInfo != null && combatResInfo.Finished == 0) ? 1 : 0);
 						flag46 = (byte)num18 != 0;
 						int num19;
-						if (!(flag46 && flag44) || !Sh3gtkqviDJ(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId) || !QlagtpL8PAN(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || !Cbqgtj10kyl(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId) || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() || v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId) != CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex || olvgCETFpRv.GetValueOrDefault(new Pet(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex)) <= 0 || DmNgCK7ZCmd.ContainsKey(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()) || array4.Count(delegate(AttackResInfo x)
+						if (!(flag46 && flag44) || !Sh3gtkqviDJ(currentAction.SkillId) || !QlagtpL8PAN(currentAction) || !Cbqgtj10kyl(currentAction.DefenseId) || currentAction.DefenseId == currentPet.mwPErNYnf7U() || v3EgC0ndTdd.GetValueOrDefault(currentAction.DefenseId) != currentAction.DefenseIndex || olvgCETFpRv.GetValueOrDefault(new Pet(currentAction.DefenseId, currentAction.DefenseIndex)) <= 0 || DmNgCK7ZCmd.ContainsKey(currentPet.mwPErNYnf7U()) || array4.Count(delegate(AttackResInfo x)
 						{
-							if (x.OffenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U())
+							if (x.OffenseId == currentPet.mwPErNYnf7U())
 							{
 								byte skillType = x.SkillType;
 								if (skillType >= 1)
@@ -3690,9 +3053,9 @@ public sealed class ContinuationMechanics
 						{
 							num19 = 0;
 						}
-						else if (!FSVgwTxZ0VL.TryGetValue((CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId), out value2) || value2.kvkE5ujx5JF() + 1 < Qk1gC4l4I8c || !ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId, out value3) || r50gtRuHDhE(value2, value3))
+						else if (!FSVgwTxZ0VL.TryGetValue((currentPet, currentAction.SkillId), out value2) || value2.kvkE5ujx5JF() + 1 < Qk1gC4l4I8c || !ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(currentAction.SkillId, out value3) || r50gtRuHDhE(value2, value3))
 						{
-							num19 = ((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId != 3038) ? 1 : ((num16 != 10 && FUWgCHKpmD1.TryGetValue(CS_0024_003C_003E8__locals400.FqgEOwEPELh, out var value15) && value15 + 1 >= Qk1gC4l4I8c && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImdebuff == 0) ? (((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImbuff & CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.OtherImbuff & 0x8000) != 0) ? 1 : 0) : 0));
+							num19 = ((currentAction.SkillId != 3038) ? 1 : ((num16 != 10 && FUWgCHKpmD1.TryGetValue(currentPet, out var value15) && value15 + 1 >= Qk1gC4l4I8c && currentAction != null && currentAction.Weather == 0 && currentAction.SkillBgFlag == 0 && currentAction.MyImdebuff == 0) ? (((currentAction.MyImbuff & currentAction.OtherImbuff & 0x8000) != 0) ? 1 : 0) : 0));
 						}
 						else
 						{
@@ -3701,11 +3064,11 @@ public sealed class ContinuationMechanics
 						flag3 = (byte)num19 != 0;
 						if (flag3)
 						{
-							vqJgCr12klh.Add(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+							vqJgCr12klh.Add(currentAction);
 						}
-						if (flag46 && flag44 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.Count == 0 && (WtRgwbUiFSg(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || bP3gwylk0io(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3)) && !DmNgCK7ZCmd.ContainsKey(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()) && array4.Count(delegate(AttackResInfo x)
+						if (flag46 && flag44 && currentAction.AttackAffects.Count == 0 && (WtRgwbUiFSg(currentAction) || bP3gwylk0io(currentAction)) && !DmNgCK7ZCmd.ContainsKey(currentPet.mwPErNYnf7U()) && array4.Count(delegate(AttackResInfo x)
 						{
-							if (x.OffenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U())
+							if (x.OffenseId == currentPet.mwPErNYnf7U())
 							{
 								byte skillType = x.SkillType;
 								if (skillType >= 1)
@@ -3717,43 +3080,43 @@ public sealed class ContinuationMechanics
 							return false;
 						}) == 1)
 						{
-							vqJgCr12klh.Add(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+							vqJgCr12klh.Add(currentAction);
 						}
-						flag5 = CombatModel.t4ggvr3bS3v(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
-						flag6 = spvgtUy0MTh(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || Y3Ggt2Twnrc(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+						flag5 = CombatModel.t4ggvr3bS3v(currentAction);
+						flag6 = spvgtUy0MTh(currentAction) || Y3Ggt2Twnrc(currentAction);
 						int num24;
-						if (!Gl2gCcc9qm1.Contains(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+						if (!Gl2gCcc9qm1.Contains(currentAction))
 						{
-							b = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType;
-							num24 = (((b >= 2 && b <= 4) || ocMgw4Er2Ny(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3)) ? 1 : 0);
+							b = currentAction.SkillType;
+							num24 = (((b >= 2 && b <= 4) || ocMgw4Er2Ny(currentAction)) ? 1 : 0);
 						}
 						else
 						{
 							num24 = 0;
 						}
 						flag7 = (byte)num24 != 0;
-						if (flag7 && TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+						if (flag7 && TK7gtNmqH78(currentAction))
 						{
 							tuple2 = enCgwztMXtA;
 							if (tuple2.HasValue)
 							{
 								tuple5 = tuple2.GetValueOrDefault();
-								if (tuple5.Item1 == CS_0024_003C_003E8__locals400.FqgEOwEPELh && tuple5.Item2 == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId && DmNgCK7ZCmd.TryGetValue(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U(), out value11) && value11.Item1 == CS_0024_003C_003E8__locals400.FqgEOwEPELh && value11.Item3 == 1)
+								if (tuple5.Item1 == currentPet && tuple5.Item2 == currentAction.SkillId && DmNgCK7ZCmd.TryGetValue(currentPet.mwPErNYnf7U(), out value11) && value11.Item1 == currentPet && value11.Item3 == 1)
 								{
-									DmNgCK7ZCmd[CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()] = (CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType);
+									DmNgCK7ZCmd[currentPet.mwPErNYnf7U()] = (currentPet, currentAction.SkillId, currentAction.SkillType);
 									goto IL_10b8;
 								}
 							}
 						}
 						if (flag7)
 						{
-							DmNgCK7ZCmd.TryAdd(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U(), (CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType));
+							DmNgCK7ZCmd.TryAdd(currentPet.mwPErNYnf7U(), (currentPet, currentAction.SkillId, currentAction.SkillType));
 						}
 						goto IL_10b8;
 					}
 					goto IL_589b;
 				}
-				MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = value14;
+				MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = value14;
 				if (!value14.Ky3ELo3V58u())
 				{
 					continue;
@@ -3765,7 +3128,7 @@ public sealed class ContinuationMechanics
 				}
 				foreach (var (attackResInfo2, item) in list)
 				{
-					if (attackResInfo2.OffenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() && attackResInfo2.OffenseIndex == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD())
+					if (attackResInfo2.OffenseId == currentPet.mwPErNYnf7U() && attackResInfo2.OffenseIndex == currentPet.VBQErkZ1GMD())
 					{
 						a0AgCSVdxKq.Add(item);
 					}
@@ -3779,7 +3142,7 @@ public sealed class ContinuationMechanics
 			goto IL_223f;
 			IL_589b:
 			readout = new Readout(0, P_1: true, P_2: false, P_3: false, P_4: true, flag43);
-			MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = readout;
+			MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = readout;
 			ogggCoQqABO[(text, valueOrDefault)] = readout;
 			goto IL_5aa7;
 			IL_5aa7:
@@ -3787,7 +3150,7 @@ public sealed class ContinuationMechanics
 			{
 				continue;
 			}
-			foreach (AttackAffect attackAffect in CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects)
+			foreach (AttackAffect attackAffect in currentAction.AttackAffects)
 			{
 				Pet pet4 = new Pet(attackAffect.Id, attackAffect.Index);
 				if (attackAffect.IsPp && attackAffect.PpVar.Length >= 4)
@@ -3796,13 +3159,13 @@ public sealed class ContinuationMechanics
 				}
 				if (attackAffect.HpVar.HitTimes > 0 || (!attackAffect.IsPp && attackAffect.HpVar.HpV != 0))
 				{
-					AifgwIVOv2Q(pet4, attackAffect.HpVar.HpLeft, num3, attackAffect, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+					AifgwIVOv2Q(pet4, attackAffect.HpVar.HpLeft, num3, attackAffect, currentAction);
 				}
 				if (attackAffect.HasAllHp)
 				{
 					for (int num25 = 0; num25 < attackAffect.AllSpiritsHp.Count; num25++)
 					{
-						AifgwIVOv2Q(new Pet(attackAffect.Id, (byte)(num25 + 1)), attackAffect.AllSpiritsHp[num25], num3, attackAffect, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, P_5: true);
+						AifgwIVOv2Q(new Pet(attackAffect.Id, (byte)(num25 + 1)), attackAffect.AllSpiritsHp[num25], num3, attackAffect, currentAction, P_5: true);
 					}
 				}
 			}
@@ -3812,25 +3175,25 @@ public sealed class ContinuationMechanics
 			{
 				nMegCbQ6ADd[tuple3] = (Qk1gC4l4I8c, tuple4.Item1);
 			}
-			object obj = ((flag5 && (object)value6 != null && !flag14 && (flag10 || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5 || flag15)) ? xRggwdjAD5a(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, value5, value6) : null);
+			object obj = ((flag5 && (object)value6 != null && !flag14 && (flag10 || currentAction.SkillType == 5 || flag15)) ? xRggwdjAD5a(currentAction, value5, value6) : null);
 			continuationRefund = (ContinuationRefund)obj;
 			if ((object)continuationRefund != null || (flag5 && flag15))
 			{
 				flag22 = true;
 			}
-			else if (flag5 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2106 && (object)value6 != null && !flag14 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && (flag10 || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5))
+			else if (flag5 && currentAction.SkillId == 2106 && (object)value6 != null && !flag14 && !TK7gtNmqH78(currentAction) && (flag10 || currentAction.SkillType == 5))
 			{
-				if (!kpBgttksG68(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, new Pet(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex), P_2: true))
+				if (!kpBgttksG68(currentAction, new Pet(currentAction.DefenseId, currentAction.DefenseIndex), P_2: true))
 				{
 					if (flag46 && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !value6.nOKE5cbLWer() && value6.MfkE5WpIqXi())
 					{
 						pet2 = value6.w3XE5VU1Fbo();
-						pet3 = new Pet(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex);
+						pet3 = new Pet(currentAction.DefenseId, currentAction.DefenseIndex);
 						Pet? pet5 = pet2;
 						Pet pet6 = pet3;
-						if (pet5.HasValue && pet5.GetValueOrDefault() == pet6 && v3EgC0ndTdd.GetValueOrDefault(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId) == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsHurt && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss)
+						if (pet5.HasValue && pet5.GetValueOrDefault() == pet6 && v3EgC0ndTdd.GetValueOrDefault(currentAction.DefenseId) == currentAction.DefenseIndex && currentAction != null && currentAction.SkillType == 1 && currentAction.Weather == 0 && currentAction.SkillBgFlag == 0 && currentAction.IsHurt && !currentAction.IsMiss)
 						{
-							flag22 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.All((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId && f.Index == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex && f.PpVar.Length == 4 && f.PpVar.All((byte b2) => b2 == 0));
+							flag22 = currentAction.AttackAffects.All((AttackAffect f) => f.Id == currentAction.DefenseId && f.Index == currentAction.DefenseIndex && f.PpVar.Length == 4 && f.PpVar.All((byte b2) => b2 == 0));
 							goto IL_1bc8;
 						}
 					}
@@ -3849,32 +3212,32 @@ public sealed class ContinuationMechanics
 			IL_2a1b:
 			if (!flag34 || flag33 || !(!flag6 || flag14))
 			{
-				if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5 && ((!flag6 && (flag14 || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2683)) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 195 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.Count == 0 && ((object)value6 == null || flag14))))
+				if (currentAction.SkillType == 5 && ((!flag6 && (flag14 || currentAction.SkillId == 2683)) || (currentAction.SkillId == 195 && currentAction.AttackAffects.Count == 0 && ((object)value6 == null || flag14))))
 				{
-					flag4 = flag14 && !flag6 && (object)value6 != null && !value6.UNeE5ihGVQJ() && !value6.nOKE5cbLWer() && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.Count == 0;
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: true, P_2: false, flag4, P_4: true);
+					flag4 = flag14 && !flag6 && (object)value6 != null && !value6.UNeE5ihGVQJ() && !value6.nOKE5cbLWer() && currentAction.AttackAffects.Count == 0;
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: true, P_2: false, flag4, P_4: true);
 				}
-				else if (XfggtfwTDCZ(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+				else if (XfggtfwTDCZ(currentAction) && !TK7gtNmqH78(currentAction))
 				{
 					Dictionary<(Pet, uint), Cycle> fSVgwTxZ0VL3 = FSVgwTxZ0VL;
 					(Pet, uint) key8 = tuple3;
 					uint qk1gC4l4I8c = Qk1gC4l4I8c;
 					uint qk1gC4l4I8c2 = Qk1gC4l4I8c;
 					fSVgwTxZ0VL3[key8] = new Cycle(qk1gC4l4I8c, qk1gC4l4I8c2, 3, 3, P_4: false, P_5: true);
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(3, P_1: true, P_2: false);
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(3, P_1: true, P_2: false);
 				}
-				else if (F2SgwoKQOhX(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, value6, Qk1gC4l4I8c) && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+				else if (F2SgwoKQOhX(currentAction, value6, Qk1gC4l4I8c) && !TK7gtNmqH78(currentAction))
 				{
 					Dictionary<(Pet, uint), Cycle> fSVgwTxZ0VL4 = FSVgwTxZ0VL;
 					(Pet, uint) key9 = tuple3;
 					uint p_2 = value6?.DDEE5HcO9vh() ?? Qk1gC4l4I8c;
 					uint qk1gC4l4I8c3 = Qk1gC4l4I8c;
 					fSVgwTxZ0VL4[key9] = new Cycle(p_2, qk1gC4l4I8c3, 3, 3);
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(3, P_1: true, P_2: false);
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(3, P_1: true, P_2: false);
 				}
 				else if (flag33 && value5.qdjgtGulHfe() && (object)value6 != null && !flag14)
 				{
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: false, P_2: false);
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: false, P_2: false);
 				}
 				else if (flag33 && value5.f5QgtM8dZwZ() && !((object)value6 == null || flag14) && value6.DDEE5HcO9vh() < Qk1gC4l4I8c)
 				{
@@ -3886,7 +3249,7 @@ public sealed class ContinuationMechanics
 					cycle3.YgBE56BIEUm(num15);
 					cycle3.LJGE5SG7hx9(num15);
 					fSVgwTxZ0VL5[key10] = cycle3;
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(num15, P_1: false, P_2: false);
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(num15, P_1: false, P_2: false);
 				}
 				else if (flag33)
 				{
@@ -3897,36 +3260,36 @@ public sealed class ContinuationMechanics
 					}
 					else if (qiYunLength == null)
 					{
-						List<SpiritState> source = ((CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() != mg7gwsyPyhx.MyUin) ? mg7gwsyPyhx.MySpirits : mg7gwsyPyhx.RivalSpirits);
+						List<SpiritState> source = ((currentPet.mwPErNYnf7U() != mg7gwsyPyhx.MyUin) ? mg7gwsyPyhx.MySpirits : mg7gwsyPyhx.RivalSpirits);
 						num26 = GangQiPolicy.QiYunLength(source.Sum((SpiritState sp) => sp.GangB));
 					}
 					else
 					{
-						num26 = qiYunLength(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+						num26 = qiYunLength(currentAction);
 					}
 					num11 = num26;
 					uint qk1gC4l4I8c4 = Qk1gC4l4I8c;
 					uint qk1gC4l4I8c5 = Qk1gC4l4I8c;
-					bool p_3 = Jtbgw67rBK0(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+					bool p_3 = Jtbgw67rBK0(currentAction);
 					int? p_4 = num11;
-					bool p_5 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3633 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 100 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyProxy > 0 && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss;
-					bool p_6 = flag3 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
-					bool p_7 = bP3gwylk0io(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || F05gwgqutVa(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
-					Pet? p_8 = ((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2106) ? new Pet?(new Pet(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex)) : ((Pet?)null));
-					value6 = new Cycle(qk1gC4l4I8c4, qk1gC4l4I8c5, 1, 1, P_4: false, p_3, p_4, p_5, p_6, p_7, p_8, HIWgtCEv9ZR(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3), pjMgwiQ23Ys(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, array4, CS_0024_003C_003E8__locals400.FqgEOwEPELh, value6, flag14, flag16));
+					bool p_5 = currentAction != null && currentAction.SkillId == 3633 && currentAction.Weather == 100 && currentAction.MyProxy > 0 && !currentAction.IsMiss;
+					bool p_6 = flag3 && !TK7gtNmqH78(currentAction);
+					bool p_7 = bP3gwylk0io(currentAction) || F05gwgqutVa(currentAction);
+					Pet? p_8 = ((currentAction.SkillId == 2106) ? new Pet?(new Pet(currentAction.DefenseId, currentAction.DefenseIndex)) : ((Pet?)null));
+					value6 = new Cycle(qk1gC4l4I8c4, qk1gC4l4I8c5, 1, 1, P_4: false, p_3, p_4, p_5, p_6, p_7, p_8, HIWgtCEv9ZR(currentAction), pjMgwiQ23Ys(currentAction, array4, currentPet, value6, flag14, flag16));
 					FSVgwTxZ0VL[tuple3] = value6;
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(1, P_1: false, P_2: false, P_3: false, P_4: false, P_5: false, value6.VxdE5BPuYoK().HasValue ? dFfgw7OqBo2(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) : ((int?)null));
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(1, P_1: false, P_2: false, P_3: false, P_4: false, P_5: false, value6.VxdE5BPuYoK().HasValue ? dFfgw7OqBo2(currentAction) : ((int?)null));
 				}
 				else if ((object)value6 != null && flag6 && flag23 && !flag14 && (!value6.UNeE5ihGVQJ() || flag32))
 				{
 					int num27 = ((!flag13 || flag34) ? ((int)(Qk1gC4l4I8c - value6.DDEE5HcO9vh() + 1)) : (value6.DasE5G47ULA() + ((Qk1gC4l4I8c > value6.kvkE5ujx5JF()) ? 1 : 0)));
 					num13 = num27;
-					flag35 = value6.nOKE5cbLWer() || G82gwFVDul3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, array4, CS_0024_003C_003E8__locals400.FqgEOwEPELh, value6);
+					flag35 = value6.nOKE5cbLWer() || G82gwFVDul3(currentAction, array4, currentPet, value6);
 					if (value6.kvkE5ujx5JF() == Qk1gC4l4I8c)
 					{
 						num13 = value6.SRFE5MUEqtm();
 					}
-					int num28 = ((value5.jaHgmhYiKSU() == ContinuationTimingBasis.SuccessfulHits && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss) ? value6.DasE5G47ULA() : num13);
+					int num28 = ((value5.jaHgmhYiKSU() == ContinuationTimingBasis.SuccessfulHits && currentAction.IsMiss) ? value6.DasE5G47ULA() : num13);
 					num12 = num28;
 					Cycle cycle4 = value6.zjZErz08mu1();
 					cycle4.uMgE5Kig3V2(Qk1gC4l4I8c);
@@ -3934,11 +3297,11 @@ public sealed class ContinuationMechanics
 					cycle4.LJGE5SG7hx9(num13);
 					cycle4.YdFE5r0mGtR(flag35);
 					cycle4.hPAE5j9SAG2(null);
-					cycle4.RO7E58OR4E9(((object)continuationRefund != null && continuationRefund.FNogmdhUdGI()) || Jtbgw67rBK0(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3805 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 16 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 6 && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss));
+					cycle4.RO7E58OR4E9(((object)continuationRefund != null && continuationRefund.FNogmdhUdGI()) || Jtbgw67rBK0(currentAction) || (currentAction != null && currentAction.SkillId == 3805 && currentAction.Weather == 16 && currentAction.SkillBgFlag == 6 && !currentAction.IsMiss));
 					cycle4.cPbE5FgkKq1(P_0: false);
 					value6 = cycle4;
 					FSVgwTxZ0VL[tuple3] = value6;
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout((!flag35) ? num13 : 0, P_1: true, flag35, P_3: false, P_4: false, P_5: false, (flag35 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2041) ? dFfgw7OqBo2(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) : ((int?)null));
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout((!flag35) ? num13 : 0, P_1: true, flag35, P_3: false, P_4: false, P_5: false, (flag35 && currentAction.SkillId == 2041) ? dFfgw7OqBo2(currentAction) : ((int?)null));
 				}
 				else if (!((object)value6 != null && value6.kvkE5ujx5JF() == Qk1gC4l4I8c && flag6))
 				{
@@ -3949,11 +3312,11 @@ public sealed class ContinuationMechanics
 						uint p_9 = Qk1gC4l4I8c - 1;
 						uint qk1gC4l4I8c6 = Qk1gC4l4I8c;
 						fSVgwTxZ0VL6[key11] = new Cycle(p_9, qk1gC4l4I8c6, 2, 2);
-						MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(2, P_1: true, P_2: false);
+						MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(2, P_1: true, P_2: false);
 					}
 					else if (flag19)
 					{
-						MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: true, P_2: true, P_3: false, P_4: true);
+						MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: true, P_2: true, P_3: false, P_4: true);
 					}
 					else if (!flag23)
 					{
@@ -3967,57 +3330,57 @@ public sealed class ContinuationMechanics
 						{
 							num29 = 0;
 						}
-						int num30 = (((num29 & (flag44 ? 1 : 0)) != 0 && CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && (object)value6 != null && !value6.nOKE5cbLWer() && !value6.UNeE5ihGVQJ() && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag14 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1) ? 1 : 0);
-						if ((num30 & (flag6 ? 1 : 0)) != 0 && !flag16 && !abbgt9aOLJ3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && mg7gwsyPyhx.GetActionRequestTracker().HasDifferentRequest(Qk1gC4l4I8c, CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD(), CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId) && !(value5.jaHgmhYiKSU() != ContinuationTimingBasis.ObservedExecutions || flag34) && !value5.qdjgtGulHfe() && !value5.f5QgtM8dZwZ())
+						int num30 = (((num29 & (flag44 ? 1 : 0)) != 0 && currentPet.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && (object)value6 != null && !value6.nOKE5cbLWer() && !value6.UNeE5ihGVQJ() && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag14 && currentAction.SkillType == 1) ? 1 : 0);
+						if ((num30 & (flag6 ? 1 : 0)) != 0 && !flag16 && !abbgt9aOLJ3(currentAction) && mg7gwsyPyhx.GetActionRequestTracker().HasDifferentRequest(Qk1gC4l4I8c, currentPet.VBQErkZ1GMD(), currentAction.SkillId) && !(value5.jaHgmhYiKSU() != ContinuationTimingBasis.ObservedExecutions || flag34) && !value5.qdjgtGulHfe() && !value5.f5QgtM8dZwZ())
 						{
-							SIWgw1qKjSW.TryAdd(tuple3, new PartialCast(value6, (text, valueOrDefault), CS_0024_003C_003E8__locals400.mmBEOCO4Mi3));
-							MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: true, P_2: true, P_3: false, P_4: true);
+							SIWgw1qKjSW.TryAdd(tuple3, new PartialCast(value6, (text, valueOrDefault), currentAction));
+							MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: true, P_2: true, P_3: false, P_4: true);
 						}
 						else if ((object)value6 != null && flag6)
 						{
-							MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: false, P_2: true);
+							MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: false, P_2: true);
 						}
 					}
 					else
 					{
-						MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: true, P_2: true);
+						MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: true, P_2: true);
 					}
 				}
 				else
 				{
-					MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout((!value6.nOKE5cbLWer()) ? value6.SRFE5MUEqtm() : 0, value6.SRFE5MUEqtm() > 1 || flag23, value6.nOKE5cbLWer());
+					MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout((!value6.nOKE5cbLWer()) ? value6.SRFE5MUEqtm() : 0, value6.SRFE5MUEqtm() > 1 || flag23, value6.nOKE5cbLWer());
 				}
 			}
 			else
 			{
-				MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: true, P_2: false, P_3: false, P_4: true);
+				MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: true, P_2: false, P_3: false, P_4: true);
 			}
 			if (value5.jaHgmhYiKSU() == ContinuationTimingBasis.Unknown && (flag6 || flag23))
 			{
-				MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, flag23, P_2: true, P_3: false, MkigC6aFiMM.GetValueOrDefault((num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)).iChELPvZaBU());
+				MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, flag23, P_2: true, P_3: false, MkigC6aFiMM.GetValueOrDefault((num3, currentPet, currentAction.SkillId)).iChELPvZaBU());
 			}
 			if (value5.YpdgmQYmQsQ() == ContinuationDecision.Continue)
 			{
 				flag12 = true;
 			}
-			else if (bP3gwylk0io(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+			else if (bP3gwylk0io(currentAction))
 			{
 				flag12 = true;
 			}
 			else
 			{
-				flag12 = A0wgwcUC5vr(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+				flag12 = A0wgwcUC5vr(currentAction);
 			}
 			if (flag33)
 			{
 				VdHgwA1tdgS.Remove(tuple3);
-				if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2443)
+				if (currentAction.SkillId == 2443)
 				{
-					flag12 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 22 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 6 && num16 != 22;
+					flag12 = currentAction.Weather == 22 && currentAction.SkillBgFlag == 6 && num16 != 22;
 				}
-				if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3242 && flag46)
+				if (currentAction.SkillId == 3242 && flag46)
 				{
-					array6 = array4.Where((AttackResInfo x) => x.OffenseId == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId && x.OffenseIndex == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex && CS_0024_003C_003E8__locals400.uyTEOhHdT6M.ocMgw4Er2Ny(x)).Take(2).ToArray();
+					array6 = array4.Where((AttackResInfo x) => x.OffenseId == currentAction.DefenseId && x.OffenseIndex == currentAction.DefenseIndex && this.ocMgw4Er2Ny(x)).Take(2).ToArray();
 					if (array6.Length == 1)
 					{
 						num10 = Array.IndexOf(array4, array6[0]) + 1;
@@ -4027,17 +3390,17 @@ public sealed class ContinuationMechanics
 							CombatCatalog combatCatalog = sTjgCYyKNIA;
 							if (combatCatalog != null && combatCatalog.Skill(array6[0].SkillId)?.DamageType == 3)
 							{
-								P2PgwfNvDim.Add(CS_0024_003C_003E8__locals400.FqgEOwEPELh);
+								P2PgwfNvDim.Add(currentPet);
 							}
-							int num31 = (P2PgwfNvDim.Contains(CS_0024_003C_003E8__locals400.FqgEOwEPELh) ? ((num3 < num10) ? 1 : 0) : 0);
+							int num31 = (P2PgwfNvDim.Contains(currentPet) ? ((num3 < num10) ? 1 : 0) : 0);
 							flag12 = (byte)num31 != 0;
 						}
 					}
 				}
 			}
-			if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss)
+			if (currentAction.IsMiss)
 			{
-				if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 140)
+				if (currentAction.SkillId == 140)
 				{
 					goto IL_25e1;
 				}
@@ -4055,28 +3418,28 @@ public sealed class ContinuationMechanics
 			goto IL_4047;
 			IL_1bc8:
 			int num35;
-			if (!flag5 || flag22 || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss || Y3Ggt2Twnrc(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+			if (!flag5 || flag22 || currentAction.IsMiss || Y3Ggt2Twnrc(currentAction))
 			{
-				int num33 = ((TwinIceMechanics.Gp7H4pQCmfo(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && (object)value6 != null && !(value6.nOKE5cbLWer() || flag14) && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3)) ? 1 : 0);
+				int num33 = ((TwinIceMechanics.Gp7H4pQCmfo(currentAction) && (object)value6 != null && !(value6.nOKE5cbLWer() || flag14) && !TK7gtNmqH78(currentAction)) ? 1 : 0);
 				flag24 = (byte)(num33 & (flag10 ? 1 : 0)) != 0;
-				int num34 = ((flag46 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2733 && QlagtpL8PAN(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && (object)value6 != null && !value6.UNeE5ihGVQJ() && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
-				if ((num34 & (flag10 ? 1 : 0)) != 0 && DmNgCK7ZCmd.ContainsKey(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()) && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+				int num34 = ((flag46 && currentAction.SkillId == 2733 && QlagtpL8PAN(currentAction) && (object)value6 != null && !value6.UNeE5ihGVQJ() && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
+				if ((num34 & (flag10 ? 1 : 0)) != 0 && DmNgCK7ZCmd.ContainsKey(currentPet.mwPErNYnf7U()) && !TK7gtNmqH78(currentAction))
 				{
-					spiritState = gRRgtZ5hfbe(CS_0024_003C_003E8__locals400.FqgEOwEPELh);
+					spiritState = gRRgtZ5hfbe(currentPet);
 					if (spiritState != null && spiritState.MaxHp > 0)
 					{
-						num35 = ((olvgCETFpRv.GetValueOrDefault(CS_0024_003C_003E8__locals400.FqgEOwEPELh) == spiritState.MaxHp) ? 1 : 0);
+						num35 = ((olvgCETFpRv.GetValueOrDefault(currentPet) == spiritState.MaxHp) ? 1 : 0);
 						goto IL_1dd0;
 					}
 				}
 				num35 = 0;
 				goto IL_1dd0;
 			}
-			MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)] = new Readout(0, P_1: false, P_2: false, P_3: false, P_4: true);
+			MkigC6aFiMM[(num3, currentPet, currentAction.SkillId)] = new Readout(0, P_1: false, P_2: false, P_3: false, P_4: true);
 			goto IL_5aa7;
 			IL_25e1:
 			FSVgwTxZ0VL.Remove(tuple3);
-			if (flag33 && (value5.YpdgmQYmQsQ() == ContinuationDecision.Unknown || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 1868) && (abbgt9aOLJ3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || flag16))
+			if (flag33 && (value5.YpdgmQYmQsQ() == ContinuationDecision.Unknown || currentAction.SkillId == 1868) && (abbgt9aOLJ3(currentAction) || flag16))
 			{
 				VdHgwA1tdgS[tuple3] = Qk1gC4l4I8c;
 			}
@@ -4089,23 +3452,23 @@ public sealed class ContinuationMechanics
 			}
 			else
 			{
-				(Pet, uint, byte) valueOrDefault2 = DmNgCK7ZCmd.GetValueOrDefault(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U());
+				(Pet, uint, byte) valueOrDefault2 = DmNgCK7ZCmd.GetValueOrDefault(currentPet.mwPErNYnf7U());
 				pet = valueOrDefault2.Item1;
 				num9 = valueOrDefault2.Item2;
 				b = valueOrDefault2.Item3;
-				pet3 = CS_0024_003C_003E8__locals400.FqgEOwEPELh;
-				key6 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId;
-				value4 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType;
+				pet3 = currentPet;
+				key6 = currentAction.SkillId;
+				value4 = currentAction.SkillType;
 				num36 = ((pet == pet3 && num9 == key6) ? ((b == value4) ? 1 : 0) : 0);
 			}
 			flag8 = (byte)num36 != 0;
-			if (flag8 && flag44 && flag6 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3189 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && !flag5)
+			if (flag8 && flag44 && flag6 && currentAction != null && currentAction.SkillId == 3189 && currentAction.SkillType == 1 && !flag5)
 			{
-				FSVgwTxZ0VL.Remove((CS_0024_003C_003E8__locals400.FqgEOwEPELh, 3188u));
+				FSVgwTxZ0VL.Remove((currentPet, 3188u));
 			}
-			if (flag8 && flag44 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3263 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss && (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImbuff & 0x8000) != 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.Any(delegate(AttackAffect f)
+			if (flag8 && flag44 && currentAction != null && currentAction.SkillId == 3263 && currentAction.SkillType == 1 && !currentAction.IsMiss && (currentAction.MyImbuff & 0x8000) != 0 && currentAction.AttackAffects.Any(delegate(AttackAffect f)
 			{
-				if (f.Id == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() && f.Index == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD())
+				if (f.Id == currentPet.mwPErNYnf7U() && f.Index == currentPet.VBQErkZ1GMD())
 				{
 					HpVar hpVar = f.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -4117,17 +3480,17 @@ public sealed class ContinuationMechanics
 				return false;
 			}))
 			{
-				IbigCgnD89N[CS_0024_003C_003E8__locals400.FqgEOwEPELh] = Qk1gC4l4I8c;
+				IbigCgnD89N[currentPet] = Qk1gC4l4I8c;
 			}
-			if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 2)
+			if (currentAction.SkillType == 2)
 			{
-				key6 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId;
+				key6 = currentAction.SkillId;
 				if (key6 >= 1 && key6 <= 6)
 				{
-					wNcgwVLZVSZ(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U(), (byte)CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId);
+					wNcgwVLZVSZ(currentPet.mwPErNYnf7U(), (byte)currentAction.SkillId);
 				}
 			}
-			value4 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType;
+			value4 = currentAction.SkillType;
 			if (value4 == 1)
 			{
 				flag9 = true;
@@ -4141,18 +3504,18 @@ public sealed class ContinuationMechanics
 				}
 				flag9 = true;
 			}
-			if (ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId, out value5) && (flag44 || (value5.mFPgtuQElVi() && olvgCETFpRv.GetValueOrDefault(CS_0024_003C_003E8__locals400.FqgEOwEPELh) > 0 && FSVgwTxZ0VL.ContainsKey((CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)))))
+			if (ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(currentAction.SkillId, out value5) && (flag44 || (value5.mFPgtuQElVi() && olvgCETFpRv.GetValueOrDefault(currentPet) > 0 && FSVgwTxZ0VL.ContainsKey((currentPet, currentAction.SkillId)))))
 			{
-				tuple3 = (CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId);
+				tuple3 = (currentPet, currentAction.SkillId);
 				FSVgwTxZ0VL.TryGetValue(tuple3, out value6);
-				if (!(!flag2 && flag44) || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 == null || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId != 2997 || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType != 5 || !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsHurt || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss || !aCLgwUXVjdY(value6))
+				if (!(!flag2 && flag44) || currentAction == null || currentAction.SkillId != 2997 || currentAction.SkillType != 5 || !currentAction.IsHurt || currentAction.IsMiss || !aCLgwUXVjdY(value6))
 				{
-					flag10 = (DmNgCK7ZCmd.TryGetValue(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U(), out value7) && (value7.Item1 != CS_0024_003C_003E8__locals400.FqgEOwEPELh || value7.Item2 != CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId || value7.Item3 != 1)) || array4.Any((AttackResInfo x) => x.OffenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() && x.OffenseIndex == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD() && x.SkillId != CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId && CS_0024_003C_003E8__locals400.uyTEOhHdT6M.ocMgw4Er2Ny(x));
-					flag11 = e36gtsdlqBB(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
-					flag10 |= flag11 || sFegwSDgtHn(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, array4);
-					if ((object)value6 == null && flag11 && flag6 && VdHgwA1tdgS.TryGetValue(tuple3, out value8) && value8 + 1 == Qk1gC4l4I8c && value5.jaHgmhYiKSU() == ContinuationTimingBasis.ObservedExecutions && !value5.qdjgtGulHfe() && !value5.f5QgtM8dZwZ() && !to6gwLfkXdj(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && !JgvgwDsmdNa(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && array4.Count(delegate(AttackResInfo x)
+					flag10 = (DmNgCK7ZCmd.TryGetValue(currentPet.mwPErNYnf7U(), out value7) && (value7.Item1 != currentPet || value7.Item2 != currentAction.SkillId || value7.Item3 != 1)) || array4.Any((AttackResInfo x) => x.OffenseId == currentPet.mwPErNYnf7U() && x.OffenseIndex == currentPet.VBQErkZ1GMD() && x.SkillId != currentAction.SkillId && this.ocMgw4Er2Ny(x));
+					flag11 = e36gtsdlqBB(currentAction);
+					flag10 |= flag11 || sFegwSDgtHn(currentAction, array4);
+					if ((object)value6 == null && flag11 && flag6 && VdHgwA1tdgS.TryGetValue(tuple3, out value8) && value8 + 1 == Qk1gC4l4I8c && value5.jaHgmhYiKSU() == ContinuationTimingBasis.ObservedExecutions && !value5.qdjgtGulHfe() && !value5.f5QgtM8dZwZ() && !to6gwLfkXdj(currentAction) && !JgvgwDsmdNa(currentAction) && array4.Count(delegate(AttackResInfo x)
 					{
-						int num57 = ((x.OffenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() && x.OffenseIndex == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD()) ? ((x.SkillId == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId) ? 1 : 0) : 0);
+						int num57 = ((x.OffenseId == currentPet.mwPErNYnf7U() && x.OffenseIndex == currentPet.VBQErkZ1GMD()) ? ((x.SkillId == currentAction.SkillId) ? 1 : 0) : 0);
 						bool flag51 = (byte)num57 != 0;
 						if (flag51)
 						{
@@ -4161,9 +3524,9 @@ public sealed class ContinuationMechanics
 							flag51 = flag52;
 						}
 						return flag51;
-					}) == 1 && ((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && value5.OsVgmZkA8FV() >= 2) || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.Any(delegate(AttackAffect e)
+					}) == 1 && ((currentAction.SkillType == 1 && value5.OsVgmZkA8FV() >= 2) || currentAction.AttackAffects.Any(delegate(AttackAffect e)
 					{
-						if (!e.IsPp && e.Id == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseId && e.Index == CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.DefenseIndex)
+						if (!e.IsPp && e.Id == currentAction.DefenseId && e.Index == currentAction.DefenseIndex)
 						{
 							HpVar hpVar = e.HpVar;
 							if ((object)hpVar != null && hpVar.HitTimes > 0)
@@ -4183,10 +3546,10 @@ public sealed class ContinuationMechanics
 					flag13 = iyPgtXMKSiD(value5);
 					int num37 = (((object)value6 != null) ? (r50gtRuHDhE(value6, value5) ? 1 : 0) : 0);
 					flag14 = (byte)num37 != 0;
-					flag15 = (object)value6 != null && !flag14 && IQSgwJt8c7w(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, value6, value5, Qk1gC4l4I8c);
-					flag10 |= CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 1808 && CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && (object)value6 != null && !flag14 && mg7gwsyPyhx.GetActionRequestTracker().HasDifferentAck(Qk1gC4l4I8c, CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD(), CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId);
-					flag16 = !flag15 && JgvgwDsmdNa(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
-					int num38 = ((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2045 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD() == hgsgCDVLCB9 && (object)value6 != null && !value6.nOKE5cbLWer() && !flag14 && !(value6.kvkE5ujx5JF() + 1 != Qk1gC4l4I8c || flag16) && !mg7gwsyPyhx.GetActionRequestTracker().HasMatchingRequestOrAck(Qk1gC4l4I8c, CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD(), CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId)) ? 1 : 0);
+					flag15 = (object)value6 != null && !flag14 && IQSgwJt8c7w(currentAction, currentPet, value6, value5, Qk1gC4l4I8c);
+					flag10 |= currentAction.SkillId == 1808 && currentPet.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && (object)value6 != null && !flag14 && mg7gwsyPyhx.GetActionRequestTracker().HasDifferentAck(Qk1gC4l4I8c, currentPet.VBQErkZ1GMD(), currentAction.SkillId);
+					flag16 = !flag15 && JgvgwDsmdNa(currentAction);
+					int num38 = ((currentAction != null && currentAction.SkillId == 2045 && currentAction.SkillType == 1 && currentPet.mwPErNYnf7U() == mg7gwsyPyhx.MyUin && currentPet.VBQErkZ1GMD() == hgsgCDVLCB9 && (object)value6 != null && !value6.nOKE5cbLWer() && !flag14 && !(value6.kvkE5ujx5JF() + 1 != Qk1gC4l4I8c || flag16) && !mg7gwsyPyhx.GetActionRequestTracker().HasMatchingRequestOrAck(Qk1gC4l4I8c, currentPet.VBQErkZ1GMD(), currentAction.SkillId)) ? 1 : 0);
 					flag17 = (byte)num38 != 0;
 					tuple4 = nMegCbQ6ADd.GetValueOrDefault(tuple3);
 					flag18 = Qk1gC4l4I8c > 1 && (tuple4.Item1 + 1 == Qk1gC4l4I8c || (tuple4.Item1 == Qk1gC4l4I8c && tuple4.Item2 + 1 == Qk1gC4l4I8c));
@@ -4194,25 +3557,23 @@ public sealed class ContinuationMechanics
 					int num40;
 					if ((num39 & (flag18 ? 1 : 0)) != 0)
 					{
-						num40 = ((!flag16 && !abbgt9aOLJ3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3)) ? (BxbgwkQxXTx().tt9gCjyVH0G(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) ? 1 : 0) : 0);
+						num40 = ((!flag16 && !abbgt9aOLJ3(currentAction)) ? (BxbgwkQxXTx().tt9gCjyVH0G(currentAction) ? 1 : 0) : 0);
 					}
 					else
 					{
 						num40 = 0;
 					}
 					flag19 = (byte)num40 != 0;
-					key6 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId;
+					key6 = currentAction.SkillId;
 					flag9 = ((key6 == 2279 || key6 == 3700 || key6 == 3918) ? true : false);
 					if (flag9 && flag6)
 					{
-						bool flag49 = fTVgwQbvN5T(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, array4, num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh);
-						flag20 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3918 && array4.Any(delegate(AttackResInfo x)
+						bool flag49 = fTVgwQbvN5T(currentAction, array4, num3, currentPet);
+						flag20 = currentAction.SkillId == 3918 && array4.Any(delegate(AttackResInfo x)
 						{
-							CallbackScope122_2 CS_0024_003C_003E8__locals402 = new CallbackScope122_2();
-							CS_0024_003C_003E8__locals402.KpFEORLowfC = x;
-							return CS_0024_003C_003E8__locals402.KpFEORLowfC.OffenseId == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() && CS_0024_003C_003E8__locals402.KpFEORLowfC.OffenseIndex == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD() && CS_0024_003C_003E8__locals402.KpFEORLowfC != null && CS_0024_003C_003E8__locals402.KpFEORLowfC.SkillType == 1 && CS_0024_003C_003E8__locals402.KpFEORLowfC.SkillId == 3917 && !CS_0024_003C_003E8__locals402.KpFEORLowfC.IsMiss && CS_0024_003C_003E8__locals402.KpFEORLowfC.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals402.KpFEORLowfC.DefenseId && f.Index == CS_0024_003C_003E8__locals402.KpFEORLowfC.DefenseIndex && f.IsPp);
+							return x.OffenseId == currentPet.mwPErNYnf7U() && x.OffenseIndex == currentPet.VBQErkZ1GMD() && x != null && x.SkillType == 1 && x.SkillId == 3917 && !x.IsMiss && x.AttackAffects.Any((AttackAffect f) => f.Id == x.DefenseId && f.Index == x.DefenseIndex && f.IsPp);
 						});
-						int num41 = (flag49 ? 1 : (abbgt9aOLJ3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) ? 1 : 0));
+						int num41 = (flag49 ? 1 : (abbgt9aOLJ3(currentAction) ? 1 : 0));
 						if ((num41 | (flag16 ? 1 : 0)) != 0)
 						{
 							DjbgCyvCiiS[tuple3] = (Qk1gC4l4I8c, Qk1gC4l4I8c);
@@ -4220,7 +3581,7 @@ public sealed class ContinuationMechanics
 							flag21 = false;
 							goto IL_1b27;
 						}
-						if (DjbgCyvCiiS.TryGetValue(tuple3, out value9) && value9.Item2 + 1 == Qk1gC4l4I8c && Qk1gC4l4I8c - value9.Item1 < value5.tMpgm1i34PP() && (flag19 || flag20 || flag10 || CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5))
+						if (DjbgCyvCiiS.TryGetValue(tuple3, out value9) && value9.Item2 + 1 == Qk1gC4l4I8c && Qk1gC4l4I8c - value9.Item1 < value5.tMpgm1i34PP() && (flag19 || flag20 || flag10 || currentAction.SkillType == 5))
 						{
 							DjbgCyvCiiS[tuple3] = (value9.Item1, Qk1gC4l4I8c);
 							if (flag19 || flag20)
@@ -4237,56 +3598,56 @@ public sealed class ContinuationMechanics
 					flag21 = flag19 && (object)value6 != null && !value6.nOKE5cbLWer() && !value6.UNeE5ihGVQJ() && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag14;
 					goto IL_1b27;
 				}
-				aYXgwmsVkrG(CS_0024_003C_003E8__locals400.FqgEOwEPELh, num3);
+				aYXgwmsVkrG(currentPet, num3);
 				Dictionary<(string, int), Readout> dictionary2 = ogggCoQqABO;
 				(string, int) key12 = (text, valueOrDefault);
-				Readout readout2 = (MkigC6aFiMM[(num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, 2997u)] = new Readout(0, P_1: true, P_2: false, P_3: false, P_4: true));
+				Readout readout2 = (MkigC6aFiMM[(num3, currentPet, 2997u)] = new Readout(0, P_1: true, P_2: false, P_3: false, P_4: true));
 				Readout readout4 = readout2;
 				Readout value16 = readout4;
 				dictionary2[key12] = value16;
 			}
 			goto IL_5aa7;
 			IL_223f:
-			int num43 = ((flag9 && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag16 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss) ? (PandoraMechanics.a8RHHBa7Kfq(mg7gwsyPyhx.State, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3, (CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() != mg7gwsyPyhx.MyUin) ? 1 : 0, value6.DasE5G47ULA(), out P_) ? 1 : 0) : 0);
+			int num43 = ((flag9 && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag16 && !TK7gtNmqH78(currentAction) && !currentAction.IsMiss) ? (PandoraMechanics.a8RHHBa7Kfq(mg7gwsyPyhx.State, currentAction, (currentPet.mwPErNYnf7U() != mg7gwsyPyhx.MyUin) ? 1 : 0, value6.DasE5G47ULA(), out P_) ? 1 : 0) : 0);
 			flag31 = (byte)num43 != 0;
 			flag9 = flag31 || flag30;
 			if (!flag9)
 			{
-				key6 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId;
+				key6 = currentAction.SkillId;
 				P_ = ((key6 == 2733 || key6 == 3871) ? true : false);
 				int num44 = ((P_ && (object)value6 != null && value6.UNeE5ihGVQJ()) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
-				int num45 = (((num44 & (flag10 ? 1 : 0)) != 0 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss) ? (Bo9gwENiKF2(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) ? 1 : 0) : 0);
+				int num45 = (((num44 & (flag10 ? 1 : 0)) != 0 && !TK7gtNmqH78(currentAction) && !currentAction.IsMiss) ? (Bo9gwENiKF2(currentAction) ? 1 : 0) : 0);
 				flag9 = (byte)num45 != 0;
 			}
 			flag32 = flag9;
-			int num46 = ((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5) ? 1 : (Gl2gCcc9qm1.Contains(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) ? 1 : 0));
-			flag23 = (num46 | (flag10 ? 1 : 0) | (flag31 ? 1 : 0) | (flag15 ? 1 : 0) | (flag17 ? 1 : 0) | (flag21 ? 1 : 0) | (flag29 ? 1 : 0)) != 0 || H3agtzVyIB7(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || ((value5.xVZgmtLmRFq() || value5.f5QgtM8dZwZ()) && (object)value6 != null && !flag16 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3));
-			if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3599 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss && (object)value6 != null && value6.DDEE5HcO9vh() < Qk1gC4l4I8c && !flag14 && !flag16 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3))
+			int num46 = ((currentAction.SkillType == 5) ? 1 : (Gl2gCcc9qm1.Contains(currentAction) ? 1 : 0));
+			flag23 = (num46 | (flag10 ? 1 : 0) | (flag31 ? 1 : 0) | (flag15 ? 1 : 0) | (flag17 ? 1 : 0) | (flag21 ? 1 : 0) | (flag29 ? 1 : 0)) != 0 || H3agtzVyIB7(currentAction) || ((value5.xVZgmtLmRFq() || value5.f5QgtM8dZwZ()) && (object)value6 != null && !flag16 && !TK7gtNmqH78(currentAction));
+			if (currentAction.SkillId == 3599 && currentAction.IsMiss && (object)value6 != null && value6.DDEE5HcO9vh() < Qk1gC4l4I8c && !flag14 && !flag16 && !TK7gtNmqH78(currentAction))
 			{
 				flag23 = true;
 			}
-			flag23 |= SsLgwxp4gQU(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
-			int num47 = ((!flag19 && flag6 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1) ? 1 : 0);
+			flag23 |= SsLgwxp4gQU(currentAction);
+			int num47 = ((!flag19 && flag6 && currentAction.SkillType == 1) ? 1 : 0);
 			if ((num47 & (flag8 ? 1 : 0)) == 0 || flag10)
 			{
 				flag33 = false;
 			}
 			else
 			{
-				int num48 = (((object)value6 == null) ? 1 : (abbgt9aOLJ3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) ? 1 : 0));
+				int num48 = (((object)value6 == null) ? 1 : (abbgt9aOLJ3(currentAction) ? 1 : 0));
 				flag33 = (byte)(num48 | (flag16 ? 1 : 0) | (flag14 ? 1 : 0)) != 0;
 			}
-			flag34 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3268;
-			if (!flag2 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2997 && flag33)
+			flag34 = currentAction.SkillId == 3268;
+			if (!flag2 && currentAction.SkillId == 2997 && flag33)
 			{
-				aYXgwmsVkrG(CS_0024_003C_003E8__locals400.FqgEOwEPELh, num3 - 1);
+				aYXgwmsVkrG(currentPet, num3 - 1);
 			}
-			if (!flag2 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2856 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsHurt && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss)
+			if (!flag2 && currentAction != null && currentAction.SkillId == 2856 && currentAction.SkillType == 5 && currentAction.IsHurt && !currentAction.IsMiss)
 			{
-				list2 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects;
+				list2 = currentAction.AttackAffects;
 				if (list2 != null && list2.Count == 0)
 				{
-					continuationEffectNotice2 = I5ggwtSLa6Q(CS_0024_003C_003E8__locals400.FqgEOwEPELh, num3, P_2: false);
+					continuationEffectNotice2 = I5ggwtSLa6Q(currentPet, num3, P_2: false);
 					if ((object)continuationEffectNotice2 != null)
 					{
 						t3CgC8L2Af4.Add(continuationEffectNotice2);
@@ -4296,13 +3657,13 @@ public sealed class ContinuationMechanics
 			int num49;
 			if (flag34 && (object)value6 != null)
 			{
-				flag33 &= abbgt9aOLJ3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) || flag16;
+				flag33 &= abbgt9aOLJ3(currentAction) || flag16;
 				flag23 = flag23 || (!flag33 && !flag14 && flag6);
 				if (!flag2)
 				{
-					if (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 5 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsHurt && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss)
+					if (currentAction != null && currentAction.SkillType == 5 && currentAction.IsHurt && !currentAction.IsMiss)
 					{
-						list2 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects;
+						list2 = currentAction.AttackAffects;
 						if (list2 != null)
 						{
 							num49 = ((list2.Count == 0) ? 1 : 0);
@@ -4315,24 +3676,24 @@ public sealed class ContinuationMechanics
 			}
 			goto IL_2a1b;
 			IL_4047:
-			if (MkigC6aFiMM.TryGetValue((num3, CS_0024_003C_003E8__locals400.FqgEOwEPELh, CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId), out value10) && !value10.SvfELgK1kOL())
+			if (MkigC6aFiMM.TryGetValue((num3, currentPet, currentAction.SkillId), out value10) && !value10.SvfELgK1kOL())
 			{
 				ogggCoQqABO[(text, valueOrDefault)] = value10;
 			}
 			goto IL_5aa7;
 			IL_1dd0:
 			flag25 = (byte)num35 != 0;
-			int num50 = ((flag46 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 1878 && QlagtpL8PAN(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && (object)value6 != null && !value6.UNeE5ihGVQJ() && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
-			flag26 = (num50 & (flag10 ? 1 : 0)) != 0 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 0;
-			flag27 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 1840 && flag11 && QlagtpL8PAN(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && (object)value6 != null && value6.DasE5G47ULA() == 1 && !value6.nOKE5cbLWer() && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag14;
-			int num51 = ((flag46 && QlagtpL8PAN(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && (object)value6 != null && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
-			int num52 = (((num51 & (flag10 ? 1 : 0)) != 0 && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 0 && ((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2385 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImdebuff == 1 && (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImbuff & 0x8000) != 0) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 1960 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.OtherImdebuff == 1) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 2856 && Q32gw0uUCM3(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3)) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3188 && value6.DasE5G47ULA() == 3 && value6.DDEE5HcO9vh() + 3 == Qk1gC4l4I8c && (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImbuff & 0x8000) != 0) || (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 1818 && value6.kWhE5nXw2nL() && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyProxy == 100))) ? 1 : 0);
+			int num50 = ((flag46 && currentAction.SkillId == 1878 && QlagtpL8PAN(currentAction) && (object)value6 != null && !value6.UNeE5ihGVQJ() && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
+			flag26 = (num50 & (flag10 ? 1 : 0)) != 0 && !TK7gtNmqH78(currentAction) && currentAction != null && currentAction.Weather == 0 && currentAction.SkillBgFlag == 0;
+			flag27 = currentAction.SkillId == 1840 && flag11 && QlagtpL8PAN(currentAction) && (object)value6 != null && value6.DasE5G47ULA() == 1 && !value6.nOKE5cbLWer() && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !flag14;
+			int num51 = ((flag46 && QlagtpL8PAN(currentAction) && (object)value6 != null && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
+			int num52 = (((num51 & (flag10 ? 1 : 0)) != 0 && !TK7gtNmqH78(currentAction) && currentAction != null && currentAction.Weather == 0 && currentAction.SkillBgFlag == 0 && ((currentAction.SkillId == 2385 && currentAction.MyImdebuff == 1 && (currentAction.MyImbuff & 0x8000) != 0) || (currentAction.SkillId == 1960 && currentAction.OtherImdebuff == 1) || (currentAction.SkillId == 2856 && Q32gw0uUCM3(currentAction)) || (currentAction.SkillId == 3188 && value6.DasE5G47ULA() == 3 && value6.DDEE5HcO9vh() + 3 == Qk1gC4l4I8c && (currentAction.MyImbuff & 0x8000) != 0) || (currentAction.SkillId == 1818 && value6.kWhE5nXw2nL() && currentAction.MyProxy == 100))) ? 1 : 0);
 			flag28 = (byte)num52 != 0;
-			flag29 = flag46 && (object)value6 != null && value6.kWhE5nXw2nL() && !value6.nOKE5cbLWer() && !flag14 && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && !flag16 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 195 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 0 && num16 == 18 && lWbgwH2bin1(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3);
+			flag29 = flag46 && (object)value6 != null && value6.kWhE5nXw2nL() && !value6.nOKE5cbLWer() && !flag14 && value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c && !TK7gtNmqH78(currentAction) && !flag16 && currentAction != null && currentAction.SkillId == 195 && currentAction.SkillType == 1 && currentAction.Weather == 0 && currentAction.SkillBgFlag == 0 && num16 == 18 && lWbgwH2bin1(currentAction);
 			int num53 = ((flag46 && (object)value6 != null && !value6.nOKE5cbLWer() && !flag14) ? ((value6.kvkE5ujx5JF() + 1 == Qk1gC4l4I8c) ? 1 : 0) : 0);
-			int num54 = (((num53 & (flag10 ? 1 : 0)) != 0 && DmNgCK7ZCmd.ContainsKey(CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U()) && !TK7gtNmqH78(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3 != null && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3038 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillType == 1 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.Weather == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillBgFlag == 0 && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsHurt && !CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.IsMiss) ? ((num16 != 10) ? ((QlagtpL8PAN(CS_0024_003C_003E8__locals400.mmBEOCO4Mi3) && CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImdebuff == 1) ? (((CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.MyImbuff & 0x8000) != 0) ? 1 : 0) : 0) : (CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.AttackAffects.Any(delegate(AttackAffect effect)
+			int num54 = (((num53 & (flag10 ? 1 : 0)) != 0 && DmNgCK7ZCmd.ContainsKey(currentPet.mwPErNYnf7U()) && !TK7gtNmqH78(currentAction) && currentAction != null && currentAction.SkillId == 3038 && currentAction.SkillType == 1 && currentAction.Weather == 0 && currentAction.SkillBgFlag == 0 && currentAction.IsHurt && !currentAction.IsMiss) ? ((num16 != 10) ? ((QlagtpL8PAN(currentAction) && currentAction.MyImdebuff == 1) ? (((currentAction.MyImbuff & 0x8000) != 0) ? 1 : 0) : 0) : (currentAction.AttackAffects.Any(delegate(AttackAffect effect)
 			{
-				if (effect.Id == CS_0024_003C_003E8__locals400.FqgEOwEPELh.mwPErNYnf7U() && effect.Index == CS_0024_003C_003E8__locals400.FqgEOwEPELh.VBQErkZ1GMD() && !effect.IsPp)
+				if (effect.Id == currentPet.mwPErNYnf7U() && effect.Index == currentPet.VBQErkZ1GMD() && !effect.IsPp)
 				{
 					HpVar hpVar = effect.HpVar;
 					if ((object)hpVar != null && hpVar.HitTimes == 1)
@@ -4345,7 +3706,7 @@ public sealed class ContinuationMechanics
 			}) ? 1 : 0)) : 0);
 			flag30 = (byte)num54 != 0;
 			flag6 = flag6 || flag22 || flag24 || flag25 || flag26 || flag27 || flag28 || flag29 || flag30;
-			flag9 = CS_0024_003C_003E8__locals400.mmBEOCO4Mi3.SkillId == 3911;
+			flag9 = currentAction.SkillId == 3911;
 			if (!flag9)
 			{
 				goto IL_223f;
@@ -4364,7 +3725,7 @@ public sealed class ContinuationMechanics
 			IL_4dbc:
 			if ((num49 | (flag33 ? 1 : 0)) != 0)
 			{
-				lusgwwlc5oJ(CS_0024_003C_003E8__locals400.FqgEOwEPELh, value6);
+				lusgwwlc5oJ(currentPet, value6);
 			}
 			goto IL_2a1b;
 		}
@@ -4429,16 +3790,17 @@ public sealed class ContinuationMechanics
 		return xOlgwjWiahq(0, P_1: true);
 	}
 
-	[IteratorStateMachine(typeof(FarCloudEndingsIterator))]
-	private IEnumerable<ContinuationEffectNotice> xOlgwjWiahq(int P_0, bool P_1)
+	private IEnumerable<ContinuationEffectNotice> xOlgwjWiahq(int order, bool P_1)
 	{
-		//yield-return decompiler failed: Unexpected instruction in Iterator.Dispose()
-		return new FarCloudEndingsIterator(-2)
+		if (!Or5gCO4gyWT || dbmgCdBY10V?.ghFgUQqgkFF() == true)
+			yield break;
+
+		foreach (var (owner, index) in v3EgC0ndTdd)
 		{
-			_003C_003E4__this = this,
-			_003C_003E3__order = P_0,
-			_003C_003E3__roundClosed = P_1
-		};
+			var notice = I5ggwtSLa6Q(new Pet(owner, index), order, P_1);
+			if (notice != null)
+				yield return notice;
+		}
 	}
 
 	private bool CUCgwZYBtHF(Cycle? P_0)
@@ -4528,34 +3890,20 @@ public sealed class ContinuationMechanics
 		}
 	}
 
-	internal IEnumerable<ContinuationEffectNotice> ifYgwCnrIvo(uint P_0)
-	{
-		CallbackScope130_0 CS_0024_003C_003E8__locals2 = new CallbackScope130_0();
-		CS_0024_003C_003E8__locals2.a1eEONnZK4J = P_0;
-		return t3CgC8L2Af4.Where((ContinuationEffectNotice n) => n.Round == CS_0024_003C_003E8__locals2.a1eEONnZK4J);
-	}
+	internal IEnumerable<ContinuationEffectNotice> ifYgwCnrIvo(uint round) =>
+		t3CgC8L2Af4.Where(notice => notice.Round == round);
 
 	internal bool wUQgwhvFZnv(int P_0)
 	{
 		return a0AgCSVdxKq.Contains(P_0);
 	}
 
-	internal int r77gwXFYjH1(uint P_0, byte P_1)
+	internal int r77gwXFYjH1(uint owner, byte index)
 	{
-		Cycle valueOrDefault = FSVgwTxZ0VL.GetValueOrDefault((new Pet(P_0, P_1), 3268u));
-		if ((object)valueOrDefault != null)
-		{
-			int? num = valueOrDefault.sQQE5DxcMH1();
-			if (num.HasValue)
-			{
-				int valueOrDefault2 = num.GetValueOrDefault();
-				if (!valueOrDefault.Ya7E5LbiSRO())
-				{
-					return Math.Max(0, valueOrDefault2 - (int)(Qk1gC4l4I8c - valueOrDefault.DDEE5HcO9vh()) - 1);
-				}
-			}
-		}
-		return 0;
+		var cycle = FSVgwTxZ0VL.GetValueOrDefault((new Pet(owner, index), 3268u));
+		if (cycle == null || cycle.sQQE5DxcMH1() is not int duration || cycle.Ya7E5LbiSRO())
+			return 0;
+		return Math.Max(0, duration - (int)(Qk1gC4l4I8c - cycle.DDEE5HcO9vh()) - 1);
 	}
 
 	public SkillCastEvent WithReadout(SkillCastEvent cast)
@@ -4588,137 +3936,93 @@ public sealed class ContinuationMechanics
 		return skillCastEvent;
 	}
 
-	public bool IsConfirmedContinuation(AttackResInfo action, int order)
+	public bool IsConfirmedContinuation(AttackResInfo action, int order) =>
+		MkigC6aFiMM.TryGetValue(ReadoutKey(action, order), out var readout) &&
+		readout.km7E5zTbBof() && !readout.SvfELgK1kOL() && readout.edbE5Abmb2v() > 0;
+
+	internal bool KX8gwRO20Jt(AttackResInfo action, int order) =>
+		MkigC6aFiMM.TryGetValue(ReadoutKey(action, order), out var readout) &&
+		readout.edbE5Abmb2v() == 1 && !readout.km7E5zTbBof() &&
+		!readout.SvfELgK1kOL() && !readout.iChELPvZaBU();
+
+	private static (int, Pet, uint) ReadoutKey(AttackResInfo action, int order) =>
+		(order, new Pet(action.OffenseId, action.OffenseIndex), action.SkillId);
+
+	private bool fTVgwQbvN5T(AttackResInfo action, AttackResInfo[] attacks, int order, Pet pet)
 	{
-		if (MkigC6aFiMM.TryGetValue((order, new Pet(action.OffenseId, action.OffenseIndex), action.SkillId), out var value) && value.km7E5zTbBof() && !value.SvfELgK1kOL())
+		if (action.SkillType != 1 || action.IsMiss)
+			return false;
+		if (action.SkillId == 3700)
+			return p2KgtAmFcKI(action);
+
+		var targetEffects = action.AttackAffects.Where(effect =>
+			effect.Id == action.DefenseId && effect.Index == action.DefenseIndex);
+		uint owner = pet.mwPErNYnf7U();
+		byte index = pet.VBQErkZ1GMD();
+		if (action.SkillId != 3918)
 		{
-			return value.edbE5Abmb2v() > 0;
+			var first = action.AttackAffects.FirstOrDefault();
+			return first is { IsPp: true } && first.Id == owner && first.Index == index &&
+				targetEffects.Any(effect => effect.HpVar.HitTimes > 0);
 		}
-		return false;
+
+		if (action.MyProxy == 0 || !targetEffects.Any(effect => effect.HpVar.HpV < 0))
+			return false;
+		for (int i = order - 2; i >= 0; i--)
+		{
+			var previous = attacks[i];
+			if (previous.OffenseId == owner && previous.OffenseIndex == index)
+				return action.MyProxy > previous.MyProxy;
+			if (previous.DefenseId == owner && previous.DefenseIndex == index)
+				return action.MyProxy > previous.OtherProxy;
+		}
+		return gRRgtZ5hfbe(pet) is { FieldStatusKnown: true } state && action.MyProxy > state.Proxy;
 	}
 
-	internal bool KX8gwRO20Jt(AttackResInfo P_0, int P_1)
+	internal bool lNSgwNEUCP1(AttackResInfo action, int order)
 	{
-		Readout valueOrDefault = MkigC6aFiMM.GetValueOrDefault((P_1, new Pet(P_0.OffenseId, P_0.OffenseIndex), P_0.SkillId));
-		if (valueOrDefault.edbE5Abmb2v() == 1 && !valueOrDefault.km7E5zTbBof() && !valueOrDefault.SvfELgK1kOL())
-		{
-			return !valueOrDefault.iChELPvZaBU();
-		}
-		return false;
+		if (!IsConfirmedContinuation(action, order))
+			return false;
+		var definition = ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(action.SkillId);
+		return definition != null && !definition.V0mgtb5Vjgi() && definition.EU7gtLS1yyi() is { Length: 0 };
 	}
 
-	private bool fTVgwQbvN5T(AttackResInfo P_0, AttackResInfo[] P_1, int P_2, Pet P_3)
+	internal bool nCWgw2FZXrQ(AttackResInfo action, uint round, FightResult? frame = null)
 	{
-		CallbackScope136_0 CS_0024_003C_003E8__locals17 = new CallbackScope136_0();
-		CS_0024_003C_003E8__locals17.bH0EOkaH3cX = P_0;
-		if (CS_0024_003C_003E8__locals17.bH0EOkaH3cX.SkillType != 1 || CS_0024_003C_003E8__locals17.bH0EOkaH3cX.IsMiss)
-		{
+		var pet = new Pet(action.OffenseId, action.OffenseIndex);
+		if (action.SkillType != 1 || round < Qk1gC4l4I8c || round > Qk1gC4l4I8c + 1 ||
+			v3EgC0ndTdd.GetValueOrDefault(action.OffenseId) != action.OffenseIndex ||
+			olvgCETFpRv.GetValueOrDefault(pet) <= 0 ||
+			(action.OffenseId == mg7gwsyPyhx.MyUin &&
+			 mg7gwsyPyhx.GetActionRequestTracker().HasMatchingAck(round, action.OffenseIndex, action.SkillId)))
 			return false;
-		}
-		if (CS_0024_003C_003E8__locals17.bH0EOkaH3cX.SkillId != 3918)
-		{
-			if (CS_0024_003C_003E8__locals17.bH0EOkaH3cX.SkillId == 3700)
-			{
-				return p2KgtAmFcKI(CS_0024_003C_003E8__locals17.bH0EOkaH3cX);
-			}
-			AttackAffect attackAffect = CS_0024_003C_003E8__locals17.bH0EOkaH3cX.AttackAffects.FirstOrDefault();
-			if (attackAffect != null && attackAffect.IsPp && attackAffect.Id == P_3.mwPErNYnf7U() && attackAffect.Index == P_3.VBQErkZ1GMD())
-			{
-				return CS_0024_003C_003E8__locals17.bH0EOkaH3cX.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals17.bH0EOkaH3cX.DefenseId && f.Index == CS_0024_003C_003E8__locals17.bH0EOkaH3cX.DefenseIndex && f.HpVar.HitTimes > 0);
-			}
-			return false;
-		}
-		if (CS_0024_003C_003E8__locals17.bH0EOkaH3cX.MyProxy == 0 || !CS_0024_003C_003E8__locals17.bH0EOkaH3cX.AttackAffects.Any((AttackAffect f) => f.Id == CS_0024_003C_003E8__locals17.bH0EOkaH3cX.DefenseId && f.Index == CS_0024_003C_003E8__locals17.bH0EOkaH3cX.DefenseIndex && f.HpVar.HpV < 0))
-		{
-			return false;
-		}
-		int num = P_2 - 2;
-		AttackResInfo attackResInfo;
-		while (true)
-		{
-			if (num >= 0)
-			{
-				attackResInfo = P_1[num];
-				if (attackResInfo.OffenseId == P_3.mwPErNYnf7U() && attackResInfo.OffenseIndex == P_3.VBQErkZ1GMD())
-				{
-					break;
-				}
-				if (attackResInfo.DefenseId == P_3.mwPErNYnf7U() && attackResInfo.DefenseIndex == P_3.VBQErkZ1GMD())
-				{
-					return CS_0024_003C_003E8__locals17.bH0EOkaH3cX.MyProxy > attackResInfo.OtherProxy;
-				}
-				num--;
-				continue;
-			}
-			SpiritState spiritState = gRRgtZ5hfbe(P_3);
-			if (spiritState != null && spiritState.FieldStatusKnown)
-			{
-				return CS_0024_003C_003E8__locals17.bH0EOkaH3cX.MyProxy > spiritState.Proxy;
-			}
-			return false;
-		}
-		return CS_0024_003C_003E8__locals17.bH0EOkaH3cX.MyProxy > attackResInfo.MyProxy;
-	}
 
-	internal bool lNSgwNEUCP1(AttackResInfo P_0, int P_1)
-	{
-		if (IsConfirmedContinuation(P_0, P_1))
+		bool hasEarlierCast = false;
+		if (frame != null)
 		{
-			ContinuationDefinition valueOrDefault = ContinuationDefinitionCatalog.ApTgtvAYRix.GetValueOrDefault(P_0.SkillId);
-			if ((object)valueOrDefault != null && !valueOrDefault.V0mgtb5Vjgi())
-			{
-				ContinuationRefund[] array = valueOrDefault.EU7gtLS1yyi();
-				if (array != null)
-				{
-					return array.Length == 0;
-				}
-			}
-			return false;
-		}
-		return false;
-	}
-
-	internal bool nCWgw2FZXrQ(AttackResInfo P_0, uint P_1, FightResult? frame = null)
-	{
-		CallbackScope138_0 CS_0024_003C_003E8__locals35 = new CallbackScope138_0();
-		CS_0024_003C_003E8__locals35.KnlEO107KMn = P_0;
-		CS_0024_003C_003E8__locals35.tYuEOfdvvcB = this;
-		Pet pet = new Pet(CS_0024_003C_003E8__locals35.KnlEO107KMn.OffenseId, CS_0024_003C_003E8__locals35.KnlEO107KMn.OffenseIndex);
-		if (CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillType == 1 && P_1 >= Qk1gC4l4I8c && P_1 <= Qk1gC4l4I8c + 1 && v3EgC0ndTdd.GetValueOrDefault(pet.mwPErNYnf7U()) == pet.VBQErkZ1GMD() && olvgCETFpRv.GetValueOrDefault(pet) > 0 && (pet.mwPErNYnf7U() != mg7gwsyPyhx.MyUin || !mg7gwsyPyhx.GetActionRequestTracker().HasMatchingAck(P_1, pet.VBQErkZ1GMD(), CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId)))
-		{
-			int num = ((CS_0024_003C_003E8__locals35.KnlEO107KMn != null && CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId == 3491 && CS_0024_003C_003E8__locals35.KnlEO107KMn.Weather == 16 && CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillBgFlag == 3) ? ((frame != null) ? (frame.Blocks.Select((FightBlock b) => b.Value).OfType<AttackResInfo>().TakeWhile((AttackResInfo head) => head != CS_0024_003C_003E8__locals35.KnlEO107KMn)
-				.Any((AttackResInfo head) => head.SkillType == 1 && head.SkillId != CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId && head.OffenseId == CS_0024_003C_003E8__locals35.KnlEO107KMn.OffenseId && head.OffenseIndex == CS_0024_003C_003E8__locals35.KnlEO107KMn.OffenseIndex && head.Weather == CS_0024_003C_003E8__locals35.KnlEO107KMn.Weather && head.SkillBgFlag == CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillBgFlag && CS_0024_003C_003E8__locals35.tYuEOfdvvcB.spvgtUy0MTh(head)) ? 1 : 0) : 0) : 0);
-			bool flag = (byte)num != 0;
-			if (frame == null || CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId != 2106 || !MDGgwr43373(CS_0024_003C_003E8__locals35.KnlEO107KMn, frame.Blocks.Select((FightBlock b) => b.Value).OfType<AttackResInfo>().SkipWhile((AttackResInfo h) => h != CS_0024_003C_003E8__locals35.KnlEO107KMn)
-				.Skip(1)))
-			{
-				if (frame != null && CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId == 2103 && xLJgw55ge4l(CS_0024_003C_003E8__locals35.KnlEO107KMn, frame.Blocks.Select((FightBlock b) => b.Value).OfType<AttackResInfo>().SkipWhile((AttackResInfo h) => h != CS_0024_003C_003E8__locals35.KnlEO107KMn)
-					.Skip(1)))
-				{
-					return false;
-				}
-				if (frame == null || CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId != 3676 || !sFegwSDgtHn(CS_0024_003C_003E8__locals35.KnlEO107KMn, frame.Blocks.Select((FightBlock b) => b.Value).OfType<AttackResInfo>()))
-				{
-					if (!SsLgwxp4gQU(CS_0024_003C_003E8__locals35.KnlEO107KMn) && !H3agtzVyIB7(CS_0024_003C_003E8__locals35.KnlEO107KMn))
-					{
-						if (FSVgwTxZ0VL.TryGetValue((pet, CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId), out var value) && value.DDEE5HcO9vh() < P_1 && ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(CS_0024_003C_003E8__locals35.KnlEO107KMn.SkillId, out var value2) && !value2.f5QgtM8dZwZ() && !N28gtQnwnYa(value, value2, P_1) && (!JgvgwDsmdNa(CS_0024_003C_003E8__locals35.KnlEO107KMn) || IQSgwJt8c7w(CS_0024_003C_003E8__locals35.KnlEO107KMn, pet, value, value2, P_1)) && (!to6gwLfkXdj(CS_0024_003C_003E8__locals35.KnlEO107KMn) || flag) && !A0wgwcUC5vr(CS_0024_003C_003E8__locals35.KnlEO107KMn) && !paggwMLHFJu(CS_0024_003C_003E8__locals35.KnlEO107KMn))
-						{
-							return !qRZgt1jw3KE(CS_0024_003C_003E8__locals35.KnlEO107KMn, P_1);
-						}
-						return false;
-					}
-					return true;
-				}
+			var attacks = frame.Blocks.Select(block => block.Value).OfType<AttackResInfo>();
+			var laterAttacks = attacks.SkipWhile(head => head != action).Skip(1);
+			hasEarlierCast = action is { SkillId: 3491, Weather: 16, SkillBgFlag: 3 } &&
+				attacks.TakeWhile(head => head != action).Any(head =>
+					head.SkillType == 1 && head.SkillId != action.SkillId &&
+					head.OffenseId == action.OffenseId && head.OffenseIndex == action.OffenseIndex &&
+					head.Weather == action.Weather && head.SkillBgFlag == action.SkillBgFlag && spvgtUy0MTh(head));
+			if ((action.SkillId == 2106 && MDGgwr43373(action, laterAttacks)) ||
+				(action.SkillId == 2103 && xLJgw55ge4l(action, laterAttacks)))
+				return false;
+			if (action.SkillId == 3676 && sFegwSDgtHn(action, attacks))
 				return true;
-			}
-			return false;
 		}
-		return false;
-	}
 
-	[CompilerGenerated]
-	private bool ptigw98QZh7(KeyValuePair<(Pet, uint), uint> P_0)
-	{
-		return Qk1gC4l4I8c - P_0.Value > 1;
+		if (SsLgwxp4gQU(action) || H3agtzVyIB7(action))
+			return true;
+
+		return FSVgwTxZ0VL.TryGetValue((pet, action.SkillId), out var cycle) &&
+			cycle.DDEE5HcO9vh() < round &&
+			ContinuationDefinitionCatalog.ApTgtvAYRix.TryGetValue(action.SkillId, out var definition) &&
+			!definition.f5QgtM8dZwZ() && !N28gtQnwnYa(cycle, definition, round) &&
+			(!JgvgwDsmdNa(action) || IQSgwJt8c7w(action, pet, cycle, definition, round)) &&
+			(!to6gwLfkXdj(action) || hasEarlierCast) &&
+			!A0wgwcUC5vr(action) && !paggwMLHFJu(action) && !qRZgt1jw3KE(action, round);
 	}
 }

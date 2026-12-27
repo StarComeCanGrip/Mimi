@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
 namespace MxClient.Core.Replay.Recovered;
@@ -292,12 +293,17 @@ internal static class ReplayAccountStorage
 		return target;
 	}
 
-	internal static void MigrateLegacyFiles(string root, uint account, string? activeFile, DateTime now)
+	internal static void MigrateLegacyFiles(string root, uint account, string? activeFile, DateTime now) =>
+		MigrateForQuery(root, account, activeFile, now, CancellationToken.None);
+
+	internal static void MigrateForQuery(string root, uint account, string? activeFile, DateTime now, CancellationToken cancellation)
 	{
+		cancellation.ThrowIfCancellationRequested();
 		if (account == 0)
 			return;
 		foreach (string folder in DateFolders(root).Where(path => IsDayFolder(path, now)))
 		{
+			cancellation.ThrowIfCancellationRequested();
 			var key = (account, folder);
 			DateTime modifiedUtc = Directory.GetLastWriteTimeUtc(folder);
 			if (_migratedFolders.TryGetValue(key, out var lastScan) && lastScan == modifiedUtc)
@@ -305,6 +311,7 @@ internal static class ReplayAccountStorage
 			bool complete = true;
 			foreach (FileInfo file in new DirectoryInfo(folder).EnumerateFiles("*.jsonl", _enumeration))
 			{
+				cancellation.ThrowIfCancellationRequested();
 				try
 				{
 					if (!IsInactiveLegacyFile(file, activeFile, now))
@@ -313,6 +320,7 @@ internal static class ReplayAccountStorage
 					}
 					else if (ReadAccount(file).Id == account)
 					{
+						cancellation.ThrowIfCancellationRequested();
 						string destination = Path.Combine(AccountFolder(root, account), Path.GetFileName(folder));
 						Directory.CreateDirectory(destination);
 						MoveWithUniqueName(file.FullName, destination, file.Name);

@@ -1,0 +1,219 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+public sealed class GameForm
+{
+    /* Extracted methods */
+
+    public static async Task Check()
+    {
+        await Scenario(false, "", "lease, busy-on, vip-pause, battle-start, jump-out, battle-start, vip-restore, scene-restore, busy-off, lease-dispose");
+        await Scenario(false, "lease", "lease", escapes: true);
+        await Scenario(false, "vip-restore", "lease, busy-on, vip-pause, battle-start, jump-out, battle-start, vip-restore, busy-off, lease-dispose", escapes: true);
+        await Scenario(false, "scene-restore", "lease, busy-on, vip-pause, battle-start, jump-out, battle-start, vip-restore, scene-restore, busy-off, lease-dispose", escapes: true);
+        await Scenario(false, "escape", "lease, busy-on, vip-pause, battle-start, jump-out, battle-start, escape, vip-restore, scene-restore, busy-off, lease-dispose");
+        const string start = "lease, busy-on, vip-pause, jump-out, run, close, ";
+        const string cleanup = "scene-restore, vip-restore, busy-off, callback, session-dispose, lease-dispose";
+        await Scenario(true, "", start + cleanup);
+        await Scenario(true, "lease", "lease", escapes: true);
+        await Scenario(true, "close", start + cleanup, messageContains: "fault:close");
+        await Scenario(true, "scene-restore", start + cleanup, messageContains: "fault:scene-restore");
+        await Scenario(true, "vip-restore", start + "scene-restore, vip-restore, busy-off, session-dispose, lease-dispose", escapes: true);
+        await Scenario(true, "busy-off", start + "scene-restore, vip-restore, busy-off, session-dispose, lease-dispose", escapes: true);
+        await Scenario(true, "callback", start + cleanup, escapes: true);
+        await Scenario(true, "run", start + cleanup, messageContains: "fault:run");
+    }
+
+    private static async Task Scenario(bool execute, string fault, string expected, bool escapes = false, string? messageContains = null)
+    {
+        var form = new GameForm(fault);
+        string? message = null;
+        bool escaped = false;
+        try
+        {
+            if (execute)
+                message = await form.ExecuteBattleRoutineAsync("fixture", (_, _) =>
+                {
+                    form.Step("run");
+                    return Task.FromResult(("done", true));
+                }, theaterDestination: 446);
+            else
+                await form.RunBattleRoutineAsync("fixture", 1, 2682);
+        }
+        catch (InvalidOperationException error) when (fault.Length > 0 && error.Message == "fault:" + fault)
+        {
+            escaped = true;
+        }
+
+        string trace = string.Join(", ", form.events);
+        string name = (execute ? "execute" : "run") + "/" + (fault.Length == 0 ? "success" : fault);
+        if (trace != expected || escaped != escapes || form.IsRoutineRunning() || form.x65wXKKFis ||
+            form.bustDIvOYT != null || form.leaseHeld || form.sessionOpen ||
+            (messageContains != null && message?.Contains(messageContains) != true))
+            throw new Exception($"{name}: trace=[{trace}], escaped={escaped}, busy={form.IsRoutineRunning()}, message={message}");
+        Console.WriteLine($"{name}={trace}");
+    }
+
+    private readonly string fault;
+    private readonly List<string> events = new();
+    private readonly BattleWatcher _battleWatcher;
+    private bool busy;
+    private bool leaseHeld;
+    private bool sessionOpen;
+    private bool j32whrlev0;
+    private bool x65wXKKFis;
+    private bool LSQwRFaOjk;
+    private CancellationTokenSource? bustDIvOYT;
+    private object? _teamOperationCancellation => null;
+    private bool bg5tHJhQPx => false;
+    private int YxwUjXNJWl => 0;
+    private bool IsDisposed => false;
+    private bool Disposing => false;
+
+    private GameForm(string fault)
+    {
+        this.fault = fault;
+        _battleWatcher = new BattleWatcher(this);
+    }
+
+    private void Step(string name)
+    {
+        events.Add(name);
+        if (name == fault) throw new InvalidOperationException("fault:" + name);
+    }
+
+    private bool IsRoutineRunning() => busy || j32whrlev0 || LSQwRFaOjk;
+    private void l9NZGLksA6(bool P_0)
+    {
+        busy = P_0;
+        Step(P_0 ? "busy-on" : "busy-off");
+    }
+    private Task<bool> EnsureIntimacyTeamReadyAsync(string name) => Task.FromResult(true);
+    private bool C6SUb93R86() => false;
+    private Task<bool> GZ27EcnIxI() => Task.FromResult(false);
+    private bool SupportsSpecialSkillPressure(TeamPet[] team) => true;
+    private Task<bool> ClearStuckBattleIfAnyAsync(string name) => Task.FromResult(true);
+    private Task<bool> EnsureNotInTheaterAsync(CancellationToken token) => Task.FromResult(true);
+    private void SetStatus(string message) { }
+    private void cl5atN1WIo(string message) { }
+    private void ji8aU2Dg5W(string title, string message) { }
+    private void FiramkOc3j(string title, string message, bool P_2) => Step("callback");
+    private Task j3PaqkoaPy(uint encounter, ushort skill, int slot, int mode)
+    {
+        Step("battle-start");
+        return Task.CompletedTask;
+    }
+    private Task<bool> JumpToAsync(ushort scene, CancellationToken token)
+    {
+        Step(scene == 446 ? "jump-out" : "scene-restore");
+        _battleWatcher.Scene = scene;
+        return Task.FromResult(true);
+    }
+    private Task RestoreRoutineFallbackSceneAsync(string name, BattleWatcher battle, int ticket, ushort scene) =>
+        JumpToAsync(scene, CancellationToken.None);
+    private string GetRoutineStartFailureMessage(BattleWatcher battle) => "fixture stopped";
+    private int GetRoutineSkillPp(CombatModel model, int slot, ushort skill) => 0;
+    private Task<bool> RunBattleActionStageAsync(int slot, ushort skill, int rounds) => Task.FromResult(true);
+    private bool CanEscapeRoutineBattle(out string reason)
+    {
+        reason = "";
+        return fault == "escape";
+    }
+    private Task<bool> RoutineEscapeOrSkipAsync(string name)
+    {
+        Step("escape");
+        return Task.FromResult(true);
+    }
+    private Task<int> cyVV5XPiMs(BattleWatcher battle) => Task.FromResult(0);
+    private void ahqVYRokSN(uint account) { }
+    private Task<bool> RequestPetBagAsync(BattleWatcher battle) => Task.FromResult(true);
+
+    private sealed class BattleWatcher(GameForm form)
+    {
+        public bool CanInject => true;
+        public bool InBattle => false;
+        public bool ServerBattleStuck => false;
+        public uint MyUin => 1;
+        public int Room => 1;
+        public int MatchRequestAt => 0;
+        public int LastStartCode => 10;
+        public int LastActionCode => 0;
+        public int ActionAcks => 0;
+        public ushort Scene { get; set; } = 144;
+        public CombatModel Model { get; } = new();
+        public TeamPet[] TeamPetsSnapshot() => [];
+        public IDisposable TakeRoutineBattleLease()
+        {
+            form.Step("lease");
+            form.leaseHeld = true;
+            return new Lease(form);
+        }
+    }
+
+    private sealed class Lease(GameForm form) : IDisposable
+    {
+        public void Dispose()
+        {
+            form.leaseHeld = false;
+            form.Step("lease-dispose");
+        }
+    }
+
+    private sealed class BattleRoutineSession : IDisposable
+    {
+        private readonly GameForm form;
+        public BattleRoutineSession(GameForm form, BattleWatcher battle, int wait, bool theater)
+        {
+            this.form = form;
+            form.sessionOpen = true;
+        }
+        public bool IsRoutineSessionCurrent() => true;
+        public Task CloseRoutineBattleAsync()
+        {
+            form.Step("close");
+            return Task.CompletedTask;
+        }
+        public void Dispose()
+        {
+            form.sessionOpen = false;
+            form.Step("session-dispose");
+        }
+    }
+
+    private sealed class ScheduledBattleRoutine(GameForm form, BattleWatcher battle)
+    {
+        public Task PauseVipRecoveryAsync()
+        {
+            form.Step("vip-pause");
+            return Task.CompletedTask;
+        }
+        public Task<string?> RestoreVipRecoveryAsync()
+        {
+            form.Step("vip-restore");
+            return Task.FromResult<string?>(null);
+        }
+    }
+
+    private sealed class CombatModel { public List<SpiritState> MySpirits { get; } = new(); }
+    private sealed class SpiritState
+    {
+        public int Index => 1;
+        public uint Id => 1;
+        public ushort[] SkillIds => [];
+    }
+    private sealed class TeamPet
+    {
+        public int Slot => 1;
+        public (ushort Id, int Pp)[] Skills => [];
+    }
+    private readonly record struct OneHpPetKey(uint Species)
+    {
+        public static OneHpPetKey Of(TeamPet pet) => default;
+    }
+    private readonly record struct RoutineGate(bool Blocked, string Reason);
+    private static class RoutineGuard { public static RoutineGate CheckTeam(TeamPet[] team) => new(false, ""); }
+    private static class ClientBrand { public const string Name = "Fixture"; }
+}

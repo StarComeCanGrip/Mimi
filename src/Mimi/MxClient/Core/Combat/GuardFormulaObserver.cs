@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -482,266 +480,6 @@ public sealed class GuardFormulaObserver
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class PetsIterator : IEnumerable<(Pet Pet, SpiritState Spirit)>, IEnumerable, IEnumerator<(Pet Pet, SpiritState Spirit)>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private (Pet Pet, SpiritState Spirit) _003C_003E2__current;
-
-		private int _003C_003El__initialThreadId;
-
-		public GuardFormulaObserver _003C_003E4__this;
-
-		private List<SpiritState>.Enumerator _003C_003E7__wrap1;
-
-		(Pet Pet, SpiritState Spirit) IEnumerator<(Pet Pet, SpiritState Spirit)>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _003C_003E2__current;
-			}
-		}
-
-		[DebuggerHidden]
-		public PetsIterator(int _003C_003E1__state)
-		{
-			this._003C_003E1__state = _003C_003E1__state;
-			_003C_003El__initialThreadId = Environment.CurrentManagedThreadId;
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-			switch (_003C_003E1__state)
-			{
-			case -2:
-			case -1:
-			case 0:
-				break;
-			case -3:
-			case 1:
-				try
-				{
-					break;
-				}
-				finally
-				{
-					_003C_003Em__Finally1();
-				}
-			case -4:
-			case 2:
-				try
-				{
-					break;
-				}
-				finally
-				{
-					_003C_003Em__Finally2();
-				}
-			}
-		}
-
-		private bool MoveNext()
-		{
-			try
-			{
-				int num = _003C_003E1__state;
-				GuardFormulaObserver guardFormulaObserver = _003C_003E4__this;
-				SpiritState current2;
-				switch (num)
-				{
-				case 0:
-					_003C_003E1__state = -1;
-					goto IL_010d;
-				case 2:
-					_003C_003E1__state = -4;
-					goto IL_01c2;
-				case 1:
-					{
-						_003C_003E1__state = -3;
-						goto IL_019b;
-					}
-					IL_010d:
-					_003C_003E7__wrap1 = guardFormulaObserver.RkAgsXVMjwH.MySpirits.GetEnumerator();
-					_003C_003E1__state = -3;
-					goto IL_019b;
-					IL_019b:
-					if (!_003C_003E7__wrap1.MoveNext())
-					{
-						_003C_003Em__Finally1();
-						goto IL_01b4;
-					}
-					goto IL_0088;
-					IL_0152:
-					_003C_003E1__state = 1;
-					return true;
-					IL_01b4:
-					_003C_003E7__wrap1 = default(List<SpiritState>.Enumerator);
-					_003C_003E7__wrap1 = guardFormulaObserver.RkAgsXVMjwH.RivalSpirits.GetEnumerator();
-					goto IL_013e;
-					IL_013e:
-					_003C_003E1__state = -4;
-					goto IL_01c2;
-					IL_01c2:
-					while (true)
-					{
-						IL_01c2_2:
-						if (_003C_003E7__wrap1.MoveNext())
-						{
-							SpiritState current = _003C_003E7__wrap1.Current;
-							while (true)
-							{
-								IL_01d4:
-								_003C_003E2__current = (Pet: new Pet(guardFormulaObserver.RkAgsXVMjwH.RivalUin, (byte)current.Index), Spirit: current);
-								while (true)
-								{
-									IL_00b1:
-									_003C_003E1__state = 2;
-									int num2 = 27;
-									while (true)
-									{
-										switch (num2)
-										{
-										case 1007:
-											break;
-										case 15:
-											goto end_IL_0014;
-										case 6:
-										case 7:
-											goto IL_0088;
-										case 27:
-											return true;
-										case 12:
-											goto IL_009d;
-										default:
-											goto IL_00b1;
-										case 11:
-											goto IL_00c4;
-										case 5:
-											goto IL_00ff;
-										case 16:
-											goto IL_010d;
-										case 14:
-											goto IL_013e;
-										case 0:
-											goto IL_0152;
-										case 2:
-											goto end_IL_0126;
-										case 1:
-										case 3:
-											goto IL_019b;
-										case 8:
-											goto IL_01b4;
-										case 10:
-										case 19:
-											goto IL_01c2_2;
-										case 9:
-											goto IL_01d4;
-										case 4:
-										case 13:
-										case 17:
-											goto end_IL_0006;
-										}
-										continue;
-										end_IL_0014:
-										break;
-									}
-									break;
-								}
-								break;
-							}
-							break;
-						}
-						goto IL_00c4;
-						IL_00ff:
-						_003C_003E7__wrap1 = default(List<SpiritState>.Enumerator);
-						goto IL_009d;
-						IL_009d:
-						return false;
-						IL_00c4:
-						_003C_003Em__Finally2();
-						goto IL_00ff;
-					}
-					goto case 0;
-					IL_0088:
-					current2 = _003C_003E7__wrap1.Current;
-					_003C_003E2__current = (Pet: new Pet(guardFormulaObserver.RkAgsXVMjwH.MyUin, (byte)current2.Index), Spirit: current2);
-					goto IL_0152;
-					end_IL_0126:
-					break;
-				}
-				return false;
-				end_IL_0006:;
-			}
-			catch
-			{
-				//try-fault
-				((IDisposable)this).Dispose();
-				throw;
-			}
-			bool result = default(bool);
-			return result;
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			return this.MoveNext();
-		}
-
-		private void _003C_003Em__Finally1()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap1/*cast due to constrained. prefix*/).Dispose();
-		}
-
-		private void _003C_003Em__Finally2()
-		{
-			_003C_003E1__state = -1;
-			((IDisposable)_003C_003E7__wrap1/*cast due to constrained. prefix*/).Dispose();
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		IEnumerator<(Pet Pet, SpiritState Spirit)> IEnumerable<(Pet Pet, SpiritState Spirit)>.GetEnumerator()
-		{
-			PetsIterator _003CPets_003Ed__48;
-			if (_003C_003E1__state != -2 || _003C_003El__initialThreadId != Environment.CurrentManagedThreadId)
-			{
-				_003CPets_003Ed__48 = new PetsIterator(0);
-				_003CPets_003Ed__48._003C_003E4__this = _003C_003E4__this;
-			}
-			else
-			{
-				_003C_003E1__state = 0;
-				_003CPets_003Ed__48 = this;
-			}
-			return _003CPets_003Ed__48;
-		}
-
-		[DebuggerHidden]
-		IEnumerator IEnumerable.GetEnumerator()
-		{
-			return ((IEnumerable<(Pet, SpiritState)>)this).GetEnumerator();
-		}
-	}
-
 	private readonly CombatModel RkAgsXVMjwH;
 
 	private readonly Dictionary<Pet, int> UWtgsRJLC5u;
@@ -963,14 +701,17 @@ public sealed class GuardFormulaObserver
 		return BattleState.Find(list, P_0.pvFEw23HRKM());
 	}
 
-	[IteratorStateMachine(typeof(PetsIterator))]
 	private IEnumerable<(Pet, SpiritState)> yEGgsONRhAr()
 	{
-		//yield-return decompiler failed: Unable to find new state assignment for yield return
-		return new PetsIterator(-2)
+		foreach (SpiritState spirit in RkAgsXVMjwH.MySpirits)
 		{
-			_003C_003E4__this = this
-		};
+			yield return (new Pet(RkAgsXVMjwH.MyUin, (byte)spirit.Index), spirit);
+		}
+
+		foreach (SpiritState spirit in RkAgsXVMjwH.RivalSpirits)
+		{
+			yield return (new Pet(RkAgsXVMjwH.RivalUin, (byte)spirit.Index), spirit);
+		}
 	}
 
 	public void Reset()
@@ -1389,7 +1130,7 @@ public sealed class GuardFormulaObserver
 				int num6 = Math.Max(0, 2 + value.Item2 - (int)(round - num4));
 				if (num6 != 0)
 				{
-					GuardState guardState = spiritState.DhhgihspGPI(2393u);
+					GuardState guardState = spiritState.GetOrCreateGuard(2393u);
 					guardState.SkillId = 2393u;
 					guardState.Skill = "镇狱之力";
 					guardState.Scope = "AllAbnormal";
@@ -1524,7 +1265,7 @@ public sealed class GuardFormulaObserver
 		}
 		if (CS_0024_003C_003E8__locals53.H9QEhYTG4eb.SkillId == 2997)
 		{
-			return ImplicitContinuationCatalog.z8BHDkR6kBM(CS_0024_003C_003E8__locals53.H9QEhYTG4eb, CS_0024_003C_003E8__locals53.mNZEhdGWZX0.SKCEwRcYFrg() == RkAgsXVMjwH.MyUin && RkAgsXVMjwH.GetActionRequestTracker().HasMatchingAck(AAogToQbk2P, CS_0024_003C_003E8__locals53.mNZEhdGWZX0.pvFEw23HRKM(), CS_0024_003C_003E8__locals53.H9QEhYTG4eb.SkillId));
+			return ImplicitContinuationCatalog.HasGuard2997(CS_0024_003C_003E8__locals53.H9QEhYTG4eb, CS_0024_003C_003E8__locals53.mNZEhdGWZX0.SKCEwRcYFrg() == RkAgsXVMjwH.MyUin && RkAgsXVMjwH.GetActionRequestTracker().HasMatchingAck(AAogToQbk2P, CS_0024_003C_003E8__locals53.mNZEhdGWZX0.pvFEw23HRKM(), CS_0024_003C_003E8__locals53.H9QEhYTG4eb.SkillId));
 		}
 		if (CS_0024_003C_003E8__locals53.H9QEhYTG4eb.SkillType == 1 && CS_0024_003C_003E8__locals53.H9QEhYTG4eb.SkillId == 2682 && !CS_0024_003C_003E8__locals53.H9QEhYTG4eb.IsMiss)
 		{
