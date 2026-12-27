@@ -61,8 +61,12 @@ internal static class CodexBattleAdvisor
 		AdvicePet[] pets = board.OpeningPlan == null || board.Mine[0].Hp == 0 || board.Rival[0].Hp == 0
 			? board.Mine.Concat(board.Rival).ToArray() : [board.Mine[0], board.Rival[0]];
 		var rules = new StringBuilder(TurnSkill.Value);
-		foreach (uint species in pets.Select(pet => pet.Species).Distinct())
+		var expanded = pets.Select(pet => pet.Species).Distinct().ToArray();
+		foreach (uint species in expanded)
 			if (Reference(species.ToString()) is { } guide) rules.AppendLine().AppendLine(guide);
+		foreach (uint species in board.Mine.Where(pet => pet.Hp > 0 && board.AllowedSwitches.Contains(pet.Index))
+			.Select(pet => pet.Species).Except(expanded))
+			if (Reference($"reserve-{species}") is { } reserve) rules.AppendLine().AppendLine(reserve);
 		var skills = pets.OrderByDescending(pet => pet.Active).SelectMany(pet => pet.Moves()).DistinctBy(move => move.Id).ToArray();
 		if (board.Weather == 13 && board.WeatherLeft > 0 || skills.Any(move => move.Effect?.Contains("血月") == true))
 			rules.AppendLine().AppendLine(Reference("weather-13"));

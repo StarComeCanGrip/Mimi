@@ -41,6 +41,7 @@
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/weather-13.md" LogicalName="Mimi.BattleTurnSkill.weather-13" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/combos.json" LogicalName="Mimi.BattleTurnSkill.combos" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/move-*.md" LogicalName="Mimi.BattleTurnSkill.%(Filename)" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/reserve-*.md" LogicalName="Mimi.BattleTurnSkill.%(Filename)" />
     <EmbeddedResource Include="../../docs/致谢乘物游心.txt" LogicalName="Mimi.Acknowledgments" />
     <EmbeddedResource Include="../../docs/LICENSE.MIT.txt" LogicalName="Mimi.MitLicense" />
     <EmbeddedResource Include="../../docs/许可与来源说明.md" LogicalName="Mimi.LicenseNotice" />
