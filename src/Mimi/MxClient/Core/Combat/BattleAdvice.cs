@@ -124,7 +124,13 @@ internal static class BattleAdvisor
 					if (value > score) (score, reason) = (value, (healing ? "抢先回复·" : "") + guard.Label);
 				}
 			}
-			if (skill != null && AdviceMatchup.HitRisk(state, skill) is { } dodgeRisk) (score, reason) = (1, dodgeRisk);
+			if (skill != null && AdviceMatchup.HitRisk(state, skill, catalog) is { } dodgeRisk)
+			{
+				// A miss can still leave healing, PP changes or other guaranteed effects.
+				if (BattleAccuracy.Rule(skill, pet, rival, state.Weather.ActiveId, state, catalog) == HitRule.Normal)
+					(score, reason) = (1, dodgeRisk);
+				else reason += "，" + dodgeRisk;
+			}
 			if (pet.Id == 3244 && rival.Id == 3244 && id == 3454 && !forecast.InDanger &&
 				pet.SkillIds.Where((move, index) => move is 3455 or 3456 && pet.KnownPpAt(index) > 0).Any())
 				score = 1;

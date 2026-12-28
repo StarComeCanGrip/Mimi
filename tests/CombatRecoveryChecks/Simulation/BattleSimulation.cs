@@ -172,10 +172,10 @@ internal sealed partial class BattleSimulation
         p.ExtraPp = fx.Extra > 0 || fx.Electron > 0 || fx.ExtraFloor > 0;
         fx.Dodge = false;
         fx.LastSkill = id;
-        var rule = BattleAccuracy.Rule(move.Id,p,target,Field);
+        var rule = BattleAccuracy.Rule(move,p,target,Field,State,catalog);
         bool dodge = Fx(target).Dodge && id is not (2397 or 3650);
         bool forcedMiss = (mine ? line.MissMine : line.MissRival)?.Contains(turn) == true;
-        bool miss = !BattleAccuracy.Lands(rule,false,dodge && line.ThroughDodge?.Contains(id) != true,forcedMiss);
+        bool miss = !BattleAccuracy.Lands(rule,false,dodge && !(rule == HitRule.Conditional && line.ThroughDodge?.Contains(id) == true),forcedMiss);
         if (dodge && !miss) log.Add(rule == HitRule.Guaranteed ? "必中穿闪" : "按指定穿闪假设");
         if (!mine) rivalMissed = miss;
         log.Add(side + move.Name + (miss ? "未中" : ""));

@@ -62,12 +62,12 @@ internal static class BattleLabChecks
         Check(prayer.RivalLoss==0 && prayer.Mine.Hp[1]==264 && prayer.Rival.Pp[0]==6,"绝境威力被闪，群删群疗生效");
         var a = seed.MyActive!;
         var b = seed.RivalActive!;
-        Check(BattleAccuracy.Rule(2591,a,b,0)==HitRule.Guaranteed && BattleAccuracy.Rule(2591,b,a,0)==HitRule.Normal,
+        Check(BattleAccuracy.Rule(catalog.Skill(2591)!,a,b,0)==HitRule.Guaranteed && BattleAccuracy.Rule(catalog.Skill(2591)!,b,a,0)==HitRule.Normal,
             "鸿篇按命中时精力判断");
         a.Stages[0]=1;
-        Check(BattleAccuracy.Rule(3456,a,b,0)==HitRule.Guaranteed,"含宫有强化必中");
+        Check(BattleAccuracy.Rule(catalog.Skill(3456)!,a,b,0)==HitRule.Guaranteed,"含宫有强化必中");
         a.Stages[0]=0;
-        Check(BattleAccuracy.Rule(3456,a,b,0)==HitRule.Normal,"先清强后失去必中");
+        Check(BattleAccuracy.Rule(catalog.Skill(3456)!,a,b,0)==HitRule.Normal,"先清强后失去必中");
         Console.WriteLine($"对战模拟框架 {count} 项通过");
     }
 }

@@ -119,11 +119,13 @@ internal static class AdviceMatchup
 		mine.Id == 3004 && rival.Id == 3244 && BloodRules.HasAwakenedTalent(rival, OrpheusMechanics.Talent) &&
 		mine.OrpheusStates is 64 or 128 && !mine.OrpheusTalentAssumed && Ready(rival, 3453) > 0 && Ready(mine, 2798) > 0;
 
-	internal static string? HitRisk(BattleState state, CombatSkill move)
+	internal static string? HitRisk(BattleState state, CombatSkill move, CombatCatalog? catalog = null, int? field = null)
 	{
-		if (AdviceCloud.HitRisk(state, move) is { } cloud) return cloud;
-		if (move.Id is not (1768 or 3652) || state.RivalActive is not { Died: false } rival ||
-			!rival.SkillIds.Contains((ushort)2398)) return null;
+		if (state.MyActive is not { } mine || state.RivalActive is not { Died: false } rival ||
+			BattleAccuracy.Rule(move, mine, rival, field ?? state.Weather.ActiveId, state, catalog) == HitRule.Guaranteed) return null;
+		if (rival.ContractSelfDamage > 0) return "契约旧闪避可能持续到对手下次出招";
+		if (AdviceCloud.HitRisk(state, move, catalog) is { } cloud) return cloud;
+		if (!rival.SkillIds.Contains((ushort)2398)) return null;
 		if (state.RivalHistory.Current(state.Round, rival).ColdHit)
 			return "上轮寒音命中，若先于对手下次出招仍可能撞闪避";
 		if (!VioletRules.Available(rival, 2398)) return null;

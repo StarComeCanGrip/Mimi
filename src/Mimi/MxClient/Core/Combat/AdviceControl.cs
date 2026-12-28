@@ -69,7 +69,7 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 				for (int slot = 0; slot < 4; slot++)
 				{
 					if (!BattleAdvisor.Available(pet, slot) || catalog.Skill(pet.SkillIds[slot]) is not { } move || !CouldFollow(move.Speed)) continue;
-					if (move.Id is 3652 or 2799 || move.Id == 3456 && BattleAccuracy.Rule(move.Id, pet, rival, field) != HitRule.Guaranteed)
+					if (BattleAccuracy.Rule(move, pet, rival, field, state, catalog) != HitRule.Guaranteed)
 						tomeMissRisk |= 1 << (slot + 1);
 				}
 			}

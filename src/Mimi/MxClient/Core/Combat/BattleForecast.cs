@@ -171,7 +171,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			marked.TalentDisplayMarks["timed-target/crystal_electron"] =
 				new TalentDisplayMark("crystal_electron", "电子", "1", false, "电子1层");
 			int nextWorst = Hits(boosted, marked, false).Where(hit => rival.SkillIds[hit.Slot - 1] == 1768).Max(hit => (int?)hit.Max) ?? 0;
-			nextTurn = $"若本轮极矩命中并首次挂电子，下轮强化泰山对当前宠最高约{nextWorst}，另有场下波及。比较本轮换入免控、清强或有及时减伤的接手；8速前仍防极矩与麻醉。" +
+			nextTurn = $"若本轮必中极矩首次挂电子，下轮强化泰山对当前宠最高约{nextWorst}，另有场下波及。比较本轮换入免控、清强或有及时减伤的接手；8速前仍防极矩与麻醉。" +
 				(mine.Id == 3446 ? "招魂对非幽鬼恶魔的大段仅减40，浴火不清单项+1，健康史妹是条件接手之一。" : "");
 			leaveSetup = !forced && danger == null && field != 7 && forcedFirst == null &&
 				!incoming.Any(hit => EnemyFirst(hit.Priority, 8) && hit.Max >= health) &&
@@ -308,13 +308,20 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 					{
 						var estimate = FixedDamageForecast.Estimate(state, catalog, source, target, skill, power, own, hitField);
 						var total = estimate.Total;
-						effects += BattleAccuracy.Rule(skill.Id, source, target, hitField) switch
+						effects += BattleAccuracy.Rule(skill, source, target, hitField, state, catalog, follow) switch
 						{
-							HitRule.Guaranteed => "·按当前条件必中优先于必闪，命中时复核",
+							HitRule.Guaranteed => "·必中穿闪",
+							HitRule.Conditional => "·必中条件待核",
+							HitRule.Normal => "·需命中",
 							HitRule.GuaranteedEffects => "·仅指定附效必中",
 							_ => ""
 						};
-						if (own && AdviceMatchup.HitRisk(state, skill) != null) total = new(0, total.Max);
+						if (own && AdviceMatchup.HitRisk(state, skill, catalog, hitField) is { } dodgeRisk)
+						{
+							total = new(0, total.Max);
+							effects += "·" + dodgeRisk;
+							uncertain = true;
+						}
 						if (total.Max == 0 && !uncertain && !estimate.Uncertain && !estimate.MissingDamage) return;
 						string text = total.Max > 0 ? $"{total.Min}～{total.Max}" : "";
 						hits.Add(new(index + 1, priority, total.Min, total.Max, label + text + effects + estimate.Details,
@@ -408,7 +415,6 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 					{ effects += "若典籍先命中免恐目标则可能落空"; uncertain = true; }
 					if (target.ContractSelfDamage > 0 && skill.Id == 2798)
 					{ effects += "若典籍先于目标下次出招则闪避"; uncertain = true; }
-					if (own && AdviceMatchup.HitRisk(state, skill) is { } dodgeRisk) { effects += dodgeRisk; uncertain = true; }
 					if (Protected(target, 3208) && target.MaxHp > 0)
 					{
 						multiplier *= Math.Clamp((double)target.Hp / target.MaxHp, 0.5, 1);

@@ -90,7 +90,7 @@ internal static class AdviceField
         }
     }
 
-    private static bool HasEmpty(SpiritState pet) => Enumerable.Range(0,4)
+    internal static bool HasEmpty(SpiritState pet) => Enumerable.Range(0,4)
         .Any(slot => pet.SkillIds[slot] != 0 && pet.KnownPpAt(slot) == 0);
 
     internal static double PowerReduction(int field, CombatSpirit? target, int damageType) =>

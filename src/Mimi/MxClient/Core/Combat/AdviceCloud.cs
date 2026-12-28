@@ -39,9 +39,10 @@ internal static class AdviceCloud
         return state.Weather.ActiveId == 7 ? 15 < priority : 15 > priority;
     }
 
-    internal static string? HitRisk(BattleState state, CombatSkill skill)
+    internal static string? HitRisk(BattleState state, CombatSkill skill, CombatCatalog? catalog = null)
     {
-        if (skill.Id is not (1768 or 3652)) return null;
+        if (state.MyActive is not { } mine || state.RivalActive is not { Id: 2579 } rival ||
+            BattleAccuracy.Rule(skill, mine, rival, state.Weather.ActiveId, state, catalog) == HitRule.Guaranteed) return null;
         if (ExistingDodge(state)) return "丹成旧闪避可能持续到对手下次出招";
         return CanDodgeNext(state, skill.Speed) ? "15丹成可先回盾取闪避，非稳杀" : null;
     }
@@ -59,7 +60,7 @@ internal static class AdviceCloud
             "按实际出招和命中记录核对闪避，不从护盾或五回合免控推断";
         string relay = Relay(state) ? "；水晶已取物攻双防，可保留强化下场，比较有13防控的巨魔接手，核对8速换前承伤" : "";
         string troll = state.MyActive?.Id == 3446 ?
-            "；13招魂是威力防控，可边回防边压血；赤云读13时按威力招定删招魂至多4PP，必须算斫骨回补与再次防控余量，不当作必中" : "";
+            "；13招魂是必中威力防控，可穿闪压血；赤云读13时按威力招定删招魂至多4PP，必须算斫骨回补与再次防控余量" : "";
         return dodge + relay + troll;
     }
 }
