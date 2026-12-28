@@ -88,9 +88,11 @@ internal static class BattleAdviceChecks
             actions.Add(action);
             return CombatBarClickResult.Clicked;
         }
-        foreach (int tick in new[] { 0, 13000, 15000, 45000, 120000 }) gate.TryClick(snapshot, local, true, tick, Click);
-        Check(actions.Count == 0, "模型仍在推理时不因时间流逝抢点本地建议");
-        gate.TryClick(snapshot, local, false, 120001, Click);
+        CheckReservations();
+        gate.TryClick(snapshot, local, false, 0, Click);
+        foreach (int revision in new[] { 1, 1, 2, 3 }) gate.TryClick(snapshot, local, true, revision, Click);
+        Check(actions.Count == 0, "未收到对战通知或模型尚未返回时不抢点本地建议");
+        gate.TryClick(snapshot, local, false, 3, Click);
         Check(actions.SequenceEqual([new AdviceAction(1, 4000, 0, 0)]), "等待结束后按技能ID点选本地建议");
         gate.TryClick(snapshot, ai, false, 13100, Click);
         Check(actions.Count == 1, "迟到模型不能在同一回合再换宠");
@@ -115,14 +117,14 @@ internal static class BattleAdviceChecks
         gate.TryClick(snapshot, new BattleAdvice(5, "无效"), false, 13000, Click);
         Check(actions.Count == 2, "禁止阵亡目标、禁换、零PP、估算PP、已提交、非实战及越界动作");
         int tries = 0;
-        for (int tick = 13000; tick <= 30000; tick += 125)
-            gate.TryClick(snapshot, local, false, tick, action =>
+        foreach (int revision in new[] { 4, 4, 4, 5, 4, 5 })
+            gate.TryClick(snapshot, local, false, revision, action =>
             {
                 tries++;
-                gate.TryClick(snapshot, local, false, tick, Click);
+                gate.TryClick(snapshot, local, false, revision, Click);
                 return CombatBarClickResult.Waiting;
             });
-        Check(tries == 69 && actions.Count == 2, "技能栏等待期间限频且阻止重入");
+        Check(tries == 2 && actions.Count == 2, "同一通知只尝试一次，阻止重入、重绘和旧通知");
         state.Round++;
         gate.TryClick(snapshot, local, false, 21000, action => CombatBarClickResult.ActionChosen);
         gate.TryClick(snapshot, local, false, 22000, Click);
@@ -138,31 +140,135 @@ internal static class BattleAdviceChecks
         {
             state.Round++;
             int before = actions.Count;
-            for (int tick = 0; tick < 15000; tick += 250)
-                gate.TryClick(snapshot, recommended, false, tick, action => tick < 2000 ? CombatBarClickResult.SelectionBarClosed :
-                    tick < 4000 ? CombatBarClickResult.Waiting : tick < 5000 ? CombatBarClickResult.Unavailable : Click(action));
+            foreach (int revision in new[] { 1, 1, 2, 3, 4, 5 })
+                gate.TryClick(snapshot, recommended, false, revision, action => revision switch
+                {
+                    1 => CombatBarClickResult.SelectionBarClosed,
+                    2 => CombatBarClickResult.Waiting,
+                    3 => CombatBarClickResult.Unavailable,
+                    _ => Click(action)
+                });
             Check(actions.Count == before + 1 && (recommended.Slot > 0 ? actions.Last().Skill == 4000 : actions.Last().Target == 3),
                 "技能或主动换宠在选招栏延迟开放、暂不可用后继续尝试，成功后不重复点选");
             state.Round++;
             int attempts = 0;
-            for (int tick = 0; tick <= 16000; tick += 125)
-                gate.TryClick(snapshot, recommended, false, tick, action =>
+            foreach (int revision in new[] { 1, 1, 1, 2, 2 })
+                gate.TryClick(snapshot, recommended, false, revision, action =>
                 {
                     attempts++;
                     return CombatBarClickResult.Unavailable;
                 });
-            Check(attempts == 65, "持续不可用时按状态限频重试");
+            Check(attempts == 2, "操作栏未就绪时仅新通知能触发自动重试");
             state.Round++;
-            gate.TryClick(snapshot, recommended, false, 0, action => CombatBarClickResult.Unavailable);
+            gate.TryClick(snapshot, recommended, false, 1, action => CombatBarClickResult.Unavailable);
             gate.TryClick(snapshot, recommended, false, 250, action => CombatBarClickResult.Unknown);
             gate.TryClick(snapshot, recommended, false, 500, Click);
             Check(actions.Count == before + 1, "返回值不明不能假定点击失败并再次提交");
             state.Round++;
-            gate.TryClick(snapshot, recommended, false, 0, action => CombatBarClickResult.Unavailable);
+            gate.TryClick(snapshot, recommended, false, 1, action => CombatBarClickResult.Unavailable);
             gate.TryClick(snapshot, recommended, false, 250, action => CombatBarClickResult.ActionChosen);
             gate.TryClick(snapshot, recommended, false, 500, Click);
             Check(actions.Count == before + 1, "重试期间已手动选招不得覆盖");
         }
+    }
+
+    private static void CheckReservations()
+    {
+        var window = new BattleWatcher.EmergencyActionWindow();
+        Check(window.ManualReservationRound(false) == 0 && window.ManualReservationRound(true) == 1,
+            "开局未就绪时手动技能预约本轮，换宠预约下一轮");
+        window = window with { Round = 5 };
+        Check(window.ManualReservationRound(true) == 5 && window.ManualReservationRound(false) == 5,
+            "战报后未开放时可手动预约当前轮");
+        window = window with { Ready = true };
+        Check(window.ManualReservationRound(true) == 6 && window.ManualReservationRound(false) == 6,
+            "开放后手动预约下一轮");
+
+        var gate = new AdviceActionGate();
+        var state = new CombatModel().State;
+        state.Bar = CombatBar.From(17);
+        state.MyActiveIndex = state.RivalActiveIndex = 1;
+        var actor = new SpiritState { Index = 1, Id = 3447, Hp = 300, MaxHp = 500, PpKnown = true };
+        actor.SkillIds[1] = 4000;
+        actor.Pps[1] = 2;
+        var target = new SpiritState { Index = 3, Id = 3431, Hp = 400, MaxHp = 400 };
+        var rival = new SpiritState { Index = 1, Id = 3448, Hp = 450, MaxHp = 500 };
+        state.MySpirits.AddRange([actor, target]);
+        state.RivalSpirits.Add(rival);
+        var snapshot = new BattleSnapshot { State = state, InBattle = true, BroadcastGeneration = 9 };
+        var skill = new BattleAdvice(2, "技能", true);
+        var swap = new BattleAdvice(-3, "换宠", true);
+        int clicks = 0;
+        CombatBarClickResult? Click(AdviceAction action)
+        {
+            clicks++;
+            return CombatBarClickResult.Clicked;
+        }
+        void Reserve(BattleAdvice choice)
+        {
+            state.Round++;
+            gate.TryClick(snapshot, choice, false, 7, _ => CombatBarClickResult.SelectionBarClosed);
+            Check(gate.Reserved, "操作栏关闭时预约本回合");
+        }
+        void Cancelled(BattleAdvice choice, string reason)
+        {
+            int before = clicks;
+            gate.TryClick(snapshot, choice, false, 7, Click, retryReservation: true);
+            Check(!gate.Reserved && clicks == before, reason);
+        }
+        foreach (var choice in new[] { skill, swap })
+        {
+            Reserve(choice);
+            int before = clicks;
+            gate.TryClick(snapshot, choice, false, 7, Click);
+            Check(gate.Reserved && clicks == before, "重绘不能消耗应急预约");
+            gate.TryClick(snapshot, choice, false, 7, _ => CombatBarClickResult.Waiting, retryReservation: true);
+            gate.TryClick(snapshot, choice, false, 7, Click, retryReservation: true);
+            gate.TryClick(snapshot, choice, false, 8, Click);
+            Check(!gate.Reserved && clicks == before + 1, "未收到新包时可在本轮补点一次");
+            foreach (var result in new[] { CombatBarClickResult.Unknown, CombatBarClickResult.ActionChosen, CombatBarClickResult.Unavailable })
+            {
+                Reserve(choice);
+                gate.TryClick(snapshot, choice, false, 7, _ => result, retryReservation: true);
+                Cancelled(choice, $"{result} 终止补点");
+                if (result != CombatBarClickResult.Unavailable)
+                {
+                    gate.TryClick(snapshot, choice, false, 8, Click);
+                    Check(clicks == before + 1, "结果不明确或已经选择时后续通知也不能重复点选");
+                }
+            }
+        }
+        Reserve(skill);
+        actor.Pps[1] = 0;
+        Cancelled(skill, "零 PP 取消补点");
+        actor.Pps[1] = 2;
+        Reserve(skill);
+        actor.SkillIds[1]++;
+        Cancelled(skill, "同槽换技能取消补点");
+        Reserve(swap);
+        target.Id++;
+        Cancelled(swap, "同位换宠物取消补点");
+        Reserve(skill);
+        rival.Id++;
+        Cancelled(skill, "对手变化取消补点");
+        Reserve(swap);
+        actor.Id++;
+        Cancelled(swap, "出战宠物变化取消补点");
+        Reserve(skill);
+        gate.ObserveRecommendation(swap);
+        Cancelled(skill, "推荐改变即取消旧预约");
+        Reserve(swap);
+        state.Round++;
+        Cancelled(swap, "AI 不跨回合补点");
+        Reserve(skill);
+        gate.Observe(new BattleSnapshot { InBattle = true, State = state, BroadcastGeneration = 9, HasSubmittedSkill = true });
+        Cancelled(skill, "已提交取消预约");
+        Reserve(skill);
+        gate.CancelReservation();
+        Cancelled(skill, "手动预约或停止联动后不再补点");
+        state.Round++;
+        gate.TryClick(snapshot, skill, false, 7, _ => { gate.CancelReservation(); return CombatBarClickResult.Waiting; });
+        Cancelled(skill, "操作栏调用期间停止联动不能恢复旧预约");
     }
 
     internal static void CheckRecordedReplacements(string directory, string records)
@@ -188,10 +294,10 @@ internal static class BattleAdviceChecks
                 var choice = BattleAdvisor.Recommend(state, catalog);
                 var gate = new AdviceActionGate();
                 var actions = new List<AdviceAction>();
-                for (int tick = 0; tick <= 15000; tick += 250)
-                    gate.TryClick(snapshot, choice, false, tick, action =>
+                foreach (int revision in new[] { 1, 1, 2, 2, 3 })
+                    gate.TryClick(snapshot, choice, false, revision, action =>
                     {
-                        if (tick < 12000) return CombatBarClickResult.SelectionBarClosed;
+                        if (revision == 1) return CombatBarClickResult.SelectionBarClosed;
                         actions.Add(action);
                         return CombatBarClickResult.Clicked;
                     });
@@ -216,6 +322,12 @@ internal static class BattleAdviceChecks
         var match = System.Text.Json.JsonSerializer.Deserialize<BattleExperience>(stream)!;
         var step = match.Steps[position - 1];
         var state = RestorePosition(step);
+        foreach (var prior in match.Steps.Take(position - 1).Where(s => s.Round == state.Round))
+        {
+            if (prior.Actions.Any(a => a.Side == "Rival" && a.Kind == "Switch")) state.RivalHistory = default;
+            else if (prior.Actions.FirstOrDefault(a => a.Side == "Rival" && a.Kind == "Skill" && a.Skill == 2398) is { } cold)
+                state.RivalHistory = AdviceReplay.ObserveCommand(state.RivalHistory, prior, state.RivalActive!, cold);
+        }
         var board = AdviceBoard.Capture(state, catalog, null);
         var local = BattleAdvisor.Recommend(state, catalog, board.Forecast);
         if (local != null) Console.Error.WriteLine($"R{step.Round} 本地：{AdviceSummary.Choice(board, local)}");
@@ -267,7 +379,7 @@ internal static class BattleAdviceChecks
         {
             Index = pet.Index, Id = pet.Species, Hp = pet.Hp, MaxHp = pet.MaxHp, Shield = pet.Shield,
             Level = (byte)pet.Level, TalentId = pet.TalentId, TalentLevel = pet.TalentLevel,
-            ImmuneStatus = pet.ImmuneStatus, FieldStatusKnown = pet.ImmuneStatus != 0, OwnPanelSpeed = pet.PanelSpeed,
+            ImmuneStatus = pet.ImmuneStatus, FieldStatusKnown = pet.ImmuneStatus != 0, OwnPanelSpeed = pet.PanelSpeed, OwnStats = pet.Panel, CrystalExcited = pet.CrystalExcited,
             PowerBonus = pet.PowerBonus, HealingRate = pet.HealingRate, ExtraPp = pet.ExtraPp,
             ImmuneDebuff = pet.ImmuneDebuff, ImmuneExpel = pet.ImmuneExpel, SealTurns = pet.SealTurns,
             StageLockTurns = pet.StageLockTurns, Chorus = pet.Chorus, Melody = pet.Melody, Charmed = pet.Charmed,
@@ -275,11 +387,14 @@ internal static class BattleAdviceChecks
             FrostPact = pet.FrostPact, FrostDragonIceFrost = pet.IceFrost, FrostDragonEntryTier = pet.EntryTier,
             XiaoyuHat = pet.Hat, XiaoyuClothes = pet.Clothes, XiaoyuShoes = pet.Shoes, LingNeng = pet.Energy,
             LingNengCount = pet.EnergyCount, LingLu = pet.Dew, DaiShanExpelUsed = pet.ExpelUsed,
-            ControlledFaintRound = pet.ControlledFaintRound
+            Eagle = pet.Eagle, ControlledFaintRound = pet.ControlledFaintRound
         };
         foreach (string mark in (pet.Growth ?? "").Split('，', StringSplitOptions.TrimEntries))
         {
             if (mark == "协奏（推算）") spirit.OrpheusStates = OrpheusMechanics.ConcertoState;
+            else if (mark.StartsWith("电子1层", StringComparison.Ordinal))
+                spirit.TalentDisplayMarks["timed-target/crystal_electron"] =
+                    new TalentDisplayMark("crystal_electron", "电子", "1", false, mark);
             else if (mark.StartsWith("契约自伤", StringComparison.Ordinal) && int.TryParse(mark.AsSpan(4), out int lost) && lost > 0 && lost <= pet.MaxHp)
                 spirit.ContractSelfDamage = lost;
             else if (mark == "移调（推算）") spirit.OrpheusModeStates = OrpheusMechanics.ShiftMode;
@@ -297,8 +412,10 @@ internal static class BattleAdviceChecks
         foreach (string entry in (pet.Guards ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
         {
             string[] parts = entry.Split(':');
-            if (parts.Length != 2 || !uint.TryParse(parts[0], out uint id) || !int.TryParse(parts[1], out int turns)) continue;
-            spirit.GuardEffects[id] = new GuardState { SkillId = id, Turns = turns, Scope = RuleBook.Skill(id)?.GuardKnowledgeScope ?? "AllAbnormal" };
+            if (parts.Length != 2 || !uint.TryParse(parts[0], out uint id)) continue;
+            if (!int.TryParse(parts[1], out int turns) && parts[1] is not ("未知" or "永久")) continue;
+            spirit.GuardEffects[id] = new GuardState { SkillId = id, Turns = turns, Permanent = parts[1] == "永久",
+                CountdownUnknown = parts[1] == "未知", Scope = id == GuardLifecycleMechanics.SoulPassiveSource ? "ConfusionAndCurse" : RuleBook.Skill(id)?.GuardKnowledgeScope ?? "AllAbnormal" };
         }
         AdviceMove?[] moves = [pet.Slot1, pet.Slot2, pet.Slot3, pet.Slot4];
         for (int slot = 0; slot < moves.Length; slot++)
@@ -344,17 +461,17 @@ internal static class BattleAdviceChecks
             clicks.Add(action);
             return CombatBarClickResult.Clicked;
         }
-        gate.TryClick(snapshot, skill, false, 0, Click);
-        gate.TryClick(snapshot, new BattleAdvice(-4, "阵亡目标"), false, 0, Click);
-        gate.TryClick(snapshot, new BattleAdvice(-1, "错误槽位"), false, 0, Click);
+        gate.TryClick(snapshot, skill, false, 1, Click);
+        gate.TryClick(snapshot, new BattleAdvice(-4, "阵亡目标"), false, 1, Click);
+        gate.TryClick(snapshot, new BattleAdvice(-1, "错误槽位"), false, 1, Click);
         state.Bar = CombatBar.From(16);
-        gate.TryClick(snapshot, change, false, 0, Click);
+        gate.TryClick(snapshot, change, false, 1, Click);
         state.Bar = CombatBar.From(17);
-        gate.TryClick(snapshot, skill, false, 0, Click);
+        gate.TryClick(snapshot, skill, false, 1, Click);
         fallen.MaxHp = 0;
-        gate.TryClick(snapshot, change, false, 0, Click);
+        gate.TryClick(snapshot, change, false, 1, Click);
         fallen.MaxHp = 500;
-        gate.TryClick(new BattleSnapshot { State = state, InBattle = true, Delay = new(true, 1, 2, 0) }, change, false, 0, Click);
+        gate.TryClick(new BattleSnapshot { State = state, InBattle = true, Delay = new(true, 1, 2, 0) }, change, false, 1, Click);
         Check(clicks.Count == 0, "阵亡不能出招、禁换或已确认时不补位，不把未知血量当阵亡");
         gate.TryClick(snapshot, change, true, 10, Click);
         gate.TryClick(snapshot, change, false, 15, Click);
@@ -382,32 +499,24 @@ internal static class BattleAdviceChecks
         Check(!BattleAdvisor.CanChoose(snapshot), "对方全灭等待结算");
         state.RivalSpirits.Add(new SpiritState { Index = 3, Id = 3362, Hp = 500, MaxHp = 500 });
         Check(BattleAdvisor.CanChoose(snapshot) && BattleAdvisor.Recommend(state, null)?.Slot == -2, "双倒时双方有替补可独立选择");
-        var closed = gate.TryClick(snapshot, change, false, 4000, _ => CombatBarClickResult.SelectionBarClosed);
-        gate.TryClick(snapshot, change, false, 4300, Click);
-        Check(closed == CombatBarClickResult.Waiting && clicks.Count == 4, "等待补位动画时不连续点击");
-        gate.TryClick(snapshot, change, false, 4500, Click);
-        Check(clicks.Count == 5, "补位栏开放后重试成功");
-        state.Round++;
-        int retries = 0;
-        for (int tick = 5000; tick < 30000; tick += 250)
-            gate.TryClick(snapshot, change, false, tick, _ => { retries++; return CombatBarClickResult.Waiting; });
-        Check(retries == 50, "开栏后补位限频且不因固定次数丢失补位");
+        var closed = gate.TryClick(snapshot, change, false, 1, _ => CombatBarClickResult.SelectionBarClosed);
+        gate.TryClick(snapshot, change, false, 1, Click);
+        Check(closed == CombatBarClickResult.Waiting && clicks.Count == 4, "同一补位通知不能连续点击");
+        gate.TryClick(snapshot, change, false, 2, Click);
+        Check(clicks.Count == 5, "新通知到达后补位成功");
         var animation = new BattleSnapshot { State = state, InBattle = true, BroadcastGeneration = 3, Phase = DecisionPhase.Animation };
         state.Round++;
-        for (int tick = 30000; tick < 42000; tick += 250)
-            gate.TryClick(animation, change, false, tick, _ => CombatBarClickResult.SelectionBarClosed);
-        gate.TryClick(animation, change, false, 42000, _ => CombatBarClickResult.Unavailable);
-        gate.TryClick(animation, change, false, 42500, Click);
-        gate.TryClick(snapshot, change, false, 43000, Click);
-        Check(clicks.Count == 6 && clicks.Last().Replacement, "长动画中补位栏暂不可用，未收到Ready也能补位且开栏后不重选");
+        gate.TryClick(animation, change, false, 1, _ => CombatBarClickResult.SelectionBarClosed);
+        gate.TryClick(animation, change, false, 2, Click);
+        gate.TryClick(snapshot, change, false, 3, Click);
+        Check(clicks.Count == 6 && clicks.Last().Replacement, "阵亡后可按战报补位，开栏后不重选");
         state.Round++;
-        int probes = 0;
-        for (int tick = 44000; tick < 94000; tick += 250)
-            gate.TryClick(animation, change, false, tick, _ => { probes++; return CombatBarClickResult.Waiting; });
-        Check(probes == 100, "长动画期间补位限频且不按秒截断");
-        gate.TryClick(snapshot, change, false, 94000, _ => CombatBarClickResult.Unavailable);
-        gate.TryClick(snapshot, change, false, 94500, Click);
-        Check(clicks.Count == 7, "长动画后仍可补位");
+        gate.TryClick(animation, change, false, 1, _ => CombatBarClickResult.Unavailable);
+        gate.TryClick(animation, change, false, 1, Click);
+        Check(clicks.Count == 6, "补位栏暂不可用时不轮询");
+        gate.TryClick(snapshot, change, false, null, Click);
+        gate.TryClick(snapshot, change, false, 2, Click);
+        Check(clicks.Count == 7, "确认未点选后可手动执行，后续开栏不重复提交");
         state.Round++;
         gate.TryClick(animation, change, false, 95000, _ => CombatBarClickResult.ActionChosen);
         gate.TryClick(snapshot, change, false, 96000, Click);
@@ -420,14 +529,14 @@ internal static class BattleAdviceChecks
         Field("mWqywLrgcG3", RuntimeHelpers.GetUninitializedObject(typeof(BattleBroadcast)));
         typeof(BattleWatcher).GetProperty("SceneReady")!.SetValue(watcher, true);
         typeof(BattleWatcher).GetProperty("InBattle")!.SetValue(watcher, true);
-        Check(watcher.qE8yUfep33I(1, 0, 2, true)?.Cra0lmZ5BEk() == reserve.Id, "最终窗口复核允许已确认阵亡的补位");
-        Check(watcher.qE8yUfep33I(1, 0, 2) == null && watcher.qE8yUfep33I(1, 4000, 2, true) == null,
+        Check(watcher.GetActionWindow(1, 0, 2, true)?.Species == reserve.Id, "最终窗口复核允许已确认阵亡的补位");
+        Check(watcher.GetActionWindow(1, 0, 2) == null && watcher.GetActionWindow(1, 4000, 2, true) == null,
             "普通预约和技能不能借补位执行");
         reserve.Hp = 0;
-        Check(watcher.qE8yUfep33I(1, 0, 2, true) == null, "点选前替补阵亡则取消");
+        Check(watcher.GetActionWindow(1, 0, 2, true) == null, "点选前替补阵亡则取消");
         reserve.Hp = 400;
         fallen.Hp = 100;
-        Check(watcher.qE8yUfep33I(1, 0, 2, true) == null && watcher.qE8yUfep33I(1, 0, 2) != null,
+        Check(watcher.GetActionWindow(1, 0, 2, true) == null && watcher.GetActionWindow(1, 0, 2) != null,
             "原宠复活拒绝过期补位，正常换宠不受影响");
 
         fallen.Hp = 0;
@@ -449,6 +558,38 @@ internal static class BattleAdviceChecks
         Check(!CanAct() && rules.Delay.Snapshot.AckAt == 500, "普通主动换宠仍算本回合行动");
     }
 
+    private static void CheckAdviceLink()
+    {
+        var session = new AdviceLinkSession();
+        var idle = new BattleSnapshot { State = new CombatModel().State };
+        var game = new BattleSnapshot { InBattle = true, State = new CombatModel().State, BroadcastGeneration = 1 };
+        var next = new BattleSnapshot { InBattle = true, State = new CombatModel().State, BroadcastGeneration = 2 };
+        session.Observe(game, true, true);
+        Check(!session.Enabled && !session.Linked, "只开推荐不自动联动");
+        session.Arm();
+        session.Observe(idle, true, true);
+        session.Observe(game, false, true);
+        Check(session.Enabled && !session.Linked && !session.Matches(game), "开局前点击联动，空闲和过期快照不消耗预约");
+        session.Stop();
+        session.Observe(game, true, true);
+        Check(!session.Linked && !session.Enabled, "取消后开局不执行");
+        session.Arm();
+        session.Observe(game, true, false);
+        Check(!session.Enabled, "回放、自动任务或切换推荐取消联动");
+        session.Arm();
+        session.Observe(game, true, true);
+        session.Observe(idle, false, true);
+        Check(session.Matches(game) && !session.Matches(next), "只绑定本场，忽略上一场延迟刷新");
+        session.Observe(next, true, true);
+        Check(!session.Enabled && !session.Linked, "漏掉结算也不跨局联动");
+        session.Arm();
+        session.Observe(game, true, true);
+        game.State.Finished = 1;
+        session.Observe(game, true, true);
+        session.Observe(next, true, true);
+        Check(!session.Enabled && !session.Linked, "结算后下一场需重新开启");
+    }
+
     internal static void Run(string directory)
     {
         var buildTabs = typeof(MxClient.UI.GameForm).GetMethod("BuildAssistantTabs", BindingFlags.Static | BindingFlags.NonPublic)!;
@@ -466,6 +607,7 @@ internal static class BattleAdviceChecks
         using var overlay = new BattleSkillEffectOverlay(host);
         var catalog = CombatCatalog.Load(Path.Combine(directory, "data"));
         Codex.Load(Path.Combine(directory, "data"));
+        CheckAdviceLink();
         CheckAdviceActions();
         CheckReplacements();
         CheckOpening(catalog);

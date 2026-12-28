@@ -424,47 +424,30 @@ internal sealed partial class FlashActiveXHost : AxHost
 		return mr74V1HUp8("tianjiClearMiniLoading") == 1.0;
 	}
 
-	internal bool qOs4r9q6rn()
+	internal bool SupportsReservedSkill()
 	{
 		return mr74V1HUp8("tianjiReservedSkillV1") == 3.0;
 	}
 
-	internal bool wqo45AJB01()
+	internal bool SupportsReservedSwitch()
 	{
 		return mr74V1HUp8("tianjiReservedActionV2") == 3.0;
 	}
 
-	internal CombatBarClickResult cwx4L27DE8(uint P_0, uint P_1, uint P_2, int P_3, ushort P_4, int P_5, uint P_6)
+	internal CombatBarClickResult ClickCombatBar(uint myUin, uint rivalUin, uint displayRound, int actor, ushort skill, int target, uint species)
 	{
-		string text = ((P_5 == 0) ? "tianjiReservedSkillV1" : "tianjiReservedActionV2");
-		string text2 = ((P_5 == 0) ? "" : FormattableString.Invariant($"<number>{P_5}</number><number>{P_6}</number>"));
-		string text3 = FormattableString.Invariant($"<invoke name=\"{text}\" returntype=\"xml\"><arguments><number>{P_0}</number><number>{P_1}</number><number>{P_2}</number><number>{P_3}</number><number>{P_4}</number>{text2}</arguments></invoke>");
-		CombatBarClickResult result;
-		switch (HFV4KU1caa("CallFunction", text3) as string)
+		string method = ((target == 0) ? "tianjiReservedSkillV1" : "tianjiReservedActionV2");
+		string targetArguments = ((target == 0) ? "" : FormattableString.Invariant($"<number>{target}</number><number>{species}</number>"));
+		string xml = FormattableString.Invariant($"<invoke name=\"{method}\" returntype=\"xml\"><arguments><number>{myUin}</number><number>{rivalUin}</number><number>{displayRound}</number><number>{actor}</number><number>{skill}</number>{targetArguments}</arguments></invoke>");
+		return (HFV4KU1caa("CallFunction", xml) as string) switch
 		{
-		case "<number>2</number>":
-			result = CombatBarClickResult.Waiting;
-			break;
-		case "<number>0</number>":
-		case "<number>3</number>":
-			result = CombatBarClickResult.Unavailable;
-			break;
-		default:
-			result = CombatBarClickResult.Unknown;
-			break;
-		case "<number>1</number>":
-			result = CombatBarClickResult.Clicked;
-			break;
-		case "<number>4</number>":
-		{
-			result = CombatBarClickResult.SelectionBarClosed;
-			break;
-		}
-		case "<number>5</number>":
-			result = CombatBarClickResult.ActionChosen;
-			break;
-		}
-		return result;
+			"<number>1</number>" => CombatBarClickResult.Clicked,
+			"<number>2</number>" => CombatBarClickResult.Waiting,
+			"<number>0</number>" or "<number>3</number>" => CombatBarClickResult.Unavailable,
+			"<number>4</number>" => CombatBarClickResult.SelectionBarClosed,
+			"<number>5</number>" => CombatBarClickResult.ActionChosen,
+			_ => CombatBarClickResult.Unknown
+		};
 	}
 
 	public bool? W1448ZK02E(bool? P_0)

@@ -28,6 +28,10 @@ public sealed class SpiritState
 
 	public ushort? OwnPanelSpeed { get; set; }
 
+	internal BattlePanelStats? OwnStats { get; set; }
+
+	internal bool? CrystalExcited { get; set; }
+
 	public ushort Hp { get; set; }
 
 	public ushort MaxHp { get; set; }
@@ -238,6 +242,7 @@ public sealed class SpiritState
 	public bool OrpheusTalentAssumed { get; set; }
 
 	public byte OrpheusModeStates { get; set; }
+	internal EagleMemory? Eagle { get; set; }
 	internal uint OrpheusEchoEndRound { get; set; }
 	internal int ContractSelfDamage { get; set; }
 	internal uint? ControlledFaintRound { get; set; }
@@ -458,6 +463,8 @@ public sealed class SpiritState
 			Closeness = Closeness,
 			OwnPanelEvidence = OwnPanelEvidence,
 			OwnPanelSpeed = OwnPanelSpeed,
+			OwnStats = OwnStats,
+			CrystalExcited = CrystalExcited,
 			TalentId = TalentId,
 			TalentLevel = TalentLevel,
 			Hp = Hp,
@@ -534,6 +541,7 @@ public sealed class SpiritState
 		spiritState.OrpheusStates = OrpheusStates;
 		spiritState.OrpheusTalentAssumed = OrpheusTalentAssumed;
 		spiritState.OrpheusModeStates = OrpheusModeStates;
+		spiritState.Eagle = Eagle;
 		spiritState.OrpheusEchoEndRound = OrpheusEchoEndRound;
 		spiritState.ContractSelfDamage = ContractSelfDamage;
 		spiritState.ControlledFaintRound = ControlledFaintRound;

@@ -23,25 +23,39 @@ internal static class FixedDamageForecast
 	}
 
 	internal static (Range Total, string Details, bool Uncertain, bool MissingDamage) Estimate(BattleState state, CombatCatalog catalog,
-		SpiritState source, SpiritState target, CombatSkill skill, Range power, bool own)
+		SpiritState source, SpiritState target, CombatSkill skill, Range power, bool own, int? fieldOverride = null)
 	{
 		var attacker = catalog.Spirit(source.Id);
 		var defender = catalog.Spirit(target.Id);
-		int field = state.Weather.ActiveId;
+		int field = fieldOverride ?? state.Weather.ActiveId;
 		bool unknown = false;
 		bool incomplete = false;
 		string notes = "";
+		bool electron = target.TalentDisplayMarks.Values.Any(mark => mark.Key == "crystal_electron" && mark.Count == "1") &&
+			attacker?.Features.Any(element => element is 4 or 17) == true;
 		int lost = Math.Max(0, source.MaxHp - source.Hp);
 		int enemyLost = Math.Max(0, target.MaxHp - target.Hp);
 		int changes = target.Stages.Count(stage => stage != 0);
 		int? cap = BattleMatchup.PerHitCap(target);
 		int colors = Protected(target, 3744) ? (own ? state.MySpirits : state.RivalSpirits).Count(pet =>
 			pet.TalentDisplayMarks.Values.Any(mark => mark.Key == "morpheus_color" && mark.Count != "?")) : -1;
+		bool eagleGuard = Protected(target, 3463);
+		var lowPath = eagleGuard ? new HarpyEagleRules.GuardPath(target) : null;
+		var highPath = eagleGuard ? new HarpyEagleRules.GuardPath(target) : null;
+		int segments = 0;
 		Range Mitigate(Range raw, bool fixedHit)
 		{
 			if (raw.Max <= 0) return default;
+			// The extra segment of this move is derived from its already modified power damage.
+			if (electron && !(fixedHit && skill.Id == 1768))
+				raw = new(raw.Min * 125 / 100, raw.Max * 125 / 100);
 			int reduction = colors < 0 ? 0 : 60 + 10 * Math.Min(3, colors);
-			if (fixedHit && Protected(target, 2796)) reduction += 40;
+			if (fixedHit && Protected(target, 2397))
+			{
+				raw = new(raw.Min * 4 / 10, raw.Max * 4 / 10);
+				notes += "·铠甲固伤减60%";
+			}
+			if (Protected(target, 2796)) reduction += fixedHit ? 40 : field is 0 or 21 or 100 ? 60 : 80;
 			if (fixedHit && Protected(target, 3452)) reduction += 50;
 			if (fixedHit && (Protected(target, 3997) || Protected(target, 3846) || Protected(target, 3983))) unknown = true;
 			bool poem = Protected(target, 2590);
@@ -61,7 +75,20 @@ internal static class FixedDamageForecast
 				low = Math.Min(low, Reduce(threshold, reduction));
 				high = Math.Max(high, Reduce(threshold - 1, reduction));
 			}
-			return new(low, high);
+			if (lowPath != null && highPath != null)
+			{
+				// Crossing 200 HP can make a higher roll generate a shield one segment earlier.
+				if (++segments > 1 && (lowPath.LastReset >= 0 || highPath.LastReset >= 0)) unknown = true;
+				low = lowPath.Hit(low);
+				high = highPath.Hit(high);
+			}
+			return new(Math.Min(low, high), Math.Max(low, high));
+		}
+		double fieldReduction = AdviceCloud.NoElements(target) ? 1 : AdviceField.PowerReduction(field, defender, skill.DamageType);
+		if (fieldReduction < 1 && power.Max > 0)
+		{
+			power = new((int)(power.Min * fieldReduction), (int)(power.Max * fieldReduction));
+			notes += field == 18 ? "·陨石石系物理减50%" : "·芬芳草系威力减50%";
 		}
 		if (power.Max > 0 && BloodRules.HasAwakenedTalent(target, 28))
 		{
@@ -69,8 +96,16 @@ internal static class FixedDamageForecast
 			power = new(power.Min * (65 - bonus) / 100, power.Max * (95 - bonus) / 100);
 			notes += $"·青史减{5 + bonus}～{35 + bonus}%";
 		}
-		power = Mitigate(power, false);
-		Range total = power;
+		Range total = default;
+		var cry = skill.Id == 3465 ? HarpyEagleRules.Cry(source, target) : default;
+		if (cry.Splash > 0)
+		{
+			Add(cry.Splash, label: "清强固");
+			notes += $"·另波及{cry.Splash}";
+		}
+		bool follow = skill.Id == 3464 && source.Eagle?.Continuing(state.Round) == true;
+		power = follow ? default : Mitigate(power, false);
+		total = new(total.Min + power.Min, total.Max + power.Max);
 		void Add(int low, int? high = null, string label = "固")
 		{
 			var segment = Mitigate(new(low, high ?? low), true);
@@ -108,6 +143,21 @@ internal static class FixedDamageForecast
 						notes += $"·命中另波及{(own ? "敌" : "我")}后排{bench.Length}只合计约{Loss(splash.Min)}～{Loss(splash.Max)}（留1血）";
 				}
 				break;
+			case 2398:
+				var members = own ? state.RivalSpirits : state.MySpirits;
+				var guards = own ? state.MyGuardianStats : state.RivalGuardianStats;
+				int magic = source.OwnStats?.MagicAttack ?? Stat(attacker?.Stats.Ma ?? 0, source.Level, 255);
+				int observed = own ? 0 : state.RivalHistory.Current(state.Round, source).ColdLoss;
+				if (observed <= 0 && (magic <= 0 || source.MaxHp == 0)) { Missing("寒音全队伤害"); break; }
+				magic += (guards?.MagicAttack ?? 0) + PrisonFlameEstimate.Equipment(source, 3);
+				int amount = observed > 0 ? observed : VioletRules.ColdSong(source.MaxHp, magic);
+				string songBasis = observed > 0 ? "按上轮后排同额损失" : source.OwnStats == null ? "按估计裸魔攻" : "按面板";
+				Add(amount, label: $"寒音全队伤害（{songBasis}）命中固");
+				var reserves = members.Where(pet => pet.Index != target.Index && pet.Hp > 1).ToArray();
+				notes += $"·若命中闪避1回合，另{reserves.Length}只后排合计约{reserves.Sum(pet => Math.Min(pet.Hp - 1, amount))}";
+				notes += field == VioletRules.Mist ? "·必中额耗1持续3回合" : "·必中倒置后手治疗并挂混乱标记";
+				unknown = true;
+				break;
 			case 2207:
 				int defense = Stat(defender?.Stats.Def ?? 0, target.Level);
 				if (defense > 0) Add(0, defense * 3 / 10, "失场固"); else Missing();
@@ -135,6 +185,21 @@ internal static class FixedDamageForecast
 				if (source.SkillIds.Contains((ushort)3453)) Add(0, 150, "记录固");
 				int inverted = source.Stages.Sum(stage => Math.Max(0, -(int)stage));
 				if (inverted > 0) Add(0, Math.Min(200, 40 + inverted * 40), "倒置固");
+				break;
+			case 3463 or 3466: break;
+			case 3464:
+				if (follow)
+				{
+					var memory = source.Eagle!;
+					var followHit = memory.Follow(target.Hp, state.Round > memory.Start, true);
+					Add(followHit.Damage, label: "困兽固");
+					if (followHit.RestorePp > 0) notes += "·全回2PP";
+					unknown = true;
+				}
+				break;
+			case 3465:
+				if (cry.Delete == 2 && target.MaxHp == 0) Missing("吸血");
+				else if (cry.Drain > 0) Add(cry.Drain, label: "吸");
 				break;
 			case 3652: Add(0, lost * 35 / 100, "对威力固"); break;
 			case 3745:
@@ -176,8 +241,27 @@ internal static class FixedDamageForecast
 			else Add(0, 70, "音阶固");
 		}
 		if (source.OrpheusEchoEndRound > state.Round) Missing("刻角续段");
+		if (skill.Id == 2397) notes += "·净化回半血，免异常负面5回合，逐次按伤后已损和当时耗PP反伤";
+		if (power.Max > 0 && Protected(target, 2397))
+		{
+			int slot = Array.IndexOf(target.SkillIds, (ushort)2397);
+			if (slot >= 0 && target.KnownPpAt(slot) is byte remaining && catalog.Skill(2397) is { } armor)
+			{
+				int spent = Math.Max(0, armor.PpMax - remaining);
+				int Reflect(int hit) => VioletRules.Counter(Math.Min(target.MaxHp, enemyLost + Math.Max(0, hit - target.Shield)), spent);
+				notes += $"·若威力段扣血且铠甲已耗{spent}PP不变，反伤约{Reflect(power.Min)}～{Reflect(power.Max)}";
+			}
+			else notes += "·铠甲反伤按伤后已损和实时耗PP计算";
+			notes += "·威力伤害本身不变，部分关联效果可能按2.5倍派生";
+		}
+		if (electron) notes += "·目标电子×1.25";
 		if (notes.Length > 0 && power.Max > 0) notes = $"·威{power.Min}～{power.Max}" + notes;
 		if (total.Max > 0 && Protected(target, 2590)) notes += "·千古受击数未定";
+		if (eagleGuard && segments > 0 && HarpyEagleRules.Positive(target) > 0)
+		{
+			notes += "·蔽日减伤30%";
+			if (lowPath!.LastReset >= 0 || highPath!.LastReset >= 0) notes += "·低血重置生盾，逐段推算";
+		}
 		return (total, notes, unknown, incomplete);
 	}
 }

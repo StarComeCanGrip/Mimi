@@ -4,6 +4,7 @@ internal static class AdviceStrategyChecks
 {
     internal static void Run(CombatCatalog catalog)
     {
+        MatchupThreatChecks.Run(catalog);
         CheckPreservationAndPp(catalog);
         CheckGuardOptions(catalog);
         CheckExpiredGuard(catalog);
@@ -13,6 +14,10 @@ internal static class AdviceStrategyChecks
         CheckMatchups(catalog);
         CheckFragrance(catalog);
         CheckRequiem(catalog);
+        CheckBagPanels(catalog);
+        CheckCrystalSpeed(catalog);
+        CheckEagle(catalog);
+        CheckIntent(catalog);
         CheckOrpheusTiming(catalog);
         CheckMirrorPp(catalog);
         CheckFixedDamage(catalog);
@@ -572,6 +577,251 @@ internal static class AdviceStrategyChecks
         Check(expired.Control?.CounterSlot == 1 && !expired.Outgoing.Contains("防控减伤未定") &&
             expired.Strategy?.Guards.Contains("对方无已知防控") == true,
             "对手防控到期后恢复反控判定并移除减伤提示");
+    }
+
+    private static void CheckBagPanels(CombatCatalog catalog)
+    {
+        var model = new CombatModel();
+        var state = model.State;
+        state.MyUin = 101;
+        state.Bar = CombatBar.From(17);
+        state.MyActiveIndex = state.RivalActiveIndex = 1;
+        var mine = Pet(1, 3004, 500, 2796, 2797, 2798, 2799);
+        var reserve = Pet(2, 3300, 500, 3650, 3651, 3652, 1768);
+        var rival = Pet(1, 3004, 500, 2796, 2797, 2798, 2799);
+        state.MySpirits.AddRange([mine, reserve]);
+        state.RivalSpirits.Add(rival);
+        TeamPet Entry(SpiritState pet, ushort speed) => new(pet.Index, (int)pet.Id, 100,
+            pet.SkillIds.Select(id => new TeamSkill(id, 4)).ToArray(), (uint)(88880000 + pet.Index))
+            { PanelAttack = 425, PanelDefense = 366, PanelMagic = 214, PanelMagicDefense = 307, PanelSpeed = speed };
+        TeamPet[] bag = [Entry(reserve, 295), Entry(mine, 386)];
+        var before = AdviceBoard.Capture(state, catalog, null);
+        OwnBattlePanelEvidence.Capture(model, 101, bag, 1, 310001);
+        Check(mine.OwnStats == null && reserve.OwnPanelSpeed == null, "过期背包不带入");
+        OwnBattlePanelEvidence.Capture(model, 102, bag, 1, 2);
+        Check(mine.OwnPanelSpeed == null, "不同账号不带入");
+        OwnBattlePanelEvidence.Capture(model, 101, bag, 1, 2);
+        var after = AdviceBoard.Capture(state.Copy(), catalog, null);
+        Check(after.Mine[0] is { PanelSpeed: 386, MaxSpeedEstimate: 386, Panel: (425, 366, 214, 307) } &&
+            after.Mine[1] is { PanelSpeed: 295, MaxSpeedEstimate: 295 } && after.Rival[0].Panel == null &&
+            after.Forecast?.SpeedOrder?.Contains("同速") == true, "战前按阵位同步面板和满速估值，镜像保留同速分支");
+        Check(StrategySession.Change(before, after) == "背包面板更新" && !after.StillLegal(before, 1) &&
+            !OwnBattlePanelEvidence.UpdatePanels(model, bag), "面板更新使旧计划失效，重复包无重算");
+        foreach (bool global in new[] { false, true })
+        {
+            string json = CodexBattleAdvisor.Prompt(after, global, envelope: true);
+            Check(json.Contains("\"MagicDefense\":307") && json.Contains("\"PanelSpeed\":295") && !json.Contains("88880001") &&
+                !json.Contains("CatchTime"), "两路终端仅给面板数值");
+        }
+        mine.Stages[4] = 1;
+        Check(BattlePetSpeeds.Compare(state, catalog)?.Contains("抢先优势") == true, "同先手另算速度强化");
+        state.WeatherId = 7;
+        state.WeatherEndRound = 2;
+        Check(BattlePetSpeeds.Compare(state, catalog)?.Contains("反序") == true, "反序不套满速结论");
+        bag[1].Skills = bag[1].Skills.Reverse().ToArray();
+        Check(OwnBattlePanelEvidence.UpdatePanels(model, bag) && mine.OwnStats == null && mine.OwnPanelSpeed == null &&
+            mine.OwnPanelEvidence == null && reserve.OwnPanelSpeed == 295, "配招顺序不匹配只撤下对应宠物属性");
+        bag[1] = Entry(mine, 386);
+        Check(OwnBattlePanelEvidence.UpdatePanels(model, bag) && mine.OwnStats?.Attack == 425 &&
+            ExperienceBoard.Capture(state).Mine[0].Panel == mine.OwnStats, "晚到面板同步并进入脱敏记录");
+    }
+
+    private static void CheckCrystalSpeed(CombatCatalog catalog)
+    {
+        var model = new CombatModel();
+        var state = model.State;
+        state.MyUin = 1;
+        state.RivalUin = 2;
+        state.MyActiveIndex = state.RivalActiveIndex = 1;
+        state.Bar = CombatBar.From(17);
+        var crystal = Pet(1, 3300, 500, 3650, 3651, 3652, 1768);
+        crystal.TalentId = 105;
+        crystal.TalentLevel = 1;
+        crystal.OwnPanelSpeed = 295;
+        state.MySpirits.Add(crystal);
+        state.RivalSpirits.Add(Pet(1, 3004, 500, 2796, 2797, 2798, 2799));
+        var tracker = new TimedTargetMechanics(model);
+        tracker.Begin(catalog);
+        Check(crystal.CrystalExcited == false && BattlePetSpeeds.Effective(crystal, 295) == new BattlePetSpeeds.SpeedRange(295, 295), "水晶基态不加速");
+        state.WeatherId = 4;
+        state.WeatherEndRound = 5;
+        tracker.BeginDecision(1, catalog);
+        state.WeatherId = 0;
+        var board = AdviceBoard.Capture(state.Copy(), catalog, null);
+        Check(board.Mine[0] is { CrystalExcited: true, PanelSpeed: 295 } && board.Forecast?.SpeedOrder?.Contains("445") == true &&
+            board.Forecast.SpeedOrder.Contains("抢先优势"), "雷暴激发水晶445，同先手快于阿努满速386");
+        Check(BattlePetSpeeds.HasSpeedEdge(state, catalog) && board.Forecast?.Control?.AtRisk.Contains(2) == false &&
+            board.Forecast.Control.AtRisk.Contains(3), "激发态10速能争典籍前行动，9速仍有先被控风险");
+        crystal.Stages[4] = 1;
+        Check(BattlePetSpeeds.Effective(crystal, 295) == new BattlePetSpeeds.SpeedRange(667, 667), "激发态先加基础150再乘一级强化");
+        crystal.Stages[4] = -1;
+        Check(BattlePetSpeeds.Effective(crystal, 295) == new BattlePetSpeeds.SpeedRange(296, 296) &&
+            !BattlePetSpeeds.HasSpeedEdge(state, catalog), "激发态减速一级按445乘2/3，不能按295乘2/3后加150");
+        crystal.Stages[4] = 0;
+        for (uint round = 1; round <= 2; round++)
+        {
+            var result = new FightResult { Round = round };
+            result.Blocks.Add(new FightBlock(0, FightBlockKind.Attack, new AttackResInfo
+            {
+                OffenseId = 1, OffenseIndex = 1, DefenseId = 2, DefenseIndex = 1, SkillType = 1, SkillId = 3652,
+                AttackAffects = { new AttackAffect { Id = 2, Index = 1, HpVar = new HpVar(1, -50, 400) } }
+            }));
+            tracker.ObserveRound(result, catalog);
+            state.Round = round;
+            tracker.BeginDecision(round + 1, catalog);
+            Check(crystal.CrystalExcited == (round == 1), $"水晶第{round}次荷旋后的形态");
+        }
+        crystal.ExtraPp = true;
+        Check(BattlePetSpeeds.Effective(crystal, 295).High == 295, "退态时额耗不算自身激发");
+        state.WeatherId = 15;
+        state.WeatherEndRound = 7;
+        tracker.BeginDecision(4, catalog);
+        Check(crystal.CrystalExcited == true, "铁壁自然回合重新激发");
+        crystal.TalentLevel = 0;
+        Check(BattlePetSpeeds.Effective(crystal, 295).High == 295, "血脉未觉醒不加速");
+        crystal.TalentId = 0;
+        Check(BattlePetSpeeds.Effective(crystal, 295) == new BattlePetSpeeds.SpeedRange(295, 445), "未知血脉保留两档");
+    }
+
+    private static void CheckIntent(CombatCatalog catalog)
+    {
+        var state = NewBattle();
+        var mine = Pet(1, 3244, 500, 3452, 3454, 3455, 3456);
+        mine.TalentId = 95;
+        mine.TalentLevel = 1;
+        mine.Guard.SkillId = 3452;
+        mine.Guard.Turns = 5;
+        var rival = Pet(6, 3004, 500, 2796, 2797, 2798, 2799);
+        state.MySpirits.Add(mine);
+        state.RivalSpirits.Add(rival);
+        state.RivalActiveIndex = 6;
+        rival.Shield = 1000;
+        var history = new RivalHistory().Observe(1, rival, 6, 2798).Observe(1, rival, 6, 2796);
+        Check(history.Last == 2798 && history.Observe(2, rival, 5, 2797) == history && history.Observe(2, rival, 6, 3455) == history,
+            "同轮后段不覆盖首招，错位和未带招不记入");
+        state.RivalHistory = history.Observe(2, rival, 6, 2797).Observe(3, rival, 6, 2798).Observe(4, rival, 6, 2797);
+        var opening = BattleForecast.Build(state.Copy(), catalog);
+        Check(opening.Intent?.Likely == 2798 && opening.Orpheus?.Focus.Contains("起6层") == true && opening.Orpheus.Focus.Contains("7层"), "按最近四轮交替预测，首轮按原位起层");
+        rival.OrpheusStates = 64;
+        var forecast = BattleForecast.Build(state, catalog);
+        Check(forecast.Orpheus?.Scales?.Contains("刻角明怀11→7") == true && forecast.Orpheus.Scales.Contains("流徵揄袂8→6(7)") &&
+            BattleAdvisor.Recommend(state, catalog, forecast)?.Slot == 3, "六层对典籍或续曲都可刻角叠七，避开后手含宫封招，流徵条件另算");
+        rival.SetKnownPp(2, 0);
+        Check(BattleForecast.Build(state, catalog).Intent?.Likely != 2798, "已空的交替招不猜");
+        rival.SetKnownPp(2, 3);
+        rival.RetainPpEstimate(2, false);
+        Check(BattleForecast.Build(state, catalog).Intent is { Likely: null } unknown && unknown.Alternatives.Contains("PP?"), "未知PP保留备选");
+        rival.SetKnownPp(2, 3);
+        state.Round++;
+        Check(BattleForecast.Build(state, catalog).Intent?.Recent == "", "断轮不再套旧习惯");
+        rival.OrpheusStates = 256;
+        Check(BattleForecast.Build(state, catalog).Orpheus?.Scales == null, "协奏后不再追层");
+        rival.OrpheusStates = 96;
+        Check(BattleForecast.Build(state, catalog).Orpheus?.Scales == null, "歧义音阶不输出确定进度");
+        rival.OrpheusStates = 64;
+        mine.TalentLevel = 0;
+        Check(BattleForecast.Build(state, catalog).Orpheus == null, "未觉醒不套血脉");
+        mine.TalentLevel = 1;
+        var poem = Pet(3, 2908, 500, 2591, 1401, 344, 2590);
+        state.RivalSpirits.Add(poem);
+        state.RivalActiveIndex = 3;
+        poem.Stages[6] = -1;
+        poem.OrpheusStates = 8;
+        state.RivalHistory = new RivalHistory().Observe(4, poem, 3, 2591).Observe(5, poem, 3, 2591);
+        var kill = BattleForecast.Build(state, catalog);
+        Check(kill.Intent?.Likely == 2591 && kill.Orpheus?.Scales == null && BattleAdvisor.Recommend(state, catalog, kill)?.Slot == 3,
+            "小韵负强化时即便猜到9速也先算刻角强杀");
+    }
+
+    private static void CheckEagle(CombatCatalog catalog)
+    {
+        var model = new CombatModel();
+        var state = model.State;
+        state.MyUin = 1;
+        state.RivalUin = 2;
+        state.MyActiveIndex = state.RivalActiveIndex = 1;
+        state.Bar = CombatBar.From(17);
+        var eagle = Pet(1, 3250, 270, 3463, 3464, 3465, 3466);
+        var rival = Pet(1, 3004, 130, 2797);
+        state.MySpirits.Add(eagle);
+        state.RivalSpirits.Add(rival);
+        Check(HarpyEagleRules.Heal(eagle) == 242, "蔽日按已损计算");
+        eagle.Stages[5] = 3;
+        var guard = new HarpyEagleRules.GuardPath(eagle);
+        Check(guard.Hit(100) == 70 && guard.Hp == 200 && guard.Shield == 90 && guard.LastReset == 5, "200血清命中生盾");
+        Check(guard.Hit(100) == 10 && guard.Hp == 190 && guard.Shield == 0 && eagle.Stages[5] == 3, "最后一项清掉后不再减伤且不改原状态");
+        eagle.Stages[6] = 1;
+        eagle.Stages[1] = 2;
+        var shielded = eagle.Copy();
+        shielded.MaxHp = 1300;
+        var path = new HarpyEagleRules.GuardPath(shielded);
+        path.Hit(100);
+        Check(path.Shield == 300 && path.LastReset == 5, "命中优先于闪避且盾上限300");
+        path.Hit(450);
+        Check(path.LastReset == 6 && path.Hp == 185 && path.Shield == 300, "连续受击清闪避");
+        var lethal = new HarpyEagleRules.GuardPath(eagle);
+        lethal.Hit(500);
+        Check(lethal.Shield == 0 && lethal.Hp == 0, "致死段不预支护盾");
+        Check(HarpyEagleRules.Cry(eagle, rival) == (2, 100, 1, 0), "鹰啸留物防，清两项后压PP");
+        var first = FixedDamageForecast.Estimate(state, catalog, eagle, rival, catalog.Skill(3465)!, new(80, 80), true);
+        Check(first.Total.Min == 180 && first.Total.Max == 180, "波及与后续60不算到前排");
+        eagle.Stages[1] = 0;
+        Check(HarpyEagleRules.Cry(eagle, rival) == (2, 100, 2, 100), "鹰啸清空后群删2吸20%");
+        var second = FixedDamageForecast.Estimate(state, catalog, eagle, rival, catalog.Skill(3465)!, new(80, 80), true);
+        Check(second.Total.Min == 280, "清强固与吸血可同轮");
+        var mirror = Pet(1, 3250, 270, 3463);
+        mirror.Guard.SkillId = 3463;
+        mirror.Guard.Turns = 4;
+        mirror.Stages[4] = 1;
+        var mixed = FixedDamageForecast.Estimate(state, catalog, eagle, mirror, catalog.Skill(3465)!, new(80, 80), true);
+        Check(mixed.Total.Min == 160 && mixed.Uncertain, "鹰啸先清强固触发低血盾再结算威力与吸血");
+        Check(HarpyEagleRules.Theft(eagle) == 1, "无空PP");
+        eagle.SetKnownPp(0, 0);
+        Check(HarpyEagleRules.Theft(eagle) == 2, "偷云取回补前空PP");
+        var hidden = Pet(1, 3250, 270, 3466);
+        hidden.SkillIds[1] = 3463;
+        Check(HarpyEagleRules.Theft(hidden) == null, "未知PP不得认定双倍");
+        state.WeatherId = 6;
+        state.WeatherEndRound = 6;
+        Check(BattlePetSpeeds.HasSpeedEdge(state, catalog), "疾风同先手翼系优先");
+        eagle.Stages[1] = -3;
+        eagle.Stages[2] = -2;
+        void Cast(uint round, uint id, bool miss = false)
+        {
+            var result = new FightResult { Round = round };
+            result.Blocks.Add(new FightBlock(0, FightBlockKind.Attack, new AttackResInfo
+            {
+                OffenseId = 1, OffenseIndex = 1, DefenseId = 2, DefenseIndex = 1, SkillType = 1, SkillId = id, IsMiss = miss
+            }));
+            model.ApplyRound(result, catalog);
+        }
+        Cast(1, 3464);
+        var memory = eagle.Copy().Eagle!;
+        Check(memory.Count == 4 && memory.Threshold == 130 && memory.Bonus == 60 && memory.Boosts == 2, "首轮按项数锁定阈值和增威");
+        Check(memory.Follow(130, false, true) == (120, 0, "") && memory.Follow(129, false, true) == (999, 2, ""), "严格低于阈值，普通固伤上限120");
+        Check(memory.Follow(129, true, false) == (0, 0, "") && memory.Follow(129, true, true).Returned.Contains("物防+3"), "末段命中才返还并倒置负面");
+        Array.Clear(eagle.Stages);
+        eagle.SetKnownPp(1, 0);
+        Check(!BattleAdvisor.CanPlan(new BattleSnapshot { State = state, InBattle = true }), "我方连续技不重复出招");
+        var forecast = BattleForecast.Build(state, catalog);
+        Check(forecast.Outgoing.Contains("困兽固120") && !forecast.Outgoing.Contains("鹰啸"), "零PP续段仅算固伤");
+        var board = AdviceBoard.Capture(state, catalog, null, forecast);
+        Check(board.Mine[0].Eagle == memory && new[]{true, false}.All(global => CodexBattleAdvisor.Prompt(board, global).Contains("变化招也额耗")), "两路均带专精并保留首轮记忆");
+        Cast(2, 3464, true);
+        rival.Hp = 129;
+        Check(BattleForecast.Build(state, catalog).Outgoing.Contains("困兽固999"), "中段落空后末段按新血线判斩杀");
+        Cast(3, 3464);
+        Check(eagle.Eagle!.Boosts == 2 && !eagle.Eagle.Continuing(3), "续段不耗增威");
+        Cast(4, 3463);
+        Cast(5, 3466);
+        Check(eagle.Eagle!.Boosts == 1, "变化技能不耗增威");
+        Cast(6, 3465);
+        Check(eagle.Eagle!.Bonus == 0, "仅计两次威力");
+        eagle.Stages[0] = 4;
+        Cast(7, 3464, true);
+        Check(eagle.Eagle!.Threshold == 50 && eagle.Eagle.Bonus == 0 && eagle.Eagle.Follow(49, true, true) == (999, 2, ""), "首轮落空不重置，续段独立判断");
+        HarpyEagleRules.EndMatchup(eagle, rival);
+        Check(eagle.Eagle == null, "退场清除连招");
     }
 
     private static BattleState NewBattle()

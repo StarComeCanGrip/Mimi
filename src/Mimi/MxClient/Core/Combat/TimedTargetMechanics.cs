@@ -1302,30 +1302,15 @@ public sealed class TimedTargetMechanics
 	private void tuUHdm2Gqka()
 	{
 		Pet key;
-		foreach (KeyValuePair<Pet, TargetEffectKind> item in NyJHYS0HU3j)
+		foreach (var (keyPet, tracked) in NyJHYS0HU3j)
 		{
-			item.Deconstruct(out key, out var value);
-			Pet oaWBb0uNfg9LdesISqo4 = key;
-			TargetEffectKind dnFAwBuNmxXKuW97UdDY = value;
-			SpiritState spiritState = zQHHdht7V1E(oaWBb0uNfg9LdesISqo4);
-			if (spiritState != null)
-			{
-				int num3;
-				if (!c08HY8ilZvM.Contains(oaWBb0uNfg9LdesISqo4))
-				{
-					num3 = (int)dnFAwBuNmxXKuW97UdDY;
-				}
-				else
-				{
-					num3 = (int)(dnFAwBuNmxXKuW97UdDY | eh2HdWmyAPc(dnFAwBuNmxXKuW97UdDY));
-				}
-				TargetEffectKind dnFAwBuNmxXKuW97UdDY2 = (TargetEffectKind)num3;
-				string text = ((dnFAwBuNmxXKuW97UdDY2 == (TargetEffectKind)1) ? "基态·电子0层" : (dnFAwBuNmxXKuW97UdDY2.HasFlag((TargetEffectKind)1) ? "" : "激发态·电子1层"));
-				if (text.Length > 0)
-				{
-					spiritState.TalentDisplayMarks["timed-target/crystal-state"] = new TalentDisplayMark("crystal_state", text, null, HoverOnly: true, text);
-				}
-			}
+			if (zQHHdht7V1E(keyPet) is not { } giant) continue;
+			// Bit 0 is ground state. Bits 1/2 are excited before/after the first qualifying attack.
+			var possible = c08HY8ilZvM.Contains(keyPet) ? tracked | eh2HdWmyAPc(tracked) : tracked;
+			giant.CrystalExcited = (int)possible switch { 1 => false, 2 or 4 or 6 => true, _ => null };
+			if (giant.CrystalExcited is not bool excited) continue;
+			string text = excited ? "激发态·电子1层" : "基态·电子0层";
+			giant.TalentDisplayMarks["timed-target/crystal-state"] = new TalentDisplayMark("crystal_state", text, null, HoverOnly: true, text);
 		}
 		foreach (KeyValuePair<Pet, Electron> item2 in hLcHYxpApHW)
 		{
@@ -2352,6 +2337,7 @@ public sealed class TimedTargetMechanics
 	{
 		foreach (SpiritState item in SruHdXflDpG())
 		{
+			item.CrystalExcited = null;
 			string[] array = item.TalentDisplayMarks.Keys.Where((string k) => k.StartsWith("timed-target/", StringComparison.Ordinal)).ToArray();
 			foreach (string key in array)
 			{

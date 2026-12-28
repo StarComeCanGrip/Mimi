@@ -106,6 +106,8 @@ public sealed class BattleState
 
 	public uint LastRivalSkillId { get; set; }
 
+	internal RivalHistory RivalHistory { get; set; }
+
 	public RivalTurnAction RivalTurnAction { get; set; }
 
 	public DancePartners MyDancePartners { get; set; }
@@ -268,6 +270,7 @@ public sealed class BattleState
 			SecondActorUin = SecondActorUin,
 			SecondActorSkillId = SecondActorSkillId,
 			LastRivalSkillId = LastRivalSkillId,
+			RivalHistory = RivalHistory,
 			RivalTurnAction = RivalTurnAction,
 			MyDancePartners = MyDancePartners,
 			RivalDancePartners = RivalDancePartners,

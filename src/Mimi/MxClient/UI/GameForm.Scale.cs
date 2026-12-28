@@ -68,7 +68,7 @@ public sealed partial class GameForm
                 _mergeWindowButton.Font = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 8.5f * n8MUvkLxHJ);
             LayoutGameWindow();
             Yqv7Sa1A6M();
-            F45Vtgvt3h();
+            UpdateEmergencyButton();
             ScaleReportWindows();
             gVu3iEG1Zl();
             var area = Screen.FromControl(this).WorkingArea;
@@ -140,7 +140,7 @@ public sealed partial class GameForm
 
     private void ScaleReportWindows()
     {
-        uHEwAo2R3Z?.oBxdv6S1Xh(n8MUvkLxHJ);
+        _emergencyForm?.ApplyUiScale(n8MUvkLxHJ);
         if (_teamOverviewWindow is { IsDisposed: false })
             _teamOverviewWindow.tVv4sRsndE(n8MUvkLxHJ);
         if (_battleReportWindow is { IsDisposed: false })

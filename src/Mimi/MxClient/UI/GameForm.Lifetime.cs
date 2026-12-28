@@ -10,7 +10,10 @@ public sealed partial class GameForm
 {
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
-        TryReleaseWindowResource(() => _adviceTimer?.Dispose());
+        _linkWatcher = null;
+        _adviceLink.Stop();
+        _adviceGate.CancelReservation();
+        _queuedAdviceClick = null;
         TryReleaseWindowResource(() => _adviceSession?.Dispose());
         TryReleaseWindowResource(() => _adviceConsole?.Dispose());
         TryReleaseWindowResource(() => _frostSwordSkillOverlay?.Dispose());

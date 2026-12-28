@@ -980,6 +980,7 @@ public sealed partial class CombatModel
 		}
 		private set
 		{
+			if (value != State.MyActiveIndex) HarpyEagleRules.EndMatchup(MyActive, RivalActive);
 			State.MyActiveIndex = value;
 		}
 	}
@@ -992,6 +993,11 @@ public sealed partial class CombatModel
 		}
 		private set
 		{
+			if (value != State.RivalActiveIndex)
+			{
+				HarpyEagleRules.EndMatchup(RivalActive, MyActive);
+				State.RivalHistory = default;
+			}
 			State.RivalActiveIndex = value;
 		}
 	}
@@ -1053,6 +1059,7 @@ public sealed partial class CombatModel
 		MyCrits = 0;
 		RivalCrits = 0;
 		State.LastRivalSkillId = 0u;
+		State.RivalHistory = default;
 		State.RivalTurnAction = new RivalTurnAction(1u, RivalActionKind.None);
 		State.WeatherId = 0;
 		State.HolyBlessingLock = false;
@@ -1263,6 +1270,8 @@ public sealed partial class CombatModel
 		}
 		if (flag)
 		{
+			HarpyEagleRules.BeginRound(MyActive);
+			HarpyEagleRules.BeginRound(RivalActive);
 			BeginDecision(CS_0024_003C_003E8__locals40.XsSE6g407k1.Round);
 		}
 		int myActiveIndex = MyActiveIndex;
@@ -1348,6 +1357,8 @@ public sealed partial class CombatModel
 				}
 				bool firstActionIsSkill = playerAction && frameActors.Add(attackResInfo.OffenseId) &&
 					attackResInfo.SkillType == 1 && attackResInfo.SkillId != 0;
+				if (firstActionIsSkill && isPandoraFollowup?.Invoke(attackResInfo, num3) != true)
+					HarpyEagleRules.Observe(attackResInfo.OffenseId == MyUin ? MyActive : RivalActive, attackResInfo, result.Round, P_1);
 				bool matchesAction = cPUgBUWp31w.TryGetValue(attackResInfo.OffenseId, out var action)
 					? action == (attackResInfo.OffenseIndex, attackResInfo.SkillId, attackResInfo.SkillType)
 					: firstActionIsSkill;

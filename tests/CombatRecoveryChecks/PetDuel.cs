@@ -76,6 +76,16 @@ internal static class PetDuel
     {
         var catalog = CombatCatalog.Load(Path.Combine(directory, "data"));
         Check(catalog);
+        PoetTrollDuel.Print(catalog);
+        Console.WriteLine("食猴鹰困兽续段，假定目标无减免且本轮命中。按首轮清掉的正负项数列临界血线。");
+        for (int n = 0; n <= 8; n++)
+        {
+            var memory = new EagleMemory(Start: 1, Count: n, Boosts: 2);
+            int line = memory.Threshold;
+            var below = memory.Follow(line - 1, false, true);
+            var equal = memory.Follow(line, false, true);
+            Console.WriteLine($"清{n}项  {line - 1}血打{below.Damage}回全体{below.RestorePp}PP  {line}血打{equal.Damage}  后两次威力+{memory.Bonus}");
+        }
         Console.WriteLine("对线回归通过。以下均为离线条件推演。");
         Console.WriteLine("俄尔对阿努，只看血脉。14对13 → 11对12 → 9对9。双方留场并成功出招，8表示协奏。");
         for (int i = 1; i <= 6; i++)

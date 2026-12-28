@@ -33,418 +33,6 @@ public sealed partial class BattleWatcher : IDisposable
 {
 	private readonly BattleExperienceStore _experienceStore = new();
 
-	private struct EmergencyRequest(long P_0, long P_1, int P_2, uint P_3, int P_4, ushort P_5) : IEquatable<EmergencyRequest>
-	{
-		[CompilerGenerated]
-		private long ioO0lSQu7Nt = P_0;
-
-		[CompilerGenerated]
-		private long Ayh0lx24Vna = P_1;
-
-		[CompilerGenerated]
-		private int BX20lcvcu24 = P_2;
-
-		[CompilerGenerated]
-		private uint LUm0lrZVJMx = P_3;
-
-		[CompilerGenerated]
-		private int kQV0l5q8Bph = P_4;
-
-		[CompilerGenerated]
-		private ushort K9H0lL5xU2D = P_5;
-
-		[SpecialName]
-		[CompilerGenerated]
-		public long t4S0VTdC0p4()
-		{
-			return ioO0lSQu7Nt;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void sOY0VAjCQLZ(long P_0)
-		{
-			ioO0lSQu7Nt = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public long Lyo0Vff921G()
-		{
-			return Ayh0lx24Vna;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void LT00Vzby3DN(long P_0)
-		{
-			Ayh0lx24Vna = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public int t0Z0lyfX5kS()
-		{
-			return BX20lcvcu24;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void PLj0lg8Et1N(int P_0)
-		{
-			BX20lcvcu24 = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public uint uoV0l0Hfs7t()
-		{
-			return LUm0lrZVJMx;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void lkO0lEtIyY9(uint P_0)
-		{
-			LUm0lrZVJMx = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public int g2V0lKD7IO0()
-		{
-			return kQV0l5q8Bph;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void tbV0lPuT4Hq(int P_0)
-		{
-			kQV0l5q8Bph = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public ushort SYJ0l6UDvRw()
-		{
-			return K9H0lL5xU2D;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void L2K0loPuFI5(ushort P_0)
-		{
-			K9H0lL5xU2D = P_0;
-		}
-
-		[CompilerGenerated]
-		public override string ToString()
-		{
-			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append("EmergencyRequest");
-			stringBuilder.Append(" { ");
-			if (lfq0VpJm7r9(stringBuilder))
-			{
-				stringBuilder.Append(' ');
-			}
-			stringBuilder.Append('}');
-			return stringBuilder.ToString();
-		}
-
-		[CompilerGenerated]
-		private bool lfq0VpJm7r9(StringBuilder P_0)
-		{
-			P_0.Append("Token = ");
-			P_0.Append(t4S0VTdC0p4().ToString());
-			P_0.Append(", UiRequest = ");
-			P_0.Append(Lyo0Vff921G().ToString());
-			P_0.Append(", Battle = ");
-			P_0.Append(t0Z0lyfX5kS().ToString());
-			P_0.Append(", Round = ");
-			P_0.Append(uoV0l0Hfs7t().ToString());
-			P_0.Append(", Index = ");
-			P_0.Append(g2V0lKD7IO0().ToString());
-			P_0.Append(", Skill = ");
-			P_0.Append(SYJ0l6UDvRw().ToString());
-			return true;
-		}
-
-		[CompilerGenerated]
-		public static bool operator !=(EmergencyRequest P_0, EmergencyRequest P_1)
-		{
-			return !(P_0 == P_1);
-		}
-
-		[CompilerGenerated]
-		public static bool operator ==(EmergencyRequest P_0, EmergencyRequest P_1)
-		{
-			return P_0.Equals(P_1);
-		}
-
-		[CompilerGenerated]
-		public override int GetHashCode()
-		{
-			return ((((EqualityComparer<long>.Default.GetHashCode(ioO0lSQu7Nt) * -1521134295 + EqualityComparer<long>.Default.GetHashCode(Ayh0lx24Vna)) * -1521134295 + EqualityComparer<int>.Default.GetHashCode(BX20lcvcu24)) * -1521134295 + EqualityComparer<uint>.Default.GetHashCode(LUm0lrZVJMx)) * -1521134295 + EqualityComparer<int>.Default.GetHashCode(kQV0l5q8Bph)) * -1521134295 + EqualityComparer<ushort>.Default.GetHashCode(K9H0lL5xU2D);
-		}
-
-		[CompilerGenerated]
-		public override bool Equals(object P_0)
-		{
-			if (P_0 is EmergencyRequest)
-			{
-				return Equals((EmergencyRequest)P_0);
-			}
-			return false;
-		}
-
-		[CompilerGenerated]
-		public bool Equals(EmergencyRequest P_0)
-		{
-			if (EqualityComparer<long>.Default.Equals(ioO0lSQu7Nt, P_0.ioO0lSQu7Nt) && EqualityComparer<long>.Default.Equals(Ayh0lx24Vna, P_0.Ayh0lx24Vna) && EqualityComparer<int>.Default.Equals(BX20lcvcu24, P_0.BX20lcvcu24) && EqualityComparer<uint>.Default.Equals(LUm0lrZVJMx, P_0.LUm0lrZVJMx) && EqualityComparer<int>.Default.Equals(kQV0l5q8Bph, P_0.kQV0l5q8Bph))
-			{
-				return EqualityComparer<ushort>.Default.Equals(K9H0lL5xU2D, P_0.K9H0lL5xU2D);
-			}
-			return false;
-		}
-
-		[CompilerGenerated]
-		public void VsR0Vs6qYyC(out long P_0, out long P_1, out int P_2, out uint P_3, out int P_4, out ushort P_5)
-		{
-			P_0 = t4S0VTdC0p4();
-			P_1 = Lyo0Vff921G();
-			P_2 = t0Z0lyfX5kS();
-			P_3 = uoV0l0Hfs7t();
-			P_4 = g2V0lKD7IO0();
-			P_5 = SYJ0l6UDvRw();
-		}
-	}
-
-	internal struct EmergencyActionWindow(int P_0, uint P_1, bool P_2, bool P_3, bool P_4, uint P_5, uint P_6, uint P_7) : IEquatable<EmergencyActionWindow>
-	{
-		[CompilerGenerated]
-		private int u3i0lCwh7gE = P_0;
-
-		[CompilerGenerated]
-		private uint bmm0lhllIXX = P_1;
-
-		[CompilerGenerated]
-		private bool k560lXlWEHl = P_2;
-
-		[CompilerGenerated]
-		private bool lHh0lR0A0Wj = P_3;
-
-		[CompilerGenerated]
-		private bool bOH0lQ2VrEk = P_4;
-
-		[CompilerGenerated]
-		private uint Xyu0lN7yPg2 = P_5;
-
-		[CompilerGenerated]
-		private uint nSt0l2hkb9e = P_6;
-
-		[CompilerGenerated]
-		private uint hQm0l9QCcs7 = P_7;
-
-		[SpecialName]
-		[CompilerGenerated]
-		public int kA20lJhoZMg()
-		{
-			return u3i0lCwh7gE;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void XWh0lddc3gk(int P_0)
-		{
-			u3i0lCwh7gE = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public uint Jv20l46T4Dq()
-		{
-			return bmm0lhllIXX;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void akC0lemhxxp(uint P_0)
-		{
-			bmm0lhllIXX = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public bool icf0lFybBqF()
-		{
-			return k560lXlWEHl;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void eTX0l7ky5Dp(bool P_0)
-		{
-			k560lXlWEHl = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public bool n0w0lahq6BY()
-		{
-			return lHh0lR0A0Wj;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void F520l3o8spm(bool P_0)
-		{
-			lHh0lR0A0Wj = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public bool rKc0llyhrIX()
-		{
-			return bOH0lQ2VrEk;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void Dgs0lIn9SgA(bool P_0)
-		{
-			bOH0lQ2VrEk = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public uint U5K0lqJWNVL()
-		{
-			return Xyu0lN7yPg2;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void Dp60lv4fEh7(uint P_0)
-		{
-			Xyu0lN7yPg2 = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public uint RXY0ljccm1q()
-		{
-			return nSt0l2hkb9e;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void R8Q0lZIdeFL(uint P_0)
-		{
-			nSt0l2hkb9e = P_0;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public uint Cra0lmZ5BEk()
-		{
-			return hQm0l9QCcs7;
-		}
-
-		[SpecialName]
-		[CompilerGenerated]
-		public void Xa00lttUcjY(uint P_0)
-		{
-			hQm0l9QCcs7 = P_0;
-		}
-
-		[CompilerGenerated]
-		public override string ToString()
-		{
-			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append("EmergencyActionWindow");
-			stringBuilder.Append(" { ");
-			if (TE50lOcmgZA(stringBuilder))
-			{
-				stringBuilder.Append(' ');
-			}
-			stringBuilder.Append('}');
-			return stringBuilder.ToString();
-		}
-
-		[CompilerGenerated]
-		private bool TE50lOcmgZA(StringBuilder P_0)
-		{
-			P_0.Append("Battle = ");
-			P_0.Append(kA20lJhoZMg().ToString());
-			P_0.Append(", Round = ");
-			P_0.Append(Jv20l46T4Dq().ToString());
-			P_0.Append(", Ready = ");
-			P_0.Append(icf0lFybBqF().ToString());
-			P_0.Append(", ActionChosen = ");
-			P_0.Append(n0w0lahq6BY().ToString());
-			P_0.Append(", Allowed = ");
-			P_0.Append(rKc0llyhrIX().ToString());
-			P_0.Append(", Mine = ");
-			P_0.Append(U5K0lqJWNVL().ToString());
-			P_0.Append(", Rival = ");
-			P_0.Append(RXY0ljccm1q().ToString());
-			P_0.Append(", TargetSpecies = ");
-			P_0.Append(Cra0lmZ5BEk().ToString());
-			return true;
-		}
-
-		[CompilerGenerated]
-		public static bool operator !=(EmergencyActionWindow P_0, EmergencyActionWindow P_1)
-		{
-			return !(P_0 == P_1);
-		}
-
-		[CompilerGenerated]
-		public static bool operator ==(EmergencyActionWindow P_0, EmergencyActionWindow P_1)
-		{
-			return P_0.Equals(P_1);
-		}
-
-		[CompilerGenerated]
-		public override int GetHashCode()
-		{
-			return ((((((EqualityComparer<int>.Default.GetHashCode(u3i0lCwh7gE) * -1521134295 + EqualityComparer<uint>.Default.GetHashCode(bmm0lhllIXX)) * -1521134295 + EqualityComparer<bool>.Default.GetHashCode(k560lXlWEHl)) * -1521134295 + EqualityComparer<bool>.Default.GetHashCode(lHh0lR0A0Wj)) * -1521134295 + EqualityComparer<bool>.Default.GetHashCode(bOH0lQ2VrEk)) * -1521134295 + EqualityComparer<uint>.Default.GetHashCode(Xyu0lN7yPg2)) * -1521134295 + EqualityComparer<uint>.Default.GetHashCode(nSt0l2hkb9e)) * -1521134295 + EqualityComparer<uint>.Default.GetHashCode(hQm0l9QCcs7);
-		}
-
-		[CompilerGenerated]
-		public override bool Equals(object P_0)
-		{
-			if (P_0 is EmergencyActionWindow)
-			{
-				return Equals((EmergencyActionWindow)P_0);
-			}
-			return false;
-		}
-
-		[CompilerGenerated]
-		public bool Equals(EmergencyActionWindow P_0)
-		{
-			if (EqualityComparer<int>.Default.Equals(u3i0lCwh7gE, P_0.u3i0lCwh7gE) && EqualityComparer<uint>.Default.Equals(bmm0lhllIXX, P_0.bmm0lhllIXX) && EqualityComparer<bool>.Default.Equals(k560lXlWEHl, P_0.k560lXlWEHl) && EqualityComparer<bool>.Default.Equals(lHh0lR0A0Wj, P_0.lHh0lR0A0Wj) && EqualityComparer<bool>.Default.Equals(bOH0lQ2VrEk, P_0.bOH0lQ2VrEk) && EqualityComparer<uint>.Default.Equals(Xyu0lN7yPg2, P_0.Xyu0lN7yPg2) && EqualityComparer<uint>.Default.Equals(nSt0l2hkb9e, P_0.nSt0l2hkb9e))
-			{
-				return EqualityComparer<uint>.Default.Equals(hQm0l9QCcs7, P_0.hQm0l9QCcs7);
-			}
-			return false;
-		}
-
-		[CompilerGenerated]
-		public void fCt0lDaahnZ(out int P_0, out uint P_1, out bool P_2, out bool P_3, out bool P_4, out uint P_5, out uint P_6, out uint P_7)
-		{
-			P_0 = kA20lJhoZMg();
-			P_1 = Jv20l46T4Dq();
-			P_2 = icf0lFybBqF();
-			P_3 = n0w0lahq6BY();
-			P_4 = rKc0llyhrIX();
-			P_5 = U5K0lqJWNVL();
-			P_6 = RXY0ljccm1q();
-			P_7 = Cra0lmZ5BEk();
-		}
-	}
-
 	private sealed class WatcherSubscription : IDisposable
 	{
 		private BattleWatcher? tXK0lpoXoiV;
@@ -1148,32 +736,6 @@ public sealed partial class BattleWatcher : IDisposable
 	private int jbeyCixJkqm;
 
 	private int e4XyCFesvtF;
-
-	private uint TBGyC7uI7ue;
-
-	private bool YyYyCngwZlP;
-
-	private uint? uPnyCaqUPuQ;
-
-	private uint? U6FyC3OqeCI;
-
-	private int Tt2yCVX1qMi;
-
-	private uint? ivMyClKUo1w;
-
-	private int hrZyCIJJLuL;
-
-	private int AUeyCW4jT3j;
-
-	private int fP9yCqKHdRH;
-
-	private uint wvJyCvxJSHQ;
-
-	private long ARFyCBRkagf;
-
-	private EmergencyRequest P8hyCjwB2fH;
-
-	private EmergencyRequest I5QyCZfsIVF;
 
 	private int XXqyCUkfnXH;
 
@@ -2541,8 +2103,6 @@ public sealed partial class BattleWatcher : IDisposable
 		ov9yC8mlmQe = "";
 		eWryCYfprmm = true;
 		AwQyC4hdB1f = true;
-		AUeyCW4jT3j = -1;
-		fP9yCqKHdRH = -1;
 		OVpyCm3t4vh = new RoutineBattleOrigin();
 		b1fyCtHEtYp = new RoutineBattleExecutionGuard();
 		HP0yCNsJyB5 = new List<(int, int)>();
@@ -2885,51 +2445,6 @@ public sealed partial class BattleWatcher : IDisposable
 		}
 	}
 
-	internal EmergencyActionWindow? qE8yUfep33I(int P_0, ushort P_1, int P_2 = 0, bool replacement = false)
-	{
-		lock (_stateLock)
-		{
-			bool flag = _disposed || !InBattle || !SceneReady || jSnywPdjHxo.Finished != 0 || _socketTap.ReplayActive || CurrentBattleByRoutine || RoutineBattleLease || jSnywPdjHxo.MyActiveIndex != P_0;
-			if (!flag)
-			{
-				bool flag2 = ((P_0 < 1 || P_0 > 6) ? true : false);
-				flag = flag2;
-			}
-			uint p_;
-			if (!flag)
-			{
-				SpiritState myActive = jSnywPdjHxo.MyActive;
-				if (myActive != null && (replacement
-					? myActive.Died && P_1 == 0 && P_2 != 0 && jSnywPdjHxo.State.Bar.CanChangeSpirit
-					: myActive.Hp > 0 && !myActive.Died))
-				{
-					p_ = 0u;
-					if (P_2 != 0)
-					{
-						if (P_2 >= 1 && P_2 <= 6 && 0 == 0 && P_2 != P_0)
-						{
-							SpiritState spiritState = CombatModel.Find(jSnywPdjHxo.MySpirits, P_2);
-							if (spiritState != null && spiritState.Id != 0 && spiritState.Hp > 0 && !spiritState.Died)
-							{
-								p_ = spiritState.Id;
-								goto IL_01be;
-							}
-						}
-						return null;
-					}
-					if (P_1 != 0 && myActive.SkillIds.Contains(P_1))
-					{
-						goto IL_01be;
-					}
-					return null;
-				}
-			}
-			return null;
-			IL_01be:
-			return new EmergencyActionWindow(Broadcast.Generation, jSnywPdjHxo.Round, YyYyCngwZlP && TBGyC7uI7ue == jSnywPdjHxo.Round, uPnyCaqUPuQ == jSnywPdjHxo.Round, (P_2 == 0) ? jSnywPdjHxo.State.Bar.CanAttack : jSnywPdjHxo.State.Bar.CanChangeSpirit, jSnywPdjHxo.MyUin, jSnywPdjHxo.RivalUin, p_);
-		}
-	}
-
 	public bool InjectRaw(uint cmd, byte[] body, uint serial = 0u, string origin = "raw")
 	{
 		lock (_stateLock)
@@ -2960,275 +2475,6 @@ public sealed partial class BattleWatcher : IDisposable
 			}
 		}
 		return flag;
-	}
-
-	internal string FVAymbc6dCD(int P_0, ushort P_1, BattleSnapshot P_2, long P_3 = 0L)
-	{
-		string result;
-		lock (_stateLock)
-		{
-			EmergencyRequest p_ = iIUymGGAnvX(P_0, P_1, P_3);
-			if (JBAymy4eBfM())
-			{
-				if (!P_2.InBattle || P_2.BroadcastGeneration != p_.t0Z0lyfX5kS() || P_2.State.Round != p_.uoV0l0Hfs7t())
-				{
-					result = Fd4ym6PNR18(p_, "对局或回合已变化，本次未提交，请确认后重新点击");
-				}
-				else if (jSnywPdjHxo.MyActiveIndex == P_0)
-				{
-					uint p_2 = p_.uoV0l0Hfs7t();
-					OhXymgxsL8S(p_2, P_0);
-					SpiritState spiritState = CombatModel.Find(jSnywPdjHxo.MySpirits, P_0);
-					result = ((spiritState == null || spiritState.Id == 0 || spiritState.Hp <= 0 || spiritState.Died || P_1 == 0 || !spiritState.SkillIds.Contains(P_1)) ? Fd4ym6PNR18(p_, "所选宠物或技能当前不可用") : b0LymSker7b(p_));
-				}
-				else
-				{
-					result = Fd4ym6PNR18(p_, "请先点换宠，确认目标上场后再点技能");
-				}
-			}
-			else
-			{
-				result = Fd4ym6PNR18(p_, "当前无法应急出招");
-			}
-		}
-		return result;
-	}
-
-	private bool JBAymy4eBfM()
-	{
-		if (!_disposed && InBattle && CanInject && !CurrentBattleByRoutine && !RoutineBattleLease)
-		{
-			return !_socketTap.ReplayActive;
-		}
-		return false;
-	}
-
-	private bool OhXymgxsL8S(uint P_0, int P_1)
-	{
-		if (YyYyCngwZlP && AUeyCW4jT3j == Broadcast.Generation && ivMyClKUo1w == P_0 && jSnywPdjHxo.Round == P_0 && U6FyC3OqeCI != P_0 && hrZyCIJJLuL == P_1 && Tt2yCVX1qMi == P_1 && jSnywPdjHxo.MyActiveIndex == P_1)
-		{
-			return jSnywPdjHxo.State.Bar.CanAttack;
-		}
-		return false;
-	}
-
-	private bool QDcymH1eWgy(EmergencyRequest P_0)
-	{
-		if (P_0.t4S0VTdC0p4() == ARFyCBRkagf && P_0.t0Z0lyfX5kS() == Broadcast.Generation)
-		{
-			return P_0.uoV0l0Hfs7t() == jSnywPdjHxo.Round;
-		}
-		return false;
-	}
-
-	private bool a1Iym0kZPbL(uint P_0, bool P_1)
-	{
-		if (YyYyCngwZlP)
-		{
-			return P_0 == TBGyC7uI7ue || P_1;
-		}
-		return false;
-	}
-
-	private void tTBymEdkVqA(uint P_0, int P_1)
-	{
-		uPnyCaqUPuQ = P_0;
-		Tt2yCVX1qMi = 0;
-		AUeyCW4jT3j = Broadcast.Generation;
-		ivMyClKUo1w = P_0;
-		hrZyCIJJLuL = P_1;
-	}
-
-	private void K1pymuqHb0E()
-	{
-		ivMyClKUo1w = null;
-		hrZyCIJJLuL = 0;
-		AUeyCW4jT3j = -1;
-	}
-
-	private void oFTymKIPZwy(bool P_0)
-	{
-		fP9yCqKHdRH = Broadcast.Generation;
-		wvJyCvxJSHQ = jSnywPdjHxo.Round;
-		ARFyCBRkagf++;
-		uPnyCaqUPuQ = (U6FyC3OqeCI = null);
-		Tt2yCVX1qMi = 0;
-		P8hyCjwB2fH = (I5QyCZfsIVF = default(EmergencyRequest));
-		K1pymuqHb0E();
-		if (P_0)
-		{
-			YyYyCngwZlP = false;
-			TBGyC7uI7ue = 0u;
-		}
-	}
-
-	private void Pu9ymPjTGBI()
-	{
-		if (fP9yCqKHdRH == Broadcast.Generation)
-		{
-			if (wvJyCvxJSHQ != jSnywPdjHxo.Round)
-			{
-				oFTymKIPZwy(P_0: false);
-			}
-		}
-		else
-		{
-			oFTymKIPZwy(P_0: true);
-		}
-	}
-
-	private EmergencyRequest iIUymGGAnvX(int P_0, ushort P_1, long P_2)
-	{
-		Pu9ymPjTGBI();
-		EmergencyRequest emergencyRequest = (P8hyCjwB2fH = new EmergencyRequest(++ARFyCBRkagf, P_2, Broadcast.Generation, jSnywPdjHxo.Round, P_0, P_1));
-		CsfymoiGiO5("request", emergencyRequest);
-		return emergencyRequest;
-	}
-
-	private string Fd4ym6PNR18(EmergencyRequest P_0, string P_1)
-	{
-		CsfymoiGiO5("result", P_0, P_1);
-		return P_1;
-	}
-
-	private void CsfymoiGiO5(string phase, EmergencyRequest P_1, string? P_2 = null, byte? P_3 = null, int? P_4 = null, FightAck? P_5 = null, int? P_6 = null)
-	{
-		try
-		{
-			BattleEventRecorder uqhywG3sNBd = UqhywG3sNBd;
-			CombatModel p_ = jSnywPdjHxo;
-			(string, object) tuple = ("phase", phase);
-			(string, object) tuple2 = ("generation", Broadcast.Generation);
-			(string, object) tuple3 = ("token", P_1.t4S0VTdC0p4());
-			(string, object) tuple4 = ("currentToken", ARFyCBRkagf);
-			(string, object) tuple5 = ("uiRequest", P_1.Lyo0Vff921G());
-			(string, object) tuple6 = ("requestGeneration", P_1.t0Z0lyfX5kS());
-			(string, object) tuple7 = ("requestRound", P_1.uoV0l0Hfs7t());
-			(string, object) tuple8 = ("slot", P_1.g2V0lKD7IO0());
-			(string, object) tuple9 = ("skill", P_1.SYJ0l6UDvRw());
-			(string, object) tuple10 = ("type", P_3);
-			(string, object) tuple11 = ("inBattle", InBattle);
-			(string, object) tuple12 = ("canInject", CanInject);
-			(string, object) tuple13 = ("sceneReady", SceneReady);
-			(string, object) tuple14 = ("routine", CurrentBattleByRoutine);
-			(string, object) tuple15 = ("lease", RoutineBattleLease);
-			(string, object) tuple16 = ("replay", _socketTap.ReplayActive);
-			(string, object) tuple17 = ("readySeen", YyYyCngwZlP);
-			(string, object) tuple18 = ("readyRound", TBGyC7uI7ue);
-			(string, object) tuple19 = ("submittedRound", uPnyCaqUPuQ);
-			(string, object) tuple20 = ("skillSubmittedRound", U6FyC3OqeCI);
-			(string, object) tuple21 = ("active", jSnywPdjHxo.MyActiveIndex);
-			(string, object) tuple22 = ("bar", jSnywPdjHxo.State.Bar.Raw);
-			(string, object) tuple23 = ("confirmed", Tt2yCVX1qMi);
-			(string, object) tuple24 = ("followupRound", ivMyClKUo1w);
-			(string, object) tuple25 = ("followupSlot", hrZyCIJJLuL);
-			(string, object) tuple26 = ("result", P_2);
-			(string, object) tuple27 = ("code", P_4);
-			(string, object) tuple28 = ("ackType", P_5?.ReqType);
-			(string, object) tuple29 = ("ackIndex", P_5?.SpiritIndex);
-			(string, object) tuple30 = ("ackSkillSlot", P_5?.SkillIndex);
-			(string, object) tuple31 = ("ackPp", P_5?.PpLeft);
-			(string, object) tuple32 = ("ackPaired", false);
-			(string, object) tuple33 = ("observedIndex", P_6);
-			bool flag = ((phase == "sent" || phase == "native_sent") ? true : false);
-			uqhywG3sNBd.AhLgSDL2DLM(p_, ExceptionDiagnostics.SFPgxqJyY4E(tuple, tuple2, tuple3, tuple4, tuple5, tuple6, tuple7, tuple8, tuple9, tuple10, tuple11, tuple12, tuple13, tuple14, tuple15, tuple16, tuple17, tuple18, tuple19, tuple20, tuple21, tuple22, tuple23, tuple24, tuple25, tuple26, tuple27, tuple28, tuple29, tuple30, tuple31, tuple32, tuple33, ("localWriteOnly", flag)));
-		}
-		catch
-		{
-		}
-	}
-
-	internal string IlJymM1bSSa(int P_0, long P_1 = 0L)
-	{
-		lock (_stateLock)
-		{
-			EmergencyRequest emergencyRequest = iIUymGGAnvX(P_0, 0, P_1);
-			if (!JBAymy4eBfM())
-			{
-				return Fd4ym6PNR18(emergencyRequest, "当前无法应急换宠");
-			}
-			uint round = jSnywPdjHxo.Round;
-			if (uPnyCaqUPuQ == round)
-			{
-				return Fd4ym6PNR18(emergencyRequest, "本回合已提交应急操作，请等待游戏确认");
-			}
-			int myActiveIndex = jSnywPdjHxo.MyActiveIndex;
-			if (myActiveIndex >= 1 && myActiveIndex <= 6 && jSnywPdjHxo.State.Bar.CanChangeSpirit)
-			{
-				if (P_0 >= 1 && P_0 <= 6 && 0 == 0 && P_0 != myActiveIndex)
-				{
-					SpiritState spiritState = CombatModel.Find(jSnywPdjHxo.MySpirits, P_0);
-					if (spiritState != null && spiritState.Id != 0 && spiritState.Hp > 0 && !spiritState.Died)
-					{
-						if (nbHymrL8M7x(2, myActiveIndex, (uint)P_0))
-						{
-							tTBymEdkVqA(round, P_0);
-							I5QyCZfsIVF = emergencyRequest;
-							CsfymoiGiO5("sent", emergencyRequest, null, (byte)2);
-							Log?.Invoke($"emergency swap from={myActiveIndex} to={P_0} round={round + 1} playback=client");
-							return Fd4ym6PNR18(emergencyRequest, $"已发送换上 {P_0} 号宠物的请求，等待游戏确认");
-						}
-						return Fd4ym6PNR18(emergencyRequest, "换宠请求发送失败，可重试");
-					}
-				}
-				return Fd4ym6PNR18(emergencyRequest, "请选择存活的后排宠物");
-			}
-			return Fd4ym6PNR18(emergencyRequest, "当前无法换宠");
-		}
-	}
-
-	private string b0LymSker7b(EmergencyRequest P_0)
-	{
-		if (!QDcymH1eWgy(P_0))
-		{
-			return Fd4ym6PNR18(P_0, "请求已替代或回合已变化，本次未提交");
-		}
-		if (!nbHymrL8M7x(1, P_0.g2V0lKD7IO0(), P_0.SYJ0l6UDvRw()))
-		{
-			return Fd4ym6PNR18(P_0, (uPnyCaqUPuQ == P_0.uoV0l0Hfs7t()) ? "换宠请求已发送，补招发送失败，可人工重试" : "技能发送失败，可重试");
-		}
-		V4Lymx22jlQ(P_0.uoV0l0Hfs7t());
-		dKpywoERfBn.SpiritLure.NoteRequestedUse((byte)P_0.g2V0lKD7IO0(), P_0.SYJ0l6UDvRw());
-		dKpywoERfBn.Morpheus.NoteRequestedUse((byte)P_0.g2V0lKD7IO0(), P_0.SYJ0l6UDvRw());
-		I5QyCZfsIVF = P_0;
-		CsfymoiGiO5("sent", P_0, null, (byte)1);
-		Log?.Invoke($"emergency skill pet={P_0.g2V0lKD7IO0()} skill=0x{P_0.SYJ0l6UDvRw():X} round={P_0.uoV0l0Hfs7t() + 1} playback=client");
-		return Fd4ym6PNR18(P_0, "技能请求已发送，等待游戏结算（不代表服务端已接受）");
-	}
-
-	private void V4Lymx22jlQ(uint P_0)
-	{
-		uPnyCaqUPuQ = (U6FyC3OqeCI = P_0);
-		K1pymuqHb0E();
-	}
-
-	private void QVtymcvGue6(int P_0, uint P_1)
-	{
-		if (InBattle && !CurrentBattleByRoutine && !RoutineBattleLease && !_socketTap.ReplayActive)
-		{
-			Pu9ymPjTGBI();
-			ARFyCBRkagf++;
-			V4Lymx22jlQ(jSnywPdjHxo.Round);
-			EmergencyRequest emergencyRequest = new EmergencyRequest(ARFyCBRkagf, 0L, Broadcast.Generation, jSnywPdjHxo.Round, P_0, (ushort)((P_1 <= 65535) ? ((ushort)P_1) : 0));
-			P8hyCjwB2fH = (I5QyCZfsIVF = emergencyRequest);
-			CsfymoiGiO5("native_sent", emergencyRequest, "normal_game_request", (byte)1);
-		}
-	}
-
-	private bool nbHymrL8M7x(byte P_0, int P_1, uint P_2)
-	{
-		bool flag = !JBAymy4eBfM();
-		if (!flag)
-		{
-			bool flag2 = (uint)(P_0 - 1) <= 1u;
-			flag = !flag2;
-		}
-		if (flag)
-		{
-			return false;
-		}
-		byte[] p_ = CombatCodec.EncodeReqFight(P_0, (byte)P_1, P_2);
-		return m1MyUzcGdUP(720899u, p_, 1297630810u, "manual_emergency");
 	}
 
 	internal bool z2eym50wUFa(uint P_0, byte[] P_1, uint P_2)
@@ -4015,10 +3261,11 @@ public sealed partial class BattleWatcher : IDisposable
 		return _socketTap.Inject(720906u, Array.Empty<byte>(), 0u);
 	}
 
-	private long _nextTeamSpeedAttemptMs;
-	private uint _teamSpeedRequestAccount;
+	private long _lastPanelSnapshotBattle = -1;
+	private long _nextTeamPanelAttemptMs;
+	private uint _teamPanelRequestAccount;
 
-	internal void RefreshTeamSpeedsIfNeeded()
+	internal void RefreshTeamPanelsIfNeeded()
 	{
 		lock (_stateLock)
 		{
@@ -4028,18 +3275,19 @@ public sealed partial class BattleWatcher : IDisposable
 				return;
 
 			long now = Environment.TickCount64;
-			if (_teamSpeedRequestAccount == account && now < _nextTeamSpeedAttemptMs)
+			if (_teamPanelRequestAccount == account && now < _nextTeamPanelAttemptMs)
 				return;
 
 			lock (V4UyC92QbUG)
 			{
-				if (lLdyCkcfSVk == account && DateTimeOffset.UtcNow - lSqyCTL4L9T < TimeSpan.FromMinutes(4)
-					&& TeamPets.TrueForAll(pet => pet.PanelSpeed is > 0))
+				if (_lastPanelSnapshotBattle == BattleStartedAt && lLdyCkcfSVk == account &&
+					DateTimeOffset.UtcNow - lSqyCTL4L9T < TimeSpan.FromMinutes(4) &&
+					TeamPets.Count > 0 && TeamPets.TrueForAll(OwnBattlePanelEvidence.Complete))
 					return;
 			}
 
-			_teamSpeedRequestAccount = account;
-			_nextTeamSpeedAttemptMs = now + 15_000;
+			_teamPanelRequestAccount = account;
+			_nextTeamPanelAttemptMs = now + 15_000;
 			RequestTeam();
 		}
 	}
@@ -4286,13 +3534,14 @@ public sealed partial class BattleWatcher : IDisposable
 				TeamPets.AddRange(pets);
 				lLdyCkcfSVk = account;
 				lSqyCTL4L9T = DateTimeOffset.UtcNow;
+				if (!InBattle && !_socketTap.ReplayActive) _lastPanelSnapshotBattle = BattleStartedAt;
 				Interlocked.Increment(ref GOSyCpHwrsu);
 				Interlocked.Increment(ref n29yCsky9C8);
 			}
 
 			if (InBattle && account != 0 && account == jSnywPdjHxo.MyUin && !_socketTap.ReplayActive)
 			{
-				OwnBattlePanelEvidence.UpdateSpeeds(jSnywPdjHxo, pets);
+				if (OwnBattlePanelEvidence.UpdatePanels(jSnywPdjHxo, pets)) dKpywoERfBn.DecisionRevision++;
 				s2uywdLHTYm = true;
 			}
 		}
@@ -4642,7 +3891,7 @@ public sealed partial class BattleWatcher : IDisposable
 				{
 					uint num = (uint)((CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[2] << 24) | (CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[3] << 16) | (CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[4] << 8) | CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[5]);
 					CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.jSnywPdjHxo.NoteSkillSent(num, CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[1], CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72._socketTap.ReplayActive);
-					CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.QVtymcvGue6(CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[1], num);
+					CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.ObserveNativeSkill(CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[1], num);
 					if (CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.InBattle && !CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72._socketTap.ReplayActive)
 					{
 						CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.dKpywoERfBn.SpiritLure.NoteRequestedUse(CS_0024_003C_003E8__locals121.Tph0Wz0f1xe.Body[1], num);
@@ -4738,6 +3987,7 @@ public sealed partial class BattleWatcher : IDisposable
 					{
 						CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.jbeyCixJkqm = value;
 						CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.e4XyCFesvtF = value2;
+						CS_0024_003C_003E8__locals121.QBP0qbVc6TZ.lrp0WA2nh72.NoteSubmission(value, 0, value2);
 					}
 				}
 			});
@@ -5758,7 +5008,7 @@ public sealed partial class BattleWatcher : IDisposable
 						GetQueryObservations().A92yQvKAxmw(startResponse, MyUin, dKpywoERfBn.Delay.Snapshot.Active);
 					}
 					InBattle = true;
-					oFTymKIPZwy(P_0: true);
+					ResetEmergencyState(resetReady: true);
 					BattleStartedAt = Environment.TickCount64;
 					if (P_2 && b1fyCtHEtYp.U32HMPS6Ym8(p_7, new RoutineBattleStamp(BattleStartedAt, Broadcast.Generation, startResponse.MyInfo.Id), P_3, inBattle, CurrentBattleByRoutine, _socketTap.ReplayActive, startResponse.CombatType))
 					{
@@ -5820,7 +5070,8 @@ public sealed partial class BattleWatcher : IDisposable
 					}
 					if (code == 0)
 					{
-						HnrywYrtMn5 |= CombatRound.Ready(jSnywPdjHxo, dKpywoERfBn, Broadcast, Catalog, tickCount);
+						CombatRound.Ready(jSnywPdjHxo, dKpywoERfBn, Broadcast, Catalog, tickCount);
+						HnrywYrtMn5 = true;
 						s2uywdLHTYm = true;
 					}
 				}
@@ -5860,9 +5111,7 @@ public sealed partial class BattleWatcher : IDisposable
 						if (P_2 && InBattle)
 						{
 							UqhywG3sNBd.aDKgSJltmO3(jSnywPdjHxo, num11, null, P_3: false);
-							EmergencyRequest i5QyCZfsIVF = I5QyCZfsIVF;
-							int? p_ = num11;
-							CsfymoiGiO5("ack", i5QyCZfsIVF, "unpaired_rejection", null, p_);
+							RecordEmergency("ack", _sentRequest, "unpaired_rejection", code: num11);
 						}
 					}
 					else
@@ -5885,19 +5134,14 @@ public sealed partial class BattleWatcher : IDisposable
 							if (P_2 && InBattle)
 							{
 								UqhywG3sNBd.aDKgSJltmO3(jSnywPdjHxo, num11, fightAck, flag4);
-								EmergencyRequest i5QyCZfsIVF2 = I5QyCZfsIVF;
-								int? p_2 = num11;
-								FightAck p_3 = fightAck;
-								CsfymoiGiO5("ack", i5QyCZfsIVF2, null, null, p_2, p_3);
+								RecordEmergency("ack", _sentRequest, code: num11, ack: fightAck);
 							}
 						}
 						catch
 						{
 							if (P_2 && InBattle)
 							{
-								EmergencyRequest i5QyCZfsIVF3 = I5QyCZfsIVF;
-								int? p_4 = num11;
-								CsfymoiGiO5("ack", i5QyCZfsIVF3, "decode_incomplete", null, p_4);
+								RecordEmergency("ack", _sentRequest, "decode_incomplete", code: num11);
 							}
 						}
 					}
@@ -5916,25 +5160,14 @@ public sealed partial class BattleWatcher : IDisposable
 				}
 				ReplaceSpirit replaceSpirit = CombatCodec.DecodeReplaceSpirit(CS_0024_003C_003E8__locals61.j6v0q8Z2kId);
 				CombatRound.Switch(jSnywPdjHxo, dKpywoERfBn, Broadcast, replaceSpirit, Catalog);
-				Pu9ymPjTGBI();
-				if (jSnywPdjHxo.IsMine(replaceSpirit.Id))
-				{
-					if (hrZyCIJJLuL != 0 && hrZyCIJJLuL != replaceSpirit.NewIndex)
-					{
-						ARFyCBRkagf++;
-						K1pymuqHb0E();
-					}
-					Tt2yCVX1qMi = replaceSpirit.NewIndex;
-				}
+				ObserveEmergencySwitch(replaceSpirit);
 				LastBattleAt = Environment.TickCount64;
 				RoundResolvedAt = LastBattleAt;
 				if (P_2)
 				{
 					UqhywG3sNBd.FIJgSdCg171(jSnywPdjHxo, replaceSpirit);
-					EmergencyRequest p8hyCjwB2fH = P8hyCjwB2fH;
-					string p_5 = (jSnywPdjHxo.IsMine(replaceSpirit.Id) ? "mine" : "other");
-					int? p_6 = replaceSpirit.NewIndex;
-					CsfymoiGiO5("replacement", p8hyCjwB2fH, p_5, null, null, null, p_6);
+					RecordEmergency("replacement", _currentRequest, Model.IsMine(replaceSpirit.Id) ? "mine" : "other",
+						observedIndex: replaceSpirit.NewIndex);
 				}
 				Log?.Invoke("replace id=" + replaceSpirit.Id + " old=" + replaceSpirit.OldIndex + " new=" + replaceSpirit.NewIndex + " myActive=" + jSnywPdjHxo.MyActiveIndex + " rivalActive=" + jSnywPdjHxo.RivalActiveIndex);
 				s2uywdLHTYm = true;
@@ -5950,20 +5183,15 @@ public sealed partial class BattleWatcher : IDisposable
 			case 720904u:
 				if (InBattle && CS_0024_003C_003E8__locals61.j6v0q8Z2kId.Length >= 4)
 				{
-					Pu9ymPjTGBI();
-					YyYyCngwZlP = true;
-					TBGyC7uI7ue = jSnywPdjHxo.Round;
-					if (P_2)
-					{
-						CsfymoiGiO5("ready", P8hyCjwB2fH);
-					}
+					ObserveEmergencyReady(P_2);
 					long tickCount3 = Environment.TickCount64;
 					if (P_2)
 					{
 						UqhywG3sNBd.NyPgS4hSI2Z(BattlePlaybackMilestones.FirstReady, tickCount3);
 						UqhywG3sNBd.eUbgSiAFfVl(tickCount3);
 					}
-					HnrywYrtMn5 |= CombatRound.Ready(jSnywPdjHxo, dKpywoERfBn, Broadcast, Catalog, tickCount3);
+					CombatRound.Ready(jSnywPdjHxo, dKpywoERfBn, Broadcast, Catalog, tickCount3);
+					HnrywYrtMn5 = true;
 					s2uywdLHTYm = true;
 				}
 				LastBattleAt = Environment.TickCount64;
@@ -6013,7 +5241,7 @@ public sealed partial class BattleWatcher : IDisposable
 					{
 						return;
 					}
-					Pu9ymPjTGBI();
+					SyncEmergencyRound();
 					dKpywoERfBn.GergjEhE5Ni(fightResult.Round, CS_0024_003C_003E8__locals61.j6v0q8Z2kId);
 					if (_hookActive && P_2)
 					{

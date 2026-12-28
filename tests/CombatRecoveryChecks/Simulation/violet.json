@@ -1,0 +1,32 @@
+{
+  "Mine": [
+    { "Species":3300, "Hp":654, "Speed":295, "Talent":105, "Excited":true,
+      "Panel":{"Attack":402,"Defense":343,"MagicAttack":137,"MagicDefense":286},
+      "Skills":[3652,3651,1768,3650] },
+    { "Species":3244, "Hp":695, "Skills":[] },
+    { "Species":2908, "Hp":659, "Skills":[] },
+    { "Species":3338, "Hp":709, "Skills":[] },
+    { "Species":3446, "Hp":515, "Speed":322, "Talent":126,
+      "Panel":{"Attack":126,"Defense":296,"MagicAttack":439,"MagicDefense":305},
+      "Skills":[3994,3995,3996,3993] },
+    { "Species":3004, "Hp":641, "Skills":[] }
+  ],
+  "Rival": [
+    { "Species":2792, "Hp":704, "Speed":390, "Panel":{"MagicAttack":486}, "Skills":[2398,2399,2397] },
+    { "Species":3300, "Hp":704, "Skills":[] },
+    { "Species":3147, "Hp":703, "Skills":[] },
+    { "Species":2579, "Hp":692, "Skills":[] },
+    { "Species":2908, "Hp":666, "Skills":[] },
+    { "Species":2554, "Hp":711, "Skills":[] }
+  ],
+  "Lines": [
+    { "Name":"零盾裸极矩，恶灵反制", "Turns":[[3651,2399],[3650,2398],[3650,2398]], "Expect":{"Round":3,"MineLock":0} },
+    { "Name":"电荷防恶灵，再压血", "Turns":[[3650,2399],[3651,2398],[3651,2398]], "ThroughDodge":[3651] },
+    { "Name":"连续寒音，极矩按能命中推演", "Turns":[[3650,2398],[3651,2398],[3651,2398]], "ThroughDodge":[3651] },
+    { "Name":"连续寒音，极矩按被闪避推演", "Turns":[[3650,2398],[3651,2398],[3651,2398]] },
+    { "Name":"连续寒音，第三回合点泰山", "Turns":[[3650,2398],[3651,2398],[1768,2398]], "ThroughDodge":[3651] },
+    { "Name":"寒音后先开铠甲，第三回合点泰山", "Turns":[[3650,2398],[3651,2398],[1768,2397]], "ThroughDodge":[3651] },
+    { "Name":"电荷后转巨魔，再开威力防控", "Turns":[[3650,2398],[-5,2398],[3993,2397]] },
+    { "Name":"每轮调用本地推荐", "Turns":[[0,2398],[0,2398],[0,2398]], "ThroughDodge":[3651] }
+  ]
+}

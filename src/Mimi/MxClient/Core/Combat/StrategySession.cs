@@ -89,6 +89,7 @@ internal sealed class StrategySession(Func<AdviceBoard, CancellationToken, Task<
 	internal static string? Change(AdviceBoard? before, AdviceBoard now)
 	{
 		if (before == null || before.BattleStart != now.BattleStart) return "新对局";
+		if (now.PanelsChanged(before)) return "背包面板更新";
 		string? resource = null;
 		return Team(before.Mine, now.Mine) ?? Team(before.Rival, now.Rival) ?? resource;
 
@@ -103,6 +104,7 @@ internal sealed class StrategySession(Func<AdviceBoard, CancellationToken, Task<
 				if (pet.Hp == 0) continue;
 				if (old.TalentId != pet.TalentId || old.TalentLevel != pet.TalentLevel ||
 					!old.Moves().Select(m => m.Id).SequenceEqual(pet.Moves().Select(m => m.Id))) return "配招或血脉变化";
+				if (old.CrystalExcited != pet.CrystalExcited && pet.Active) return "水晶形态变化";
 				if ((old.Growth?.Contains("协奏") == true) != (pet.Growth?.Contains("协奏") == true)) return "协奏变化";
 				if (!old.Moves().Select(m => m.Pp == 0).SequenceEqual(pet.Moves().Select(m => m.Pp == 0))) resource = PpEvent;
 				if ((old.Hp * 4 <= old.MaxHp) != (pet.Hp * 4 <= pet.MaxHp)) resource ??= HpEvent;

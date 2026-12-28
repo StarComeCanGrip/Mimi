@@ -4,6 +4,18 @@ using MxClient.Core.Combat;
 
 internal static class AdviceReplay
 {
+    internal static RivalHistory ObserveCommand(RivalHistory history, ExperienceStep step, SpiritState enemy, ExperienceAction cast)
+    {
+        int loss = 0;
+        if (cast.Skill == 2398 && !cast.Miss)
+            loss = VioletRules.CommonLoss(from pet in step.Before.Mine
+                where !pet.Active
+                join after in step.After.Mine on pet.Index equals after.Index
+                where !after.Active && after.Hp > 1
+                select pet.Hp - after.Hp);
+        return history.Observe(step.Round, enemy, cast.Index, cast.Skill ?? 0, loss, cast.Miss);
+    }
+
     internal static void Run(string directory, string? path)
     {
         path ??= BattleExperienceStore.Root;
@@ -12,12 +24,17 @@ internal static class AdviceReplay
         Codex.Load(data);
         int battles = 0, steps = 0, turns = 0, plans = 0, reused = 0, rejected = 0, matches = 0;
         int missing = 0, mirrors = 0, mirrorBattles = 0, replacements = 0, deferred = 0;
+        int executed = 0, blocked = 0;
+        int observed = 0, guessed = 0, correct = 0, switched = 0, ambiguous = 0, only = 0;
+        int panels = 0, speeds = 0;
         var events = new Dictionary<string, int>();
         Console.WriteLine("历史对局离线回放，实时回复取本地建议，全局回复用版本标记。无模型调用，不执行操作。");
         foreach (string file in Directory.EnumerateFiles(path, "*.json").Order(StringComparer.Ordinal))
         {
             using var stream = File.OpenRead(file);
             var match = JsonSerializer.Deserialize<BattleExperience>(stream)!;
+            var gate = new AdviceActionGate();
+            long revision = 0;
             battles++;
             steps += match.Steps.Length;
             int startTurns = turns, startPlans = plans, startMirrors = mirrors;
@@ -40,16 +57,23 @@ internal static class AdviceReplay
                 return Task.FromResult(CodexBattleAdvisor.ParsePlan(JsonSerializer.Serialize(new { plan = $"对局{battles}版本{++plans}" })));
             }, debounceMs: 0);
             uint lastRival = 0;
+            RivalHistory history = default;
             foreach (var step in match.Steps)
             {
                 // Only replay observable decisions. A forced replacement can share a round with a regular action.
                 var action = step.Actions.FirstOrDefault(a => a.Side == "Mine" && a.Kind is "Skill" or "Switch");
-                uint priorSkill = lastRival;
-                lastRival = step.Actions.LastOrDefault(a => a.Side == "Rival" && a.Kind == "Skill")?.Skill ?? lastRival;
-                if (action == null) continue;
                 var state = BattleAdviceChecks.RestorePosition(step);
                 state.StartedAt = DateTime.UnixEpoch.AddDays(battles);
-                state.LastRivalSkillId = priorSkill;
+                state.LastRivalSkillId = lastRival;
+                state.RivalHistory = history;
+                // The forecast only sees the immutable pre-turn history. Update the next turn even on a skipped decision.
+                var enemy = state.RivalActive!;
+                var skills = step.Actions.Where(a => a.Side == "Rival" && a.Kind == "Skill" && a.Index == enemy.Index).ToArray();
+                bool changed = step.Actions.Any(a => a.Side == "Rival" && a.Kind == "Switch");
+                if (changed) history = default;
+                else foreach (var cast in skills) history = ObserveCommand(history, step, enemy, cast);
+                lastRival = skills.LastOrDefault()?.Skill ?? lastRival;
+                if (action == null) continue;
                 if (state.MyActive!.Died) state.Bar = CombatBar.From(1);
                 if (!BattleAdvisor.CanPlan(new BattleSnapshot { InBattle = true, State = state }))
                 {
@@ -65,6 +89,25 @@ internal static class AdviceReplay
                     continue;
                 }
                 if (state.MyActive.Died) replacements++;
+                else
+                {
+                    if (state.MyActive.OwnPanelSpeed > 0) speeds++;
+                    if (state.MyActive.OwnStats != null) panels++;
+                    if (changed) switched++;
+                    else if (skills.Length != 1) ambiguous++;
+                    else if (enemy.SkillIds.Contains((ushort)0) || Enumerable.Range(0, 4).Count(i => enemy.KnownPpAt(i) > 0) < 2) only++;
+                    else
+                    {
+                        observed++;
+                        if (forecast.Intent?.Likely is uint pick)
+                        {
+                            guessed++;
+                            if (pick == skills[0].Skill) correct++;
+                        }
+                    }
+                    if (forecast.Orpheus is { } plan)
+                        Console.WriteLine($"第{battles}局 R{step.Round} 俄尔对{enemy.Index}号{board.Rival[0].SpeciesName}，{forecast.Intent?.Recent}，{forecast.Intent?.Basis}。{plan.Focus} {plan.Scales} 本地{local.Slot} {local.Reason}。实出{(changed ? "换宠" : string.Join('/', skills.Select(a => a.Skill)))}");
+                }
                 if (board.Mine[0].Hp > 0 && board.Mine[0].Species == board.Rival[0].Species) mirrors++;
                 var change = StrategySession.Change(previous, board);
                 if (change != null)
@@ -99,6 +142,24 @@ internal static class AdviceReplay
                 }
                 else if (selected.Slot != local.Slot || !board.StillLegal(input, selected.Slot))
                     throw new InvalidOperationException("非法回复被采纳");
+                // History contains settled steps, so simulate the ready notification and duplicate UI refreshes.
+                var ready = new BattleSnapshot { InBattle = true, State = state, DecisionRevision = ++revision };
+                int clicks = 0;
+                foreach (long signal in new[] { ready.DecisionRevision, ready.DecisionRevision, ++revision })
+                    gate.TryClick(ready, selected ?? local, false, signal, _ =>
+                    {
+                        clicks++;
+                        return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked;
+                    });
+                if (clicks > 1) throw new InvalidOperationException($"第{battles}局 R{step.Round} 重复点选");
+                if (clicks == 1) executed++;
+                else
+                {
+                    blocked++;
+                    string reason = local.Slot > 0 && state.MyActive.KnownPpAt(local.Slot - 1) is not > 0
+                        ? "技能 PP 未确认" : "同回合已有操作或状态不可执行";
+                    Console.WriteLine($"第{battles}局 R{step.Round} 未模拟点选，{reason}，动作 {local.Slot}。");
+                }
                 if (local.Slot < 0 ? action.SwitchTo == -local.Slot : action.Skill == state.MyActive.SkillIds[local.Slot - 1]) matches++;
                 session.Pause();
             }
@@ -110,6 +171,9 @@ internal static class AdviceReplay
         Console.WriteLine($"全局分析 {plans} 次，沿用有效计划 {reused} 次，合并等待期间独立决策 {deferred} 次。");
         Console.WriteLine($"按每步最高优先级记录事件 {events.Values.Sum()} 次，{string.Join("，", events.Select(e => e.Key + e.Value))}。");
         Console.WriteLine($"前台同种内战 {mirrorBattles} 局 {mirrors} 次。安全复核回退 {rejected} 次。本地建议与历史动作相同 {matches} 次。");
+        Console.WriteLine($"模拟开栏和重复通知，点选 {executed} 次，未点选 {blocked} 步，重复点选 0 次。");
+        Console.WriteLine($"有至少两招确认可用且敌方单一主动记录 {observed} 次，主猜 {guessed} 次，命中 {correct} 次。另有换宠 {switched} 次，无招或多段 {ambiguous} 次，配招或PP不足以比较 {only} 次。");
+        Console.WriteLine($"非补位决策中背包速度 {speeds} 次，攻防面板 {panels} 次。旧记录不补造属性。");
         Console.WriteLine("回放按原历史继续，未模拟改招后的结果。计划假设在下一次决策前返回，以上数据不能推算模型延迟或胜率。");
     }
 

@@ -44,7 +44,7 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
 			if (process.ExitCode != 0) throw new AdviceFailure($"终端退出码 {process.ExitCode}");
 			return answer;
 		}
-		finally { Kill(process); }
+		finally { await StopAsync(process).ConfigureAwait(false); }
 	}
 
 	private static async Task<string> ReadAnswer(StreamReader reader, CancellationToken token)
@@ -58,12 +58,22 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
 	internal static CancellationTokenRegistration StopOnCancellation(Process process, CancellationToken token) =>
 		token.Register(() => ThreadPool.QueueUserWorkItem(_ => Kill(process)));
 
-	internal static void Kill(Process process)
+	internal static async Task StopAsync(Process process)
 	{
-		try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
-		catch (InvalidOperationException) { }
-		catch (System.ComponentModel.Win32Exception) { }
+		if (!Kill(process)) throw new AdviceFailure("无法终止旧AI终端，已停止本次请求");
+		await process.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
 	}
+
+	private static bool Kill(Process process)
+    {
+        try
+        {
+            if (!process.HasExited) process.Kill(entireProcessTree: true);
+            return true;
+        }
+        catch (InvalidOperationException) { return false; }
+        catch (System.ComponentModel.Win32Exception) { return false; }
+    }
 }
 
 internal sealed record AdviceProviders(AdviceTerminal? Turn = null, AdviceTerminal? Strategy = null)

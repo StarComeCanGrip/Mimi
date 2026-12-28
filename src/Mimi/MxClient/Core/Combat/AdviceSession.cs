@@ -64,7 +64,9 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 		bool openingWindow = _preview && !preview;
 		_preview = preview;
 		_latest = board;
-		if (_current?.SameTurn(board) == true && (_current.HasActions || !board.HasActions))
+		if (_current?.SameTurn(board) == true && !board.PanelsChanged(_current) &&
+			_current.Mine[0].CrystalExcited == board.Mine[0].CrystalExcited && _current.Rival[0].CrystalExcited == board.Rival[0].CrystalExcited &&
+			(_current.HasActions || !board.HasActions))
 		{
 			if (_current.OpeningPlan != null && _strategy?.Current == null)
 			{

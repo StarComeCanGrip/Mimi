@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
@@ -95,6 +96,7 @@ internal static class DualAdviceChecks
                 strategy = new { file = exe, args = new[] { "--terminal-test", "prompt" }, format = "prompt" }
             }));
             var providers = AdviceProviders.Load(path);
+            CheckProcessResets(board,exe);
             using var timeout = new CancellationTokenSource(8000);
             var turn = providers.DecideAsync(board, timeout.Token);
             var plan = providers.PlanAsync(board, timeout.Token);
@@ -107,11 +109,79 @@ internal static class DualAdviceChecks
         finally { File.Delete(path); }
     }
 
+
+    private static void CheckProcessResets(AdviceBoard board,string exe)
+    {
+        string directory = Path.Combine(Path.GetTempPath(),"MimiAdviceReset-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        int exited = 0;
+        try
+        {
+            for (int iteration=0; iteration<12; iteration++)
+            {
+                string turnPid=Path.Combine(directory,$"turn-{iteration}.pid");
+                string planPid=Path.Combine(directory,$"plan-{iteration}.pid");
+                var providers=new AdviceProviders(
+                    new AdviceTerminal(exe,["--terminal-test","hang|"+turnPid]),
+                    new AdviceTerminal(exe,["--terminal-test","hang|"+planPid]));
+                using var cancel=new CancellationTokenSource();
+                var turn=providers.DecideAsync(board,cancel.Token);
+                var plan=providers.PlanAsync(board,cancel.Token);
+                // The deadline only protects this local test fixture.
+                bool both = SpinWait.SpinUntil(() => ReadPid(turnPid, out _) && ReadPid(planPid, out _), 8000);
+                try
+                {
+                    Check(both && ReadPid(turnPid, out _) && ReadPid(planPid, out _), "两路本地假终端都已启动，互不阻塞");
+                    ReadPid(turnPid, out int a);
+                    ReadPid(planPid, out int b);
+                    using var first = Process.GetProcessById(a);
+                    using var second = Process.GetProcessById(b);
+                    _ = first.Handle;
+                    _ = second.Handle;
+                    cancel.Cancel();
+                    foreach (Task request in new Task[]{turn,plan})
+                    {
+                        try { request.GetAwaiter().GetResult(); throw new InvalidOperationException("取消应结束请求"); }
+                        catch (OperationCanceledException) { }
+                    }
+                    Check(first.HasExited && second.HasExited, "换局后全部已取消终端必须真正退出");
+                    exited += 2;
+                }
+                finally { cancel.Cancel(); }
+                // Start the next legal request immediately after the old process has exited.
+                var next=new AdviceProviders(new AdviceTerminal(exe,["--terminal-test","参数 含空格"]),
+                    new AdviceTerminal(exe,["--terminal-test","prompt"],"prompt"));
+                using var testDeadline=new CancellationTokenSource(8000);
+                var nextTurn=next.DecideAsync(board with{BattleStart=board.BattleStart.AddMinutes(iteration+1)},testDeadline.Token);
+                var nextPlan=next.PlanAsync(board,testDeadline.Token);
+                Task.WhenAll((Task)nextTurn,nextPlan).GetAwaiter().GetResult();
+                Check(nextTurn.Result?.Slot==1 && nextPlan.Result=="先防控再进攻","下一局两路可立即正常完成");
+            }
+            Console.WriteLine($"连续12次取消换局，{exited}个挂起假终端均退出，两路后续请求恢复。");
+        }
+        finally
+        {
+            Directory.Delete(directory,true);
+        }
+        static bool ReadPid(string path,out int pid)
+        {
+            pid=0;
+            try{return File.Exists(path)&&int.TryParse(File.ReadAllText(path),out pid)&&pid>0;}
+            catch(IOException){return false;}
+        }
+    }
+
     internal static void Terminal(string arg)
     {
         Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
         string input = Console.In.ReadToEnd();
         Check(Environment.GetEnvironmentVariable("MIMI_REASONING_EFFORT") == "high", "外部终端应收到 high");
+        if (arg.StartsWith("hang|",StringComparison.Ordinal))
+        {
+            File.WriteAllText(arg[5..],Environment.ProcessId.ToString());
+            Thread.Sleep(Timeout.Infinite);
+            return;
+        }
         if (arg == "prompt")
         {
             Check(input.Contains("全局模式。只输出 plan") && input.Contains("MirrorPairs"), "全局文本模式");

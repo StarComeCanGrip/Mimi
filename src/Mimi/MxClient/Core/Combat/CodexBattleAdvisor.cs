@@ -49,7 +49,9 @@ internal static class CodexBattleAdvisor
 
 	internal static string Executable => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
 		@"npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe");
-	private static string? Reference(string key)
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string?> References = new();
+	private static string? Reference(string key) => References.GetOrAdd(key, ReadReference);
+	private static string? ReadReference(string key)
 	{
 		using var stream = typeof(CodexBattleAdvisor).Assembly.GetManifestResourceStream($"Mimi.BattleTurnSkill.{key}");
 		if (stream == null) return null;
@@ -62,6 +64,12 @@ internal static class CodexBattleAdvisor
 		AdvicePet[] pets = strategy || board.Mine[0].Hp == 0 || board.Rival[0].Hp == 0
 			? board.Mine.Concat(board.Rival).ToArray() : [board.Mine[0], board.Rival[0]];
 		var rules = new StringBuilder(TurnSkill.Value);
+		if (board.Mine.Any(p => p.PanelSpeed != null || p.Panel != null))
+			rules.AppendLine().AppendLine("Panel 和 PanelSpeed 来自我方背包，MaxSpeedEstimate 是100级满速估值。按实际先手值相同才比速度，SpeedOrder 已计速度等级和水晶激发态加成，勿再加150。CrystalExcited 仅表示自身持有电子，血脉觉醒才加速，按(面板速度+150)×速度等级倍率计算。满速阿努要算先控和后手镰刀回补，水晶要算同先手抢杀或先开电荷。敌方可能同满速，修正未明时保留后手分支。面板已用于估伤，勿重复加算。");
+		if (board.Forecast?.Intent != null)
+			rules.AppendLine().AppendLine("Forecast.Intent 按该宠连续回合首个疑似主动招推测，LastRivalSkill 可能是追加段。用当前血线、防控、PP和对方目标复核主猜，比较最危险改招和换宠。猜错会丢核心就优先选兼顾多招的解。全局计划不沿用单轮猜招。");
+		if (board.Forecast?.Orpheus != null)
+			rules.AppendLine().AppendLine("我方俄尔先验本轮击杀和接下来能否用刻角起续段连续强杀，计入对方先回、减伤、反控、清强。可快速强杀就抢攻，史小韵有负强化时尤其先算刻角。难杀且值得留场才看 Forecast.Orpheus，比较猜中与错速到协奏还差几动、首次有效删回前承伤和换下损失。保命、断招和留七层收头可优先。层数表按双方留场且主动成立，流徵括号内仅限未先受伤且命中。");
 		if (strategy) rules.AppendLine().AppendLine(Reference("strategy") ?? throw new AdviceFailure("未打包全局规则"));
 		var expanded = pets.Select(pet => pet.Species).Distinct().ToArray();
 		foreach (uint species in expanded)
@@ -75,6 +83,8 @@ internal static class CodexBattleAdvisor
 		var skillsById = skills.ToDictionary(move => move.Id, move =>
 		{
 			if (Reference($"move-{move.Id}") is { } detail) return detail;
+			if (move.Id is >= 3463 and <= 3466 && expanded.Contains(3250u))
+				return $"按食猴鹰专精中 {move.Id} 的分段规则结算";
 			var info = Codex.SkillDesc(move.Id);
 			string? description = string.IsNullOrWhiteSpace(info?.Desc) ? move.Effect : info.Desc;
 			return string.Join("\n", new[] { description, info?.Desc2 }.Where(text => !string.IsNullOrWhiteSpace(text)));
@@ -119,7 +129,7 @@ internal static class CodexBattleAdvisor
 			.Select(element => new
 			{
 				Pet = pet.Index, Element = element, Name = AttrChart.Name(element),
-				Against = opponents.Select(target => target.Element is > 0
+				Against = opponents.Select(target => target.Element == 0 ? 0 : target.Element is > 0
 					? (int?)BattleMatchup.Relation(element, target.Element, target.SecondaryElement, board.Weather,
 						pet.TalentId == 118 && pet.TalentLevel > 0) : null)
 			}));
@@ -179,7 +189,20 @@ internal static class CodexBattleAdvisor
 		return ParsePlan(output);
 	}
 
+	// A cancelled caller can stop waiting before its terminal has finished exiting.
+	// Keep the two process lifetimes independent, even when the UI replaces a session.
+	private static readonly SemaphoreSlim TurnProcess = new(1, 1);
+	private static readonly SemaphoreSlim StrategyProcess = new(1, 1);
+
 	private static async Task<string> RequestAsync(AdviceBoard board, bool strategy, AdviceTerminal? terminal, CancellationToken token)
+	{
+		var lane = strategy ? StrategyProcess : TurnProcess;
+		await lane.WaitAsync(token).ConfigureAwait(false);
+		try { return await RunProcessAsync(board, strategy, terminal, token).ConfigureAwait(false); }
+		finally { lane.Release(); }
+	}
+
+	private static async Task<string> RunProcessAsync(AdviceBoard board, bool strategy, AdviceTerminal? terminal, CancellationToken token)
 	{
 		token.ThrowIfCancellationRequested();
 		string prompt = Prompt(board, strategy, terminal?.Format == "json");
@@ -218,7 +241,7 @@ internal static class CodexBattleAdvisor
 				}
 				throw new AdviceFailure("进程未返回可用结果，请检查本机模型配置");
 			}
-			finally { AdviceTerminal.Kill(process); }
+			finally { await AdviceTerminal.StopAsync(process).ConfigureAwait(false); }
 		}
 		finally
 		{

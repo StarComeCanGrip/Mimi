@@ -19,6 +19,7 @@ public sealed class BattleSnapshot
 
 	internal bool HasSubmittedSkill { get; init; }
 	internal DecisionPhase Phase { get; init; }
+	internal long DecisionRevision { get; init; }
 	internal long? DecisionOpenedAtMs { get; init; }
 	internal bool PreviewOnly => Phase == DecisionPhase.Loading ||
 		Phase == DecisionPhase.Animation && State.MyActive is { Died: false };

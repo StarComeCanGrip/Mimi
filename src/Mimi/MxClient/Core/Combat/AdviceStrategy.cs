@@ -106,11 +106,12 @@ internal sealed record AdviceStrategy(string Teams, string OpponentPp, string Gu
 				catalog.Skill(mine.SkillIds[slot]) is { PowerValue: > 0 });
 			bool exposed = danger || mine.Hp * 3 <= mine.MaxHp || depleted;
 			bool soleAnswer = (preserve & (1 << mine.Index)) != 0;
-			bool reduced = rival.Guards.Any(guard => guard.Active && guard.SkillId is 2397 or 3993 or 3997 or 3915);
+			bool reduced = rival.Guards.Any(guard => guard.Active && guard.SkillId is 2397 or 3993 or 3997 or 3915) ||
+				FixedDamageForecast.Protected(rival, 3463) && HarpyEagleRules.Positive(rival) > 0;
 			bool bloodMoon = field == 13 && catalog.Spirit(mine.Id)?.Features.Contains(16) == true;
 			bool healingLimited = mine.HealingRate is not (null or 0 or 100) || mine.TalentDisplayMarks.Values.Any(mark => mark.FlatHealingReduction);
 			bool weatherRisk = bloodMoon && Enumerable.Range(0, 4).Any(slot => rival.KnownPpAt(slot) != 0 &&
-				rival.SkillIds[slot] is 2796 or 3452 or 3650 or 3991);
+				rival.SkillIds[slot] is 2796 or 3452 or 3463 or 3650 or 3991);
 			bool revival = bloodMoon && !healingLimited && !weatherRisk;
 			canUseSacrifice = mine.KnownPpAt(index) > 0 && (allies.Length > 1 || revival && !fasterLethal && control?.AtRisk.Contains(index + 1) != true);
 			bool canRecover = mine.Hp * 2 <= mine.MaxHp && Enumerable.Range(0, 4).Any(slot =>

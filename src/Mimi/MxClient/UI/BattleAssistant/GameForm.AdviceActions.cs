@@ -11,10 +11,10 @@ public sealed partial class GameForm
 {
 	private readonly AdviceActionGate _adviceGate = new();
 	private (BattleSnapshot Snapshot, BattleAdvice Advice)? _shownAdvice;
-	private (BattleWatcher Watcher, int Generation, DateTime Start)? _linkedBattle;
+	private readonly AdviceLinkSession _adviceLink = new();
+	private BattleWatcher? _linkWatcher;
 	private uint? _manualNoticeRound;
-	private Timer? _adviceTimer;
-	private bool _adviceClickQueued;
+	private object? _queuedAdviceClick;
 
 	private void ReportAdviceAction(string message)
 	{
@@ -22,67 +22,102 @@ public sealed partial class GameForm
 		_adviceConsole?.Write(message);
 	}
 
-	private bool CanLinkAdvice() => !IsDisposed && !Disposing && !SnapshotMode &&
+	private bool CanArmAdvice() => !IsDisposed && !Disposing && !SnapshotMode &&
 		ApplicationStartup.GetConfig() is { ShowBattleAdvice: true, UseCodexAdvice: true } &&
-		_battleWatcher is { InBattle: true, ReplayActive: false, RoutineBattleLease: false } && aUqVmdQcfx();
+		_battleWatcher is { ReplayActive: false, RoutineBattleLease: false } && !IsRoutineRunning() && !C6SUb93R86();
+
+	private bool CanLinkAdvice() => CanArmAdvice() && CanUseEmergencyPanel();
 
 	private void ToggleAdviceLink()
 	{
-		if (_linkedBattle != null)
+		if (_adviceLink.Enabled)
 		{
-			StopAdviceLink("联动已停止，恢复手动操作");
+			StopAdviceLink(!_adviceLink.Linked ? "已取消下一局联动" : "联动已停止，恢复手动操作");
 			return;
 		}
-		if (!CanLinkAdvice() || _battleWatcher?.Snapshot is not { InBattle: true, State.Finished: 0 } snapshot)
+		if (!CanArmAdvice() || _battleWatcher is not { } watcher || watcher.InBattle && !CanLinkAdvice())
 		{
-			SetStatus("请先开启 AI推荐，进入实战后再开启本局联动");
+			SetStatus("请先开启 AI推荐，回放或自动任务期间无法联动");
 			return;
 		}
-		var watcher = _battleWatcher;
-		if (MessageBox.Show(this, "仅本局：自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。当前决策仍有效时等待 AI，调用失败用本地建议。唯一替补直接换入。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」或本局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
+		var snapshot = watcher.InBattle ? watcher.Snapshot : null;
+		bool currentGame = snapshot is { InBattle: true, State.Finished: 0 };
+		string scope = currentGame ? "仅本局" : "等待下一局实战，开局后仅联动一局";
+		if (MessageBox.Show(this, scope + "。自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。当前决策仍有效时等待 AI，调用失败用本地建议。唯一替补直接换入。操作栏延迟开放时只在本回合预约补点，手动预约优先。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」可随时取消，对局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
 			"AI联动", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
-		if (!CanLinkAdvice() || watcher != _battleWatcher || watcher.Snapshot is not { InBattle: true, State.Finished: 0 } current ||
-			current.BroadcastGeneration != snapshot.BroadcastGeneration || current.State.StartedAt != snapshot.State.StartedAt)
+		var current = watcher.Snapshot;
+		if (!CanArmAdvice() || watcher != _battleWatcher || watcher.InBattle && !CanLinkAdvice() ||
+			currentGame && (!watcher.InBattle || current is not { InBattle: true, State.Finished: 0 } ||
+			current.BroadcastGeneration != snapshot!.BroadcastGeneration || current.State.StartedAt != snapshot.State.StartedAt))
 		{
 			SetStatus("对局已变化，未开启联动");
 			return;
 		}
-		_linkedBattle = (watcher, current.BroadcastGeneration, current.State.StartedAt);
+		_linkWatcher = watcher;
+		_adviceLink.Arm();
+		if (current != null && watcher.InBattle) _adviceLink.Observe(current, true, true);
 		_manualNoticeRound = null;
-		_adviceTimer = new Timer { Interval = 250 };
-		_adviceTimer.Tick += OnAdviceTick;
-		_adviceTimer.Start();
+		Resize += ResumeAdviceClick;
+		VisibleChanged += ResumeAdviceClick;
+		EnabledChanged += ResumeAdviceClick;
 		rQSUAayTSL.CckDyTrlav();
-		ReportAdviceAction("本局联动已开启，切出窗口仍会联动，点击「停止联动」可停止");
+		ReportAdviceAction(!_adviceLink.Linked ? "联动已就绪，等待下一局实战，点击「停止联动」可取消" :
+			"本局联动已开启，切出窗口仍会联动，点击「停止联动」可停止");
+		RefreshBattleAdvice();
+	}
+
+	private void ObserveAdviceLink(BattleSnapshot snapshot)
+	{
+		if (!_adviceLink.Enabled) return;
+		var watcher = _battleWatcher;
+		bool linked = _adviceLink.Linked;
+		bool current = watcher?.Snapshot == snapshot;
+		bool allowed = watcher == _linkWatcher && CanArmAdvice() &&
+			(!current || !snapshot.InBattle || snapshot.State.Finished != 0 || CanLinkAdvice());
+		_adviceLink.Observe(snapshot, current, allowed);
+		if (!_adviceLink.Enabled)
+		{
+			StopAdviceLink(!allowed ? "对战模式已变化，联动已停止" : "对局结束或已切换，本局联动已停止");
+			return;
+		}
+		if (linked || !_adviceLink.Linked) return;
+		ReportAdviceAction("已进入实战，本局联动已开启");
 	}
 
 	private void StopAdviceLink(string message)
 	{
-		if (_linkedBattle == null) return;
-		_linkedBattle = null;
-		_adviceTimer?.Dispose();
-		_adviceTimer = null;
+		_adviceGate.CancelReservation();
+		if (_linkWatcher == null) return;
+		_linkWatcher = null;
+		_adviceLink.Stop();
+		_queuedAdviceClick = null;
+		Resize -= ResumeAdviceClick;
+		VisibleChanged -= ResumeAdviceClick;
+		EnabledChanged -= ResumeAdviceClick;
 		if (Disposing || IsDisposed) return;
 		rQSUAayTSL.CckDyTrlav();
 		ReportAdviceAction(message);
 	}
 
-	private void OnAdviceTick(object? sender, EventArgs args)
+	private void ResumeAdviceClick(object? sender, EventArgs args)
 	{
-		if (sender == _adviceTimer && _linkedBattle != null) ExecuteAdvice(true);
+		if (Visible && Enabled && WindowState != FormWindowState.Minimized && _shownAdvice != null)
+			QueueAdviceClick();
 	}
+
 	private void QueueAdviceClick()
 	{
-		if (_adviceClickQueued || _adviceTimer is not { } timer) return;
-		_adviceClickQueued = true;
+		if (_queuedAdviceClick != null || !_adviceLink.Linked || IsDisposed || Disposing || !IsHandleCreated) return;
+		var queued = _queuedAdviceClick = new object();
 		BeginInvoke(() =>
 		{
-			_adviceClickQueued = false;
-			if (timer == _adviceTimer && _linkedBattle != null) ExecuteAdvice(true);
+			if (_queuedAdviceClick != queued) return;
+			_queuedAdviceClick = null;
+			if (_adviceLink.Linked) ExecuteAdvice(true);
 		});
 	}
 
-	private void ExecuteAdvice(bool automatic)
+	private void ExecuteAdvice(bool automatic, bool retryReservation = false)
 	{
 		try
 		{
@@ -90,8 +125,7 @@ public sealed partial class GameForm
 			var snapshot = watcher?.Snapshot;
 			if (!CanLinkAdvice() || watcher == null || snapshot is not { InBattle: true, State.Finished: 0 } ||
 				(!automatic && ActiveForm != this) ||
-				(_linkedBattle is { } link && (link.Watcher != watcher || link.Generation != snapshot.BroadcastGeneration ||
-				link.Start != snapshot.State.StartedAt)))
+				(automatic || _adviceLink.Enabled) && (_linkWatcher != watcher || !_adviceLink.Matches(snapshot)))
 			{
 				if (automatic) StopAdviceLink("联动已停止：窗口或对局已变化");
 				else SetStatus("请先开启 AI推荐，并在实战选招时操作");
@@ -100,7 +134,7 @@ public sealed partial class GameForm
 			if (!Visible || !Enabled || WindowState == FormWindowState.Minimized) return;
 			if (_shownAdvice is not { } shown || shown.Snapshot != snapshot || (!automatic && _frostSwordSkillOverlay is not { Visible: true }) ||
 				_battleRefreshPump?.HasPending == true ||
-				ItyCuYe0Hr != null || hUZCKNgZe4 || _gameFlashHost is not { IsDisposed: false, Disposing: false } host || !host.EdH4C2Oew8())
+				_manualReservation != null || _barClickInProgress || _gameFlashHost is not { IsDisposed: false, Disposing: false } host || !host.EdH4C2Oew8())
 			{
 				if (!automatic) SetStatus("当前无可执行推荐、正在刷新或已有预约，未点选");
 				return;
@@ -117,22 +151,25 @@ public sealed partial class GameForm
 				}
 				return;
 			}
+			bool hadReservation = _adviceGate.Reserved;
 			var result = _adviceGate.TryClick(snapshot, advice, automatic && _adviceSession?.WaitingForModel == true,
-				Environment.TickCount64, action =>
+				automatic ? snapshot.DecisionRevision : null, action =>
 				{
-					var window = watcher.qE8yUfep33I(action.Actor, action.Skill, action.Target, action.Replacement);
-					if (window is not { } bar || bar.kA20lJhoZMg() != snapshot.BroadcastGeneration ||
-						bar.Jv20l46T4Dq() != snapshot.State.Round || bar.Cra0lmZ5BEk() != action.Species ||
-						!bar.rKc0llyhrIX() || (!action.Replacement && !bar.icf0lFybBqF() && snapshot.State.Round != 0) || watcher.Snapshot != snapshot) return null;
-					if (bar.n0w0lahq6BY()) return CombatBarClickResult.ActionChosen;
-					hUZCKNgZe4 = true;
+					var window = watcher.GetActionWindow(action.Actor, action.Skill, action.Target, action.Replacement);
+					if (window is not { } bar || bar.Generation != snapshot.BroadcastGeneration ||
+						bar.Round != snapshot.State.Round || bar.Species != action.Species ||
+						!bar.Allowed || (!action.Replacement && !bar.Ready && snapshot.State.Round != 0) || watcher.Snapshot != snapshot) return null;
+					if (bar.Submitted) return CombatBarClickResult.ActionChosen;
+					_barClickInProgress = true;
 					try
 					{
-						return host.cwx4L27DE8(bar.U5K0lqJWNVL(), bar.RXY0ljccm1q(), snapshot.State.Round + 1,
-							action.Actor, action.Skill, action.Target, action.Species);
+						return watcher.TrackClick(bar, action.Actor, action.Skill, action.Target,
+							automatic ? DecisionSource.Linked : DecisionSource.ManualAdvice,
+							() => host.ClickCombatBar(bar.MyUin, bar.RivalUin, snapshot.State.Round + 1,
+								action.Actor, action.Skill, action.Target, action.Species));
 					}
-					finally { hUZCKNgZe4 = false; }
-				});
+					finally { _barClickInProgress = false; }
+				}, retryReservation);
 			if (result == CombatBarClickResult.Clicked)
 			{
 				string choice = advice.Slot > 0 ? $"技能 {advice.Slot}" : $"{(actor.Died ? "阵亡补位" : "换入")} {-advice.Slot} 号 {advice.SwitchName}";
@@ -140,13 +177,15 @@ public sealed partial class GameForm
 			}
 			else if (result == CombatBarClickResult.Unknown)
 				ReportAdviceAction($"第 {snapshot.State.Round + 1} 回合点选返回异常，无法确认是否已选，不重复点击，请手动核对");
-			else if (result is CombatBarClickResult.Unavailable or CombatBarClickResult.SelectionBarClosed)
-				ReportAdviceAction(actor.Died ? "补位栏未开放或目标不可用，请手动补位" : "选招栏关闭或动作不可用，本回合请手动操作");
+			else if (result == CombatBarClickResult.Unavailable)
+				ReportAdviceAction("当前操作不可用，请手动核对技能或换宠目标");
+			else if (result == CombatBarClickResult.Waiting && (!automatic || !hadReservation && _adviceGate.Reserved))
+				ReportAdviceAction(automatic ? "操作栏尚未开放，已预约本回合补点，也可手动操作" : "操作栏尚不可用，请稍后手动操作");
 			else if (!automatic) SetStatus("当前不能重复点选、PP未确认或选招栏未开放，请核对后手动操作");
 		}
 		catch (Exception)
 		{
-			if (_linkedBattle != null) StopAdviceLink("点选异常，联动已停止，请手动核对本回合");
+			if (_adviceLink.Linked) StopAdviceLink("点选异常，联动已停止，请手动核对本回合");
 			else SetStatus("点选异常，请手动核对本回合");
 		}
 	}

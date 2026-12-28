@@ -36,6 +36,8 @@ internal static class AdviceMatchup
 		bool guarded = mine.Guards.Any(guard => guard.SkillId == 2590 && (guard.Active || guard.CountdownUnknown));
 		int field = state.Weather.ActiveId;
 		int guardSlot = Ready(mine, 2590);
+		if (guardSlot > 0 && field == 1 && (danger || mine.Hp * 4 <= mine.MaxHp * 3))
+			return new(guardSlot, "千古先回血改暴晒，仍防后手浴火重铺");
 		if (!guarded && guardSlot > 0 && field == 16 && state.Weather.Remaining >= 2)
 			return new(guardSlot, "趁芬芳开千古，挡后手暴晒");
 		if (danger || mine.Hp * 2 <= mine.MaxHp) return null;
@@ -117,6 +119,19 @@ internal static class AdviceMatchup
 		mine.Id == 3004 && rival.Id == 3244 && BloodRules.HasAwakenedTalent(rival, OrpheusMechanics.Talent) &&
 		mine.OrpheusStates is 64 or 128 && !mine.OrpheusTalentAssumed && Ready(rival, 3453) > 0 && Ready(mine, 2798) > 0;
 
+	internal static string? HitRisk(BattleState state, CombatSkill move)
+	{
+		if (AdviceCloud.HitRisk(state, move) is { } cloud) return cloud;
+		if (move.Id is not (1768 or 3652) || state.RivalActive is not { Died: false } rival ||
+			!rival.SkillIds.Contains((ushort)2398)) return null;
+		if (state.RivalHistory.Current(state.Round, rival).ColdHit)
+			return "上轮寒音命中，若先于对手下次出招仍可能撞闪避";
+		if (!VioletRules.Available(rival, 2398)) return null;
+		bool earlier = state.ForcedMineFirst is bool first ? !first :
+			state.Weather.ActiveId == 7 ? move.Speed > 11 : move.Speed < 11;
+		return earlier ? "11寒音若先命中则闪避并波及全队" : null;
+	}
+
 	internal static int RescueBeforeMountain(BattleState state, SpiritState pet)
 	{
 		if (state.RivalActive is not { Id: 3300, Died: false } giant || Ready(giant, 1768) == 0 ||
@@ -140,6 +155,16 @@ internal static class AdviceMatchup
 		if (catalog == null || state.RivalActive is not { Died: false } rival) return null;
 		var mine = state.MyActive!;
 		var notes = new List<string>();
+		if (AdviceCloud.Describe(state) is { } cloud) notes.Add(cloud);
+		if (VioletRules.Describe(state) is { } violet) notes.Add(violet);
+		if (!mine.Died && state.MySpirits.Count(p => p.Index != mine.Index && p.Hp > 0 && p.Hp * 4 <= p.MaxHp) >= 3)
+		{
+			foreach (var ally in state.MySpirits.Where(p => BattleAdvisor.CanEnter(state, p)))
+				if (LastStand(state, ally) is { } heal)
+					notes.Add("后排多人濒危，提前找群疗换点：" + heal + "。先扣换前全队伤害，核对敌方快招、续段和倒疗，不保证能出手");
+		}
+		if (HarpyEagleRules.Describe(mine, rival, state.Round) is { Length: > 0 } ownEagle) notes.Add("我方食猴鹰" + ownEagle);
+		if (!mine.Died && HarpyEagleRules.Describe(rival, mine, state.Round) is { Length: > 0 } enemyEagle) notes.Add("对方食猴鹰" + enemyEagle);
 		if (mine.Died)
 		{
 			foreach (var candidate in state.MySpirits.Where(pet => BattleAdvisor.CanEnter(state, pet)))
@@ -178,7 +203,12 @@ internal static class AdviceMatchup
 				notes.Add($"芬芳余{state.Weather.Remaining}，覆盖时浴火不能开暴晒；" +
 					(!guarded && Ready(mine, 2590) > 0 && state.Weather.Remaining >= 2 ? "优先13千古吃召唤失败加成，不连9" :
 					state.Weather.Remaining == 1 ? "比较9续场清强和11断浴火；防吞光记录" : "不为铺场重复9，比较11压PP收尾"));
-			else if (Ready(mine, 2591) > 0) notes.Add("尚无芬芳：查场地能否改、能否扛到9并命中，铺成再开千古；裸开不封暴晒");
+			else if (Ready(mine, 2591) > 0)
+				notes.Add(AdviceField.CanSummon(state.Weather.ActiveId,16,catalog)
+					? "无天气且可开环境：比较9芬芳减威力，再开千古；仍查能否扛到9并命中"
+					: state.Weather.ActiveId == 18
+						? "陨石使史妹物理威力伤害减50%，9不能顶成芬芳；比较留场减伤与11定删"
+						: "当前天气或锁场阻止9开芬芳；先核对清场机会，不预支环境减伤");
 		}
 		if (mine.Id == 3338 && !mine.Died && state.Bar.CanAttack && Ready(mine, 3748) is > 0 and var release)
 			notes.Add(Supply(state, release - 1, catalog));

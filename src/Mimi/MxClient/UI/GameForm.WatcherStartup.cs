@@ -92,7 +92,7 @@ public sealed partial class GameForm
 
     private void BindBattleWatcherEvents(BattleWatcher watcher, CallbackScope239_0 callbacks)
     {
-        watcher.EmergencyDetected += message => PostWatcherCallback(() => gv33c6lvqt(message));
+        watcher.EmergencyDetected += message => PostWatcherCallback(() => OnEmergencyDetected(message));
         watcher.Log += WriteWatcherLog;
         watcher.Notice += SetStatus;
         watcher.Filter.Enabled = ApplicationStartup.GetConfig().IsCombatMode || VLgZ0jyQ4k();

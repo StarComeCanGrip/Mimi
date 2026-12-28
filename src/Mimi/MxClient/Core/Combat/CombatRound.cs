@@ -127,6 +127,7 @@ public static partial class CombatRound
 		rules.RefreshGuardMarks();
 		changed |= rules.Phase != DecisionPhase.Ready;
 		rules.DecisionOpenedAtMs ??= now;
+		rules.DecisionRevision++;
 		rules.Phase = DecisionPhase.Ready;
 		rules.Experience?.Ready(model.State);
 		return changed;
@@ -149,6 +150,7 @@ public static partial class CombatRound
 				broadcast.DelayNotice(model.Round + 1, rules.Delay.Count);
 		}
 		model.ApplyReplaceSpirit(cs);
+		rules.DecisionRevision++;
 		rules.OnReplace(cs);
 		rules.Blood.OnReplace(cs, cat);
 		var notice = TrackSwitch(model, broadcast, cs);
@@ -221,6 +223,7 @@ public static partial class CombatRound
 		if (!new Settlement(model, rules, broadcast, result, cat).Run(trace, receivedAtMs, partialReport)) return false;
 		rules.DecisionOpenedAtMs = null;
 		rules.Phase = partialReport || result.CombatResInfo == null ? DecisionPhase.Resolving : DecisionPhase.Animation;
+		if (rules.Phase == DecisionPhase.Animation) rules.DecisionRevision++;
 		rules.Experience?.Settled(before, model.State, result, rules.Continuations);
 		return true;
 	}

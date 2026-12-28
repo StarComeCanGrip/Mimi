@@ -17,16 +17,22 @@ internal sealed record ExperienceBoard(int Weather, int WeatherLeft, bool MyBud,
 }
 
 internal sealed record ExperienceAction(string Side, int Index, string Kind, byte Type, uint? Skill = null,
-	int? SwitchTo = null, bool Miss = false, bool Critical = false);
+	int? SwitchTo = null, bool Miss = false, bool Critical = false, ExperienceDecision? Decision = null);
 
 internal sealed record ExperienceStep(uint Round, ExperienceBoard Before, ExperienceAction[] Actions, ExperienceBoard After);
 
 internal sealed record BattleExperience(int Version, DateTime EndedUtc, byte Mode, byte ResultCode,
-	string Outcome, string? Winner, ExperienceStep[] Steps);
+	string Outcome, string? Winner, ExperienceStep[] Steps, UnresolvedChoice[]? UnresolvedChoices = null);
 
 internal sealed class BattleExperienceSession
 {
 	private readonly List<ExperienceStep> _steps = [];
+	internal ExperienceDecisions Decisions { get; } = new();
+
+	internal void Submit(DecisionKey key, DecisionSource source, DisplayedChoice? choice)
+	{
+		if (!_closed) Decisions.Submit(key, source, choice, _steps);
+	}
 	private ExperienceBoard? _decision;
 	private uint _decisionRound;
 	private bool _closed;
@@ -73,7 +79,7 @@ internal sealed class BattleExperienceSession
 			if (active != change.NewIndex || team.Any(pet => pet.Active && pet.Index == active)) return;
 			_decision = null;
 			var action = new ExperienceAction(side, change.OldIndex, "Switch", change.Type, SwitchTo: active);
-			_steps.Add(new(state.Round + 1, before, [action], ExperienceBoard.Capture(state)));
+			_steps.Add(new(state.Round + 1, before, [Decisions.Confirm(state.Round + 1, action)], ExperienceBoard.Capture(state)));
 		}
 		catch (Exception error) { Fail(error); }
 	}
@@ -103,7 +109,7 @@ internal sealed class BattleExperienceSession
 					continuations.IsConfirmedContinuation(attack, order) ? "Continuation" : "Skill";
 				actions.Add(new(side, attack.OffenseIndex, kind, attack.SkillType, skill, Miss: attack.IsMiss, Critical: attack.IsShaut));
 			}
-			_steps.Add(new(result.Round, before, actions.ToArray(), ExperienceBoard.Capture(state)));
+			_steps.Add(new(result.Round, before, actions.Select(action => Decisions.Confirm(result.Round, action)).ToArray(), ExperienceBoard.Capture(state)));
 			if (_decisionRound <= result.Round) _decision = null;
 		}
 		catch (Exception error) { Fail(error); }
@@ -115,7 +121,7 @@ internal sealed class BattleExperienceSession
 		_closed = true;
 		string outcome = result switch { 2 => "Win", 1 => "Loss", 3 => "Escape", _ => "Unknown" };
 		string? winner = result switch { 2 => "Mine", 1 => "Rival", _ => null };
-		return new(1, DateTime.UtcNow, mode, result, outcome, winner, _steps.ToArray());
+		return new(1, DateTime.UtcNow, mode, result, outcome, winner, _steps.ToArray(), Decisions.Unresolved());
 	}
 
 	private void Fail(Exception error)

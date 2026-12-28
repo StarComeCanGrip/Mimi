@@ -15,7 +15,7 @@ public sealed partial class GameForm
     private string AssistantTabLabel(string name) => name switch
     {
         "AI推荐" when ApplicationStartup.GetConfig().UseCodexAdvice => "AI推荐 ✓",
-        "AI联动" when _linkedBattle != null => "停止联动",
+        "AI联动" when _adviceLink.Enabled => "停止联动",
         _ => ClientAppearanceSettings.B0j6xLJZHg(name)
     };
 

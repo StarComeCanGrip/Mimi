@@ -40,6 +40,11 @@ internal static class BattleExperienceChecks
         var session = rules.Experience = Start()!;
         Check(session.Finish(17, 0) == null, "未结束不能入库");
         CombatRound.Ready(model, rules, broadcast, null, Environment.TickCount64);
+        var command = new DecisionKey(1, 1, 3998, 0);
+        var recommended = new DisplayedChoice(1, 3998, true);
+        session.Decisions.Show(1, 1, recommended);
+        session.Submit(command, DecisionSource.Native, session.Decisions.Current(1, 1));
+        session.Decisions.Show(1, 1, new(-2, null, false));
         model.NoteSkillSent(3998, 1);
         model.NoteActionAck(1, 1, 1, 4);
         var first = new FightResult { Round = 1, CombatResInfo = new CombatResultInfo { CanCombat = 1 } };
@@ -72,6 +77,46 @@ internal static class BattleExperienceChecks
         Check(loss.Steps[0].Before.Mine[0].FrostPact == 6 && loss.Steps[0].After.Mine[0].IceFrost, "标记快照不能被后续回合改写");
         Check(loss.Steps[1].Actions is [{ Side: "Rival", Kind: "Switch", SwitchTo: 2 }] && loss.Steps[1].After.Rival[1].Active, "换宠去重");
         Check(loss.Steps[2].Actions is [{ Kind: "Effect", Critical: true }] && loss.Steps[3].Actions is [{ Skill: 4000 }], "同回合多段、换宠回显和无关角色");
+        Check(loss.Steps[0].Actions[0].Decision is { Source: DecisionSource.Native, Matches: true, Recommendation.FromAI: true },
+            "原生同招不算联动，晚到推荐不能改写");
+        Check(loss.Steps.SelectMany(step => step.Actions).Skip(1).All(action => action.Decision == null), "无提交不猜来源");
+        var sample = Start()!;
+        var decisions = sample.Decisions;
+        var skill = new ExperienceAction("Mine", 1, "Skill", 1, 3998);
+        var swap = new ExperienceAction("Mine", 2, "Switch", 2, SwitchTo: 2);
+        sample.Submit(command, DecisionSource.Native, null);
+        sample.Submit(command, DecisionSource.Linked, recommended);
+        sample.Submit(command, DecisionSource.Native, null);
+        Check(decisions.Confirm(2, skill).Decision == null && decisions.Confirm(1, skill with { Index = 2 }).Decision == null &&
+            decisions.Confirm(1, skill with { Skill = 3997 }).Decision == null, "回合、阵位和技能必须匹配");
+        Check(new[] { "Effect", "Continuation", "Other" }.All(kind => decisions.Confirm(1, skill with { Kind = kind }).Decision == null)
+            && decisions.Confirm(1, skill with { Side = "Rival" }).Decision == null, "附加段和敌方不认领提交");
+        Check(decisions.Confirm(1, skill).Decision is { Source: DecisionSource.Linked, Matches: true } &&
+            decisions.Confirm(1, skill).Decision == null, "联动优先于原生回显，只记一次");
+        sample.Submit(new(2, 1, 0, 2), DecisionSource.ManualReservation, recommended);
+        sample.Submit(new(2, 2, 3998, 0), DecisionSource.ManualAdvice, recommended);
+        Check(decisions.Confirm(2, swap with { SwitchTo = 3 }).Decision == null &&
+            decisions.Confirm(2, swap).Decision is { Source: DecisionSource.ManualReservation, Matches: false } &&
+            decisions.Confirm(2, skill with { Index = 2 }).Decision is { Source: DecisionSource.ManualAdvice, Matches: true },
+            "补位目标按新宠上报，同轮手动出招独立匹配");
+        sample.Submit(new(3, 1, 0, 2), DecisionSource.ManualEmergency, new(-2, null, false));
+        Check(decisions.Confirm(3, swap with { Index = 1 }).Decision is { Source: DecisionSource.ManualEmergency, Matches: true,
+            Recommendation.FromAI: false }, "应急换宠与本地推荐一致");
+        sample.Submit(new(4, 1, 3998, 0), DecisionSource.Native, null);
+        Check(decisions.Confirm(4, skill).Decision is { Matches: null, Recommendation: null }, "无推荐不比较");
+        sample.Submit(new(5, 1, 3998, 0), DecisionSource.ManualEmergency, recommended);
+        var interrupted = sample.Finish(17, 1)!;
+        Check(interrupted.Steps.Length == 0 && interrupted.UnresolvedChoices is
+            [{ Choice.Round: 5, Decision.Source: DecisionSource.ManualEmergency }], "未出手的选择单列，不伪造结算");
+        Check(loss.UnresolvedChoices == null, "已确认的提交不重复出现在未结算列表");
+        var reentrant = Start()!;
+        reentrant.Submit(command, DecisionSource.Native, null);
+        reentrant.Settled(reentrant.Before(state), state, first, rules.Continuations);
+        reentrant.Submit(command, DecisionSource.ManualAdvice, recommended);
+        Check(reentrant.Finish(17, 2)!.Steps[0].Actions[0].Decision?.Source == DecisionSource.ManualAdvice,
+            "点选返回前发生结算也能识别点击来源");
+        Check(JsonSerializer.Deserialize<ExperienceAction>("""{"Side":"Mine","Index":1,"Kind":"Skill","Type":1,"Skill":3998}""")!.Decision == null,
+            "旧记录不追认手动");
         CombatRound.Start(model, rules, broadcast, start);
         Check(rules.Experience == null, "新对局必须丢弃上局会话");
         var win = Start()!.Finish(17, 2)!;
@@ -92,6 +137,8 @@ internal static class BattleExperienceChecks
                 .Any(value => json.Contains(value, StringComparison.OrdinalIgnoreCase)), "经验文件含身份或原始字段");
             using var data = JsonDocument.Parse(json);
             Check(data.RootElement.GetProperty("Steps").GetArrayLength() == 4 && data.RootElement.GetProperty("Winner").GetString() == "Rival", "经验文件数据不完整");
+            Check(JsonSerializer.Deserialize<BattleExperience>(json)!.Steps[0].Actions[0].Decision?.Source == DecisionSource.Native
+                && json.Contains("\"Source\":\"Native\""), "保留可读来源及版本兼容");
             var broken = new BattleExperienceStore(files[0].FullName);
             broken.Enqueue(loss);
             Check(broken.Drain(TimeSpan.FromSeconds(5)), "目录不可写时不应影响战斗");

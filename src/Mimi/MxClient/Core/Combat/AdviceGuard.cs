@@ -7,7 +7,7 @@ internal sealed record AdviceGuard(int Turns, string Scope, bool Conditional = f
 {
 	internal bool Small => Turns is > 0 and <= 3 || Scope != "AllAbnormal";
 	internal bool Direct => Damage is "威力伤害" or "附带固伤";
-	internal static bool HealsOnUse(CombatSkill move) => move.Id != 3209 &&
+	internal static bool HealsOnUse(CombatSkill move) => move.Id is 2397 or 3463 || move.Id != 3209 &&
 		(move.Description.Contains("净化自身并回复精力") || move.Description.Contains("净化并回复自身精力") ||
 		 move.Description.StartsWith("回复自身精力", System.StringComparison.Ordinal));
 	internal string Label => (Conditional ? "条件" : "") + (Small ? "小防控" : "防控") +
@@ -42,7 +42,7 @@ internal sealed record AdviceGuard(int Turns, string Scope, bool Conditional = f
 			int slot = System.Array.IndexOf(pet.SkillIds, (ushort)2796);
 			return slot >= 0 && pet.KnownPpAt(slot) == 0 ? new(1, "AllAbnormal") : null;
 		}
-		if (move.Id == 2206) return new(5, "AllAbnormal");
+		if (move.Id is 2206 or 3463) return new(5, "AllAbnormal");
 		if (move.Id == 2208) return field is 0 or 21 or 100 ? null : new(2, "AllAbnormal");
 		if (move.Id == 3991) return new(6, "AllAbnormal");
 		if (move.Id == 2590) return new(5, "AllAbnormal");

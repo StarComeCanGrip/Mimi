@@ -26,6 +26,7 @@
     <EmbeddedResource Include="../../docs/使用说明.txt" LogicalName="Mimi.HelpText" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/SKILL.md" LogicalName="Mimi.BattleTurnSkill" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/strategy.md" LogicalName="Mimi.BattleTurnSkill.strategy" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/harpy-eagle.md" LogicalName="Mimi.BattleTurnSkill.3250" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/anulani.md" LogicalName="Mimi.BattleTurnSkill.3004" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/youjin-jumo.md" LogicalName="Mimi.BattleTurnSkill.3446" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/crystal-giant.md" LogicalName="Mimi.BattleTurnSkill.3300" />
@@ -35,6 +36,7 @@
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/morpheus.md" LogicalName="Mimi.BattleTurnSkill.3338" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/mingkai.md" LogicalName="Mimi.BattleTurnSkill.3147" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/kailusi.md" LogicalName="Mimi.BattleTurnSkill.2661" />
+    <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/nightmare-violet.md" LogicalName="Mimi.BattleTurnSkill.2792" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/chai-ke.md" LogicalName="Mimi.BattleTurnSkill.3443" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/salem.md" LogicalName="Mimi.BattleTurnSkill.3362" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/references/ice-dragon.md" LogicalName="Mimi.BattleTurnSkill.3447" />

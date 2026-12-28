@@ -15,10 +15,9 @@ internal static class BattleMatchup
 
 		int Against(int? defense)
 		{
-			if (defense is not > 0) return 0;
+			if (defense is not > 0 || AttrChart.IsGod(element) || AttrChart.IsGod(defense.Value)) return 0;
 			int relation = AttrChart.Of(element, defense.Value);
-			return field == 20 && !AttrChart.IsGod(element) && (!AttrChart.IsGod(defense.Value) || aria)
-				? -relation : relation;
+			return field == 20 ? -relation : relation;
 		}
 	}
 
@@ -37,7 +36,7 @@ internal static class BattleMatchup
 	{
 		int field = state.Weather.ActiveId;
 		int element = skill.Property;
-		int relation = Relation(element, catalog.Spirit(rival.Id), field, BloodRules.HasAwakenedTalent(pet, 118));
+		int relation = AdviceCloud.NoElements(rival) ? 0 : Relation(element, catalog.Spirit(rival.Id), field, BloodRules.HasAwakenedTalent(pet, 118));
 		if (relation > 0 && pet.Charmed && BloodRules.HasAwakenedTalent(rival, 119)) relation = 0;
 		int weather = WeatherFactor(field, element);
 		double pressure = skill.PowerValue * StageFactor(pet, rival, skill);
@@ -51,8 +50,8 @@ internal static class BattleMatchup
 
 	internal static int WeatherFactor(int field, int element) => (field, element) switch
 	{
-		(1, 2 or 19) or (2, 3 or 21) or (3, 6) or (4, 4) or (12, 18) or (13, 16) or (18, 13) => 1,
-		(1, 3 or 21) or (2, 2 or 19) => -1,
+		(1, 2) or (2, 3) or (3, 6) or (4, 4) or (12, 18) or (13, 16) or (18, 13) => 1,
+		(1, 3) or (2, 2) => -1,
 		_ => 0
 	};
 }

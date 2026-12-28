@@ -29,15 +29,20 @@ public sealed partial class GameForm
 {
 	private AdviceSession? _adviceSession;
 	private AdviceConsole? _adviceConsole;
-	private bool _adviceInBattle;
+	private DateTime? _adviceBattleStart;
+
+	private void EndAdviceBattle()
+	{
+		_adviceSession?.Dispose();
+		_adviceSession = null;
+		_adviceBattleStart = null;
+	}
 
 	private void ResetAdviceConsole()
 	{
 		StopAdviceLink("推荐模式已切换，联动停止");
 		_shownAdvice = null;
-		_adviceSession?.Dispose();
-		_adviceSession = null;
-		_adviceInBattle = false;
+		EndAdviceBattle();
 		_adviceConsole?.Dispose();
 		_adviceConsole = null;
 		if (!ApplicationStartup.GetConfig().UseCodexAdvice) return;
@@ -72,8 +77,8 @@ public sealed partial class GameForm
 		var forecast = BattleForecast.Build(snapshot.State, catalog);
 		var local = BattleAdvisor.Recommend(snapshot.State, catalog, forecast);
 		if (!useModel) return local;
-		_adviceInBattle = true;
-		if (_linkedBattle != null && snapshot.State.MyActive is { Died: true } && local is { Slot: < 0 } &&
+		_adviceBattleStart = snapshot.State.StartedAt;
+		if (_adviceLink.Linked && snapshot.State.MyActive is { Died: true } && local is { Slot: < 0 } &&
 			!snapshot.State.MySpirits.Any(pet => pet.Index != -local.Slot && BattleAdvisor.CanEnter(snapshot.State, pet)))
 		{
 			_adviceSession?.Pause();
@@ -169,15 +174,18 @@ public sealed partial class GameForm
 				(showDragon && (FrostDragonSkillDisplay.ShowMarks(state.MyActive) || FrostDragonSkillDisplay.ShowMarks(state.RivalActive))) ||
 				(showXiaoyu && (XiaoyuSkillDisplay.ShowMarks(state.MyActive) || XiaoyuSkillDisplay.ShowMarks(state.RivalActive)));
 			bool live = snapshot.InBattle && state.Finished == 0 && host is { IsDisposed: false, Disposing: false };
-			_adviceSession?.ObserveState(snapshot);
-			if (!snapshot.InBattle || state.Finished != 0)
+			ObserveAdviceLink(snapshot);
+			_adviceGate.Observe(snapshot);
+			if (_adviceBattleStart is { } start && (!snapshot.InBattle || state.Finished != 0 || state.StartedAt != start))
 			{
-				StopAdviceLink("对战结束，本局联动已停止");
-				if (_adviceInBattle) _adviceConsole?.Write("本局推荐结束，等待下一场对战。");
-				_adviceInBattle = false;
+				EndAdviceBattle();
+				_adviceConsole?.Write("本局推荐结束，等待下一场对战。");
 			}
-			else if (!live && !snapshot.PreviewOnly) _adviceSession?.SuspendPresentation();
+			_adviceSession?.ObserveState(snapshot);
+			if (!live && !snapshot.PreviewOnly) _adviceSession?.SuspendPresentation();
 			var advice = snapshot.InBattle && state.Finished == 0 && (live || snapshot.PreviewOnly) ? GetBattleAdvice(snapshot, config) : null;
+			_adviceGate.ObserveRecommendation(advice);
+			if (live && !snapshot.PreviewOnly) _battleWatcher?.ShowDecision(snapshot, advice);
 			if (!live || (!showMarks && advice == null && (_frostSwordSkillOverlay == null || _frostSwordSkillOverlay.Host != host)))
 			{
 				_frostSwordSkillOverlay?.Dispose();
@@ -194,7 +202,7 @@ public sealed partial class GameForm
 			if (advice != null && config.UseCodexAdvice)
 			{
 				_shownAdvice = (snapshot, advice);
-				if (_linkedBattle != null && (advice.FromCodex || _adviceSession?.WaitingForModel != true))
+				if (_adviceLink.Linked && (advice.FromCodex || _adviceSession?.WaitingForModel != true))
 					QueueAdviceClick();
 			}
 		}
@@ -262,6 +270,10 @@ public sealed partial class GameForm
 			var speeds = inBattle ? BattlePetSpeeds.FromBattle(state, catalog) : default;
 			string mySpeed = inBattle ? "面板速度 " + (speeds.OwnPanel?.ToString() ?? "未读取") : "";
 			string rivalSpeed = inBattle ? $"平速满速 {speeds.RivalNeutral?.ToString() ?? "—"} / 极限速度 {speeds.RivalMaximum?.ToString() ?? "—"}" : "";
+			if (inBattle && state.MyActive is { Id: 3300, OwnPanelSpeed: > 0 } mine)
+				mySpeed += " · 当前估速 " + BattlePetSpeeds.Effective(mine, mine.OwnPanelSpeed.Value);
+			if (inBattle && state.RivalActive is { Id: 3300 } enemy && BattlePetSpeeds.Maximum(enemy, catalog) is int maximum)
+				rivalSpeed += " · 当前满速估 " + BattlePetSpeeds.Effective(enemy, maximum);
 			_myBattleReportSummary = FormatBattlePetSummary("我方", myCard, mySpeed);
 			_rivalBattleReportSummary = FormatBattlePetSummary("对方", rivalCard, rivalSpeed);
 			_ownTimeWheel = myCard?.TimeWheel;
@@ -283,7 +295,7 @@ public sealed partial class GameForm
 			};
 		}
 		uMvneftCi7();
-		TfvVhiF32g(snapshot);
+		UpdateEmergencyPanel(snapshot);
 		BattleReportForm report = _embeddedReport ?? _battleReportWindow;
 		if (report != null && !report.IsDisposed && report.Visible)
 		{

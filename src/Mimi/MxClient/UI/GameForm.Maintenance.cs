@@ -131,7 +131,7 @@ public sealed partial class GameForm
 		RefreshFlashPlayback();
 		if (IsDisposed || Disposing) return;
 		RefreshRankDisplay();
-		F45Vtgvt3h();
+		UpdateEmergencyButton();
 		if (_windowRuntime?.Memory.EvaluateAutomatic(ShouldDeferMemoryTrim()) is { Trim: true } plan)
 			SetStatus(MemoryPolicy.Describe(plan) + "（内存自动优化）");
 		if (_replayCancellation == null) RefreshLiveSession();
@@ -178,7 +178,7 @@ public sealed partial class GameForm
 		{
 			if (_intimacyCancellation == null)
 			{
-				watcher.RefreshTeamSpeedsIfNeeded();
+				watcher.RefreshTeamPanelsIfNeeded();
 				_ = watcher.RefreshOwnElementRankAsync();
 				_ = watcher.RefreshSettledRankAsync();
 			}

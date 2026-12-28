@@ -210,7 +210,7 @@ internal sealed partial class BattleAssistantPanel
 		{
 			if (_emergencyPets?.SelectedItem is EmergencyPetOption emergencyPetOption && _emergencySkills?.SelectedItem is EmergencySkillOption emergencySkillOption)
 			{
-				_useEmergencySkill?.Invoke(emergencyPetOption.qWvxCORXH4(), emergencySkillOption.Id);
+				_useEmergencySkill?.Invoke(emergencyPetOption.Index, emergencySkillOption.Id);
 			}
 			else
 			{
@@ -432,7 +432,7 @@ internal sealed partial class BattleAssistantPanel
 		_emergencySkills.Items.Clear();
 		if (_emergencyPets?.SelectedItem is EmergencyPetOption emergencyPetOption)
 		{
-			foreach (EmergencySkillOption item in emergencyPetOption.QH4xNibRQg())
+			foreach (EmergencySkillOption item in emergencyPetOption.Skills)
 			{
 				_emergencySkills.Items.Add(item);
 			}
@@ -449,7 +449,7 @@ internal sealed partial class BattleAssistantPanel
 		{
 			return;
 		}
-		int num = (_emergencyPets.SelectedItem as EmergencyPetOption)?.qWvxCORXH4() ?? 0;
+		int num = (_emergencyPets.SelectedItem as EmergencyPetOption)?.Index ?? 0;
 		_emergencyPets.Items.Clear();
 		IReadOnlyList<EmergencyPetOption> readOnlyList = _getEmergencyPets?.Invoke();
 		if (readOnlyList != null)
@@ -464,7 +464,7 @@ internal sealed partial class BattleAssistantPanel
 			int selectedIndex = 0;
 			for (int i = 0; i < _emergencyPets.Items.Count; i++)
 			{
-				if (_emergencyPets.Items[i] is EmergencyPetOption emergencyPetOption && emergencyPetOption.qWvxCORXH4() == num)
+				if (_emergencyPets.Items[i] is EmergencyPetOption emergencyPetOption && emergencyPetOption.Index == num)
 				{
 					selectedIndex = i;
 					break;

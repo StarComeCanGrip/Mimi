@@ -9,7 +9,7 @@ public sealed partial class GameForm
 {
 	private BattleAssistantPanel CreateBattleAssistant()
 	{
-		return new BattleAssistantPanel(SetStatus, gkk3YJs1oG, HqE3n3KuQJ, rjDaKCheOG, KUnn4ATKnb, GetMatchEvidence, qK63rTTepI, y6h3ojMKo5, EbD3SnRc5L, w613GRvCGl, ORw7DfVFIY)
+		return new BattleAssistantPanel(SetStatus, gkk3YJs1oG, HqE3n3KuQJ, rjDaKCheOG, KUnn4ATKnb, GetMatchEvidence, SubmitManualEntry, GetEmergencyPets, SubmitManualSkill, w613GRvCGl, ORw7DfVFIY)
 		{
 			Bounds = fwi77cqedO(new Rectangle(0, 612, 959, 133)),
 			Visible = false,

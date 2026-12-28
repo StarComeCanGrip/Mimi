@@ -114,6 +114,10 @@ public static partial class CombatRound
 			{
 				order++;
 				if (attack.SkillType is not (1 or 2) || attack.OffenseId != model.MyUin && attack.OffenseId != model.RivalUin) continue;
+				if (attack.SkillType == 1 && model.RivalUin != 0 && attack.OffenseId == model.RivalUin &&
+					model.RivalActive is { } rival && !IsFollowupOrDifferentAction(attack, order))
+					model.State.RivalHistory = model.State.RivalHistory.Observe(result.Round, rival, attack.OffenseIndex, attack.SkillId,
+						VioletRules.Observe(model.State, attack), attack.IsMiss);
 				var team = attack.OffenseId == model.MyUin ? model.State.MySpirits : model.State.RivalSpirits;
 				if (attack.SkillType == 2)
 				{

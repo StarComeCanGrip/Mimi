@@ -37,6 +37,11 @@ internal static class Program
             AdviceReplay.Run(directory, args.ElementAtOrDefault(2));
             return;
         }
+        if (args[1] == "--simulate")
+        {
+            BattleLab.Run(directory, args[2..]);
+            return;
+        }
         if (args[1] == "--duel")
         {
             PetDuel.Run(directory, args[2..]);

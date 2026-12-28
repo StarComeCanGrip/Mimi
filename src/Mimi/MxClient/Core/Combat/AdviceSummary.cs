@@ -37,6 +37,10 @@ internal static class AdviceSummary
 		if (board.AllowedSwitches.Length > 0) text.AppendLine("可换宠物：" + string.Join("  ", board.Mine.Where(pet => board.AllowedSwitches.Contains(pet.Index)).Select(pet => $"[{pet.Index}]{Pet(pet)}")));
 		if (board.Forecast is { } forecast)
 		{
+			if (forecast.SpeedOrder != null) text.AppendLine(forecast.SpeedOrder);
+			if (forecast.Intent is { Likely: not null } intent)
+				text.AppendLine("预计对方可能用" + intent.Basis + (intent.Alternatives.Length == 0 ? "" : "。另防" + intent.Alternatives));
+			if (forecast.Orpheus is { } music) text.AppendLine(music.Focus + (music.Scales == null ? "" : "。" + music.Scales));
 			if (forecast.Strategy is { } plan)
 			{
 				text.AppendLine("全队对位：" + plan.Teams);
@@ -67,6 +71,7 @@ internal static class AdviceSummary
 		string[] names = ["物攻", "物防", "魔攻", "魔防", "速度", "命中", "闪避", "暴击"];
 		var parts = pet.Stages.Split(',').Zip(names, (stage, name) => stage == "0" ? "" : name + (stage.StartsWith('-') ? "" : "+") + stage)
 			.Where(value => value.Length > 0).ToList();
+		if (pet.CrystalExcited is bool excited) parts.Add(excited ? "激发态" : "基态");
 		if (pet.Shield > 0) parts.Add($"盾{pet.Shield}");
 		if (pet.Growth != null) parts.Add(pet.Growth);
 		if (pet.Guards?.Length > 0) parts.Add("防控(技能:回合)" + pet.Guards);
@@ -84,7 +89,8 @@ internal static class AdviceSummary
 	{
 		string talent = pet.TalentId == 0 ? "血脉未知" : pet.TalentLevel == 0 ? "未确认觉醒" :
 			Codex.TalentDesc(pet.TalentId)?.Name ?? $"血脉#{pet.TalentId}";
-		return $"{pet.SpeciesName ?? $"#{pet.Species}"}（{talent}）";
+		string speed = pet.PanelSpeed is > 0 ? $" 速度{pet.PanelSpeed}" + (pet.PanelSpeed == pet.MaxSpeedEstimate ? "(满速)" : "") : "";
+		return $"{pet.SpeciesName ?? $"#{pet.Species}"}（{talent}）{speed}";
 	}
 
 	private static string Move(AdvicePet pet, int slot, bool showPp)

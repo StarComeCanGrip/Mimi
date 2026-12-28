@@ -1,12 +1,13 @@
 # 选招资料路由
 
-维护时，通用的决策和结算规则写入主 Skill，种族机制、阈值与反制写入对应专精，要求特定配招的路线写入 combos.json。新增专精时同步登记 Mimi.csproj 内嵌资源。
+维护时，通用决策、场地覆盖、召唤时序和按属性减伤写入主 Skill。种族机制、阈值与反制写入对应专精，特定配招路线写入 combos.json。新增专精同步登记 Mimi.csproj 内嵌资源。
 
 内战对位由 MirrorPairs 自动列出。双方全队按非零 Species 匹配存活宠，Mine 和 Rival 分别为原阵位。无需登记专精或特定配招，禁换时仍可用于后续规划。所有宠物都按主 Skill 比较互废后的全队胜算。专精只补充哪些资源决定内战、如何打断回补、何时退出，避免把同种对位写成固定换宠指令。
 
 微端始终保留双方全队的局面、技能槽和克制表。全局分析附加 [规划规则](strategy.md)，与阵亡补位一样展开全队宠物、技能和血脉资料。实时普通回合只展开双方前台详解和可换后排的短提示，换宠后重选。单独维护或核查资料时按下列键定位，不把整份索引发给模型。
 
-- 种族：2579 火云邪神 `fire-cloud.md`，2661 凯路斯 `kailusi.md`，2908 史小韵 `shi-xiaoyun.md`，3004 阿努拉尼 `anulani.md`，3147 冥铠战士 `mingkai.md`，3244 俄尔普斯 `orpheus.md`，3300 超强水晶巨人 `crystal-giant.md`，3338 墨菲斯 `morpheus.md`，3362 塞勒姆 `salem.md`，3443 微笑柴可 `chai-ke.md`，3446 幽烬巨魔 `youjin-jumo.md`，3447 碎镜冰龙王 `ice-dragon.md`，3448 审判者霜刺 `frost-sword.md`。
+- 种族：2579 火云邪神 `fire-cloud.md`，2661 凯路斯 `kailusi.md`，2792 梦魇紫罗 `nightmare-violet.md`，2908 史小韵 `shi-xiaoyun.md`，3004 阿努拉尼 `anulani.md`，3147 冥铠战士 `mingkai.md`，3244 俄尔普斯 `orpheus.md`，3250 食猴鹰 `harpy-eagle.md`，3300 超强水晶巨人 `crystal-giant.md`，3338 墨菲斯 `morpheus.md`，3362 塞勒姆 `salem.md`，3443 微笑柴可 `chai-ke.md`，3446 幽烬巨魔 `youjin-jumo.md`，3447 碎镜冰龙王 `ice-dragon.md`，3448 审判者霜刺 `frost-sword.md`。
+- 每份专精开头按主要威胁、对手是它时、我方使用时、内战取舍编写。对付某宠的通用办法放在该宠专精，跨宠配招只在连招库补条件。
 - 通用技能：按实际槽位的技能编号使用 `move-<Id>.md`，替换相应简述。1429 天魔解体、1540 苍龙追月、1768 泰山压顶、3022 花舞千刃。
 - 天气：当前为血月或阵容技能涉及血月时附 `weather-13.md`。
 - 可换后排：普通回合未展开该种族专精且我方可换入时，附 `reserve-<Species>.md`。目前 3244 提醒按任意敌宠的原阵位评估俄尔接场，不要求阿努在场。指定对位与配招的细节留给 SwitchLines。

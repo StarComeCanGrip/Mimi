@@ -21,6 +21,7 @@ internal static class AdviceSessionLifecycleChecks
         CheckLifecycle(board);
         CheckAnimation(board);
         CheckAnimationState(board);
+        CheckSpeedUpdates(board);
         CheckSettlement(catalog);
         CheckPauseAndResume(board);
         CheckStateCancellation(board, state);
@@ -48,6 +49,39 @@ internal static class AdviceSessionLifecycleChecks
         Take(callbacks)();
         stalled.SetResult(new BattleAdvice(1, "过期结果"));
         Check(session.Update(next)?.Slot == 2 && failures == 0, "挂起请求不占用下一回合或覆盖新建议");
+    }
+
+    private static void CheckSpeedUpdates(AdviceBoard initial)
+    {
+        using var callbacks = new BlockingCollection<Action>();
+        using var requests = new BlockingCollection<Request>();
+        using var session = new AdviceSession((input, token) =>
+        {
+            var request = new Request(input, token);
+            requests.Add(request);
+            return request.Reply.Task;
+        }, callbacks.Add, () => { });
+        var giant = initial.Mine[0] with { Species = 3300, CrystalExcited = false };
+        var loading = initial with { Mine = [giant] };
+        session.Update(loading, preview: true);
+        var early = Take(requests);
+        giant = giant with { PanelSpeed = 295, Panel = new BattlePanelStats(402, 343, 137, 286) };
+        var measured = loading with { Mine = [giant] };
+        session.Update(measured, preview: true);
+        var measuredRequest = Take(requests);
+        session.Update(measured, preview: true);
+        Check(early.Token.IsCancellationRequested && !measuredRequest.Token.IsCancellationRequested,
+            "背包面板补齐撤销旧预选，相同面板沿用请求");
+        var excited = measured with { Mine = [giant with { CrystalExcited = true }] };
+        session.Update(excited);
+        var current = Take(requests);
+        Check(measuredRequest.Token.IsCancellationRequested && current.Board.Mine[0].CrystalExcited == true &&
+            StrategySession.Change(measured, excited) == "水晶形态变化", "开栏新确认激发时重新比速");
+        early.Reply.SetResult(new BattleAdvice(1, "面板缺失"));
+        measuredRequest.Reply.SetResult(new BattleAdvice(1, "基态"));
+        current.Reply.SetResult(new BattleAdvice(2, "激发抢先"));
+        for (int i = 0; i < 3; i++) Take(callbacks)();
+        Check(session.Update(excited)?.Slot == 2 && requests.Count == 0, "晚到旧回复不能覆盖激发态决策");
     }
 
     private static void CheckAnimation(AdviceBoard board)
@@ -174,7 +208,10 @@ internal static class AdviceSessionLifecycleChecks
         var actor = new SpiritInfo { Index = 1, Id = 108, Level = 100, MaxHp = 500, CurHp = 400 };
         actor.Skills.Add(new SpiritSkillInfo(19, 5, 0));
         start.MyInfo.Spirits.Add(actor);
-        start.RivalInfo.Spirits.Add(new SpiritInfo { Index = 1, Id = 108, Level = 100, MaxHp = 500, CurHp = 420 });
+        var enemy = new SpiritInfo { Index = 1, Id = 108, Level = 100, MaxHp = 500, CurHp = 420 };
+        enemy.Skills.Add(new SpiritSkillInfo(19, 5, 0));
+        enemy.Skills.Add(new SpiritSkillInfo(22, 5, 0));
+        start.RivalInfo.Spirits.Add(enemy);
         CombatRound.Start(model, rules, broadcast, start, catalog);
         BattleSnapshot Capture() => BattleSnapshotBuilder.Capture(model, rules, broadcast, true, 1, 200);
         CheckLoading(catalog, Capture(), () =>
@@ -190,9 +227,16 @@ internal static class AdviceSessionLifecycleChecks
         {
             OffenseId = model.MyUin, OffenseIndex = 1, DefenseId = model.RivalUin, DefenseIndex = 1, SkillId = 19, SkillType = 1
         }));
+        foreach (uint skill in new uint[] { 22, 19 })
+            result.Blocks.Add(new FightBlock(0, FightBlockKind.Attack, new AttackResInfo
+            {
+                OffenseId = model.RivalUin, OffenseIndex = 1, DefenseId = model.MyUin, DefenseIndex = 1, SkillId = skill, SkillType = 1
+            }));
         result.Blocks.Add(new FightBlock(0, FightBlockKind.Result, result.CombatResInfo));
         Check(CombatRound.ReceiveReport(model, rules, broadcast, result, catalog, null), "完整战报结算");
         var preview = Capture();
+        Check(preview.State.RivalHistory is { Last: 22, Previous: 0 } && preview.State.LastRivalSkillId == 19,
+            "实战结算首招历史与既有最近技能各自独立");
         Check(preview.State.Round == 1 && preview.State.MyActive?.KnownPpAt(0) == 4 && BattleAdvisor.CanPlan(preview) &&
             !BattleAdvisor.CanChoose(preview), "收到战报即按结算后的PP推理，无需等待Ready");
         var gate = new AdviceActionGate();
@@ -208,20 +252,24 @@ internal static class AdviceSessionLifecycleChecks
         Take(callbacks)();
         Take(callbacks)();
         var choice = new BattleAdvice(1, "提前返回", true);
-        gate.TryClick(preview, choice, false, 1000, _ => throw new InvalidOperationException("动画期间不应点选"));
+        gate.TryClick(preview, choice, false, preview.DecisionRevision, _ => throw new InvalidOperationException("动画期间不应点选"));
         CombatRound.Ready(model, rules, broadcast, catalog, 13000);
+        var firstReady = Capture();
         CombatRound.Ready(model, rules, broadcast, catalog, 13500);
         var ready = Capture();
         Check(ready.State.Round == preview.State.Round && BattleAdvisor.CanChoose(ready) &&
             preview.DecisionOpenedAtMs == null && ready.DecisionOpenedAtMs == 13000, "重复Ready不重置开栏时刻");
+        Check(preview.DecisionRevision > 0 && firstReady.DecisionRevision > preview.DecisionRevision &&
+            ready.DecisionRevision > firstReady.DecisionRevision && Capture().DecisionRevision == ready.DecisionRevision,
+            "完整战报和开栏推进决策版本，重绘快照不推进");
         var directGate = new AdviceActionGate();
         int selected = 0;
-        for (int tick = 13000; tick <= 14000; tick += 250)
+        foreach (var notification in new[] { firstReady, firstReady, ready })
         {
             var cached = session.Update(AdviceBoard.Capture(ready.State, catalog, null));
-            directGate.TryClick(ready, cached, session.WaitingForModel, tick, action =>
+            directGate.TryClick(notification, cached, session.WaitingForModel, notification.DecisionRevision, action =>
             {
-                Check(tick == 13000 && action.Skill == 19, "首个可点时刻执行预选");
+                Check(notification == firstReady && action.Skill == 19, "首个可点时刻执行预选");
                 selected++;
                 return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked;
             });
@@ -229,14 +277,10 @@ internal static class AdviceSessionLifecycleChecks
         Check(selected == 1 && calls == 1 && !session.WaitingForModel && logs.Count(line => line.StartsWith("正在请求")) == 1 &&
             logs.Any(line => line.Contains("直接使用预选")), "动画结算到重复开栏只请求一次、点一次");
         var fallback = new BattleAdvice(1, "本地兜底");
-        gate.TryClick(ready, fallback, true, 14000, _ => throw new InvalidOperationException("动画后仍在推理"));
-        gate.TryClick(ready, fallback, true, 25999, _ => throw new InvalidOperationException("开栏后应优先等模型"));
+        gate.TryClick(ready, fallback, true, ready.DecisionRevision, _ => throw new InvalidOperationException("开栏后仍应等模型"));
         int clicks = 0;
-        gate.TryClick(ready, choice, false, 120000, _ => { clicks++; return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked; });
-        Check(clicks == 1, "开栏超过百秒，当前决策仍有效就可执行");
-        var lateGate = new AdviceActionGate();
-        lateGate.TryClick(ready, fallback, true, 26000, _ => { clicks++; return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked; });
-        Check(clicks == 1, "首次检查较晚也不能提前抢点本地建议");
+        gate.TryClick(ready, choice, false, ready.DecisionRevision, _ => { clicks++; return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked; });
+        Check(clicks == 1, "开栏通知先到，AI 返回时立即执行，无需再等一包");
         Check(CombatRound.ReceiveReport(model, rules, broadcast, new FightResult { Round = 2 }, catalog, null) &&
             !BattleAdvisor.CanPlan(Capture()), "分片未齐不得提前按旧局面推理");
     }

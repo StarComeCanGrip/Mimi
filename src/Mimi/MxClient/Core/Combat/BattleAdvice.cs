@@ -21,7 +21,7 @@ internal static class BattleAdvisor
 			return state.MySpirits.Any(candidate => CanEnter(state, candidate)) &&
 				(!rival.Died || state.RivalSpirits.Any(candidate => candidate.Index != rival.Index && candidate.Id > 0 && candidate.Hp > 0));
 		if (rival.Died || (!state.Bar.CanAttack && !state.Bar.CanChangeSpirit)) return false;
-		return !Continuing(pet.FrostSwordComboStart, pet.FrostSwordComboLength) &&
+		return pet.Eagle?.Continuing(state.Round) != true && !Continuing(pet.FrostSwordComboStart, pet.FrostSwordComboLength) &&
 			!Continuing(pet.FrostDragonComboStart, pet.FrostDragonComboLength);
 
 		bool Continuing(uint start, int length) => start > 0 && state.Round >= start && state.Round + 1 < start + length;
@@ -82,6 +82,10 @@ internal static class BattleAdvisor
 			var skill = catalog?.Skill(id);
 			var (score, reason) = (pet.Id, id) switch
 			{
+				(3250, 3463) when hurt => (120, "蔽日净化回血，补三项强化"),
+				(3250, 3466) when HarpyEagleRules.Theft(pet) == 2 => (105, "偷云补空槽，若召唤失败则双倍偷强"),
+				(3250, 3465) when HarpyEagleRules.Cry(pet, rival).Delete == 2 => (98, "清后无正强，群删2并吸血"),
+				(3250, 3465) when !rival.ExtraPp => (91, "鹰啸群删并压制对手出招"),
 				(3362, _) when skill != null => SalemAdvice.Evaluate(state, catalog!, pet, rival, skill),
 				(3447, 3997) or (3448, 4002) or (3431, 3983) when hurt => (120, "低血净化，回复50%"),
 				(3447, 4000) when FrostDragonRules.HasOverflow(pet.FrostPact) && !pet.ExtraPp => (105, "消耗溢出，首格回PP"),
@@ -120,7 +124,7 @@ internal static class BattleAdvisor
 					if (value > score) (score, reason) = (value, (healing ? "抢先回复·" : "") + guard.Label);
 				}
 			}
-			if (id == 1768 && PossibleDodge(state)) (score, reason) = (1, "丹成闪避尚未排除");
+			if (skill != null && AdviceMatchup.HitRisk(state, skill) is { } dodgeRisk) (score, reason) = (1, dodgeRisk);
 			if (pet.Id == 3244 && rival.Id == 3244 && id == 3454 && !forecast.InDanger &&
 				pet.SkillIds.Where((move, index) => move is 3455 or 3456 && pet.KnownPpAt(index) > 0).Any())
 				score = 1;
@@ -140,8 +144,7 @@ internal static class BattleAdvisor
 		return best ?? forecast.Switch;
 	}
 
-	internal static bool PossibleDodge(BattleState state) => state.RivalActive?.Id == 2579 &&
-		state.LastRivalSkillId == 2343 && state.RivalActive.Guards.Any(guard => guard.SkillId == 2343 && guard.Turns == 5);
+	internal static bool PossibleDodge(BattleState state) => AdviceCloud.ExistingDodge(state);
 
 	private static BattleAdvice? PriorityAction(BattleState state, CombatCatalog catalog, BattleForecast forecast)
 	{
@@ -156,6 +159,7 @@ internal static class BattleAdvisor
 		bool hurt = pet.MaxHp > 0 && pet.Hp * 2 <= pet.MaxHp;
 		bool low = pet.MaxHp > 0 && pet.Hp * 3 <= pet.MaxHp;
 		bool urgent = forecast.InDanger || low;
+		if (VioletRules.Recommend(state, forecast) is { } violet) return violet;
 		if (pet.Id == 3147 && rival.Id == 3443 && hurt && forecast.InDanger && Ready(3208) is > 0 and var blood)
 			return new(blood, "焚血抢在谜画前回血，防换前倒下");
 		if (AdviceMatchup.RescueBeforeMountain(state, pet) > 0 && Ready(1401) is > 0 and var rescue)
@@ -172,7 +176,7 @@ internal static class BattleAdvisor
 			for (int slot = 0; slot < 4; slot++)
 			{
 				ushort skill = pet.SkillIds[slot];
-				if (skill is not (2343 or 2590 or 2796 or 3452 or 3650 or 3744 or 3993) || Ready(skill) == 0) continue;
+				if (skill is not (2343 or 2590 or 2796 or 3452 or 3463 or 3650 or 3744 or 3993) || Ready(skill) == 0) continue;
 				if (!urgent && pet.KnownPpAt(slot) == 1 && pet.Guards.Any(guard => guard.SkillId == skill && guard.Turns > 1) && !PossibleDodge(state)) continue;
 				return new(slot + 1, PossibleDodge(state) ? "避开可能的闪避，先回血" : "先回血防控，避免被连续击倒");
 			}
@@ -180,6 +184,8 @@ internal static class BattleAdvisor
 		if (forecast.InDanger) return null;
 		if (pet.Id == 3244)
 		{
+			if (!hurt && forecast.Orpheus?.Suggestion is { } guess && Ready(pet.SkillIds[guess.Slot - 1]) == guess.Slot)
+				return guess;
 			int melody = Ready(3454);
 			if (melody == 0) return null;
 			if (rival.Id == 3446 && rival.Stages[2] >= 2 && !hurt) return new(melody, "尝试后手流徵打断魔攻累积");

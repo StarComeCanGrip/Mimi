@@ -14,10 +14,14 @@ internal sealed record AdvicePet(int Index, bool Active, uint Species, string? S
 	int FrostPact, bool IceFrost, int EntryTier, bool Hat, bool Clothes, bool Shoes, int Energy, int EnergyCount,
 	int Dew, bool ExpelUsed, AdviceMove? Slot1, AdviceMove? Slot2, AdviceMove? Slot3, AdviceMove? Slot4)
 {
+	public EagleMemory? Eagle { get; init; }
 	public string? Growth { get; init; }
 	public int StageLockTurns { get; init; }
 	public int Level { get; init; }
 	public ushort? PanelSpeed { get; init; }
+	public BattlePanelStats? Panel { get; init; }
+	public int? MaxSpeedEstimate { get; init; }
+	public bool? CrystalExcited { get; init; }
 	public double? BaseSpeed { get; init; }
 	public int PowerBonus { get; init; }
 	public byte? HealingRate { get; init; }
@@ -50,6 +54,10 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 
 	internal bool StillLegal(AdviceBoard original, int action) => AdviceEligibility.Allows(this, original, action);
 
+	internal bool PanelsChanged(AdviceBoard other) => Mine.Any(p =>
+		Array.Find(other.Mine, old => old.Index == p.Index && old.Species == p.Species) is { } before &&
+		(p.Panel != before.Panel || p.PanelSpeed != before.PanelSpeed));
+
 	internal bool SameBattleState(AdviceBoard other) => SameTurn(other) && Weather == other.Weather &&
 		WeatherLeft == other.WeatherLeft && LastRivalSkill == other.LastRivalSkill && MyBud == other.MyBud &&
 		RivalBud == other.RivalBud && Mine[0] == other.Mine[0] && Rival[0] == other.Rival[0];
@@ -59,6 +67,7 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 	internal bool SamePosition(AdviceBoard other) => BattleStart == other.BattleStart && Round == other.Round &&
 		Weather == other.Weather && WeatherLeft == other.WeatherLeft && FieldEffect == other.FieldEffect && LastRivalSkill == other.LastRivalSkill &&
 		MyBud == other.MyBud && RivalBud == other.RivalBud && Forecast?.ControlRisk == other.Forecast?.ControlRisk &&
+		Forecast?.Intent == other.Forecast?.Intent && Forecast?.Orpheus == other.Forecast?.Orpheus &&
 		AllowedSwitches.AsSpan().SequenceEqual(other.AllowedSwitches) &&
 		AllowedSlots.AsSpan().SequenceEqual(other.AllowedSlots) && Mine.AsSpan().SequenceEqual(other.Mine) &&
 		Rival.AsSpan().SequenceEqual(other.Rival);
@@ -88,8 +97,8 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 	internal static AdvicePet Project(SpiritState pet, bool active, CombatCatalog? catalog, uint round)
 	{
 		var species = catalog?.Spirit(pet.Id);
-		return new AdvicePet(pet.Index, active, pet.Id, species?.Name, species?.Element,
-			species?.Features.Length > 1 ? species.Features[1] : null, pet.TalentId, pet.TalentLevel,
+		return new AdvicePet(pet.Index, active, pet.Id, species?.Name, AdviceCloud.NoElements(pet) ? 0 : species?.Element,
+			!AdviceCloud.NoElements(pet) && species?.Features.Length > 1 ? species.Features[1] : null, pet.TalentId, pet.TalentLevel,
 			pet.Chorus, pet.Melody, pet.Charmed, pet.Hp, pet.MaxHp, pet.Shield,
 			string.Join(',', pet.Stages), string.Join(',', pet.Buffs.Select(buff => buff.Id)), pet.ImmuneStatus,
 			pet.ImmuneExpel, pet.ImmuneDebuff, pet.SealTurns, pet.ExtraPp, pet.FrostSwordQi, pet.FrostSwordIntent,
@@ -97,7 +106,8 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 			pet.XiaoyuClothes, pet.XiaoyuShoes, pet.LingNeng, pet.LingNengCount, pet.LingLu, pet.DaiShanExpelUsed,
 			Move(0), Move(1), Move(2), Move(3))
 		{
-			Level = pet.Level, PanelSpeed = pet.OwnPanelSpeed, PowerBonus = pet.PowerBonus,
+			Eagle = pet.Eagle, Level = pet.Level, PanelSpeed = pet.OwnPanelSpeed, Panel = pet.OwnStats,
+			MaxSpeedEstimate = BattlePetSpeeds.Maximum(pet, catalog), CrystalExcited = pet.Id == 3300 ? pet.CrystalExcited : null, PowerBonus = pet.PowerBonus,
 			ControlledFaintRound = pet.Died && pet.ControlledFaintRound == round ? round : null,
 			BaseSpeed = active && species?.Stats.Spd is > 0 ? species.Stats.Spd : null,
 			HealingRate = pet.HealingRate, StageLockTurns = pet.StageLockTurns, Growth = GrowthMarks(pet, round),
@@ -137,7 +147,7 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 		if (pet.FireFeathers > 0) marks.Add($"火羽{pet.FireFeathers}");
 		foreach (var entry in pet.TalentDisplayMarks)
 		{
-			if (entry.Key is not ("computation/self" or "crane/self" or "crane/hunt" or "yak/self" or "time_rewind/self" or "time_rewind/rewound" or "twin/self" or "twin/ice" or "morpheus/self") &&
+			if (entry.Key is not ("timed-target/crystal_electron" or "computation/self" or "crane/self" or "crane/hunt" or "yak/self" or "time_rewind/self" or "time_rewind/rewound" or "twin/self" or "twin/ice" or "morpheus/self") &&
 				!entry.Key.StartsWith("morpheus/color/", StringComparison.Ordinal) &&
 				!entry.Key.StartsWith("morpheus/sketch/", StringComparison.Ordinal)) continue;
 			if (entry.Value.Summary is { Length: > 0 and <= 48 } summary && !summary.Any(char.IsControl)) marks.Add(summary);

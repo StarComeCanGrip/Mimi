@@ -119,6 +119,7 @@ public sealed partial class CombatRules
 
 	public RoundDelayMonitor Delay { get; }
 	internal DecisionPhase Phase { get; set; }
+	internal long DecisionRevision { get; set; }
 	internal long? DecisionOpenedAtMs { get; set; }
 
 	public const uint QiYunSkill = 3268u;
@@ -219,6 +220,7 @@ public sealed partial class CombatRules
 	public void Reset()
 	{
 		Phase = DecisionPhase.Ready;
+		DecisionRevision = 0;
 		DecisionOpenedAtMs = null;
 		Experience = null;
 		Buds.Reset();

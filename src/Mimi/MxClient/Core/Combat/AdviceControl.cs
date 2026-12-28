@@ -11,8 +11,9 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 	internal int TiedGuardSlot { get; init; }
 	internal int TomeMissRisk { get; init; }
 	internal bool RiskBeforeSwitch { get; init; }
+	internal bool NeedsProtection { get; init; }
 	internal int ExposedOnEntry { get; init; }
-	private sealed record Threat(CombatSkill Skill, byte Status, string Name);
+	internal sealed record Threat(CombatSkill Skill, byte Status, string Name, bool Delayed = false);
 	private const string StatusPattern = @"(?<effect>冰冻|睡眠|沉睡|催眠|恐惧|麻醉|混乱|迷惑|束缚|石化|眩晕)";
 	private const string Target = @"(?:对手|对方|对面|敌方|敌人|目标)";
 	private static readonly Regex Inflicts = new(
@@ -23,6 +24,7 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 	{
 		if (catalog == null || state.MyActive is not { } pet || state.RivalActive is not { Died: false } rival) return null;
 		int field = state.Weather.ActiveId;
+		if (rival.Eagle?.Continuing(state.Round) == true) return null;
 		var all = new List<Threat>();
 		var notes = new List<string>();
 		for (int slot = 0; slot < 4; slot++)
@@ -31,17 +33,27 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 			foreach (var threat in Controls(move))
 			{
 				all.Add(threat);
+				if (threat.Delayed)
+				{
+					if (threat.Status == 1)
+						notes.Add($"{move.Name}{move.Speed}速禁锢（{AdviceStrategy.Pp(rival, slot)}），" +
+							(VioletRules.TripleImmune(pet, field) ? "三免，仍防清强" : "缺睡冰恐三免，本轮可行动，下两轮不能动"));
+					continue;
+				}
 				notes.Add($"{move.Name}{move.Speed}速{threat.Name}（{AdviceStrategy.Pp(rival, slot)}" +
 					(!pet.Died && Immune(pet, threat.Status, field) ? "，已免疫" : "") + "）");
 			}
 		}
 		if (notes.Count == 0) return null;
 		var threats = all.Where(threat => threat.Status != 13 && !Immune(pet, threat.Status, field)).ToArray();
+		bool needsProtection = !pet.Died && threats.Any(threat => threat.Status is 0 or 1 or 4 or 8);
+		if (needsProtection) notes.Add("未能在控制前可靠击杀或阻断时先保行动权，抢先打伤仍可能吃控");
 		bool? forcedFirst = state.ForcedMineFirst;
+		bool speedEdge = BattlePetSpeeds.HasSpeedEdge(state, catalog);
 		int tomeMissRisk = 0;
 		if (!pet.Died && all.Any(threat => threat.Skill.Id == 2798))
 		{
-			bool CouldFollow(int speed) => forcedFirst.HasValue ? !forcedFirst.Value : field == 7 ? speed >= 10 : speed <= 10;
+			bool CouldFollow(int speed) => forcedFirst.HasValue ? !forcedFirst.Value : field == 7 ? speed >= 10 : speed < 10 || speed == 10 && !speedEdge;
 			if (pet.ContractSelfDamage > 0)
 				notes.Add("典籍若在契约闪避结束前出手则整招失效；先行动会结束闪避");
 			else if (!Immune(pet, 8, field))
@@ -57,12 +69,14 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 				for (int slot = 0; slot < 4; slot++)
 				{
 					if (!BattleAdvisor.Available(pet, slot) || catalog.Skill(pet.SkillIds[slot]) is not { } move || !CouldFollow(move.Speed)) continue;
-					if (move.Id == 3652 || move.Id == 3456 && !pet.Stages.Any(stage => stage != 0) && !rival.Stages.Any(stage => stage != 0))
+					if (move.Id is 3652 or 2799 || move.Id == 3456 && BattleAccuracy.Rule(move.Id, pet, rival, field) != HitRule.Guaranteed)
 						tomeMissRisk |= 1 << (slot + 1);
 				}
 			}
 		}
-		if (threats.Any(threat => threat.Status is 2 or 11)) notes.Add("麻醉/迷惑生效后每回合50%不能行动");
+		if (all.Any(threat => threat.Skill.Id == 2591))
+			notes.Add("鸿篇9速命中且睡眠束缚都成功可999；按命中时精力严格更低必中，先出未杀仍会被斩；任一免疫阻断999，另查剩余控制与删回");
+		if (threats.Any(threat => threat.Status is 2 or 11)) notes.Add("麻醉/迷惑生效后每回合50%不能行动，下轮可能解除，不按连续硬控算");
 		var risks = new List<int>();
 		string? priorityThreat = null;
 		int guard = 0, tiedGuard = 0, counter = 0, guardScore = int.MinValue;
@@ -73,8 +87,13 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 			for (int slot = 0; slot < 4; slot++)
 			{
 				if (!BattleAdvisor.Available(pet, slot) || catalog.Skill(pet.SkillIds[slot]) is not { } move) continue;
-				bool atRisk = forcedFirst.HasValue ? !forcedFirst.Value : field == 7 ? fastest <= move.Speed : fastest >= move.Speed;
-				if (atRisk) risks.Add(slot + 1);
+				bool atRisk = forcedFirst.HasValue ? !forcedFirst.Value : field == 7 ? fastest <= move.Speed :
+					fastest > move.Speed || fastest == move.Speed && !speedEdge;
+				// A delayed lock allows the current attack, but a late guard cannot prevent it.
+				if (atRisk && threats.Any(threat => !threat.Delayed && (forcedFirst.HasValue ? !forcedFirst.Value :
+					field == 7 ? threat.Skill.Speed <= move.Speed :
+					threat.Skill.Speed > move.Speed || threat.Skill.Speed == move.Speed && !speedEdge)))
+					risks.Add(slot + 1);
 				if (pet.KnownPpAt(slot) is not > 0 || atRisk && (forcedFirst == false || move.Speed != fastest)) continue;
 				if (AdviceGuard.For(pet, move, field) is { Conditional: false } protection && threats.All(threat => Covers(protection.Scope, threat.Status)))
 				{
@@ -84,10 +103,9 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 						(pet.Hp * 2 <= pet.MaxHp && AdviceGuard.HealsOnUse(move) ? 16 : 0);
 					if (score > guardScore) { guard = slot + 1; guardScore = score; }
 				}
-				if (!atRisk && counter == 0 && Controls(move).Any(effect => effect.Status is 1 or 4 or 8 && !Immune(rival, effect.Status, field))) counter = slot + 1;
+				if (!atRisk && counter == 0 && Controls(move).Any(effect => !effect.Delayed && effect.Status is 1 or 4 or 8 && !Immune(rival, effect.Status, field))) counter = slot + 1;
 			}
-			if (threats.Any(threat => threat.Status is not (2 or 11)) &&
-				(risks.Count > 0 || threats.Any(threat => threat.Status is 0 or 1 or 4 or 8) || field != 7 && fastest >= 10))
+			if (needsProtection || threats.Any(t => t.Status is not (2 or 11)) && (risks.Count > 0 || field != 7 && fastest >= 10))
 				priorityThreat = $"{fastest}速{first.Name}";
 		}
 		int[] switches = state.MySpirits.Where(candidate => BattleAdvisor.CanEnter(state, candidate) &&
@@ -107,6 +125,7 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 		return new AdviceControl(string.Join("；", notes), risks.ToArray(), guard, counter, switches)
 		{
 			PriorityThreat = priorityThreat,
+			NeedsProtection = needsProtection,
 			RiskBeforeSwitch = threats.Any(CanHitOld),
 			ExposedOnEntry = exposedOnEntry,
 			TiedGuardSlot = tiedGuard,
@@ -114,9 +133,16 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 		};
 	}
 
-	private static IEnumerable<Threat> Controls(CombatSkill skill)
+	internal static IEnumerable<Threat> Controls(CombatSkill skill)
 	{
-		if (skill.Id == 2798)
+		// The mark on the opponent confuses the caster's side, not the marked pet.
+		if (skill.Id == 2398) yield break;
+		if (skill.Id == 2399)
+		{
+			foreach (byte status in new byte[] { 1, 4, 8 }) yield return new Threat(skill, status, "禁锢", Delayed: true);
+			yield break;
+		}
+		if (skill.Id is 2798 or 3464)
 		{
 			yield return new Threat(skill, 8, "恐惧");
 			yield break;
@@ -147,10 +173,11 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 		if (pet.FieldStatusKnown) return (pet.ImmuneStatus & 0x8000) != 0 || status > 0 && (pet.ImmuneStatus & (1 << (status - 1))) != 0;
 		if (status == 1 && pet.SkillIds.Contains((ushort)3744) ||
 			status == 13 && pet.SkillIds.Contains((ushort)3452) || pet.Shield > 0 && BloodRules.HasAwakenedTalent(pet, 105)) return true;
+		if (status is 7 or 10 && pet.Guards.Any(guard => guard.SkillId == GuardLifecycleMechanics.SoulPassiveSource)) return true;
 		return pet.Guards.Any(guard => guard.Active && (!guard.CountdownUnknown || guard.MinimumTurns > 0) && Covers(guard.Scope, status));
 	}
 
-	private static bool Covers(string scope, byte status) => status == 0 ? scope == "AllAbnormal" : scope switch
+	internal static bool Covers(string scope, byte status) => status == 0 ? scope == "AllAbnormal" : scope switch
 	{
 		"AllAbnormal" or "ControlOnly" or "ControlAndCurse" or "AllExceptBurn" or "AllExceptPoisonParasite" or "AllExceptCurse" => true,
 		"ControlExceptBind" or "ControlExceptBindAndDebuff" => status != 13,
