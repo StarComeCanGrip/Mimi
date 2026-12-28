@@ -26,6 +26,10 @@ internal static class BattleLabChecks
         Check(protectedLine.Play(0,2399) is { Mine.Lock:0, Mine.Guards:[6] }, "本地策略先开防控");
         var song = protectedLine.Play(3651,2398);
         Check(song.Rival.Dodge && song.Mine.Hp[1]==396,"寒音按面板打后排");
+        Check(song.Actions.Contains("必中穿闪") && song.RivalLoss>0 && song.Rival.Pp[1]==10 &&
+            song.Mine.Stages[1]==1 && song.Mine.Stages[3]==1, "极矩穿闪挂电子，寒音回补已用过的恶灵");
+        var blocked = Sim(new("已知非必中",[],ThroughDodge:[3652])).Play(3652,2398);
+        Check(blocked.RivalLoss==0 && blocked.Rival.Pp[0]==9, "荷旋被闪，不群删，不能被试验开关改成必中");
         var miss = protectedLine.Play(1768,2398);
         Check(miss.Rival.Hp[0]==song.Rival.Hp[0] && miss.Actions.Any(x=>x.Contains("未中")), "续闪挡泰山");
         var next = protectedLine.Play(1768,2397);
@@ -68,6 +72,41 @@ internal static class BattleLabChecks
         Check(BattleAccuracy.Rule(catalog.Skill(3456)!,a,b,0)==HitRule.Guaranteed,"含宫有强化必中");
         a.Stages[0]=0;
         Check(BattleAccuracy.Rule(catalog.Skill(3456)!,a,b,0)==HitRule.Normal,"先清强后失去必中");
+        HitRule Rule(uint id) => BattleAccuracy.Rule(catalog.Skill(id)!,a,b,0,seed,catalog);
+        foreach (uint id in new uint[] {1429,2206,2207,2208,2343,2345,2346,2397,2399,2590,2593,2796,2797,
+            3022,3208,3209,3452,3453,3454,3455,3463,3465,3466,3650,3651,3744,3745,3746,3748,3810,3811,
+            3812,3813,3814,3991,3993,3994,3995,3997,3998,3999,4000,4002,4003,4005})
+            Check(BattleAccuracy.Lands(Rule(id),false,true,true),$"{id} 必中高于必闪");
+        foreach (uint id in new uint[] {1540,1768,2798,3464,3652,3992,3996})
+            Check(!BattleAccuracy.Lands(Rule(id),true,true,false),$"{id} 未中无效");
+        foreach (uint id in new uint[] {1401,2209,2344,2398,2799})
+            Check(!BattleAccuracy.Lands(Rule(id),false,true,false) && BattleAccuracy.Lands(Rule(id),true,true,false),
+                $"{id} 仅指定效果穿闪");
+        Check(Rule(3747)==HitRule.Normal,"未装技能不算耗尽");
+        b.SetKnownPp(1,0);
+        Check(Rule(3747)==HitRule.Guaranteed,"对方实带槽耗尽，毫素必中");
+        Check(BattleAccuracy.Rule(catalog.Skill(3813)!,a,b,0,continuation:true)==HitRule.Normal,"咏叹续段不沿用首段必中");
+        a.FrostSwordQi=1;
+        Check(Rule(4004)==HitRule.Normal,"剑气不能替代剑意");
+        a.FrostSwordIntent=1;
+        Check(Rule(4004)==HitRule.Guaranteed,"剑意使镇煞必中");
+        Check(Rule(4001)==HitRule.Normal,"场下冰系不足");
+        var ice = catalog.AllSpirits.Where(p=>p.Features.Contains(6)).Take(3).ToArray();
+        for (int i=0;i<ice.Length;i++) seed.MySpirits.Add(new SpiritState {Id=ice[i].Id,Index=i+3,Hp=1});
+        Check(Rule(4001)==HitRule.Guaranteed &&
+            BattleAccuracy.Rule(catalog.Skill(4001)!,b,a,0,seed,catalog)==HitRule.Normal,"衔溟只数己方场下冰系");
+        Check(BattleAccuracy.FromDescription("删除对手全技能1PP。")==HitRule.Guaranteed &&
+            BattleAccuracy.FromDescription("提升自身命中等级，闪避后手非必中技能。")==HitRule.Guaranteed &&
+            BattleAccuracy.FromDescription("本技能命中后提升自身速度。")==HitRule.Normal &&
+            BattleAccuracy.FromDescription("先手时必中。")==HitRule.Conditional,"无专精的技能依据自身命中条件判定");
+        var trollState = BattleLab.Load(plan with {Mine=[troll]},catalog);
+        foreach (int id in new[] {3993,3994,3995,3996})
+        {
+            var trial = new BattleSimulation(catalog,trollState,new("旧闪避",[]),priorColdHit:true).Play(id,2398);
+            Check((trial.RivalLoss>0)==(id!=3996),$"巨魔技能 {id} 与寒音闪避");
+        }
+        Check(AdviceMatchup.HitRisk(trollState,catalog.Skill(3996)!,catalog)!=null &&
+            AdviceMatchup.HitRisk(trollState,catalog.Skill(3994)!,catalog)==null,"巨魔与水晶共用闪避风险判定");
         Console.WriteLine($"对战模拟框架 {count} 项通过");
     }
 }
