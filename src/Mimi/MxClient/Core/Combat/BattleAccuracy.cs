@@ -25,6 +25,7 @@ internal static class BattleAccuracy
 		4004 => When(source.FrostSwordIntent > 0),
 		2255 or 2898 or 3399 => When(field == 1),
 		2139 or 2532 or 2791 or 3178 or 3324 => When(field == 2),
+		2012 => When(field == 3),
 		3026 => When(field == 4),
 		2132 or 2500 => When(field == 7),
 		3878 => When(field == 8),
@@ -54,10 +55,10 @@ internal static class BattleAccuracy
 	// Classify short descriptions once at catalog load. Stat changes and dodging an opponent's
 	// non-guaranteed move are not accuracy requirements for the current move.
 	private static readonly Regex RequiresHit = new(
-		@"命中后|命中时|命中才|需命中|未命中|miss|命中率(?:不高|一般|会下降)|几乎必中|本技能非必中",
+		@"命中后|命中时|命中才|[须需]命中|未命中|miss|命中率(?:不高|一般|会下降)|几乎必中|(?:^|本技能|[。，；])非必中",
 		RegexOptions.IgnoreCase | RegexOptions.Compiled);
 	private static readonly Regex ConditionalHit = new(
-		@"(?:时|则|下|且|方|后|先手|后手|首回合|末回合|后续回合|否则|目标|环境|对手|本次|使其|令其|抵抗属性|连续使用)(?:本技能|技能|攻击|额外)?必(?:定命)?中",
+		@"(?:时|则|下|且|方|后|先手|后手|回合|回合内|目标|环境|对手|本次|下次|使其|令其|抵抗属性|连续使用|天气|强化|中|附身|进行|发动|并|令|条件|效果：)(?:使|自身)?(?:本技能|此技能|技能|攻击|额外)?必(?:定命)?中",
 		RegexOptions.Compiled);
 
 	internal static HitRule FromDescription(string description)

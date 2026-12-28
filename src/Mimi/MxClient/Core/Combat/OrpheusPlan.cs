@@ -38,7 +38,7 @@ internal sealed record OrpheusPlan(string Focus, string? Scales = null)
 			OrpheusMechanics.AdvanceScales(current, rival.Index, true, OrpheusMechanics.ScaleBonus(move.Speed, enemySpeed), flow, false));
 		var melody = own.FirstOrDefault(move => move.Id == OrpheusMechanics.FlowSkill);
 		if (current <= 1) return new($"首次主动按目标{rival.Index}号起{rival.Index}层，不追同速" +
-			(melody == null ? "" : $"，流徵未先受伤且命中可到{Next(melody, 0, true)}层"));
+			(melody == null ? "" : $"，流徵必中，未先受伤可到{Next(melody, 0, true)}层"));
 
 		int level = System.Numerics.BitOperations.Log2(current);
 		var rivals = Enumerable.Range(0, 4).Where(i => rival.KnownPpAt(i) != 0)
@@ -69,7 +69,7 @@ internal sealed record OrpheusPlan(string Focus, string? Scales = null)
 		int Worst(CombatSkill move) => rivals.Min(r => Next(move, r.Speed));
 		int Expected(CombatSkill move) => guess == null ? Worst(move) : Next(move, guess.Speed);
 		var reply = own.Where(m => m.Id is 3455 or 3456 && Expected(m) > level)
-			.Where(m => m.Id != 3456 || mine.Stages.Concat(rival.Stages).Any(s => s != 0))
+			.Where(m => BattleAccuracy.Rule(m, mine, rival, state.Weather.ActiveId, state, catalog) == HitRule.Guaranteed)
 			.OrderByDescending(Expected).ThenByDescending(m => m.Speed == guess?.Speed)
 			.ThenByDescending(m => rivals.Count(r => Next(m, r.Speed) > level)).ThenByDescending(m => m.Speed).FirstOrDefault();
 		if (reply == null) return result;

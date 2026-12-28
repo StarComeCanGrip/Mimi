@@ -76,9 +76,9 @@ internal static class VioletRules
 			if (rival.Id != 2792 || !Available(rival, 2398) || forecast.InDanger ||
 				Available(rival, 2399) && !TripleImmune(mine, field)) return null;
 			if (mine.Id == 3300 && mine.Hp * 3 > mine.MaxHp && Ready(3651) is > 0 and var matrix)
-				return new(matrix, "行动有保障，极矩压血逼回复，防续寒音");
+				return new(matrix, "行动有保障，极矩必中穿闪压血，防寒音回补其他槽");
 			if (mine.Id == 3446 && mine.Hp * 2 > mine.MaxHp && Ready(3994) is > 0 and var shadow)
-				return new(shadow, "吞光克制压血，争取记录对方复读，仍核对闪避");
+				return new(shadow, "吞光必中穿闪压血，记招防复读，混乱成功才回补");
 			return null;
 		}
 
@@ -98,7 +98,7 @@ internal static class VioletRules
 	{
 		if (state.RivalActive is not { Died: false } rival) return null;
 		if (Available(rival, 2398))
-			return "寒音命中才有全队固伤和闪避。迷雾额耗或非迷雾后手倒疗与标记均必中，被标记者主动出招后会令紫罗方前宠混乱，硬控可能失效。换下被标记者解除标记。保护稳后比较现宠连攻和转巨魔，若逼出11接15，铠甲先行动会结束旧闪避，再算回血与反伤";
+			return "寒音命中才有全队固伤和闪避。必中威力招可穿闪，命中后紫罗其他技能各回1PP。迷雾额耗或非迷雾后手倒疗与标记均必中，被标记者主动出招后会令紫罗方前宠混乱，硬控可能失效。换下被标记者解除标记。保护稳后比较现宠连攻和转巨魔，若逼出11接15，铠甲先行动会结束旧闪避，再算回血与反伤";
 		if (Available(rival, 2399) && rival.SkillIds.Contains((ushort)2398))
 			return "寒音暂空，恶灵若未先受伤可补最低其他槽，核对是否回到寒音";
 		return null;

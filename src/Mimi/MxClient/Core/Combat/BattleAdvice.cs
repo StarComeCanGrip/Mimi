@@ -56,7 +56,8 @@ internal static class BattleAdvisor
 		{
 			if (pet.OrpheusStates == 64) return new(scythe + 1, "六层避开典籍撞引商，镰刀回PP");
 		}
-		if (pet.Id == 3004 && rival.Stages.Any(stage => stage > 0) && catalog != null)
+		if (pet.Id == 3004 && rival.Stages.Any(stage => stage > 0) && catalog?.Skill(2798) is { } tomeMove &&
+			AdviceMatchup.HitRisk(state, tomeMove, catalog) == null)
 		{
 			int tome = Array.IndexOf(pet.SkillIds, (ushort)2798);
 			if (tome >= 0 && Available(pet, tome) && forecast.Control?.AtRisk.Contains(tome + 1) != true &&
@@ -177,14 +178,14 @@ internal static class BattleAdvisor
 			int release = Ready(3748);
 			if (release > 0 && Supply(state, catalog, release) is { } support) return support;
 		}
-		if (urgent || hurt || pet.Id == 3300 && PossibleDodge(state))
+		if (urgent || hurt || pet.Id == 3300 && PossibleDodge(state) && Ready(3651) == 0)
 		{
 			for (int slot = 0; slot < 4; slot++)
 			{
 				ushort skill = pet.SkillIds[slot];
 				if (skill is not (2343 or 2590 or 2796 or 3452 or 3463 or 3650 or 3744 or 3993) || Ready(skill) == 0) continue;
-				if (!urgent && pet.KnownPpAt(slot) == 1 && pet.Guards.Any(guard => guard.SkillId == skill && guard.Turns > 1) && !PossibleDodge(state)) continue;
-				return new(slot + 1, PossibleDodge(state) ? "避开可能的闪避，先回血" : "先回血防控，避免被连续击倒");
+				if (!urgent && pet.KnownPpAt(slot) == 1 && pet.Guards.Any(guard => guard.SkillId == skill && guard.Turns > 1)) continue;
+				return new(slot + 1, "先回血防控，避免被连续击倒");
 			}
 		}
 		if (forecast.InDanger) return null;

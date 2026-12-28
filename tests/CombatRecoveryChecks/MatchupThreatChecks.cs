@@ -443,6 +443,9 @@ internal static class MatchupThreatChecks
         cloud.Guard.Turns = 5;
         state.LastRivalSkillId = 2343;
         Check(AdviceCloud.ExistingDodge(state), "刚用丹成后保留旧闪避分支");
+        Check(AdviceMatchup.HitRisk(state,catalog.Skill(3651)!,catalog)==null &&
+            AdviceMatchup.HitRisk(state,catalog.Skill(3993)!,catalog)==null &&
+            AdviceMatchup.HitRisk(state,catalog.Skill(3996)!,catalog)!=null,"丹成挡不住极矩和招魂，仍可挡斫骨");
         Check(BattleForecast.Build(state,catalog).Finisher == null, "丹成空PP仍不抹掉已有闪避");
         state.RivalHistory = default(RivalHistory).Observe(4,cloud,1,2345).Observe(5,cloud,1,2343);
         Check(!AdviceCloud.ExistingDodge(state), "主动赤云接丹成不能由五回合免控反推新闪避");
@@ -475,7 +478,7 @@ internal static class MatchupThreatChecks
             foreach (bool strategy in new[] {false,true})
             {
                 string prompt = CodexBattleAdvisor.Prompt(board,strategy);
-                Check(prompt.Contains("## 对位速查") && new[]{"主要威胁","对手是它时","我方使用时","内战取舍"}
+                Check(prompt.Contains("## 对位速查") && new[]{"主要威胁","对手是它时","我方使用时","内战取舍","命中判定","默认必中"}
                     .All(prompt.Contains), $"{species} 双路敌宠专精含四类规则");
             }
         }

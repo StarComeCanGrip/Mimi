@@ -103,7 +103,7 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 						(pet.Hp * 2 <= pet.MaxHp && AdviceGuard.HealsOnUse(move) ? 16 : 0);
 					if (score > guardScore) { guard = slot + 1; guardScore = score; }
 				}
-				if (!atRisk && counter == 0 && Controls(move).Any(effect => !effect.Delayed && effect.Status is 1 or 4 or 8 && !Immune(rival, effect.Status, field))) counter = slot + 1;
+				if (!atRisk && counter == 0 && AdviceMatchup.HitRisk(state, move, catalog) == null && Controls(move).Any(effect => !effect.Delayed && effect.Status is 1 or 4 or 8 && !Immune(rival, effect.Status, field))) counter = slot + 1;
 			}
 			if (needsProtection || threats.Any(t => t.Status is not (2 or 11)) && (risks.Count > 0 || field != 7 && fastest >= 10))
 				priorityThreat = $"{fastest}速{first.Name}";
