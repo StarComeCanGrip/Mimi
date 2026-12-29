@@ -15,6 +15,13 @@ internal static class MirrorPp
 	internal static string Describe(SpiritState mine, SpiritState rival, CombatCatalog catalog, int field)
 	{
 		if (mine.Id == 3244) return OrpheusMirror.Describe(mine, rival, catalog, field);
+		if (mine.Id == 3446 && mine.SkillIds.Contains((ushort)3993) && rival.SkillIds.Contains((ushort)3993))
+		{
+			string fire = field == 1 ? "暴晒已在，先动也吃增伤" :
+				AdviceField.CanSummon(field, 1, catalog) ? "后手扛住才开暴晒，当次生效" : "场地挡暴晒";
+			return $"巨魔内战双方携招魂免混乱诅咒。吞光只计打伤记招，防四回合内复读。互11先动压20威力，{fire}。" +
+				$"魔攻我{mine.Stages[2]:+0;-0;0}敌{rival.Stages[2]:+0;-0;0}，先到+2可能被后手浴火清强追伤。核对招魂蓄满和定删2PP";
+		}
 		const ushort feather = 2209;
 		bool Ready(SpiritState pet) => Array.IndexOf(pet.SkillIds, feather) is >= 0 and var slot && pet.KnownPpAt(slot) > 0;
 		if (!Ready(mine) || !Ready(rival)) return "内战按实带删回槽比较先后手，保留断循环招；先确认能活到后手";

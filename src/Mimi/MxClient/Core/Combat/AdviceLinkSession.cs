@@ -21,8 +21,10 @@ internal sealed class AdviceLinkSession
         _battle = null;
     }
 
-    internal bool Matches(BattleSnapshot snapshot) => snapshot.InBattle && snapshot.State.Finished == 0 &&
+    internal bool SameBattle(BattleSnapshot snapshot) =>
         _battle == (snapshot.BroadcastGeneration, snapshot.State.StartedAt);
+
+    internal bool Matches(BattleSnapshot snapshot) => snapshot.InBattle && snapshot.State.Finished == 0 && SameBattle(snapshot);
 
     internal void Observe(BattleSnapshot snapshot, bool current, bool allowed)
     {

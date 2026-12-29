@@ -24,6 +24,9 @@ internal static class AdviceField
         SpiritState target, CombatSkill skill, bool own)
     {
         int current = state.Weather.ActiveId;
+        if (skill.Id == 1112 && source.SkillIds.Contains((ushort)3907) &&
+            current is not (0 or 21 or 100) && !BloodRules.IsEnvironment(current,catalog))
+            return [new(0,"主动吞月清天气增威30",true),new(current,"若为续段不清天气",true)];
         if (skill.Id == 2796)
             return [new(current == 21 ? current : 0, "幽冥先清场")];
         if (skill.Id == 3452 && current is not (0 or 17 or 21 or 100) && !BloodRules.IsEnvironment(current,catalog))
@@ -31,6 +34,7 @@ internal static class AdviceField
         int requested = skill.Id switch
         {
             2397 => VioletRules.Mist,
+            1952 or 3817 or 3907 or 3908 => 13,
             2590 or 2344 => 18,
             2591 => 16,
             3208 or 3466 => 13,
@@ -48,6 +52,7 @@ internal static class AdviceField
         if (requested == 0) return [new(current,"")];
         if (!CanSummon(current,requested,catalog))
             return [new(current,"召唤失败，保留原场地")];
+        if (skill.Id == 3908) return [new(13,"巨口命中先开血月，已锁必中",true)];
         bool possible = true, certain = true;
         if (skill.Id is 3995 or 3652)
         {

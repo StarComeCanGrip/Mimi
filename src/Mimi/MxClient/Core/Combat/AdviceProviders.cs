@@ -20,7 +20,7 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
 			throw new AdviceFailure("终端需指定有效的 .exe 绝对路径、字符串参数和 json 或 prompt 格式。");
 	}
 
-	internal async Task<string> RunAsync(string input, CancellationToken token)
+	internal async Task<string> RunAsync(string input, string effort, CancellationToken token)
 	{
 		var start = new ProcessStartInfo(File)
 		{
@@ -29,7 +29,7 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
 			StandardInputEncoding = new UTF8Encoding(false), StandardOutputEncoding = Encoding.UTF8
 		};
 		foreach (string arg in Args ?? []) start.ArgumentList.Add(arg);
-		start.Environment["MIMI_REASONING_EFFORT"] = CodexBattleAdvisor.ReasoningEffort;
+		start.Environment["MIMI_REASONING_EFFORT"] = effort;
 		token.ThrowIfCancellationRequested();
 		using var process = Process.Start(start) ?? throw new AdviceFailure("终端启动失败");
 		using var stop = StopOnCancellation(process, token);
@@ -76,10 +76,23 @@ internal sealed record AdviceTerminal(string File, string[]? Args = null, string
     }
 }
 
-internal sealed record AdviceProviders(AdviceTerminal? Turn = null, AdviceTerminal? Strategy = null)
+internal sealed record AdviceProviders(AdviceTerminal? Turn = null, AdviceTerminal? Strategy = null,
+	DeepSeekAdviceProvider? DeepSeek = null)
 {
 	internal static string ConfigPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
 		"Mimi", "advice.json");
+
+	internal static bool HasCustomTerminals(string path)
+	{
+		try
+		{
+			var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+			var configured = JsonSerializer.Deserialize<AdviceProviders>(File.ReadAllText(path), options);
+			return configured?.Turn != null || configured?.Strategy != null;
+		}
+		catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException) { return false; }
+		catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException) { return true; }
+	}
 
 	internal static AdviceProviders Load(string path)
 	{
@@ -99,18 +112,24 @@ internal sealed record AdviceProviders(AdviceTerminal? Turn = null, AdviceTermin
 		}
 		providers.Turn?.Validate();
 		providers.Strategy?.Validate();
-		if ((providers.Turn == null || providers.Strategy == null) && !File.Exists(CodexBattleAdvisor.Executable))
+		if (providers.Turn == null && providers.Strategy == null)
+			providers = providers with { DeepSeek = DeepSeekAdviceProvider.LoadConfigured() };
+		if (providers.DeepSeek == null && providers.Turn == null && providers.Strategy == null)
+			throw new AdviceFailure("请先填写 DeepSeek API key，或配置自定义 turn 与 strategy 终端。");
+		if (providers.DeepSeek == null && (providers.Turn == null || providers.Strategy == null) && !File.Exists(CodexBattleAdvisor.Executable))
 			throw new AdviceFailure($"未找到 npm 版 Windows x64 Codex CLI。可安装登录，或在 {path} 中配置 turn 和 strategy 两个终端。");
 		return providers;
 	}
 
-	internal string Description => $"实时选招：{Label(Turn)}\n全局分析：{Label(Strategy)}";
-	private static string Label(AdviceTerminal? terminal) => terminal == null ? $"Codex CLI（{CodexBattleAdvisor.ReasoningEffort}）" :
+	internal string Description => DeepSeek != null && Turn == null && Strategy == null
+		? $"实时选招：DeepSeek {DeepSeek.TurnModelLabel}\n全局分析：DeepSeek {DeepSeek.StrategyModel}\nAPI 地址：https://api.deepseek.com"
+		: $"实时选招：{Label(Turn)}\n全局分析：{Label(Strategy)}";
+	private static string Label(AdviceTerminal? terminal) => terminal == null ? $"Codex CLI（{CodexBattleAdvisor.ReasoningEffort(false)}）" :
 		terminal.File + (terminal.Args is { Length: > 0 } ? " " + JsonSerializer.Serialize(terminal.Args) : "");
 
 	internal Task<BattleAdvice?> DecideAsync(AdviceBoard board, CancellationToken token) =>
-		CodexBattleAdvisor.DecideAsync(board, token, Turn);
+		DeepSeek != null && Turn == null ? DeepSeek.DecideAsync(board, token) : CodexBattleAdvisor.DecideAsync(board, token, Turn);
 
 	internal Task<string?> PlanAsync(AdviceBoard board, CancellationToken token) =>
-		CodexBattleAdvisor.PlanAsync(board, token, Strategy);
+		DeepSeek != null && Strategy == null ? DeepSeek.PlanAsync(board, token) : CodexBattleAdvisor.PlanAsync(board, token, Strategy);
 }

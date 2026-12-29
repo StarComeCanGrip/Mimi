@@ -73,13 +73,33 @@ internal static class BattleLabChecks
         a.Stages[0]=0;
         Check(BattleAccuracy.Rule(catalog.Skill(3456)!,a,b,0)==HitRule.Normal,"先清强后失去必中");
         HitRule Rule(uint id) => BattleAccuracy.Rule(catalog.Skill(id)!,a,b,0,seed,catalog);
-        foreach (uint id in new uint[] {1429,2206,2207,2208,2343,2345,2346,2397,2399,2590,2593,2796,2797,
+        var queen = new SpiritState { Id=2378, FieldStatusKnown=true, ImmuneStatus=0 };
+        foreach (byte status in new byte[] {1,2,4,7,8,11})
+            Check(AdviceControl.Immune(queen,status,0),$"毒后常驻免疫 {status}");
+        Check(VioletRules.TripleImmune(queen,0) && !AdviceControl.Immune(queen,13,0) &&
+            !AdviceControl.Immune(queen,10,0) && !AdviceControl.Immune(queen,0,0),"六免挡禁锢，不免束缚或诅咒");
+        Check(AdviceControl.Controls(catalog.Skill(1761)!).Single().Status==13 &&
+            AdviceControl.Controls(catalog.Skill(1762)!).Single().Status==11,"寂灭束缚、幻魅迷惑分开判断");
+        var rose = new SimPet(2378,452,[1763,1761,1762,1438],383);
+        var roses = BattleLab.Load(new([], [rose,crystal], [rose]),catalog);
+        Check(AdviceControl.Evaluate(roses,catalog) is {RiskBeforeSwitch:true, NeedsProtection:false},
+            "毒后内战寂灭能拦换，六免不需要再防迷惑");
+        roses.RivalActive!.SetKnownPp(1,0);
+        Check(AdviceControl.Evaluate(roses,catalog) is {RiskBeforeSwitch:false}, "寂灭空槽后迷惑不拦毒后换出");
+        var embedded = typeof(AdviceControl).Assembly.GetManifestResourceNames();
+        foreach (uint species in new uint[] {3174,3366,2744,3109,3250,3443,2378,3305,3307,3229})
+            Check(embedded.Contains($"Mimi.BattleTurnSkill.{species}") && embedded.Contains($"Mimi.BattleTurnSkill.reserve-{species}"),
+                $"{species} 专精和可换入提示已嵌入微端");
+        foreach (var (species, move) in new (uint, uint)[] {(3174,3278),(2744,2325),(3109,3072),(3305,3655),(3307,3671),
+            (3229,3411),(3229,3412),(3229,3413),(3229,1033),(3229,614)})
+            Check(ForumBattleRules.For(species).Moves.ContainsKey(move), $"{species} 专精保留技能 {move} 的论坛命中条件");
+        foreach (uint id in new uint[] {1429,1762,1763,2206,2207,2208,2343,2345,2346,2397,2399,2590,2593,2796,2797,
             3022,3208,3209,3452,3453,3454,3455,3463,3465,3466,3650,3651,3744,3745,3746,3748,3810,3811,
-            3812,3813,3814,3991,3993,3994,3995,3997,3998,3999,4000,4002,4003,4005})
+            3812,3813,3814,1112,3008,3817,3907,3991,3993,3994,3995,3997,3998,3999,4000,4002,4003,4005})
             Check(BattleAccuracy.Lands(Rule(id),false,true,true),$"{id} 必中高于必闪");
-        foreach (uint id in new uint[] {1540,1768,2798,3464,3652,3992,3996})
+        foreach (uint id in new uint[] {1438,1540,1768,2798,3464,3652,3992,3996})
             Check(!BattleAccuracy.Lands(Rule(id),true,true,false),$"{id} 未中无效");
-        foreach (uint id in new uint[] {1401,2209,2344,2398,2799})
+        foreach (uint id in new uint[] {1401,1761,2209,2344,2398,2799})
             Check(!BattleAccuracy.Lands(Rule(id),false,true,false) && BattleAccuracy.Lands(Rule(id),true,true,false),
                 $"{id} 仅指定效果穿闪");
         Check(Rule(3747)==HitRule.Normal,"未装技能不算耗尽");
@@ -100,6 +120,82 @@ internal static class BattleLabChecks
             BattleAccuracy.FromDescription("本技能命中后提升自身速度。")==HitRule.Normal &&
             BattleAccuracy.FromDescription("先手时必中。")==HitRule.Conditional,"无专精的技能依据自身命中条件判定");
         var trollState = BattleLab.Load(plan with {Mine=[troll]},catalog);
+        TrollMirror.Check(catalog);
+        VeilMirror.Check(catalog);
+        DisMirror.Check(catalog);
+        LunaMirror.Check(catalog);
+        SimPet blade=new(2542,438,[1952,1955,1429,1953],355,Panel:new(391,310,190,288));
+        var bladeState=BattleLab.Load(new([], [blade],[blade with {Speed=323,Panel=new(430,310,190,288)}]),catalog);
+        foreach (int reply in new[]{1955,1429,1953})
+        {
+            var duel=new BattleSimulation(catalog,bladeState,new("刀妹",[]));
+            Check(duel.Play(1953,1952) is {Rival.Pp:[0,4,8,8],Rival.Shield:78},"开朗半月起手");
+            Check(duel.Play(1952,1953) is {Mine.Pp:[0,4,8,8],Rival.Pp:[0,4,8,7]},"保住14出招");
+            var turn=duel.Play(1955,reply);
+            Check(turn.Rival.Pp[3]==(reply==1953?2:3) && turn.Actions.Any(x=>x.Contains("定删1953")),"12删最近半月");
+            if(reply==1429) Check(turn is {Mine.Hp:[262],Rival.Hp:[230]},"天魔自伤扣盾与血月");
+            if(reply==1955) Check(turn.Mine.Pp[1]==0,"慢方12反删快方刚用的12");
+        }
+        var repeat=new BattleSimulation(catalog,bladeState,new("三动",[]));
+        repeat.Play(1952,1952);repeat.Play(1953,1953);repeat.Play(1953,1953);
+        Check(repeat.Play(1953,1953) is {Mine.Pp:[0,0,4,1],Rival.Pp:[1,0,4,1]},"快方刚回圆月被后手再删");
+        Check(BattleAccuracy.Rule(catalog.Skill(1953)!,bladeState.MyActive!,bladeState.RivalActive!,0)==HitRule.Guaranteed,
+            "半月默认必中");
+
+        SimPet dis=new(3406,554,[3907,3908,2399,1112],204,Talent:75,Panel:new(421,301,292,266));
+        SimPet train=new(3366,526,[3817,3819,3818,3008],247,Talent:120,Panel:new(449,307,238,282));
+        BattleSimulation Duel(SimPet p,ushort faster,SimLine? line=null) =>
+            new(catalog,BattleLab.Load(new([], [p],[p with {Speed=faster}]),catalog),line??new("互点",[]));
+        var d=Duel(dis,232,new("锁定穿闪",[],MissMine:[2]));
+        var start=d.Play(3907,3907);
+        Check(start is {Field:13,FieldLeft:5,Mine.Hp:[554],Rival.Hp:[500]},"互贪后手补满，血月含本轮");
+        Check(d.Play(3908,3908) is {Mine.Hp:[411],Rival.Hp:[328],Mine.Pp:[8,6,10,5],Rival.Pp:[8,6,10,5]},
+            "锁定巨口穿闪与双方定删");
+        Check(d.Play(2399,3908) is {Mine.Pp:[8,6,5,5],Rival.Pp:[6,2,8,4]},"迪斯慢呼啸保巨口");
+        Check(AdviceBoard.Project(d.State.MyActive!,true,catalog,d.State.Round).Growth?.Contains("饱食度")==true,"迪斯饱食度送入建议");
+        var delayedMoon=Duel(dis,232);
+        delayedMoon.Play(3907,3907);
+        Check(delayedMoon.Play(1112,3908) is {Field:0,Mine.Pp:[7,11,10,0]},"吞月清场且被删空");
+        Check(delayedMoon.Play(3907,3907) is {Field:13,Mine.Pp:[7,11,10,0]},"吞月续段不再清场耗PP");
+        var v=Duel(train,275,new("我剑敌雾",[],MineDraws:[1]));
+        Check(v.Play(3817,3817) is {Field:13,FieldLeft:7,Mine.Guards:[7],Rival.Guards:[4]},"列车长囚界先后与血月");
+        Check(v.Play(3008,3008) is {Mine.Hp:[526], Rival.Hp:[324],Mine.Pp:[6,10,15,8]},"慢独妙补差");
+        Check(v.Play(3008,3008) is {Mine.Hp:[416],Rival.Hp:[0]},"倒疗压回复后独妙收尾");
+        var bad=Duel(train,275,new("双标反制",[],MineDraws:[1],RivalDraws:[0,1,0,1]));
+        bad.Play(3817,3817);
+        bad.Play(3008,3817);
+        Check(bad.Play(3008,3818).Mine.Hp[0]==90 && bad.Play(3008,3819).Mine.Hp[0]==0,"双标烙轨转骸灵反例");
+        var speedRisk=BattleLab.Load(new([], [dis],[train]),catalog);
+        Check(AdviceControl.Evaluate(speedRisk,catalog) is {GuardSlot:1, PriorityThreat:"11速恐惧"} &&
+            BattleForecast.Build(speedRisk,catalog).Incoming.Contains("9或11速"),"骸灵按最快分支防控");
+        foreach (bool strategy in new[]{false,true})
+        {
+            string rules=CodexBattleAdvisor.Prompt(AdviceBoard.Capture(speedRisk,catalog,null),strategy);
+            Check(rules.Contains("拦截消耗") && rules.Contains("列车长勇敢零速") && rules.Contains("通用幽灵魔法") &&
+                rules.Contains("首回合先升物攻"),"双路加载两只专精与通用技");
+        }
+
+        var intercept = BattleLab.Load(plan with {Rival=[troll]},catalog);
+        bool HasIntercept() => AdviceMatchup.Describe(intercept,catalog)?.Contains("11拦截")==true;
+        intercept.RivalActive!.Stages[2]=1;
+        Check(!HasIntercept(),"单项一级不能清强拦截");
+        intercept.RivalActive.Stages[2]=3;
+        Check(HasIntercept() && AdviceMatchup.Describe(intercept,catalog)!.Contains("8速前"),"后排巨魔拦截先查换前风险");
+        intercept.MyActive!.Hp=0;
+        Check(AdviceMatchup.Describe(intercept,catalog)!.Contains("补位后"),"阵亡补位与主动换入分开");
+        intercept.MyActiveIndex=2;
+        Check(HasIntercept(),"巨魔上场后继续核对先手清强");
+        intercept.MyActive!.SetKnownPp(1,0);
+        Check(!HasIntercept(),"浴火已空不提示拦截");
+        var passive = trollState.MyActive!;
+        Check(AdviceControl.Immune(passive,7,0) && AdviceControl.Immune(passive,10,0) &&
+            !AdviceControl.Immune(passive,1,0),"携招魂被动免混乱和诅咒，不免睡眠");
+        var twin = passive.Copy();
+        twin.FieldStatusKnown = true;
+        twin.ImmuneStatus = 0;
+        Check(AdviceControl.Immune(twin,7,0) && AdviceControl.Immune(twin,10,0) &&
+            MirrorPp.Describe(passive,twin,catalog,16).Contains("挡暴晒") &&
+            MirrorPp.Describe(passive,twin,catalog,1).Contains("先动也吃增伤"),"内战招魂被动与场地");
         foreach (int id in new[] {3993,3994,3995,3996})
         {
             var trial = new BattleSimulation(catalog,trollState,new("旧闪避",[]),priorColdHit:true).Play(id,2398);

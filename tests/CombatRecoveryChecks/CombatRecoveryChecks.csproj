@@ -8,6 +8,10 @@
     <MimiBuildDir Condition="'$(MimiBuildDir)' == ''">../../src/Mimi/bin/Debug/net8.0-windows</MimiBuildDir>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="Simulation/*Search.cu" CopyToOutputDirectory="PreserveNewest" />
+    <Reference Include="System.Text.Encoding.CodePages">
+      <HintPath>../../dependencies/System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
     <Reference Include="Mimi"><HintPath>$(MimiBuildDir)/Mimi.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

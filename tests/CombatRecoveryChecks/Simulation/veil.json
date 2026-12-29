@@ -1,0 +1,14 @@
+{
+  "Mine":[{"Species":3366,"Talent":120,"Hp":526,"Speed":247,"Skills":[3817,3819,3818,3008],
+    "Panel":{"Attack":449,"Defense":307,"MagicAttack":238,"MagicDefense":282}}],
+  "Rival":[{"Species":3366,"Talent":120,"Hp":526,"Speed":275,"Skills":[3817,3819,3818,3008],
+    "Panel":{"Attack":449,"Defense":307,"MagicAttack":238,"MagicDefense":282}}],
+  "Lines":[
+    {"Name":"慢方独妙压回复","MineDraws":[1],"Turns":[[3817,3817],[3008,3008],[3008,3008]],
+     "Expect":{"MineHp":[416],"RivalHp":[0]}},
+    {"Name":"撞双标烙轨","MineDraws":[1],"RivalDraws":[0,1,0,1],"Turns":[[3817,3817],[3008,3817],[3008,3818],[3008,3819]],
+     "Expect":{"MineHp":[0]}},
+    {"Name":"同7后手烙轨反打","MineDraws":[1],"RivalDraws":[0,1],"Turns":[[3817,3817],[3008,3817],[3818,3818]],
+     "Expect":{"MineHp":[487],"RivalHp":[295]}}
+  ]
+}

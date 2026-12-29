@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Text.Json;
 using MxClient.Core.Combat;
 
@@ -177,6 +178,69 @@ internal static class AdviceReplay
         Console.WriteLine("回放按原历史继续，未模拟改招后的结果。计划假设在下一次决策前返回，以上数据不能推算模型延迟或胜率。");
     }
 
+    internal static async Task RunCodexAsync(string directory, string path, int recentBattles = 3, int intervalSeconds = 15)
+    {
+        var data = Path.Combine(directory, "data");
+        var catalog = CombatCatalog.Load(data);
+        Codex.Load(data);
+        var providers = AdviceProviders.Load(AdviceProviders.ConfigPath);
+        var records = Directory.EnumerateFiles(path, "*.json")
+            .Select(file => (File: file, Match: JsonSerializer.Deserialize<BattleExperience>(File.ReadAllText(file))))
+            .Where(item => item.Match is { Version: 1 }).ToArray();
+        DateTime today = DateTime.Today;
+        DateTime targetDay = records.Any(item => item.Match!.EndedUtc.ToLocalTime().Date == today)
+            ? today : records.Max(item => item.Match!.EndedUtc.ToLocalTime().Date);
+        var matches = records.Where(item => item.Match!.EndedUtc.ToLocalTime().Date == targetDay)
+            .OrderByDescending(item => item.Match!.EndedUtc).Take(recentBattles)
+            .OrderBy(item => item.Match!.EndedUtc).ToArray();
+        if (matches.Length == 0) throw new InvalidOperationException("今天没有可回放的成品对局记录");
+        Console.WriteLine($"AI 实时回放，今天最近 {matches.Length} 场，决策请求按 {intervalSeconds} 秒节拍发出。provider={providers.Description}; deepseek={providers.DeepSeek != null}; customTurn={providers.Turn != null}。每条建议只供复盘，不会点选游戏。");
+        int total = 0, succeeded = 0;
+        long nextStart = 0;
+        foreach (var entry in matches)
+        {
+            string file = Path.GetFileName(entry.File);
+            int gameTurn = 0;
+            foreach (var step in entry.Match!.Steps)
+            {
+                var action = step.Actions.FirstOrDefault(a => a.Side == "Mine" && a.Kind is "Skill" or "Switch");
+                if (action == null) continue;
+                var state = BattleAdviceChecks.RestorePosition(step);
+                state.StartedAt = entry.Match.EndedUtc;
+                if (state.MyActive!.Died) state.Bar = CombatBar.From(1);
+                if (!BattleAdvisor.CanPlan(new BattleSnapshot { InBattle = true, State = state })) continue;
+                var forecast = BattleForecast.Build(state, catalog);
+                var local = BattleAdvisor.Recommend(state, catalog, forecast);
+                var board = AdviceBoard.Capture(state, catalog, local, forecast);
+                if (local == null || !board.Allows(local.Slot)) continue;
+                if (nextStart != 0)
+                {
+                    long remaining = nextStart - Environment.TickCount64;
+                    if (remaining > 0) await Task.Delay(TimeSpan.FromMilliseconds(remaining)).ConfigureAwait(false);
+                }
+                long startedAt = Environment.TickCount64;
+                nextStart = startedAt + intervalSeconds * 1000L;
+                gameTurn++;
+                total++;
+                var timer = Stopwatch.StartNew();
+                try
+                {
+                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(55));
+                    var answer = await providers.DecideAsync(board, timeout.Token).ConfigureAwait(false);
+                    bool legal = answer != null && board.StillLegal(board, answer.Slot);
+                    if (legal) succeeded++;
+                    string ai = legal ? $"{answer!.Slot} {answer.Reason}" : "无有效回答";
+                    Console.WriteLine($"{file} R{step.Round} · 第{gameTurn}次 · {timer.Elapsed.TotalSeconds:F1}s · 本地 {local.Slot} {local.Reason} · Codex {ai}");
+                }
+                catch (Exception error)
+                {
+                    Console.WriteLine($"{file} R{step.Round} · 第{gameTurn}次 · {timer.Elapsed.TotalSeconds:F1}s · 失败 {error.GetType().Name}: {error.Message}");
+                }
+            }
+        }
+        Console.WriteLine($"回放结束，请求 {total} 次，有效回答 {succeeded} 次，失败 {total - succeeded} 次。调用间隔目标 {intervalSeconds} 秒。");
+    }
+
     private static void ValidatePrompt(AdviceBoard input, bool strategy)
     {
         using var payload = JsonDocument.Parse(CodexBattleAdvisor.Prompt(input, strategy, envelope: true));
@@ -184,7 +248,7 @@ internal static class AdviceReplay
         var context = root.GetProperty("context");
         var board = context.GetProperty("Battle");
         if (root.GetProperty("role").GetString() != (strategy ? "strategy" : "turn") ||
-            root.GetProperty("reasoningEffort").GetString() != "high" ||
+            root.GetProperty("reasoningEffort").GetString() != (strategy ? "low" : "medium") ||
             board.TryGetProperty("Local", out _) || board.TryGetProperty("BattleStart", out _) ||
             (board.TryGetProperty("OpeningPlan", out var plan) ? plan.GetString() : null) != input.OpeningPlan)
             throw new InvalidOperationException("模型输入有误");

@@ -1,11 +1,14 @@
 using System;
 using MxClient.Core.Behavior.Recovered;
 using MxClient.Core.Combat;
+using MxClient.Core.Diagnostics;
 
 namespace MxClient.Core.Sniff;
 
 public sealed partial class BattleWatcher
 {
+	private (int Generation, uint Round, int Actor)? _submittedReplacement;
+
 	internal void ShowDecision(BattleSnapshot snapshot, BattleAdvice? advice)
 	{
 		lock (_stateLock)
@@ -52,6 +55,15 @@ public sealed partial class BattleWatcher
 	{
 		lock (_stateLock)
 		{
+			// 游戏原生换宠可能先于点击回调到达。只锁住阵亡位，给上场宠物保留本回合行动。
+			if (target is >= 1 and <= 6 && InBattle && !_socketTap.ReplayActive &&
+				Model.MyActive is { Died: true } fallen && fallen.Index == actor)
+			{
+				_submittedReplacement = (Broadcast.Generation, Model.Round, actor);
+				ExceptionDiagnostics.neggxWHy6IB("battle_replacement_submission", ExceptionDiagnostics.SFPgxqJyY4E(
+					("generation", Broadcast.Generation), ("round", Model.Round), ("actor", actor),
+					("target", target), ("source", source.ToString())));
+			}
 			if (dKpywoERfBn.Experience is not { } session) return;
 			uint round = Model.Round + 1;
 			session.Submit(new(round, actor, skill, target), source, session.Decisions.Current(round, actor));

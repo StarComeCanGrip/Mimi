@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
 using MxClient.Core.Combat;
+using MxClient.UI.BattleAssistant;
+using System.Text.Json;
 
 internal static class AdviceSessionLifecycleChecks
 {
@@ -18,15 +20,204 @@ internal static class AdviceSessionLifecycleChecks
         state.MySpirits.Add(mine);
         state.RivalSpirits.Add(new SpiritState { Index = 1, Id = 108, Hp = 500, MaxHp = 500 });
         var board = AdviceBoard.Capture(state, catalog, new BattleAdvice(1, "本地选招"));
+        CheckConsole(board);
         CheckLifecycle(board);
         CheckAnimation(board);
         CheckAnimationState(board);
+        CheckLinkedChoice(board, state);
         CheckSpeedUpdates(board);
         CheckSettlement(catalog);
         CheckPauseAndResume(board);
         CheckStateCancellation(board, state);
         CheckStalledRequest(board);
+        CheckTurnDeadline(board, state);
+        CheckReplacementDeadline(catalog);
         DualAdviceChecks.Run(board);
+    }
+
+    private static void CheckConsole(AdviceBoard board)
+    {
+        var view = new AdviceConsoleView(color: false);
+        var local = board.Mine[0] with { SpeciesName = "水晶巨人", Hp = 320, Shield = 30,
+            Slot1 = board.Mine[0].Slot1! with { Name = "泰山压顶" }, Slot2 = board.Mine[0].Slot2! with { Name = "磁暴" } };
+        board = board with { Mine = [local, local with { Index = 3, Active = false, SpeciesName = "鸣鹤" }],
+            Rival = [board.Rival[0] with { SpeciesName = "阿努" }] };
+        var turn = AdviceSummary.Turn(board, true);
+        var brief = view.Render(JsonSerializer.Deserialize<AdviceNotice>(JsonSerializer.Serialize(turn))!);
+        Check(brief.Contains("第 2 回合") && brief.Contains("320/500 (64%)") && brief.Contains("盾 30") &&
+            brief.Contains("阿努") && brief.Contains("[2]磁暴 PP 3") && !brief.Contains("我方阵容"), "精简模式保留血量和 PP，整队放进详情");
+        var preview = AdviceSummary.Decision(board, new(2, "抢先压血", true), true, TimeSpan.FromMilliseconds(550));
+        string result = view.Render(preview);
+        Check(result.Contains("预选") && result.Contains("[2]磁暴") && result.Contains("抢先压血") && result.Contains("等待开栏") &&
+            result.Contains("本地参考（未执行）") && result.Contains("[1]泰山压顶") && !result.Contains("已点选"), "预选、不同的本地参考和实际点击分开");
+        Check(view.Render(new(AdviceKind.Strategy, "保留鸣鹤")) == "", "精简模式不打断实时选招");
+        string expanded = view.Toggle();
+        Check(expanded.Contains("我方阵容") && expanded.Contains("保留鸣鹤") && !expanded.Contains('\u001b'), "切换详情立即显示当前局面和策略，支持无色终端");
+        var swap = AdviceSummary.Decision(board, new(-3, "换宠", true), false, TimeSpan.FromSeconds(1));
+        Check(view.Render(swap).Contains("换入 3 号 鸣鹤"), "换宠建议应显示编号和宠物名");
+        view.Render(new(AdviceKind.End, "结束"));
+        view.Toggle();
+        Check(!view.Toggle().Contains("鸣鹤"), "对局结束不保留旧局面或策略");
+        var colored = new AdviceConsoleView(color: true);
+        Check(colored.Render(new(AdviceKind.Clicked, "第 2 回合")).Contains("\u001b[92m已点选") &&
+            colored.Render(new(AdviceKind.Warning, "超时")).Contains("\u001b[93m"), "点击和警告分色");
+    }
+
+    private static void CheckLinkedChoice(AdviceBoard board, BattleState state)
+    {
+        using var callbacks = new BlockingCollection<Action>();
+        using var requests = new BlockingCollection<Request>();
+        using var session = new AdviceSession((input, token) =>
+        {
+            var request = new Request(input, token);
+            requests.Add(request);
+            return request.Reply.Task;
+        }, callbacks.Add, () => { });
+        var ready = new BattleSnapshot { State = state, InBattle = true, DecisionRevision = 1, DecisionOpenedAtMs = 1000 };
+        var gate = new AdviceActionGate();
+        var clicks = new List<ushort>();
+        void Paint(AdviceBoard current)
+        {
+            var shown = session.UpdateForDisplay(current, preview: false, linked: true);
+            gate.TryClick(ready, shown, session.WaitingForModel, ready.DecisionRevision, action =>
+            {
+                clicks.Add(action.Skill);
+                return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked;
+            });
+        }
+
+        Check(session.UpdateForDisplay(board, true, true) == null, "预选不能交给挂机点击");
+        Take(requests).Reply.SetResult(new BattleAdvice(1, "旧局面"));
+        Take(callbacks)();
+        var changed = board with { Rival = [board.Rival[0] with { Hp = 400 }] };
+        Paint(changed);
+        Paint(changed);
+        Check(clicks.Count == 0 && session.WaitingForModel && session.UpdateForDisplay(changed, false, true) == null,
+            "开栏局面变化不能抢点本地或继续使用过期预选");
+        var retry = Take(requests);
+        Check(retry.Board.Rival[0].Hp == 400 && retry.Board.Local?.Slot == 1, "重新请求应使用开栏局面");
+        retry.Reply.SetResult(new BattleAdvice(2, "AI改选第二格"));
+        Take(callbacks)();
+        Paint(changed);
+        Paint(changed);
+        Check(clicks.SequenceEqual(new ushort[] { 22 }) && requests.Count == 0, "本地第一格、AI第二格时只点一次第二格");
+
+        session.Pause();
+        session.UpdateForDisplay(board, true, true);
+        var obsolete = Take(requests);
+        Check(session.UpdateForDisplay(changed, false, true) == null && obsolete.Token.IsCancellationRequested,
+            "开栏时过期的在途请求不能触发本地出招");
+        var active = Take(requests);
+        Take(callbacks)();
+        Check(!session.TryExpireLinkedRequest(ready, 1000 + AdviceSession.LinkedWaitMs - 1) &&
+            session.TryExpireLinkedRequest(ready, 1000 + AdviceSession.LinkedWaitMs) && active.Token.IsCancellationRequested,
+            "重新请求仍从首次开栏计时");
+        active.Reply.SetResult(new BattleAdvice(2, "迟到"));
+        Take(callbacks)();
+        Check(session.UpdateForDisplay(changed, false, true) == board.Local && requests.Count == 0 &&
+            session.FallbackReason == AdviceSession.Fallback.Timeout, "超时后迟到回复不能覆盖本地兜底或重发");
+
+        session.Pause();
+        Check(session.UpdateForDisplay(board, false, false) == board.Local, "只显示推荐时保留本地参考");
+        Take(requests).Reply.SetResult(new BattleAdvice(4, "越界"));
+        Take(callbacks)();
+        Check(session.UpdateForDisplay(board, false, true) == null, "非法回复重新请求期间不抢点");
+        Take(requests).Reply.SetResult(new BattleAdvice(4, "再次越界"));
+        Take(callbacks)();
+        Check(session.UpdateForDisplay(board, false, true) == board.Local && !session.WaitingForModel &&
+            session.FallbackReason == AdviceSession.Fallback.Invalidated, "连续无效仅重选一次");
+        var unsafeLocal = board with { Forecast = board.Forecast! with { UnsafeControlActions = 1 << 1 } };
+        Check(session.UpdateForDisplay(unsafeLocal, false, true) == null, "本地兜底同样通过安全复核才能点击");
+
+        session.Pause();
+        session.UpdateForDisplay(board, false, true);
+        Take(requests).Reply.SetException(new AdviceFailure("模拟服务不可用"));
+        Take(callbacks)();
+        Check(session.UpdateForDisplay(board, false, true) == board.Local && !session.WaitingForModel &&
+            session.FallbackReason == AdviceSession.Fallback.Failed, "服务失败只使用安全的本地兜底，不重复调用");
+    }
+
+    private static void CheckTurnDeadline(AdviceBoard board, BattleState state)
+    {
+        using var callbacks = new BlockingCollection<Action>();
+        using var requests = new BlockingCollection<Request>();
+        using var session = new AdviceSession((input, token) =>
+        {
+            var request = new Request(input, token);
+            requests.Add(request);
+            return request.Reply.Task;
+        }, callbacks.Add, () => throw new InvalidOperationException("已撤销的请求不得刷新"));
+        var ready = new BattleSnapshot { State = state, InBattle = true, DecisionOpenedAtMs = 12000 };
+        const long deadline = 12000 + AdviceSession.LinkedWaitMs;
+        session.Update(board, preview: true);
+        var pending = Take(requests);
+        Check(!session.TryExpireLinkedRequest(ready, deadline), "预选期间不计联动超时");
+        session.Update(board);
+        Check(!session.TryExpireLinkedRequest(ready, deadline - 1), "普通行动等到开栏截止时间");
+        session.Update(board with { Local = null });
+        Check(!session.TryExpireLinkedRequest(ready, deadline), "无本地建议不能提前丢弃模型结果");
+        session.Update(board);
+        state.MyActive!.SetKnownPp(0, 0);
+        Check(!session.TryExpireLinkedRequest(ready, deadline), "无 PP 时不能按过期建议执行");
+        state.MyActive.SetKnownPp(0, 3);
+        Check(session.TryExpireLinkedRequest(ready, deadline) && pending.Token.IsCancellationRequested,
+            "开栏后实时端卡住时释放普通行动");
+        pending.Reply.SetResult(new BattleAdvice(2, "迟到选招"));
+        Take(callbacks)();
+        Check(session.Update(board) == null && !session.WaitingForModel, "普通行动超时不再发起请求");
+    }
+
+    private static void CheckReplacementDeadline(CombatCatalog catalog)
+    {
+        var state = new CombatModel().State;
+        state.StartedAt = new DateTime(2026, 12, 28);
+        state.Round = 8;
+        state.MyActiveIndex = 1;
+        state.RivalActiveIndex = 5;
+        state.Bar = CombatBar.From(1);
+        state.MySpirits.AddRange([
+            new() { Index = 1, Id = 3409, MaxHp = 683 },
+            new() { Index = 5, Id = 3306, Hp = 706, MaxHp = 706 },
+            new() { Index = 6, Id = 3266, Hp = 679, MaxHp = 679 }
+        ]);
+        state.RivalSpirits.Add(new() { Index = 5, Id = 3159, Hp = 662, MaxHp = 662 });
+        var local = new BattleAdvice(-5, "本地补位");
+        var board = AdviceBoard.Capture(state, catalog, local);
+        var ready = new BattleSnapshot { State = state, InBattle = true, DecisionOpenedAtMs = 10000 };
+        var animation = new BattleSnapshot { State = state, InBattle = true, Phase = DecisionPhase.Animation };
+        using var callbacks = new BlockingCollection<Action>();
+        using var requests = new BlockingCollection<Request>();
+        int refreshed = 0;
+        using var session = new AdviceSession((input, token) =>
+        {
+            var request = new Request(input, token);
+            requests.Add(request);
+            return request.Reply.Task;
+        }, callbacks.Add, () => refreshed++);
+        session.Update(board);
+        var slow = Take(requests);
+        const long deadline = 10000 + AdviceSession.LinkedWaitMs;
+        Check(!session.TryExpireLinkedRequest(animation, deadline) && !session.TryExpireLinkedRequest(ready, deadline - 1),
+            "动画时间不占用补位等待，截止前保留 AI 请求");
+        state.Round++;
+        Check(!session.TryExpireLinkedRequest(ready, deadline), "旧局面的等待不能在新回合触发");
+        state.Round--;
+        state.MySpirits[1].Hp = 0;
+        Check(!session.TryExpireLinkedRequest(ready, deadline), "本地替补失效不能抢占模型");
+        state.MySpirits[1].Hp = 706;
+        Check(session.TryExpireLinkedRequest(ready, deadline) && slow.Token.IsCancellationRequested &&
+            !session.WaitingForModel && !session.TryExpireLinkedRequest(ready, deadline + 1), "超时只取消一次");
+        slow.Reply.SetResult(new BattleAdvice(-6, "迟到鸣鹤"));
+        Take(callbacks)();
+        Check(session.Update(board) == null && !session.WaitingForModel && refreshed == 0,
+            "超时刷新采用本地建议，迟到答复不覆盖也不重发");
+        session.Pause();
+        Check(session.UpdateForDisplay(board, false, true) == null, "多个替补等待 AI 时不发布本地补位");
+        var fast = Take(requests);
+        fast.Reply.SetResult(new BattleAdvice(-6, "及时鸣鹤"));
+        Take(callbacks)();
+        Check(!session.TryExpireLinkedRequest(ready, deadline) && session.UpdateForDisplay(board, false, true) is { Slot: -6, FromCodex: true },
+            "有效 AI 补位已返回，定时检查不能换成本地目标");
     }
 
     private static void CheckStalledRequest(AdviceBoard board)
@@ -241,7 +432,7 @@ internal static class AdviceSessionLifecycleChecks
             !BattleAdvisor.CanChoose(preview), "收到战报即按结算后的PP推理，无需等待Ready");
         var gate = new AdviceActionGate();
         using var callbacks = new BlockingCollection<Action>();
-        var logs = new List<string>();
+        var logs = new List<AdviceNotice>();
         int calls = 0;
         using var session = new AdviceSession((input, token) =>
         {
@@ -274,8 +465,9 @@ internal static class AdviceSessionLifecycleChecks
                 return MxClient.Core.Behavior.Recovered.CombatBarClickResult.Clicked;
             });
         }
-        Check(selected == 1 && calls == 1 && !session.WaitingForModel && logs.Count(line => line.StartsWith("正在请求")) == 1 &&
-            logs.Any(line => line.Contains("直接使用预选")), "动画结算到重复开栏只请求一次、点一次");
+        Check(selected == 1 && calls == 1 && !session.WaitingForModel && logs.Count(line => line.Kind == AdviceKind.Turn) == 1 &&
+            logs.Any(line => line.Kind == AdviceKind.Preview) && logs.Any(line => line.Kind == AdviceKind.Suggestion && line.Text.Contains("预选通过复核")),
+            "动画结算到重复开栏只请求一次、点一次");
         var fallback = new BattleAdvice(1, "本地兜底");
         gate.TryClick(ready, fallback, true, ready.DecisionRevision, _ => throw new InvalidOperationException("开栏后仍应等模型"));
         int clicks = 0;

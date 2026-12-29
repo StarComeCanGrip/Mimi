@@ -65,6 +65,13 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 				race += "，15铠甲能先回半血减固伤，非稳杀";
 				continue;
 			}
+			if (VioletRules.Available(rival,3907) && !MineFirst(hit.Priority,12) ||
+				VioletRules.Available(rival,3817) && catalog?.Skill(3817) is {} prison &&
+				!MineFirst(hit.Priority,VeilRules.Priority(rival,prison,true,field)))
+			{
+				race += "，对手能先回并限伤或减伤，非稳杀";
+				continue;
+			}
 			if (canRestore && !MineFirst(hit.Priority, 13))
 			{
 				race += "，13幽冥可先回满并减伤，当前血线不能判稳杀";
@@ -99,7 +106,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 		}
 		int controlUnsafe = 0;
 		if (control is { NeedsProtection: true, GuardSlot: > 0 } && forcedFirst != false &&
-			!incoming.Any(hit => EnemyFirst(hit.Priority, catalog!.Skill(mine.SkillIds[control.GuardSlot - 1])!.Speed) && hit.Min >= health))
+			!incoming.Any(hit => EnemyFirst(hit.Priority, VeilRules.Priority(mine,catalog!.Skill(mine.SkillIds[control.GuardSlot - 1])!,false,field)) && hit.Min >= health))
 		{
 			for (int slot = 0; slot < 4; slot++)
 			{
@@ -110,7 +117,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 					Enumerable.Range(0, 4).Where(i => rival.KnownPpAt(i) != 0)
 						.All(i => catalog.Skill(rival.SkillIds[i]) is not { } enemy || AdviceControl.Controls(enemy)
 							.Where(threat => !AdviceControl.Immune(mine, threat.Status, field))
-							.All(threat => MineFirst(candidate.Speed, enemy.Speed) && AdviceControl.Covers(guard.Scope, threat.Status)))) continue;
+							.All(threat => MineFirst(VeilRules.Priority(mine,candidate,false,field), VeilRules.Priority(rival,enemy,true,field)) && AdviceControl.Covers(guard.Scope, threat.Status)))) continue;
 				controlUnsafe |= 1 << (slot + 1);
 			}
 		}
@@ -126,7 +133,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			for (int slot = 0; slot < 4; slot++)
 			{
 				if (!BattleAdvisor.Available(mine, slot) || catalog?.Skill(mine.SkillIds[slot]) is not { } move) continue;
-				if (!MineFirst(move.Speed, danger.Priority) || control?.AtRisk.Contains(slot + 1) == true)
+				if (!MineFirst(VeilRules.Priority(mine,move,false,field), danger.Priority) || control?.AtRisk.Contains(slot + 1) == true)
 				{
 					late |= 1 << (slot + 1);
 					continue;
@@ -300,8 +307,10 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 				foreach (var scenario in AdviceField.BeforeEffects(state, catalog, source, target, skill, own))
 				{
 					int hitField = scenario.Field;
-					int priority = skill.Speed;
-					string label = $"{skill.Name}({priority}速)" + (scenario.Note.Length == 0 ? "" : $"[{scenario.Note}]");
+					int priority = VeilRules.Priority(source,skill,!own,field);
+					bool randomPriority = VeilRules.RandomPriority(source,skill);
+					string speed = randomPriority ? $"{skill.Speed-1}或{skill.Speed+1}" : priority.ToString();
+					string label = $"{skill.Name}({speed}速)" + (scenario.Note.Length == 0 ? "" : $"[{scenario.Note}]");
 					if (!own) label += AdviceStrategy.Pp(source, index);
 					var guard = AdviceGuard.For(source, skill, hitField);
 					void Add(BattleDamageCalculator.DamageRange power, string effects, bool uncertain)
@@ -365,6 +374,9 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 					if (relation < 0 && ((aria || recitative) && source.Chorus >= 3 && source.SkillIds.Contains((ushort)3810) ||
 						source.SkillIds.Contains((ushort)3915) && source.TalentDisplayMarks.TryGetValue("computation/self", out var mark) &&
 						mark.Summary is "演算 1/3" or "演算 2/3" or "演算 3/3")) relation = 0;
+					bool prisonActive = Protected(source,3817);
+					int marks = VeilRules.Marks(source);
+					if (relation<0 && marks==3 && prisonActive) relation=0;
 					string effects = relation > 0 ? "克制" : relation < 0 ? "抵抗" : "";
 					double power = skill.Id switch
 					{
@@ -373,9 +385,14 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 						2346 => Math.Min(360, 120 + 18 * target.Stages.Sum(stage => Math.Abs((int)stage)) +
 							30 * Enumerable.Range(0, 4).Count(slot => target.SkillIds[slot] != 0 && target.KnownPpAt(slot) == 0)),
 						2592 => Math.Min(200, 105 + FixedDamageForecast.DefenseGap(defender, target.Level) * 0.2),
+						3819 => skill.PowerValue + VeilRules.PierceBonus(source.Stages.Sum(s=>Math.Max(0,-s)),target.Stages.Sum(s=>Math.Max(0,s))),
+						3818 or 3008 when prisonActive => skill.PowerValue + 30,
+						1112 when hitField==0 && field is not (0 or 100) => skill.PowerValue + 30,
 						3995 => skill.PowerValue + Math.Min(80, 20 * target.Stages.Sum(stage => Math.Max(0, (int)stage))),
 						_ => skill.PowerValue
 					};
+					if (skill.Property==16 && BloodRules.HasAwakenedTalent(source,75))
+					{ power*=1.25; effects+="诡诈威力+25%"; }
 					power += source.PowerBonus + source.ContractPower;
 					if (source.CrystalExcited == true && BloodRules.HasAwakenedTalent(source, 105) && skill.Property is 4 or 17)
 					{
@@ -410,7 +427,9 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 						multiplier *= 1 - reduction / 100d;
 						effects += $"剑意-{reduction}%";
 					}
-					bool uncertain = scenario.Conditional;
+					bool uncertain = scenario.Conditional || randomPriority || marks!=0 && prisonActive;
+					if (marks==3 && prisonActive) effects+="囚界双标按无抵抗估";
+					if (randomPriority) effects+="避匿本轮倍率与新标待定";
 					if (own && (control?.TomeMissRisk & (1 << (index + 1))) is > 0)
 					{ effects += "若典籍先命中免恐目标则可能落空"; uncertain = true; }
 					if (target.ContractSelfDamage > 0 && skill.Id == 2798)
@@ -450,11 +469,49 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 					{
 						1540 or 3455 => Math.Min(6, source.Stages[stat] + 1),
 						3454 when concert => Math.Min(6, source.Stages[stat] + 1),
-						3651 => Math.Max(1, (int)source.Stages[stat]),
+						3651 or 3908 => Math.Max(1, (int)source.Stages[stat]),
+						3008 => VeilRules.BranchAttack(source.Stages[stat]),
+						1112 when hitField==0 && field is not (0 or 100) => Math.Min(6,source.Stages[stat]+1),
 						_ => source.Stages[stat]
 					};
 					var range = BattleDamageCalculator.Power(source.Level, power, attack, defend, attackStage, target.Stages[stat + 1], multiplier);
 					if (range is not { } damage) { Add(default, "威力未定", true); continue; }
+					if (skill.Id==1953)
+					{
+						int items=LunaRules.Negative(source);
+						for(int k=0;k<7;k++) if(target.Stages[k]>0 && source.Stages[k]==0) items++;
+						if(items>=3 && BattleDamageCalculator.Power(source.Level,LunaRules.Strength(items),attack,defend,
+							Math.Min(6,Math.Max(0,attackStage)+1),Math.Min(0,target.Stages[1]),multiplier) is {} boostedMoon)
+							damage=new(damage.Min,Math.Max(damage.Max,boostedMoon.Max));
+						effects+="免恐先强清，满三负面改定删增威，否则群删2";
+						uncertain=true;
+					}
+					if (skill.Id is 3908 or 3008 or 1112 or 3818 || skill.Id==3819 && randomPriority)
+					{
+						double highPower=power;
+						int highStage=attackStage, lowDefense=target.Stages[stat+1];
+						double highFactor=multiplier;
+						if (skill.Id==3908)
+						{
+							highPower+=BloodRules.HasAwakenedTalent(source,75)?62.5:50;
+							effects+="饱食0～10范围，按Growth收窄，未锁需命中";
+						}
+						if (skill.Id==3008) { highPower+=35; effects+="高血增威与低血补差互斥"; }
+						if (skill.Id==1112) { highStage=Math.Min(6,source.Stages[stat]+1); effects+="首段加攻减威力伤害，续段不减"; }
+						if (skill.Id==3818)
+						{
+							if (target.StageLockTurns==0) lowDefense=Math.Min(0,lowDefense);
+							if ((marks&VeilRules.Blade)!=0) { highFactor*=2; effects+="后手暴击按两倍上界试算"; }
+						}
+						if (skill.Id==3819)
+						{
+							highFactor*=1.15;
+							if (marks!=0 && prisonActive && relation<0) highFactor/=Math.Pow(2,relation);
+						}
+						if (BattleDamageCalculator.Power(source.Level,highPower,attack,defend,highStage,lowDefense,highFactor) is {} upper)
+							damage=new(damage.Min,upper.Max);
+						uncertain=true;
+					}
 					if (skill.Id == 2399)
 					{
 						if (BattleDamageCalculator.Power(source.Level, power + 30, attack, defend, attackStage,
@@ -475,7 +532,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 						int limit = FixedDamageForecast.Stat(attackBase, source.Level, 255) * 4 / 10;
 						damage = new(Math.Min(limit, damage.Min), Math.Min(limit, damage.Max));
 					}
-					if (BattleMatchup.PerHitCap(target) is int cap) effects += $"谜画单段上限{cap}";
+					if (BattleMatchup.PerHitCap(target) is int cap) effects += $"单段上限{cap}";
 					Add(damage, effects, uncertain);
 				}
 			}

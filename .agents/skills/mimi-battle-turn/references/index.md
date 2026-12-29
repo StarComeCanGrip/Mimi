@@ -6,10 +6,18 @@
 
 微端始终保留双方全队的局面、技能槽和克制表。全局分析附加 [规划规则](strategy.md)，与阵亡补位一样展开全队宠物、技能和血脉资料。实时普通回合只展开双方前台详解和可换后排的短提示，换宠后重选。单独维护或核查资料时按下列键定位，不把整份索引发给模型。
 
-- 种族：2579 火云邪神 `fire-cloud.md`，2661 凯路斯 `kailusi.md`，2792 梦魇紫罗 `nightmare-violet.md`，2908 史小韵 `shi-xiaoyun.md`，3004 阿努拉尼 `anulani.md`，3147 冥铠战士 `mingkai.md`，3244 俄尔普斯 `orpheus.md`，3250 食猴鹰 `harpy-eagle.md`，3300 超强水晶巨人 `crystal-giant.md`，3338 墨菲斯 `morpheus.md`，3362 塞勒姆 `salem.md`，3443 微笑柴可 `chai-ke.md`，3446 幽烬巨魔 `youjin-jumo.md`，3447 碎镜冰龙王 `ice-dragon.md`，3448 审判者霜刺 `frost-sword.md`。
+## 论坛技能测试
+
+[按种族或技能名查全部资料](forum/index.md)。种族页放在 `forum/<Species>.md`，有手写规则的招式直接链接到对应详解。页首保留原帖来源。微端按同一套前台、全队范围载入对应页，只将匹配的特性和实带技能传入 ForumRules。相同种族合并技能编号，不跨种族套用。论坛仅为机制资料，不代表每个种族都做过对战模拟。
+
+从仓库根目录执行 `py -3.13 -X utf8 scripts/Build-ForumSkills.py --check` 可核对所有页面。原始资料与更新方式见[提取说明](../../../../tests/CombatRecoveryChecks/Simulation/Forum/README.md)。更新数据或新增手写专精后复核生成器中的 EXTRA 备选招式。仅补战术的专精登记到 TACTICS_ONLY，保留完整论坛判定，去掉 --check 重新生成并编译。
+
+## 手写专精与通用规则
+
+- 种族：2378 蔓羽毒后 `poison-queen.md`，2542 赛施尔 `luna-blade.md`，2579 火云邪神 `fire-cloud.md`，2661 凯路斯 `kailusi.md`，2744 拳魔阿亚 `boxing-aya.md`，2792 梦魇紫罗 `nightmare-violet.md`，2908 史小韵 `shi-xiaoyun.md`，3004 阿努拉尼 `anulani.md`，3109 娑儿 `suo-er.md`，3147 冥铠战士 `mingkai.md`，3174 凝魂恶豹 `soul-leopard.md`，3229 德罗拉 `delora.md`，3244 俄尔普斯 `orpheus.md`，3250 食猴鹰 `harpy-eagle.md`，3300 超强水晶巨人 `crystal-giant.md`，3305 梦魇猪蜻蜓 `nightmare-dragonfly.md`，3307 路西法 `lucifer.md`，3338 墨菲斯 `morpheus.md`，3362 塞勒姆 `salem.md`，3366 恶灵总长 `evil-commander.md`，3406 迪斯佩尔 `dispel.md`，3443 微笑柴可 `chai-ke.md`，3446 幽烬巨魔 `youjin-jumo.md`，3447 碎镜冰龙王 `ice-dragon.md`，3448 审判者霜刺 `frost-sword.md`。
 - 每份专精开头按主要威胁、对手是它时、我方使用时、内战取舍编写。对付某宠的通用办法放在该宠专精，跨宠配招只在连招库补条件。
-- 通用技能：按实际槽位的技能编号使用 `move-<Id>.md`，替换相应简述。1429 天魔解体、1540 苍龙追月、1768 泰山压顶、3022 花舞千刃。
+- 通用技能：按实际槽位的技能编号使用 `move-<Id>.md`，替换相应简述。1112 吞月之力、2399 恶灵呼啸、1429 天魔解体、1540 苍龙追月、1768 泰山压顶、3008 独妙一枝、3022 花舞千刃。
 - 天气：当前为血月或阵容技能涉及血月时附 `weather-13.md`。
-- 可换后排：普通回合未展开该种族专精且我方可换入时，附 `reserve-<Species>.md`。目前 3244 提醒按任意敌宠的原阵位评估俄尔接场，不要求阿努在场。指定对位与配招的细节留给 SwitchLines。
+- 可换后排：普通回合未展开该种族专精且我方可换入时，附 `reserve-<Species>.md`。2378、2744、3109、3174、3229、3250、3305、3307、3366、3443 各有接场取舍，3244 提醒按任意敌宠的原阵位评估俄尔接场，3406 提醒评估迪斯拦截消耗，不要求阿努在场。指定对位与配招的细节留给 SwitchLines。
 - 实战连招：`combos.json` 按 Species 和同一只在场宠实际携带的全部 Moves 匹配，Plan 写起手条件、衔接、收益与转向条件。Moves 是所需技能集合，不是点击顺序。双方分别匹配，内战共同路线只发一次。保留空 PP 槽参与匹配以便评估回补，不代表该招可立即使用。建议源于技能机制和复盘，不是统计胜率或强制操作。
 - 可选的 Opponent 指定对位种族。带 Entry 的对位另按我方可换宠匹配 SwitchLines：只发针对当前存活敌人的接场短句，所需技能须有已知正 PP。它不是前台 Combos，不加载后排整页，也不保证换入安全。对手阵亡或换下后不沿用旧对位。

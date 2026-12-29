@@ -4,7 +4,7 @@ using MxClient.Core.Combat;
 internal static class MatchupThreatChecks
 {
     private static int checks;
-    private static readonly uint[] Species = [2579,2661,2792,2908,3004,3147,3244,3250,3300,3338,3362,3443,3446,3447,3448];
+    private static readonly uint[] Species = [2542,2579,2661,2792,2908,3004,3147,3244,3250,3300,3338,3362,3366,3406,3443,3446,3447,3448];
 
     private static void Check(bool condition, string message)
     {
@@ -47,6 +47,7 @@ internal static class MatchupThreatChecks
         CheckWeather(catalog);
         CheckFieldEffects(catalog);
         CheckReferences(catalog);
+        CheckForum(catalog);
         Console.WriteLine($"通用威胁、双控边界、两回合退出与专精路由 {checks} 项通过。");
     }
 
@@ -470,6 +471,54 @@ internal static class MatchupThreatChecks
             "巨魔招魂按13速魔法威力防控分类");
     }
 
+    private static void CheckForum(CombatCatalog catalog)
+    {
+        const string prefix = "Mimi.BattleTurnSkill.forum-";
+        var ids = typeof(CodexBattleAdvisor).Assembly.GetManifestResourceNames()
+            .Where(key => key.StartsWith(prefix)).Select(key => uint.Parse(key[prefix.Length..])).ToArray();
+        Check(ids.Length == 958, "全部论坛种族已内嵌，去重且排除目录");
+        var pages = ids.Select(ForumBattleRules.For).ToArray();
+        Check(pages.Sum(x => x.Moves.Count) == 3137 && pages.Count(x => x.Traits != null) == 251,
+            "手写覆盖后其余技能和特性可读取");
+        Check(pages.All(x => x.Moves.All(m => catalog.Skill(m.Key) != null && m.Value.Contains('\n'))),
+            "所有技能均可按编号在本地查到且含正文");
+        Check(ForumBattleRules.For(2241).Moves.Count == 3 && ForumBattleRules.For(3395).Moves[3879].Contains("神圣庇护"),
+            "重复楼层合并，技能参照保留");
+        var state = State(Pet(1,3430,600,3977), Pet(1,3430,620,3979));
+        var reserve = Pet(2,3439,570,3972);
+        state.MySpirits.Add(reserve);
+        var board = AdviceBoard.Capture(state,catalog,null);
+        static JsonElement Context(AdviceBoard b, bool strategy = false)
+        {
+            using var doc = JsonDocument.Parse(CodexBattleAdvisor.Prompt(b,strategy,envelope:true));
+            return doc.RootElement.GetProperty("context").Clone();
+        }
+        var live = Context(board).GetProperty("ForumRules");
+        var moves = live.GetProperty("3430").GetProperty("Moves");
+        Check(live.EnumerateObject().Count() == 1 && moves.EnumerateObject().Count() == 2 &&
+            moves.GetProperty("3977").GetString()!.Contains("耐心") && moves.GetProperty("3979").GetString()!.Contains("恐惧"),
+            "内战两边实带技能合并，不带场下或未配技能");
+        var plan = Context(board,true).GetProperty("ForumRules").GetProperty("3439");
+        Check(plan.GetProperty("Moves").GetProperty("3972").GetString()!.Contains("蒲公英伞") &&
+            plan.GetProperty("Traits").GetString()!.Contains("免疫睡眠") && !plan.GetProperty("Traits").GetString()!.Contains("种子之链"),
+            "全局加载后排，未觉醒仅保留被动");
+        reserve.TalentId = 1;
+        reserve.TalentLevel = 1;
+        state.MyActive!.Hp = 0;
+        var replacement = Context(AdviceBoard.Capture(state,catalog,null)).GetProperty("ForumRules");
+        Check(replacement.GetProperty("3439").GetProperty("Traits").GetString()!.Contains("种子之链"),"补位展开全队特性");
+        var hand = AdviceBoard.Capture(State(Pet(1,2542,438,1952,1953,1955,1429),
+            Pet(1,3406,554,3907,3908,2399,1112)),catalog,null);
+        Check(!Context(hand).TryGetProperty("ForumRules",out _), "刀妹和迪斯实测四招不混用旧论坛数据");
+        var alt = AdviceBoard.Capture(State(Pet(1,3366,526,3817,3818,3819,3008),Pet(1,3406,554,3907,3909)),catalog,null);
+        var extra = Context(alt).GetProperty("ForumRules");
+        Check(extra.EnumerateObject().Count()==1 && extra.GetProperty("3406").GetProperty("Moves")
+            .EnumerateObject().Single().Name=="3909","手写宠物只补已带的备选招");
+        Check(BattleAccuracy.Rule(catalog.Skill(1513)!,Pet(1,2241,500,1513),reserve,0)==HitRule.Normal &&
+            BattleAccuracy.Rule(catalog.Skill(1954)!,Pet(1,2542,500,1954),reserve,0)==HitRule.GuaranteedEffects,
+            "论坛区分未命中无效与仅附效必中");
+    }
+
     private static void CheckReferences(CombatCatalog catalog)
     {
         foreach (uint species in Species)
@@ -479,7 +528,7 @@ internal static class MatchupThreatChecks
             {
                 string prompt = CodexBattleAdvisor.Prompt(board,strategy);
                 Check(prompt.Contains("## 对位速查") && new[]{"主要威胁","对手是它时","我方使用时","内战取舍","命中判定","默认必中"}
-                    .All(prompt.Contains), $"{species} 双路敌宠专精含四类规则");
+                    .All(prompt.Contains), $"{species} 双路敌宠专精含四类规则，missing {string.Join(",", new[]{"## 对位速查","主要威胁","对手是它时","我方使用时","内战取舍","命中判定","默认必中"}.Where(value => !prompt.Contains(value)))}");
             }
         }
     }

@@ -1,0 +1,13 @@
+{
+  "Mine":[{"Species":3406,"Talent":75,"Hp":554,"Speed":204,"Skills":[3907,3908,2399,1112],
+    "Panel":{"Attack":421,"Defense":301,"MagicAttack":292,"MagicDefense":266}}],
+  "Rival":[{"Species":3406,"Talent":75,"Hp":554,"Speed":232,"Skills":[3907,3908,2399,1112],
+    "Panel":{"Attack":421,"Defense":301,"MagicAttack":292,"MagicDefense":266}}],
+  "Lines":[
+    {"Name":"互锁后转呼啸","Turns":[[3907,3907],[3908,3908],[2399,3908]],
+     "Expect":{"MineHp":[250],"RivalHp":[360],"MinePp":[8,6,5,5],"RivalPp":[6,2,8,4]}},
+    {"Name":"互锁后连续互巨","Turns":[[3907,3907],[3908,3908],[3908,3908]],
+     "Expect":{"MineHp":[250],"RivalHp":[188],"MinePp":[8,1,10,5],"RivalPp":[8,1,10,5]}},
+    {"Name":"吞月续段","Turns":[[3907,3907],[1112,3908],[1112,3907]]}
+  ]
+}

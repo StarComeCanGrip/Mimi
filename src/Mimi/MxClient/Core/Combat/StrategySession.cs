@@ -8,7 +8,7 @@ namespace MxClient.Core.Combat;
 
 // Only Observe, Reset and the posted completion touch session state, all on the UI thread.
 internal sealed class StrategySession(Func<AdviceBoard, CancellationToken, Task<string?>> plan,
-	Action<Action> post, Action<string>? report, int debounceMs = 250)
+	Action<Action> post, Action<AdviceNotice>? report, int debounceMs = 250)
 {
 	private AdviceBoard? _last;
 	private uint _requestedRound;
@@ -37,7 +37,7 @@ internal sealed class StrategySession(Func<AdviceBoard, CancellationToken, Task<
 		int version = ++_version;
 		var request = _pending = new CancellationTokenSource();
 		var token = request.Token;
-		report?.Invoke($"全局分析 v{version}（{change}），实时选招独立进行。");
+		report?.Invoke(new(AdviceKind.Strategy, $"正在分析  ·  {change}"));
 		_ = Task.Run(async () =>
 		{
 			var timer = Stopwatch.StartNew();
@@ -57,8 +57,7 @@ internal sealed class StrategySession(Func<AdviceBoard, CancellationToken, Task<
 					_pending = null;
 					Current = token.IsCancellationRequested ? null : result;
 					request.Dispose();
-					report?.Invoke($"全局策略 v{version}（{timer.Elapsed.TotalSeconds:F1}秒）" +
-						(Current == null ? "不可用，实时端独立判断。" : "：" + Current));
+					report?.Invoke(new(AdviceKind.Strategy, $"{Current ?? "暂不可用，本回合独立选招"}  ·  {timer.Elapsed.TotalSeconds:F2} 秒"));
 				});
 			}
 			catch (InvalidOperationException) { }

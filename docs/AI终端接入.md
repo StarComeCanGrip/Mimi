@@ -2,9 +2,15 @@
 
 实时端负责选招，全局端负责跨回合战术。两路可以共用一个终端，也可以分别使用不同的 CLI、模型或本地程序。默认保持本地推荐。开启 AI 后，实时端无需等全局端返回。
 
+## 默认优先 DeepSeek
+
+没有配置自定义 `turn` 或 `strategy` 终端时，Mimi 优先直连 DeepSeek V4 Flash。启用 AI 推荐时只需填写个人 DeepSeek API key，Base URL 固定为 `https://api.deepseek.com`。选择 Flash 是为了让实时回合尽量跟上游戏节奏。配置了自定义终端后，自定义终端优先。
+
+DeepSeek harnessless（DSHN）不需要 Codex、Claude、OMP/pi 或 CC Switch 作为中间层。API key 由 Windows 当前用户 DPAPI 加密后保存在 `%LOCALAPPDATA%\Mimi\deepseek-key.bin`，不会写进 `tianji.config`、`advice.json`、命令行或日志。启用 AI 时确认框会说明实际 provider。
+
 ## 配置入口
 
-把配置保存为 `%LOCALAPPDATA%\Mimi\advice.json`，在微端重新启用「AI推荐」。确认框会显示两路程序和参数。修改文件后需要关闭再开启推荐，配置不会热切换。下面的路径和参数为示例，按自己的可执行文件和非交互参数替换。
+DeepSeek 默认不需要创建配置文件。开启「AI推荐」时填写 API key，Base URL 自动使用官方地址。key 经当前 Windows 用户 DPAPI 加密后保存，重启后继续使用。Claude Code 或 OMP `pi` 作为自定义 CLI 时，才需要配置 `%LOCALAPPDATA%\Mimi\advice.json`。确认框会显示两路程序和参数。修改文件后需要关闭再开启推荐，配置不会热切换。
 
 ```json
 {
@@ -21,7 +27,7 @@
 }
 ```
 
-- 两路都配置即可完全脱离 Codex。未配置的一路使用内置 Codex CLI，需要本机安装并登录 npm 版 Windows x64 Codex。配置存在但无效时拒绝启用，运行时出错保留本地判断，不向其他服务转发。
+- 未配置自定义 CLI 时，DeepSeek 直连承担实时选招和全局分析，不需要安装或登录 Codex。两路 CLI 都配置后也可完全脱离 DeepSeek。自定义配置不完整时，缺少的一路仍可使用 Codex CLI。配置无效时拒绝启用，运行时出错保留本地判断。
 - `file` 是现有 .exe 的绝对路径，`args` 每项为一个参数，无需额外引号。工作目录为程序所在目录。脚本通过解释器启动。微端不拼接 shell 命令，不展开路径变量。程序应支持无窗口、非交互调用。
 - 只使用可信程序。外部程序以当前用户权限运行，自己管理模型、认证、工具权限和数据留存。参数会出现在确认框和进程命令行，请勿写入密钥。建议关闭终端的工具调用、联网搜索和自动读取工作区功能。两路可能并发，需能处理独立会话。
 
@@ -29,9 +35,45 @@
 
 每个请求启动一个进程。微端向标准输入写入 UTF-8 并关闭输入。读取至 EOF。返回单个 UTF-8 JSON 对象后正常退出，退出码为 0。整个标准输出最多 1024 个字符，诊断信息写到标准错误。不要附带 Markdown、进度或其他日志。
 
-两路内置 Codex 都使用 `model_reasoning_effort="high"`。两种外部终端格式都会收到进程环境变量 `MIMI_REASONING_EFFORT=high`。第三方终端需把它映射到相应模型参数，或在 `args` 中填写该终端支持的高推理强度选项。
+内置 Codex 使用 `model_reasoning_effort="high"`。外部终端格式会收到进程环境变量 `MIMI_REASONING_EFFORT=high`。第三方终端需把它映射到相应模型参数，或在 `args` 中填写该终端支持的高推理强度选项。DeepSeek V4 Flash 快速档使用 `thinking=disabled`，优先保障回合时限。
 
 `format` 默认是 `json`，输入为一个对象。用 `prompt` 时直接接收完整提示词，最后一行是局面 JSON。两种模式的输出相同。可改写 [Python 适配器](../scripts/advice_adapter.py)，其中演示了把结构化请求转发给读取提示词的 CLI，并处理 Markdown 代码块。
+
+## Claude Code、OMP `pi` 和 DeepSeek harnessless
+
+### Claude Code
+
+Claude Code 可通过自定义终端接入。让适配器以非交互模式调用 `claude`，将 Mimi 提示词传入 stdin，并要求只输出 Mimi 的 JSON。Claude Code 的可执行文件、print 模式和 JSON 输出参数会随安装方式变化，先用本机 `claude --help` 核实。若 CLI 结果带有状态包装或 Markdown，适配器应提取答案对象后再输出。不要启用代码修改、shell 或联网工具。
+
+Claude Code 认证由 Claude Code 自己管理。不要把 Anthropic key 填入 Mimi 的 `advice.json` 或命令行参数。外部终端进程以当前 Windows 用户权限运行。
+
+### OMP `pi`
+
+OMP 的 `pi` 也可作为自定义终端。通过适配器以非交互方式调用 `pi`，把 Mimi 的 prompt 交给当前配置的 model/provider，再将模型响应规范成 Mimi 期待的单个 JSON 对象。`pi` 的启动选项和 provider 设置由本机安装版本决定，使用 `pi --help` 及对应 provider 文档确认。
+
+Mimi 终端配置要求 `file` 指向现有 `.exe`。如果本机 `pi` 入口是 `.cmd` 或 shell 函数，不要把它直接填入 `file`。可使用一个可信的 `.exe` 包装程序，再由它安全启动 pi CLI。包装程序应分离 stdout 与 stderr，不接收任意模型生成的命令，也不打开工具权限。
+
+### DeepSeek harnessless（DSHN）
+
+这是推荐的实时路径。在微端打开「AI推荐」并输入个人 DeepSeek API key 即可。Base URL 固定为 `https://api.deepseek.com`，实时模型固定为 `deepseek-v4-flash`，不需要安装 Codex CLI、配置 CC Switch 或编辑 `advice.json`。
+
+Mimi 使用 DeepSeek Chat Completions API，并设置 `response_format` 为 JSON object、`thinking` 为 disabled。提示词包含本局战斗规则和状态，schema 中的 `slot` 枚举只允许本回合动作。格式无效时会请求纠正一次，动作仍会经过本地安全复核。正常返回仍可能被拒绝，Mimi 不会执行越界动作。
+
+核心请求形状如下，Mimi 会填入完整 prompt 和按局面生成的动作 schema：
+
+```json
+{
+  "model": "deepseek-v4-flash",
+  "thinking": {"type": "disabled"},
+  "response_format": {"type": "json_object"},
+  "messages": [
+    {"role": "system", "content": "遵循战斗规则，只返回允许的 JSON 动作"},
+    {"role": "user", "content": "Mimi 生成的规则与当前战斗状态"}
+  ]
+}
+```
+
+响应时间与效果取决于模型服务、网络、提示词长度和账户额度。优先使用 DeepSeek 是速度取舍，不代表每次策略都是最优。DeepSeek 官方接口文档见[模型与价格](https://api-docs.deepseek.com/quick_start/pricing)、[JSON 输出](https://api-docs.deepseek.com/guides/json_mode)和[思考模式](https://api-docs.deepseek.com/guides/thinking_mode)。
 
 | JSON 输入字段 | 含义 |
 | --- | --- |
@@ -74,7 +116,8 @@
 每条对战通知最多触发一次常规点选。只有操作栏明确返回 Waiting 或 SelectionBarClosed 时，才通过已有的应急预约检查在同一回合补点。每次复核对局、回合、双方出战位、技能或换宠目标和可用性。手动预约优先，停止联动或建议失效时清除 AI 预约。Unavailable 会结束预约，等待新的有效对战通知。AI 只点选操作栏，直接应急提交由用户手动触发。已点选、已手动选择或返回结果不明时禁止重复提交。补位按阵亡位置单独计次。
 
 - 加载或上一轮战报结算后提前推理。开栏后复核预选，局面一致就沿用原请求。已提交、已确认、进入结算、换宠、进入新回合或对局结束时撤销失效的实时请求。短暂隐藏显示不取消有效请求。
-- 两路都不按固定秒数停止。联动等待实时端，唯一替补直接换入。调用失败或回复无效可用本地判断。微端没有可靠的游戏剩余秒数，若终端挂起且局面不变，请手动操作或关闭 AI。手动「执行推荐」仍可立即使用当前显示的建议。终端自身可能另有限时。
+- AI 联动和挂机等待实时选招时，控制台的「本地参考」不参与点选。预选过期或回复未通过复核时，按最新局面重新请求一次。开栏后约 8 秒仍在等待且有安全可执行的本地动作时，使用该动作。重算不延长等待时间。模型调用失败或重算仍无效时也只执行通过复核的本地动作。唯一替补直接换入。
+- 在控制台查看「已点选」一行，核对实际技能或换宠目标、建议来源及本地回退原因。仅开启推荐时，仍可用「执行推荐」手动点选当前显示的建议。
 - 每局结束后在可安全读取背包的空闲阶段刷新队伍。开局直接使用能匹配的近期数据，缺失时照常推理。背包面板或前台水晶形态变化时重新评估未提交的决策。重复收到相同面板不会重复请求。
 - 全局端启动前合并 250 毫秒内的变化。新局、存活阵容、配招、血脉或协奏改变会重新规划。已知技能槽耗空或恢复、跨越四分之一血线立即撤销过期计划，这类变化合并到距上次请求至少 3 回合时再算。规划失败后同样间隔重试。已提交本轮操作时可以继续规划，关闭 AI 或结束对局时取消。
 - 计划按对局和请求版本隔离。更新不会回头改已提交的行动。实时端根据当前威胁、PP 与实际换入成本独立决定。接口不开放点击、命令执行或远程监听端口。

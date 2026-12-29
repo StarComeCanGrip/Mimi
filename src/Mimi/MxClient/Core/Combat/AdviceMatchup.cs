@@ -157,6 +157,17 @@ internal static class AdviceMatchup
 		if (catalog == null || state.RivalActive is not { Died: false } rival) return null;
 		var mine = state.MyActive!;
 		var notes = new List<string>();
+		if (mine.Id==2542 && !mine.Died && VioletRules.Available(mine,1955))
+			notes.Add($"我刀妹暗月按当前负面需敌精力<{LunaRules.Threshold(LunaRules.Negative(mine))}，否则定删最近已用招4PP");
+		if (rival.Id==2542 && VioletRules.Available(rival,1955))
+			notes.Add($"敌刀妹暗月12速，目前我精力<{LunaRules.Threshold(LunaRules.Negative(rival))}会触发9999固伤");
+		if (mine.Id == 3406 && !mine.Died)
+			notes.Add(rival.Id == 3406 ? "迪斯内战优先互废，巨口空后仍查呼啸补槽，保留拦截后排的资源" :
+				"迪斯拦截消耗，先查贪吃和锁定归属，敌关键技能难续后重新比较换人");
+		if (rival.Id == 3406 && !rival.Died)
+			notes.Add("防巨口锁定后定删4，单段爆发遇贪吃200限伤，另算固伤与血月回复");
+		if (VeilRules.Describe(state, mine, true) is { } myVeil) notes.Add(myVeil);
+		if (VeilRules.Describe(state, rival, false) is { } theirVeil) notes.Add(theirVeil);
 		if (AdviceCloud.Describe(state) is { } cloud) notes.Add(cloud);
 		if (VioletRules.Describe(state) is { } violet) notes.Add(violet);
 		if (!mine.Died && state.MySpirits.Count(p => p.Index != mine.Index && p.Hp > 0 && p.Hp * 4 <= p.MaxHp) >= 3)
@@ -189,6 +200,21 @@ internal static class AdviceMatchup
 		}
 		if (!mine.Died && mine.Buffs.Any(buff => buff.Id is 1 or 8))
 			notes.Add("我方有恐惧或睡眠记录，若仍受控则不能主动出招，先查可换位与接场风险");
+		if (rival.Id == 3446 && rival.Stages[2] >= 2)
+		{
+			foreach (var pet in state.MySpirits.Where(p => p.Id == 3446 && !p.Died && Ready(p, 3995) > 0))
+			{
+				bool active = pet.Index == state.MyActiveIndex;
+				if (active ? !state.Bar.CanAttack : !BattleAdvisor.CanEnter(state, pet)) continue;
+				string entry = active ? "在场" : mine.Died ? "补位后" : "主动换先算8速前原宠承伤和敌新状态，下轮";
+				string order = state.ForcedMineFirst == false || state.Weather.ActiveId == 7
+					? "有强制后手或反序，先查能否扛住" : "同11核对速度，能抢先就先清强压威力，敌后手11重新升到+1";
+				int soul = Array.IndexOf(rival.SkillIds, (ushort)3993);
+				string risk = soul >= 0 && rival.KnownPpAt(soul) == 0
+					? "敌13已空，仍查旧减伤和蓄满" : "防敌13先回复、开减伤并打伤，不能按裸血判杀";
+				notes.Add($"敌巨魔魔攻+{rival.Stages[2]}，{pet.Index}号巨魔{entry}优先比较11拦截。{order}。{risk}");
+			}
+		}
 		if (!mine.Died && mine.Id == rival.Id)
 			notes.Add(MirrorPp.Describe(mine, rival, catalog, state.Weather.ActiveId));
 		if (!mine.Died && state.Bar.CanAttack && Ready(mine, 2797) > 0 && rival.MaxHp > 0 && rival.Buffs.Any(buff => buff.Id == 8))

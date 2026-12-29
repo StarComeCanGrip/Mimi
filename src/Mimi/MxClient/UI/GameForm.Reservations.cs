@@ -51,13 +51,7 @@ public sealed partial class GameForm
 	private void ProcessReservedAction()
 	{
 		if (_barClickInProgress) return;
-		if (_manualReservation is not { } pending)
-		{
-			// 只有操作栏明确返回等待时才复用原有预约检查。AI 仍需通过本回合的全部校验。
-			if (_adviceLink.Linked && _adviceGate.Reserved && _queuedAdviceClick == null)
-				ExecuteAdvice(automatic: true, retryReservation: true);
-			return;
-		}
+		if (_manualReservation is not { } pending) return;
 
 		if (pending.Watcher != _battleWatcher || !CanUseEmergencyPanel() ||
 			pending.Watcher.GetActionWindow(pending.Actor, pending.Skill, pending.Target) is not { } window ||

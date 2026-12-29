@@ -11,16 +11,20 @@ internal static class BattleAccuracy
 	// Detailed analyses override the short catalog text, even when the latter omits a hit check.
 	// Re-evaluate conditions at impact. A guaranteed hit does not bypass immunity or mitigation.
 	internal static HitRule Rule(CombatSkill move, SpiritState source, SpiritState target, int field,
-		BattleState? state = null, CombatCatalog? catalog = null, bool continuation = false) => move.Id switch
+		BattleState? state = null, CombatCatalog? catalog = null, bool continuation = false, bool? first = null) => move.Id switch
 	{
-		1540 or 1768 or 2798 or 3464 or 3652 or 3992 or 3996 => HitRule.Normal,
-		1401 or 2209 or 2344 or 2398 or 2799 => HitRule.GuaranteedEffects,
-		2345 or 2796 or 2797 => HitRule.Guaranteed,
+		1438 or 1540 or 1768 or 2798 or 3464 or 3652 or 3992 or 3996 => HitRule.Normal,
+		1401 or 1761 or 2209 or 2344 or 2398 or 2799 => HitRule.GuaranteedEffects,
+		1762 or 1763 or 2345 or 2796 or 2797 => HitRule.Guaranteed,
 		2591 => When(source.Hp < target.Hp),
 		2592 => field == 18 ? HitRule.GuaranteedEffects : HitRule.Guaranteed,
 		3456 => When(HasStages(source) || HasStages(target)),
 		3747 => When(AdviceField.HasEmpty(source) || AdviceField.HasEmpty(target)),
 		3813 => When(!continuation),
+		1952 or 1953 or 1955 or 3817 or 3008 or 2399 or 3907 or 1112 => HitRule.Guaranteed,
+		3908 => HitRule.Conditional,
+		3818 => When((VeilRules.Marks(source) & VeilRules.Blade) != 0),
+		3819 => first.HasValue ? When(first.Value) : HitRule.Conditional,
 		4001 => IceTeam(source, state, catalog),
 		4004 => When(source.FrostSwordIntent > 0),
 		2255 or 2898 or 3399 => When(field == 1),
@@ -39,8 +43,23 @@ internal static class BattleAccuracy
 		3362 => When(source.Stages.Any(x => x > 0)),
 		3632 => When(source.Stages[4] > 0),
 		3737 => When(source.Shield > 0),
-		_ => move.DescriptionHitRule
+		_ => FromForum(move, source.Id)
 	};
+
+	private static HitRule FromForum(CombatSkill move, uint species)
+	{
+		// Only use explicit, standalone verdicts. A referenced move may have different conditions.
+		if (!ForumBattleRules.For(species).Moves.TryGetValue(move.Id, out string text)
+			|| text.Contains("\n效果参照")) return move.DescriptionHitRule;
+		if (text.Contains("\n非必中"))
+		{
+			if (ConditionalHit.IsMatch(text)) return HitRule.Conditional;
+			if (text.Contains("\n非必中，miss仍能")) return HitRule.GuaranteedEffects;
+			if (text.Contains("\n非必中，miss无效。") || text.Contains("\n非必中。")) return HitRule.Normal;
+			return HitRule.Conditional;
+		}
+		return text.Contains("\n必中。") ? HitRule.Guaranteed : move.DescriptionHitRule;
+	}
 
 	private static bool HasStages(SpiritState pet) => pet.Stages.Any(x => x != 0);
 	private static HitRule When(bool condition) => condition ? HitRule.Guaranteed : HitRule.Normal;

@@ -1,7 +1,10 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using MxClient.Core.Behavior.Recovered;
 using MxClient.Core.Combat;
+using MxClient.Core.Diagnostics;
 using MxClient.Core.Sniff;
 using MxClient.Startup;
 
@@ -15,11 +18,65 @@ public sealed partial class GameForm
 	private BattleWatcher? _linkWatcher;
 	private uint? _manualNoticeRound;
 	private object? _queuedAdviceClick;
+	private CancellationTokenSource? _adviceClock;
 
-	private void ReportAdviceAction(string message)
+	private void RecordAdviceAction(BattleSnapshot snapshot, BattleAdvice advice, string phase, string? result = null)
+	{
+		if (snapshot.State.MyActive is not { } actor) return;
+		try
+		{
+			ExceptionDiagnostics.neggxWHy6IB("battle_advice", ExceptionDiagnostics.SFPgxqJyY4E(
+				("phase", phase), ("generation", snapshot.BroadcastGeneration), ("round", snapshot.State.Round),
+				("snapshot", snapshot.Version), ("actor", actor.Index), ("slot", advice.Slot), ("replacement", actor.Died),
+				("fromAI", advice.FromCodex), ("linked", _adviceLink.Linked),
+				("localSlot", _adviceSession?.Local?.Slot), ("fallback", _adviceSession?.FallbackReason?.ToString()),
+				("waitingForModel", _adviceSession?.WaitingForModel == true), ("result", result),
+				("sinceReadyMs", snapshot.DecisionOpenedAtMs is long opened ? Environment.TickCount64 - opened : (long?)null)));
+		}
+		catch (Exception) { /* 诊断失败不能影响点选或去重。 */ }
+	}
+
+	private void StopAdviceClock()
+	{
+		_adviceClock?.Cancel();
+		_adviceClock?.Dispose();
+		_adviceClock = null;
+	}
+
+	// 游戏繁忙时 WM_TIMER 会积压。由线程池计时，逐次投递回 UI，不堆积补点任务。
+	private async Task RunAdviceClockAsync(CancellationToken token)
+	{
+		try
+		{
+			while (!token.IsCancellationRequested)
+			{
+				await Task.Delay(300, token);
+				if (token.IsCancellationRequested || IsDisposed || Disposing) return;
+				if (!_adviceLink.Linked || _barClickInProgress || _queuedAdviceClick != null ||
+					_manualReservation != null || _battleRefreshPump?.HasPending == true ||
+					_lastBattleSnapshot is not { } snapshot || _battleWatcher != _linkWatcher ||
+					_battleWatcher?.Snapshot != snapshot || !_adviceLink.Matches(snapshot)) continue;
+				if (_adviceSession is { Local: { } local } session &&
+					session.TryExpireLinkedRequest(snapshot, Environment.TickCount64))
+				{
+					RecordAdviceAction(snapshot, local, "timeout");
+					ReportAdviceAction($"等待 AI 已达 {AdviceSession.LinkedWaitMs / 1000} 秒，转用本地建议", AdviceKind.Warning);
+					RefreshBattleAdvice();
+				}
+				else if (_adviceGate.Reserved && _shownAdvice != null) ExecuteAdvice(automatic: true, retryReservation: true);
+			}
+		}
+		catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+		catch (Exception)
+		{
+			if (!token.IsCancellationRequested) StopAdviceLink("联动计时异常，请手动接管");
+		}
+	}
+
+	private void ReportAdviceAction(string message, AdviceKind kind = AdviceKind.Info)
 	{
 		SetStatus(message);
-		_adviceConsole?.Write(message);
+		_adviceConsole?.Write(message, kind);
 	}
 
 	private bool CanArmAdvice() => !IsDisposed && !Disposing && !SnapshotMode &&
@@ -43,7 +100,7 @@ public sealed partial class GameForm
 		var snapshot = watcher.InBattle ? watcher.Snapshot : null;
 		bool currentGame = snapshot is { InBattle: true, State.Finished: 0 };
 		string scope = currentGame ? "仅本局" : "等待下一局实战，开局后仅联动一局";
-		if (MessageBox.Show(this, scope + "。自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。当前决策仍有效时等待 AI，调用失败用本地建议。唯一替补直接换入。操作栏延迟开放时只在本回合预约补点，手动预约优先。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」可随时取消，对局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
+		if (MessageBox.Show(this, scope + "。自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。开栏后等待 AI 约 8 秒，超时或调用失败时使用可执行的本地建议。唯一替补直接换入。操作栏延迟开放时只在本回合预约补点，手动预约优先。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」可随时取消，对局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
 			"AI联动", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 		var current = watcher.Snapshot;
 		if (!CanArmAdvice() || watcher != _battleWatcher || watcher.InBattle && !CanLinkAdvice() ||
@@ -53,17 +110,25 @@ public sealed partial class GameForm
 			SetStatus("对局已变化，未开启联动");
 			return;
 		}
+		ArmAdviceLink(watcher, current);
+		ReportAdviceAction(!_adviceLink.Linked ? "联动已就绪，等待下一局实战，点击「停止联动」可取消" :
+			"本局联动已开启，切出窗口仍会联动，点击「停止联动」可停止");
+		RefreshBattleAdvice();
+	}
+
+	private void ArmAdviceLink(BattleWatcher watcher, BattleSnapshot? current)
+	{
 		_linkWatcher = watcher;
 		_adviceLink.Arm();
+		StopAdviceClock();
+		_adviceClock = new CancellationTokenSource();
+		_ = RunAdviceClockAsync(_adviceClock.Token);
 		if (current != null && watcher.InBattle) _adviceLink.Observe(current, true, true);
 		_manualNoticeRound = null;
 		Resize += ResumeAdviceClick;
 		VisibleChanged += ResumeAdviceClick;
 		EnabledChanged += ResumeAdviceClick;
 		rQSUAayTSL.CckDyTrlav();
-		ReportAdviceAction(!_adviceLink.Linked ? "联动已就绪，等待下一局实战，点击「停止联动」可取消" :
-			"本局联动已开启，切出窗口仍会联动，点击「停止联动」可停止");
-		RefreshBattleAdvice();
 	}
 
 	private void ObserveAdviceLink(BattleSnapshot snapshot)
@@ -72,8 +137,26 @@ public sealed partial class GameForm
 		var watcher = _battleWatcher;
 		bool linked = _adviceLink.Linked;
 		bool current = watcher?.Snapshot == snapshot;
+		// The watcher can already be out of battle while its final snapshot is being published.
+		if (_autoMatch != null && current && linked && _adviceLink.Matches(snapshot) && watcher is { InBattle: false }) return;
 		bool allowed = watcher == _linkWatcher && CanArmAdvice() &&
 			(!current || !snapshot.InBattle || snapshot.State.Finished != 0 || CanLinkAdvice());
+		if (allowed && current && _autoMatch is { } run)
+		{
+			if (!CheckAutoMatch(run)) return;
+			if (!run.Session.Observe(snapshot, _adviceLink))
+			{
+				StopAdviceLink("对局或模式变化，AI挂机已停止");
+				return;
+			}
+			if (linked && !_adviceLink.Linked)
+			{
+				_adviceGate.CancelReservation();
+				_queuedAdviceClick = null;
+				_manualNoticeRound = null;
+				ReportAdviceAction($"AI挂机已打完 {run.Session.Completed} 局，等待结算画面");
+			}
+		}
 		_adviceLink.Observe(snapshot, current, allowed);
 		if (!_adviceLink.Enabled)
 		{
@@ -86,6 +169,12 @@ public sealed partial class GameForm
 
 	private void StopAdviceLink(string message)
 	{
+		StopAdviceClock();
+		if (_autoMatch != null)
+		{
+			DisposeAutoMatch();
+			message = "AI挂机已停止。" + message;
+		}
 		_adviceGate.CancelReservation();
 		if (_linkWatcher == null) return;
 		_linkWatcher = null;
@@ -123,6 +212,8 @@ public sealed partial class GameForm
 		{
 			var watcher = _battleWatcher;
 			var snapshot = watcher?.Snapshot;
+			if (automatic && _autoMatch != null && watcher == _linkWatcher &&
+				(watcher is { InBattle: false } || snapshot is { State.Finished: not 0 })) return;
 			if (!CanLinkAdvice() || watcher == null || snapshot is not { InBattle: true, State.Finished: 0 } ||
 				(!automatic && ActiveForm != this) ||
 				(automatic || _adviceLink.Enabled) && (_linkWatcher != watcher || !_adviceLink.Matches(snapshot)))
@@ -131,6 +222,7 @@ public sealed partial class GameForm
 				else SetStatus("请先开启 AI推荐，并在实战选招时操作");
 				return;
 			}
+			if (_autoMatch is { } run && !CheckAutoMatch(run)) return;
 			if (!Visible || !Enabled || WindowState == FormWindowState.Minimized) return;
 			if (_shownAdvice is not { } shown || shown.Snapshot != snapshot || (!automatic && _frostSwordSkillOverlay is not { Visible: true }) ||
 				_battleRefreshPump?.HasPending == true ||
@@ -147,7 +239,7 @@ public sealed partial class GameForm
 				if (!automatic || _manualNoticeRound != snapshot.State.Round)
 				{
 					_manualNoticeRound = snapshot.State.Round;
-					ReportAdviceAction("推荐技能的剩余PP未确认，请手动核对");
+					ReportAdviceAction($"第 {snapshot.State.Round + 1} 回合  ·  技能 {advice.Slot} 的 PP 未确认，请手动核对", AdviceKind.Warning);
 				}
 				return;
 			}
@@ -158,29 +250,48 @@ public sealed partial class GameForm
 					var window = watcher.GetActionWindow(action.Actor, action.Skill, action.Target, action.Replacement);
 					if (window is not { } bar || bar.Generation != snapshot.BroadcastGeneration ||
 						bar.Round != snapshot.State.Round || bar.Species != action.Species ||
-						!bar.Allowed || (!action.Replacement && !bar.Ready && snapshot.State.Round != 0) || watcher.Snapshot != snapshot) return null;
-					if (bar.Submitted) return CombatBarClickResult.ActionChosen;
+						!bar.Allowed || (!action.Replacement && !bar.Ready && snapshot.State.Round != 0) || watcher.Snapshot != snapshot)
+					{
+						RecordAdviceAction(snapshot, advice, "skipped", "window_changed");
+						return null;
+					}
+					if (bar.Submitted)
+					{
+						RecordAdviceAction(snapshot, advice, "skipped", "submitted");
+						return CombatBarClickResult.ActionChosen;
+					}
 					_barClickInProgress = true;
 					try
 					{
-						return watcher.TrackClick(bar, action.Actor, action.Skill, action.Target,
+						var clicked = watcher.TrackClick(bar, action.Actor, action.Skill, action.Target,
 							automatic ? DecisionSource.Linked : DecisionSource.ManualAdvice,
 							() => host.ClickCombatBar(bar.MyUin, bar.RivalUin, snapshot.State.Round + 1,
 								action.Actor, action.Skill, action.Target, action.Species));
+						RecordAdviceAction(snapshot, advice, retryReservation ? "retry" : "click", clicked?.ToString());
+						return clicked;
 					}
 					finally { _barClickInProgress = false; }
 				}, retryReservation);
 			if (result == CombatBarClickResult.Clicked)
 			{
-				string choice = advice.Slot > 0 ? $"技能 {advice.Slot}" : $"{(actor.Died ? "阵亡补位" : "换入")} {-advice.Slot} 号 {advice.SwitchName}";
-				ReportAdviceAction($"第 {snapshot.State.Round + 1} 回合已点选{choice}（{(advice.FromCodex ? "AI" : "本地")}），等待游戏结算");
+				string choice = advice.Slot > 0 ? $"[{advice.Slot}]{watcher.Catalog?.Skill(actor.SkillIds[advice.Slot - 1])?.Name ?? $"#{actor.SkillIds[advice.Slot - 1]}"}" :
+					$"{(actor.Died ? "阵亡补位" : "换入")} {-advice.Slot} 号 {advice.SwitchName}";
+				string source = advice.FromCodex ? "AI" : !automatic ? "本地" : _adviceSession?.FallbackReason switch
+				{
+					AdviceSession.Fallback.Timeout => "本地，AI 超时",
+					AdviceSession.Fallback.Failed => "本地，AI 调用失败",
+					AdviceSession.Fallback.Invalidated => "本地，AI 选招失效",
+					_ => "唯一替补"
+				};
+				SetStatus($"第 {snapshot.State.Round + 1} 回合已点选 {choice.TrimEnd()}（{source}），等待游戏结算");
+				_adviceConsole?.Write($"第 {snapshot.State.Round + 1} 回合  ·  {choice.TrimEnd()}  ·  {source}  ·  等待结算", AdviceKind.Clicked);
 			}
 			else if (result == CombatBarClickResult.Unknown)
-				ReportAdviceAction($"第 {snapshot.State.Round + 1} 回合点选返回异常，无法确认是否已选，不重复点击，请手动核对");
+				ReportAdviceAction($"第 {snapshot.State.Round + 1} 回合  ·  无法确认是否已选，不重复点击，请手动核对", AdviceKind.Warning);
 			else if (result == CombatBarClickResult.Unavailable)
-				ReportAdviceAction("当前操作不可用，请手动核对技能或换宠目标");
+				ReportAdviceAction("当前操作不可用，请手动核对技能或换宠目标", AdviceKind.Warning);
 			else if (result == CombatBarClickResult.Waiting && (!automatic || !hadReservation && _adviceGate.Reserved))
-				ReportAdviceAction(automatic ? "操作栏尚未开放，已预约本回合补点，也可手动操作" : "操作栏尚不可用，请稍后手动操作");
+				ReportAdviceAction(automatic ? "操作栏尚未开放，本回合已预约补点" : "操作栏尚不可用，请稍后手动操作", AdviceKind.Waiting);
 			else if (!automatic) SetStatus("当前不能重复点选、PP未确认或选招栏未开放，请核对后手动操作");
 		}
 		catch (Exception)

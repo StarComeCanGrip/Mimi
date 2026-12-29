@@ -36,7 +36,7 @@ public sealed partial class GameForm
 	{
 		int requests = Interlocked.Exchange(ref _refreshRequests, 0);
 		if (IsDisposed || Disposing || !IsHandleCreated) return;
-		if ((requests & FlushImmediately) != 0 || AreWindowsMerged()) FlushBattleRefresh();
+		if ((requests & FlushImmediately) != 0 || _adviceLink.Enabled || AreWindowsMerged()) FlushBattleRefresh();
 		else ScheduleBattleRefresh();
 	}
 

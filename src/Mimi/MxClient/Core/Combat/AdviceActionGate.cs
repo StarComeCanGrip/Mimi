@@ -15,6 +15,7 @@ internal sealed class AdviceActionGate
 	private sealed class Choice
 	{
 		internal long? LastAttempt;
+		internal int ReplacementRetries;
 		internal bool Done;
 	}
 
@@ -50,7 +51,7 @@ internal sealed class AdviceActionGate
 	private readonly Dictionary<int, Choice> _choices = new();
 	private bool _busy;
 
-	private static AdviceAction? Resolve(BattleState state, int slot)
+	internal static AdviceAction? Resolve(BattleState state, int slot)
 	{
 		var actor = state.MyActive!;
 		if (slot is >= 1 and <= 4)
@@ -105,8 +106,12 @@ internal sealed class AdviceActionGate
 			var result = click(action);
 			if (result == null) return null;
 			if (decisionRevision.HasValue) choice.LastAttempt = decisionRevision;
-			if (result is CombatBarClickResult.Waiting or CombatBarClickResult.SelectionBarClosed)
+			// 补位通知可能早于游戏换宠面板。仅在明确未点选时，给原目标两次定时复核机会。
+			bool retryReplacement = result == CombatBarClickResult.Unavailable && action.Replacement &&
+				decisionRevision.HasValue && snapshot.DecisionOpenedAtMs.HasValue && choice.ReplacementRetries < 2;
+			if (retryReplacement || result is CombatBarClickResult.Waiting or CombatBarClickResult.SelectionBarClosed)
 			{
+				if (retryReplacement) choice.ReplacementRetries++;
 				if (decisionRevision.HasValue && !_cancelledDuringClick)
 					_reservation ??= new(turn, actor.Id, state.RivalActive!.Index, state.RivalActive.Id, advice.Slot, action);
 				return CombatBarClickResult.Waiting;

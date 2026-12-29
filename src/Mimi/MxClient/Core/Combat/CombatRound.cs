@@ -146,7 +146,9 @@ public static partial class CombatRound
 		{
 			bool afterFaint = cs.OldIndex == model.MyActiveIndex && cs.NewIndex != cs.OldIndex &&
 				model.MyActive is { Died: true } && CombatModel.Find(model.MySpirits, cs.NewIndex) is { Id: > 0, Hp: > 0 };
-			if (rules.Delay.MyReplacement(receivedAtMs ?? Environment.TickCount64, afterFaint))
+			long now = receivedAtMs ?? Environment.TickCount64;
+			if (afterFaint && rules.Phase == DecisionPhase.Ready) rules.DecisionOpenedAtMs = now;
+			if (rules.Delay.MyReplacement(now, afterFaint))
 				broadcast.DelayNotice(model.Round + 1, rules.Delay.Count);
 		}
 		model.ApplyReplaceSpirit(cs);

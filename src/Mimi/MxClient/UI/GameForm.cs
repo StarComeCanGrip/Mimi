@@ -26839,6 +26839,9 @@ bool flag = default;
 			case "AI联动":
 				ToggleAdviceLink();
 				return;
+			case "AI挂机":
+				ToggleAutoMatch();
+				return;
 			case "执行推荐":
 				ExecuteAdvice(false);
 				return;

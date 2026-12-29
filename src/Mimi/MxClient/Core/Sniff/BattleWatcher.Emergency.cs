@@ -54,8 +54,10 @@ public sealed partial class BattleWatcher
 			}
 			else if (skill == 0 || !active.SkillIds.Contains(skill)) return null;
 
+			bool submitted = _submittedRound == Model.Round ||
+				replacement && _submittedReplacement == (Broadcast.Generation, Model.Round, actor);
 			return new(Broadcast.Generation, Model.Round, _readyRound == Model.Round,
-				_submittedRound == Model.Round, target == 0 ? bar.CanAttack : bar.CanChangeSpirit,
+				submitted, target == 0 ? bar.CanAttack : bar.CanChangeSpirit,
 				Model.MyUin, Model.RivalUin, species);
 		}
 	}
@@ -73,6 +75,7 @@ public sealed partial class BattleWatcher
 		_emergencyRound = Model.Round;
 		_emergencyToken++;
 		_submittedRound = _skillSubmittedRound = null;
+		_submittedReplacement = null;
 		_confirmedSlot = 0;
 		_currentRequest = _sentRequest = default;
 		ClearSwitchFollowup();
@@ -96,6 +99,7 @@ public sealed partial class BattleWatcher
 	{
 		SyncEmergencyRound();
 		if (!Model.IsMine(change.Id)) return;
+		_submittedReplacement = null;
 		if (_followupSlot != 0 && _followupSlot != change.NewIndex)
 		{
 			_emergencyToken++;

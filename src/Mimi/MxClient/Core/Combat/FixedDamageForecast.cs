@@ -49,6 +49,11 @@ internal static class FixedDamageForecast
 			// The extra segment of this move is derived from its already modified power damage.
 			if (electron && !(fixedHit && skill.Id == 1768))
 				raw = new(raw.Min * 125 / 100, raw.Max * 125 / 100);
+			if (Protected(target,3817))
+			{
+				raw=new(raw.Min*80/100,raw.Max*90/100);
+				unknown=true;
+			}
 			int reduction = colors < 0 ? 0 : 60 + 10 * Math.Min(3, colors);
 			if (fixedHit && Protected(target, 2397))
 			{
@@ -83,6 +88,11 @@ internal static class FixedDamageForecast
 				high = highPath.Hit(high);
 			}
 			return new(Math.Min(low, high), Math.Max(low, high));
+		}
+		if (Protected(target,1952) && LunaRules.ProtectedFrom(attacker))
+		{
+			power=new(power.Min*3/10,power.Max*3/10);
+			notes+="·圆月对武虫宠威力减70%";
 		}
 		double fieldReduction = AdviceCloud.NoElements(target) ? 1 : AdviceField.PowerReduction(field, defender, skill.DamageType);
 		if (fieldReduction < 1 && power.Max > 0)
@@ -129,6 +139,12 @@ internal static class FixedDamageForecast
 				int basis = attack * 6 / 10 + 70 * Math.Max(0, (int)source.Stages[0]);
 				if (attack > 0) Add(basis + 55, basis + 80, "自爆固"); else Missing();
 				unknown = true;
+				break;
+			case 1955:
+				int line=LunaRules.Threshold(LunaRules.Negative(source));
+				if (target.Hp<line) Add(9999,label:"暗月斩杀固");
+				notes+=$"·出手时精力<{line}才斩杀，否则删最近招4PP";
+				unknown=true;
 				break;
 			case 1768:
 				var splash = new Range(power.Min * 3 / 10, power.Max * 3 / 10);
@@ -215,6 +231,21 @@ internal static class FixedDamageForecast
 					restraint: Math.Pow(2, BattleMatchup.Relation(model.Element, defender, field, false)));
 				if (sketchHit is { } hit) Add(Math.Min(200, hit.Min), Math.Min(200, hit.Max), "写生固"); else Missing();
 				break;
+			case 3908:
+				Add(0,Math.Min(150,power.Max*35/100),"若对方用威力技追固");
+				unknown=true;
+				break;
+			case 3818:
+				Add(VeilRules.ChainFixed(enemyLost+Math.Max(0,power.Min-target.Shield)),
+					VeilRules.ChainFixed(enemyLost+Math.Max(0,power.Max-target.Shield)),"伤后固");
+				break;
+			case 3819:
+				notes+=$"·另波及最高血后排{VeilRules.Splash(power.Min,field==13)}～{VeilRules.Splash(power.Max,field==13)}";
+				break;
+			case 3008:
+				Add(0,VeilRules.BranchFixed(target.Hp-source.Hp),"按现血差固");
+				unknown=true;
+				break;
 			case 3992:
 				int Powers(SpiritState pet) => pet.SkillIds.Count(id => catalog.Skill(id)?.DamageType is 1 or 2);
 				if (source.SkillIds.Concat(target.SkillIds).Any(id => catalog.Skill(id) == null)) Add(0, 100);
@@ -254,6 +285,7 @@ internal static class FixedDamageForecast
 			else notes += "·铠甲反伤按伤后已损和实时耗PP计算";
 			notes += "·威力伤害本身不变，部分关联效果可能按2.5倍派生";
 		}
+		if (Protected(target,3817)) notes+="·囚界减伤10%～20%";
 		if (electron) notes += "·目标电子×1.25";
 		if (notes.Length > 0 && power.Max > 0) notes = $"·威{power.Min}～{power.Max}" + notes;
 		if (total.Max > 0 && Protected(target, 2590)) notes += "·千古受击数未定";

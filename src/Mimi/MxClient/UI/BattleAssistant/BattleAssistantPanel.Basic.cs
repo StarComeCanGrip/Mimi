@@ -38,13 +38,14 @@ internal sealed partial class BattleAssistantPanel
 		if (mode == 2)
 		{
 			_advicePicker.SelectedIndex = AdviceMode(config);
+			if (!AdviceProviders.HasCustomTerminals(AdviceProviders.ConfigPath) && !DeepSeekKeyDialog.Configure(owner)) return;
 			try { providers = AdviceProviders.Load(AdviceProviders.ConfigPath); }
 			catch (AdviceFailure failure)
 			{
 				MessageBox.Show(owner, failure.Message, "实时选招推荐");
 				return;
 			}
-			if (MessageBox.Show(owner, providers.Description + "\n\n仅本次启动启用。上述程序以当前用户权限运行，可调用第三方模型。微端提供双方宠物、技能、PP、血量、战斗状态和估伤，不附带账号、昵称或战斗日志。全局分析会额外请求模型，可能消耗额度。\n\n默认仅建议，调用失败保留本地判断。确认信任上述程序及其模型服务并启用？",
+			if (MessageBox.Show(owner, providers.Description + "\n\nDeepSeek key 只在本机当前 Windows 用户下加密保存。微端发送双方宠物、技能、PP、血量和战斗状态，不附带账号、昵称或历史战报。全局分析会额外请求模型，可能消耗额度。\n\n默认仅建议，调用失败保留本地判断。确认启用？",
 				"启用 AI 推荐", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 		}
 		config.ShowBattleAdvice = mode != 0;

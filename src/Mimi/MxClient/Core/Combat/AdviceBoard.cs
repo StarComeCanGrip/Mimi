@@ -147,7 +147,12 @@ internal sealed record AdviceBoard([property: JsonIgnore] DateTime BattleStart, 
 		if (pet.FireFeathers > 0) marks.Add($"火羽{pet.FireFeathers}");
 		foreach (var entry in pet.TalentDisplayMarks)
 		{
-			if (entry.Key is not ("timed-target/crystal_electron" or "computation/self" or "crane/self" or "crane/hunt" or "yak/self" or "time_rewind/self" or "time_rewind/rewound" or "twin/self" or "twin/ice" or "morpheus/self") &&
+			if (entry.Key is "veil_fog" or "veil_blade")
+			{
+				marks.Add(entry.Key == "veil_fog" ? "雾灵（推算）" : "仗剑（推算）");
+				continue;
+			}
+			if (entry.Key is not ("timed-target/crystal_electron" or "computation/self" or "crane/self" or "crane/hunt" or "yak/self" or "time_rewind/self" or "time_rewind/rewound" or "twin/self" or "twin/ice" or "morpheus/self" or "satiety/self") &&
 				!entry.Key.StartsWith("morpheus/color/", StringComparison.Ordinal) &&
 				!entry.Key.StartsWith("morpheus/sketch/", StringComparison.Ordinal)) continue;
 			if (entry.Value.Summary is { Length: > 0 and <= 48 } summary && !summary.Any(char.IsControl)) marks.Add(summary);

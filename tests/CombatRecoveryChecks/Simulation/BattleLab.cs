@@ -30,7 +30,9 @@ internal sealed record ExpectedTurn(uint? Round = null, int[]? MineHp = null, in
 
 internal sealed record SimLine(string Name, int[][] Turns, double Roll = 0.5,
     bool MineWinsTie = true, int[]? ThroughDodge = null, int[]? MissMine = null, int[]? MissRival = null,
-    int[]? Paralyzed = null, bool NewShieldImmediate = false, ExpectedTurn? Expect = null);
+    int[]? Paralyzed = null, bool NewShieldImmediate = false, ExpectedTurn? Expect = null,
+    int[]? MineDraws = null, int[]? RivalDraws = null, int[]? MineDrops = null, int[]? RivalDrops = null,
+    byte ExpelChoice = 0);
 
 internal sealed record SimPlan(SimLine[] Lines, SimPet[]? Mine = null, SimPet[]? Rival = null,
     string? Match = null, int Step = 1, int Weather = 0, int WeatherLeft = 0, int? RivalMagic = null,

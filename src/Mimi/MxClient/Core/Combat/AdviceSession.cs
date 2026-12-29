@@ -7,7 +7,7 @@ namespace MxClient.Core.Combat;
 
 internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<BattleAdvice?>> decide,
 	Action<Action> post, Action refresh, Action? failed = null,
-	Action<string>? report = null, Func<AdviceBoard, CancellationToken, Task<string?>>? plan = null,
+	Action<AdviceNotice>? report = null, Func<AdviceBoard, CancellationToken, Task<string?>>? plan = null,
 	int debounceMs = 250) : IDisposable
 {
 	private readonly StrategySession? _strategy = plan == null ? null : new(plan, post, report, debounceMs);
@@ -17,9 +17,33 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 	private AdviceBoard? _current;
 	private volatile AdviceBoard? _latest;
 	private BattleAdvice? _answer;
+	private bool _rechecked;
+	internal enum Fallback { Failed, Invalidated, Timeout }
+	internal Fallback? FallbackReason { get; private set; }
+	internal BattleAdvice? Local => _latest?.Local;
 	private bool _preview;
 	private bool _disposed;
 	internal bool WaitingForModel => _pending != null;
+
+	// 开栏前的动画不消耗联动时间。沿用首次 Ready 的时间，面板刷新或重算不能延长等待。
+	internal const int LinkedWaitMs = 8000;
+
+	internal bool TryExpireLinkedRequest(BattleSnapshot snapshot, long now)
+	{
+		if (_pending == null || _preview || snapshot.Phase != DecisionPhase.Ready ||
+			snapshot.DecisionOpenedAtMs is not long opened || now - opened < LinkedWaitMs ||
+			_latest is not { Local: { } local } board || !board.StillLegal(board, local.Slot) ||
+			!BattleAdvisor.CanChoose(snapshot) || snapshot.State.MyActive is not { } actor ||
+			board.BattleStart != snapshot.State.StartedAt || board.Round != snapshot.State.Round ||
+			board.Mine[0].Index != actor.Index || board.Mine[0].Species != actor.Id ||
+			(board.Mine[0].Hp == 0) != actor.Died || AdviceActionGate.Resolve(snapshot.State, local.Slot) == null)
+			return false;
+
+		// 保留当前局面，刷新时不重发请求。Complete 会忽略已取消请求的迟到结果。
+		CancelRequest();
+		FallbackReason = Fallback.Timeout;
+		return true;
+	}
 
 	internal void SuspendPresentation() => _latest = null;
 
@@ -48,7 +72,25 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 		_latest = _current = null;
 		_preview = false;
 		_answer = null;
+		FallbackReason = null;
 		CancelRequest();
+	}
+
+	// 联动时只发布能实际点选的结果。等待期间本地建议仅供超时检查使用。
+	internal BattleAdvice? UpdateForDisplay(AdviceBoard board, bool preview, bool linked)
+	{
+		var answer = Update(board, preview);
+		if (_disposed || preview || answer != null) return answer;
+		if (!linked) return board.Local;
+		if (WaitingForModel || !board.HasActions) return null;
+		if (FallbackReason == Fallback.Invalidated && !_rechecked)
+		{
+			_rechecked = true;
+			report?.Invoke(new(AdviceKind.Warning, $"第 {board.Round + 1} 回合  ·  原选招失效，按最新局面重选"));
+			StartRequest(board);
+			return null;
+		}
+		return FallbackReason != null && board.Local is { } local && board.StillLegal(board, local.Slot) ? local : null;
 	}
 
 	internal BattleAdvice? Update(AdviceBoard? board, bool preview = false)
@@ -68,33 +110,36 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 			_current.Mine[0].CrystalExcited == board.Mine[0].CrystalExcited && _current.Rival[0].CrystalExcited == board.Rival[0].CrystalExcited &&
 			(_current.HasActions || !board.HasActions))
 		{
-			if (_current.OpeningPlan != null && _strategy?.Current == null)
+			bool lostPlan = (_pending != null || _answer != null) && _current.OpeningPlan != null && _strategy?.Current == null;
+			bool staleAnswer = _answer != null && !board.StillLegal(_current, _answer.Slot);
+			bool stalePreview = openingWindow && _pending != null && !_current.SameBattleState(board);
+			if (lostPlan || staleAnswer || stalePreview)
 			{
 				CancelRequest();
 				_answer = null;
+				FallbackReason = Fallback.Invalidated;
 			}
-			if (_answer != null && !board.StillLegal(_current, _answer.Slot)) _answer = null;
 			if (preview) return null;
 			if (openingWindow && _current.HasActions)
 			{
-				if (_pending != null && !_current.SameBattleState(board)) CancelRequest();
 				if (_answer != null)
 				{
-					report?.Invoke($"第 {board.Round + 1} 回合已开放，直接使用预选：{AdviceSummary.Choice(board, _answer)}");
+					report?.Invoke(new(AdviceKind.Suggestion, $"{AdviceSummary.ActionName(board, _answer)}  ·  已开栏，预选通过复核"));
 				}
 				else if (_pending != null)
 				{
-					report?.Invoke($"第 {board.Round + 1} 回合已开放，继续等待原请求，不重发。");
+					report?.Invoke(new(AdviceKind.Waiting, "已开栏，等待 AI 返回"));
 				}
-				else report?.Invoke($"第 {board.Round + 1} 回合预选无效或不可用，直接转本地，不重发。");
 			}
 			return _answer;
 		}
 		CancelRequest();
+		if (_current?.SameTurn(board) != true) _rechecked = false;
+		FallbackReason = null;
 		_current = board;
 		_answer = null;
 		if (board.HasActions) StartRequest(board);
-		else report?.Invoke(AdviceSummary.Describe(board));
+		else report?.Invoke(AdviceSummary.Turn(board, preview));
 		return null;
 	}
 
@@ -109,6 +154,7 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 
 	private void StartRequest(AdviceBoard board)
 	{
+		FallbackReason = null;
 		var input = board with { OpeningPlan = _strategy?.Current };
 		_current = input;
 		var request = new CancellationTokenSource();
@@ -120,7 +166,7 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 	private async Task RunAsync(AdviceBoard board, CancellationTokenSource request, CancellationToken token)
 	{
 		BattleAdvice? answer = null;
-		string failure = "未返回有效建议";
+		string? failure = null;
 		var elapsed = Stopwatch.StartNew();
 		try
 		{
@@ -145,44 +191,37 @@ internal sealed class AdviceSession(Func<AdviceBoard, CancellationToken, Task<Ba
 	private void ReportRequest(CancellationTokenSource request, AdviceBoard board)
 	{
 		if (report == null || !ReferenceEquals(_pending, request) || _latest == null) return;
-		report(AdviceSummary.Describe(board));
-		if (_preview) report(board.Round == 0 ? "已收到双方阵容，加载期间提前推理首招和本局策略。" :
-			"战报已结算，动画期间提前推理下一回合。");
-		if (board.OpeningPlan == null) report($"实时选招 Skill：{CodexBattleAdvisor.SkillName}（微端内置）");
-		report($"正在请求 AI 决定第 {board.Round + 1} 回合行动…");
+		report(AdviceSummary.Turn(board, _preview));
 	}
 
-	private void Complete(CancellationTokenSource request, AdviceBoard board, BattleAdvice? answer, string failure, TimeSpan elapsed)
+	private void Complete(CancellationTokenSource request, AdviceBoard board, BattleAdvice? answer, string? failure, TimeSpan elapsed)
 	{
 		if (!ReferenceEquals(_pending, request)) return;
 		_pending = null;
 		request.Dispose();
 		_current = board;
 		var current = _latest ?? board;
-		if (answer == null || !board.Allows(answer.Slot))
+		if (failure != null)
 		{
+			FallbackReason = Fallback.Failed;
 			if (_latest == null) return;
-			report?.Invoke($"AI {failure}（{elapsed.TotalSeconds:F1}秒），保留本地判断");
-			if (!_preview) failed?.Invoke();
+			report?.Invoke(new(AdviceKind.Warning, $"AI 调用失败  ·  {failure}  ·  {elapsed.TotalSeconds:F2} 秒"));
+			if (!_preview) (failed ?? refresh)();
 			return;
 		}
-		if (!current.StillLegal(board, answer.Slot))
+		if (answer == null || !current.StillLegal(board, answer.Slot))
 		{
+			FallbackReason = Fallback.Invalidated;
 			if (_latest == null) return;
-			report?.Invoke("当前PP、防控或保宠条件不支持该建议，采用本地判断");
+			report?.Invoke(new(AdviceKind.Warning, answer == null ? "AI 未返回有效建议" : "AI 选招未通过安全复核，已丢弃"));
 			if (!_preview) refresh();
 			return;
 		}
 		string? target = answer.Slot < 0 ? Array.Find(board.Mine, pet => pet.Index == -answer.Slot)?.SpeciesName : null;
 		_answer = answer with { FromCodex = true, SwitchName = target };
-		if (_preview)
-		{
-			if (_latest != null) report?.Invoke($"第 {board.Round + 1} 回合已预选（{elapsed.TotalSeconds:F1}秒）：{AdviceSummary.Choice(current, _answer)}。等待游戏允许点选。");
-			return;
-		}
 		if (_latest == null) return;
-		report?.Invoke($"AI 建议（{elapsed.TotalSeconds:F1}秒）：{AdviceSummary.Choice(current, _answer)}");
-		refresh();
+		report?.Invoke(AdviceSummary.Decision(current, _answer, _preview, elapsed));
+		if (!_preview) refresh();
 	}
 
 	public void Dispose()

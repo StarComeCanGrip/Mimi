@@ -15,6 +15,7 @@ public sealed partial class GameForm
     private string AssistantTabLabel(string name) => name switch
     {
         "AI推荐" when ApplicationStartup.GetConfig().UseCodexAdvice => "AI推荐 ✓",
+        "AI挂机" when _autoMatch != null => "停止挂机",
         "AI联动" when _adviceLink.Enabled => "停止联动",
         _ => ClientAppearanceSettings.B0j6xLJZHg(name)
     };
@@ -26,16 +27,18 @@ public sealed partial class GameForm
             tab.TabName is not ("加入社群" or "查询助手" or "外观助手" or "折叠顶栏") &&
             (!concise || tab.TabName is not ("改模助手" or "娱乐助手" or "回放助手")) &&
             (ClientFeaturePolicy.ModelReplacementEnabled || tab.TabName != "改模助手"));
-        return tabs.Append(new ToggleRegionLayout { TabName = "学习声明" })
+        var items = tabs.Append(new ToggleRegionLayout { TabName = "学习声明" })
             .Append(new ToggleRegionLayout { TabName = "致谢" })
             .Append(new ToggleRegionLayout { TabName = "AI推荐" })
             .Append(new ToggleRegionLayout { TabName = "AI联动" })
             .Append(new ToggleRegionLayout { TabName = "执行推荐" })
-            .Select((tab, index) => new ToggleRegionLayout
+            .Append(new ToggleRegionLayout { TabName = "AI挂机" }).ToArray();
+        int width = Math.Min(72, row.Width / items.Length);
+        return items.Select((tab, index) => new ToggleRegionLayout
             {
                 TabName = tab.TabName,
                 foOygTYYTL0 = tab.foOygTYYTL0,
-                qw3ygsFxW1V = new MxRect(index * 72, row.Y, 72, row.Height)
+                qw3ygsFxW1V = new MxRect(index * width, row.Y, width, row.Height)
             });
     }
 

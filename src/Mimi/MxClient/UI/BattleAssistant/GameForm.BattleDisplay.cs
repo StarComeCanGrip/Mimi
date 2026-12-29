@@ -76,7 +76,7 @@ public sealed partial class GameForm
 		var catalog = _battleWatcher?.Catalog;
 		var forecast = BattleForecast.Build(snapshot.State, catalog);
 		var local = BattleAdvisor.Recommend(snapshot.State, catalog, forecast);
-		if (!useModel) return local;
+		if (!useModel) return _adviceLink.Linked ? null : local;
 		_adviceBattleStart = snapshot.State.StartedAt;
 		if (_adviceLink.Linked && snapshot.State.MyActive is { Died: true } && local is { Slot: < 0 } &&
 			!snapshot.State.MySpirits.Any(pet => pet.Index != -local.Slot && BattleAdvisor.CanEnter(snapshot.State, pet)))
@@ -86,10 +86,18 @@ public sealed partial class GameForm
 		}
 		var providers = config.AdviceProviders!;
 		_adviceSession ??= new AdviceSession(providers.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
-			() => { SetStatus("AI 推荐不可用，仅使用本地判断"); RefreshBattleAdvice(); },
-			report: message => _adviceConsole?.Write(message), plan: providers.PlanAsync);
-		var answer = _adviceSession.Update(AdviceBoard.Capture(snapshot.State, catalog, local, forecast), snapshot.PreviewOnly);
-		return snapshot.PreviewOnly ? null : answer ?? local;
+			() => { SetStatus("AI 调用失败，请核对本回合建议"); RefreshBattleAdvice(); },
+			report: notice =>
+			{
+				if (notice.Kind == AdviceKind.Turn)
+				{
+					string mode = _autoMatch != null ? "AI挂机" : _adviceLink.Linked ? "AI联动" : "仅推荐";
+					notice = notice with { Text = $"{mode}  ·  {notice.Text}" };
+				}
+				_adviceConsole?.Write(notice);
+			}, plan: providers.PlanAsync);
+		return _adviceSession.UpdateForDisplay(AdviceBoard.Capture(snapshot.State, catalog, local, forecast),
+			snapshot.PreviewOnly, _adviceLink.Linked);
 	}
 
 	private void ApplyBattleSnapshot(BattleSnapshot snapshot)
@@ -179,7 +187,7 @@ public sealed partial class GameForm
 			if (_adviceBattleStart is { } start && (!snapshot.InBattle || state.Finished != 0 || state.StartedAt != start))
 			{
 				EndAdviceBattle();
-				_adviceConsole?.Write("本局推荐结束，等待下一场对战。");
+				_adviceConsole?.Write("等待下一场对战", AdviceKind.End);
 			}
 			_adviceSession?.ObserveState(snapshot);
 			if (!live && !snapshot.PreviewOnly) _adviceSession?.SuspendPresentation();
@@ -202,6 +210,7 @@ public sealed partial class GameForm
 			if (advice != null && config.UseCodexAdvice)
 			{
 				_shownAdvice = (snapshot, advice);
+				RecordAdviceAction(snapshot, advice, "shown");
 				if (_adviceLink.Linked && (advice.FromCodex || _adviceSession?.WaitingForModel != true))
 					QueueAdviceClick();
 			}

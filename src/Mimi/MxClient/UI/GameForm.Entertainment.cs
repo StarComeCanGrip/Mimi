@@ -49,6 +49,7 @@ public sealed partial class GameForm
 
     private void ResetMatchRetryForGameLoad()
     {
+        if (_autoMatch != null) StopAdviceLink("游戏重新加载，AI挂机已停止");
         _matchRetryGeneration++;
         _battleWatcher?.Tap.InvalidateMatchRetry();
         _flashHandlesLadderRetry = false;

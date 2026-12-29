@@ -5,7 +5,7 @@ namespace MxClient.Core.Combat;
 
 internal static class BattleMatchup
 {
-	internal static int? PerHitCap(SpiritState target) => target.MaxHp > 0 && target.Guards.Any(guard =>
+	internal static int? PerHitCap(SpiritState target) => FixedDamageForecast.Protected(target,3907) ? 200 : target.MaxHp > 0 && target.Guards.Any(guard =>
 		guard.Active && guard.SkillId == 3991 && (!guard.CountdownUnknown || guard.MinimumTurns > 0))
 		? target.MaxHp * 35 / 100 : null;
 

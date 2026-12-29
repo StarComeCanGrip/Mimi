@@ -2,7 +2,7 @@ using MxClient.Core.Combat;
 
 internal sealed partial class BattleSimulation
 {
-    private static bool Supported(int id) => id is 1401 or 2592 or 2397 or 2398 or 2399 or 3650 or 3651 or 3652 or 1768
+    private static bool Supported(int id) => id is 1952 or 1953 or 1955 or 1429 or 1401 or 2592 or 2397 or 2398 or 3650 or 3651 or 3652 or 1768
         or 3993 or 3994 or 3995 or 3996;
 
     private void Summon(int field,int turns)
@@ -26,7 +26,7 @@ internal sealed partial class BattleSimulation
     private void Heal(SpiritState p, int amount)
     {
         if (p.Died) return;
-        if (Fx(p).Reverse) { Damage(p,amount); log.Add("倒疗"); }
+        if (Fx(p).Reverse || Fx(p).Duel.Reverse>0) { Damage(p,amount); log.Add("倒疗"); }
         else p.Hp = (ushort)Math.Min(p.MaxHp,p.Hp+amount);
     }
 
@@ -37,6 +37,13 @@ internal sealed partial class BattleSimulation
         if (FixedDamageForecast.Protected(target,3993))
             amount = (element is 14 or 16) == (amount*2 >= target.MaxHp) ? amount*4/10 : amount-40;
         amount = Math.Max(1,amount);
+        if (FixedDamageForecast.Protected(target,3907) && amount>200)
+        {
+            amount=200;
+            Fx(target).Duel.Sat=Math.Min(10,Fx(target).Duel.Sat+1);
+        }
+        if (FixedDamageForecast.Protected(target,3817))
+            amount=amount*(100-VeilRules.Reduction(Math.Max(1,Fx(target).Duel.Uses)))/100;
         int absorbed = Math.Min(amount,target.Shield);
         target.Shield -= absorbed;
         int lost = Math.Min(target.Hp,amount-absorbed);
@@ -72,6 +79,7 @@ internal sealed partial class BattleSimulation
         var defender = catalog.Spirit(target.Id);
         double factor = (Fx(p).NeutralAttack ? 1 : Math.Pow(2,BattleMatchup.Relation(move.Property,defender,Field,false))) *
             AdviceField.PowerReduction(Field,defender,move.DamageType);
+        if (Fx(p).PierceTurns>0 && Fx(p).Pierced==move.Id) factor=Math.Min(1,factor);
         if (BattleMatchup.WeatherFactor(Field,move.Property)>0) factor *= Field == 1 ? 1.4 : 1.3;
         if (Fx(target).Electron > 0 && catalog.Spirit(p.Id)!.Features.Any(f => f is 4 or 17)) factor *= 1.25;
         if (p.CrystalExcited == true && move.Property is 4 or 17) bonus += 50;
@@ -79,6 +87,8 @@ internal sealed partial class BattleSimulation
         var range = BattleDamageCalculator.Power(p.Level,power,Stat(p,stat),Stat(target,stat+1),
             p.Stages[stat],target.Stages[stat+1],factor) ?? throw new InvalidOperationException("缺少威力面板");
         int hit = range.Min + (int)Math.Round((range.Max-range.Min)*line.Roll);
+        if (FixedDamageForecast.Protected(target,1952) && LunaRules.ProtectedFrom(catalog.Spirit(p.Id))) hit=hit*3/10;
+        if (Fx(target).Duel.Cover) hit=hit*65/100;
         Damage(target,hit,true,move.Property);
         if (!target.Died && FixedDamageForecast.Protected(target,2397))
         {
@@ -130,23 +140,6 @@ internal sealed partial class BattleSimulation
                 }
                 if (Field == VioletRules.Mist) { other.Extra = 3; target.ExtraPp = true; }
                 else { other.Mark = true; other.Reverse = true; }
-                break;
-            case 2399:
-                if (miss) break;
-                // Evaluate both timings explicitly. A newly generated shield is not guaranteed protection.
-                bool immune = VioletRules.TripleImmune(target,Field);
-                if (target.Id == 3300 && !other.HadShield && target.Shield > 0 && !line.NewShieldImmediate &&
-                    !target.FieldStatusKnown && !target.Guards.Any(g => g.Active) && Field != 12)
-                { immune = false; log.Add("按新盾尚未免控推演"); }
-                if (!immune) { other.Locked = 2; log.Add("下轮起禁锢2"); }
-                else if (!target.ImmuneDebuff && target.StageLockTurns == 0)
-                    for (int i=0;i<target.Stages.Length;i++) target.Stages[i] = Math.Min(0,target.Stages[i]);
-                bool hurtFirst = self.Hurt;
-                Power(p,target,move,hurtFirst ? 30 : 0);
-                for (int i=0;i<4;i++)
-                    if (catalog.Skill(target.SkillIds[i]) is { } skill)
-                        Change(target,i,-VioletRules.Delete(skill.PpMax,hurtFirst));
-                if (!hurtFirst && VioletRules.RecoverSlot(p) is int back) Change(p,back,2);
                 break;
             case 3650:
                 bool charged = p.CrystalExcited == true;

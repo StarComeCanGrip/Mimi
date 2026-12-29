@@ -37,9 +37,42 @@ internal static class Program
             AdviceReplay.Run(directory, args.ElementAtOrDefault(2));
             return;
         }
+        if (args[1] == "--advice-codex-replay")
+        {
+            string path = args.ElementAtOrDefault(2) ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Mimi", "BattleExperience");
+            int recent = args.Length > 3 ? int.Parse(args[3]) : 3;
+            int interval = args.Length > 4 ? int.Parse(args[4]) : 15;
+            AdviceReplay.RunCodexAsync(directory, path, recent, interval).GetAwaiter().GetResult();
+            return;
+        }
+        if (args[1] == "--deepseek-smoke")
+        {
+            BattleAdviceChecks.CheckDeepSeekSmoke(directory).GetAwaiter().GetResult();
+            return;
+        }
         if (args[1] == "--simulate")
         {
             BattleLab.Run(directory, args[2..]);
+            return;
+        }
+        if (args[1] == "--luna")
+        {
+            LunaMirror.Run(directory);
+            return;
+        }
+        if (args[1] == "--dis")
+        {
+            DisMirror.Run(directory, args[2..]);
+            return;
+        }
+        if (args[1] == "--veil")
+        {
+            VeilMirror.Run(directory,args[2..]);
+            return;
+        }
+        if (args[1] == "--troll")
+        {
+            TrollMirror.Run(directory, args[2..]);
             return;
         }
         if (args[1] == "--duel")

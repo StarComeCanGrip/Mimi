@@ -20,6 +20,9 @@ internal sealed partial class BattleSimulation
     {
         internal int Locked, Extra, Electron, Record, RecordedSkill, Confused, ExtraFloor, PriorityPenalty;
         internal bool HadShield, Dodge, Reverse, Mark, MatrixUsed, FullSoul, Hurt, Paralyzed, Ink, NeutralAttack;
+        internal DuelPet Duel;
+        internal bool Fear;
+        internal int Pierced, PierceTurns, MoonCharge;
         internal int LastSkill;
     }
 
@@ -72,6 +75,7 @@ internal sealed partial class BattleSimulation
         var p = Lead(mine);
         if (p.Died) throw new InvalidOperationException("前台已阵亡，请先补位");
         if (Fx(p).Locked > 0) return 0;
+        if (Fx(p).Duel.Repeat) return 1112;
         if (id == 0 && mine)
         {
             var advice = BattleAdvisor.Recommend(State,catalog) ?? throw new InvalidOperationException("本地无建议");
@@ -85,21 +89,20 @@ internal sealed partial class BattleSimulation
         }
         int slot = id is > 0 and <= ushort.MaxValue ? Array.IndexOf(p.SkillIds,(ushort)id) : -1;
         if (slot < 0 || p.KnownPpAt(slot) is not > 0) throw new ArgumentException($"技能 {id} 未携带、无PP或PP未知");
-        if (!Supported(id)) throw new NotSupportedException($"尚未实现技能 {id} {catalog.Skill((uint)id)?.Name}");
+        if (!Shared(id) && !Supported(id)) throw new NotSupportedException($"尚未实现技能 {id} {catalog.Skill((uint)id)?.Name}");
         return id;
     }
 
     private bool First(int a, int b)
     {
         if (State.ForcedMineFirst is bool forced) return forced;
-        int Priority(int id) => id == 0 ? -1 : id < 0 ? 8 : catalog.Skill((uint)id)!.Speed;
         int Speed(SpiritState pet)
         {
             int panel = pet.OwnPanelSpeed ?? BattlePetSpeeds.Maximum(pet,catalog) ??
                 throw new InvalidOperationException("同先手时没有速度数据");
             return BattlePetSpeeds.Effective(pet,panel).Low;
         }
-        int diff = Priority(a) - (a > 0 ? Fx(Mine).PriorityPenalty : 0) - Priority(b) + (b > 0 ? Fx(Rival).PriorityPenalty : 0);
+        int diff = Initiative(true,a) - (a > 0 ? Fx(Mine).PriorityPenalty : 0) - Initiative(false,b) + (b > 0 ? Fx(Rival).PriorityPenalty : 0);
         if (diff == 0) diff = Speed(Mine) - Speed(Rival);
         return diff == 0 ? line.MineWinsTie : Field == 7 ? diff < 0 : diff > 0;
     }
@@ -125,10 +128,13 @@ internal sealed partial class BattleSimulation
         var a = Choose(true,mine);
         var b = Choose(false,rival);
         foreach (var p in new[] { Mine, Rival }) { Fx(p).Hurt = false; Fx(p).Reverse = false; Fx(p).HadShield = p.Shield > 0; }
+        foreach(var pet in new[]{Mine,Rival})
+            if (FixedDamageForecast.Protected(pet,1952)) pet.Shield=Math.Max(150,pet.Shield);
         bool first = First(a,b);
         Fx(Mine).PriorityPenalty = Fx(Rival).PriorityPenalty = 0;
         Act(first, first ? a : b, first ? b : a, true);
         if (!Mine.Died && !Rival.Died) Act(!first, first ? b : a, first ? a : b, false);
+        FinishDuel();
         State.Round++;
         State.RivalHistory = b > 0 && originalRival == Rival && !Rival.Died
             ? State.RivalHistory.Observe(State.Round,Rival,Rival.Index,(uint)b,missed:rivalMissed) : default;
@@ -145,6 +151,10 @@ internal sealed partial class BattleSimulation
         var next = Team(mine).Single(p => p.Index == index);
         Fx(old).Mark = Fx(old).Dodge = false;
         Fx(old).Electron = 0;
+        Fx(old).Duel.Marks=Fx(old).Duel.Uses=Fx(old).Duel.Reverse=0;
+        Fx(old).PierceTurns=0;
+        old.TalentDisplayMarks.Remove("veil_fog");
+        old.TalentDisplayMarks.Remove("veil_blade");
         old.ExtraPp = Fx(old).Extra > 0;
         if (mine) State.MyActiveIndex = index; else State.RivalActiveIndex = index;
         if (next.Id == 3446 && next.TalentLevel > 0)
@@ -157,8 +167,9 @@ internal sealed partial class BattleSimulation
         var p = Lead(mine);
         var target = Lead(!mine);
         var fx = Fx(p);
-        if (id == 0) { fx.Locked--; log.Add(side+"禁锢停动"); return; }
+        if (id == 0) { fx.Locked--; fx.Duel.Repeat=false; log.Add(side+"禁锢停动"); return; }
         if (id < 0) { Switch(mine,-id); log.Add(side+"换"+(-id)); return; }
+        if (fx.Fear) { fx.Duel.Repeat=false; log.Add(side+"恐惧停动"); return; }
         if (fx.Paralyzed && line.Paralyzed?.Contains(turn) == true)
         { log.Add(side+"麻醉停动"); fx.Paralyzed = false; return; }
         fx.Paralyzed = false;
@@ -166,20 +177,21 @@ internal sealed partial class BattleSimulation
         int slot = Array.IndexOf(p.SkillIds,(ushort)id);
         int cost = 1 + (fx.Extra > 0 || fx.ExtraFloor > 0 && fx.Electron == 0 ? 1 : 0) + (fx.Electron > 0 ? 1 : 0);
         if (fx.ExtraFloor > 0) fx.ExtraFloor--;
-        Change(p,slot,-cost);
+        if (!fx.Duel.Repeat) Change(p,slot,-cost);
         if (fx.Extra > 0) fx.Extra--;
         if (fx.Electron > 0) fx.Electron--;
         p.ExtraPp = fx.Extra > 0 || fx.Electron > 0 || fx.ExtraFloor > 0;
         fx.Dodge = false;
         fx.LastSkill = id;
-        var rule = BattleAccuracy.Rule(move,p,target,Field,State,catalog);
+        var rule = BattleAccuracy.Rule(move,p,target,Field,State,catalog,first:first);
+        if (id==3908 && Fx(target).Duel.Marked) rule=HitRule.Guaranteed;
         bool dodge = Fx(target).Dodge && id is not (2397 or 3650);
         bool forcedMiss = (mine ? line.MissMine : line.MissRival)?.Contains(turn) == true;
         bool miss = !BattleAccuracy.Lands(rule,false,dodge && !(rule == HitRule.Conditional && line.ThroughDodge?.Contains(id) == true),forcedMiss);
         if (dodge && !miss) log.Add(rule == HitRule.Guaranteed ? "必中穿闪" : "按指定穿闪假设");
         if (!mine) rivalMissed = miss;
         log.Add(side + move.Name + (miss ? "未中" : ""));
-        var existing = p.Guards.Where(g => g.Active && !g.Permanent && g.SkillId != id).ToArray();
+        var existing = p.Guards.Where(g => g.Active && !g.Permanent && g.SkillId != id && g.SkillId is not (1952 or 1955 or 3817 or 3907)).ToArray();
         if (miss && BattleAccuracy.Lands(rule,true,dodge,forcedMiss)) log.Add("必中附效仍结算");
         if (fx.Ink && move.DamageType is 1 or 2)
         {
@@ -192,7 +204,24 @@ internal sealed partial class BattleSimulation
             }
             else target.Stages[3] = -2;
         }
-        Resolve(mine,p,target,move,opponent,first,miss);
+        if (id is 1952 or 1953 or 1955 or 1429) LunaMove(p,target,mine,move,first);
+        else if (Shared(id)) SharedMove(mine,p,target,move,opponent,first,miss);
+        else
+        {
+            Resolve(mine,p,target,move,opponent,first,miss);
+            if (Field==13 && catalog.Spirit(p.Id)!.Features.Contains(16)) Heal(p,80);
+            fx.Duel.Reverse=0;
+        }
+        if (Array.IndexOf(p.SkillIds,(ushort)1952) is >=0 and var lunar)
+        {
+            if (id==1952 || p.KnownPpAt(lunar)>0) fx.MoonCharge=0;
+            else if (++fx.MoonCharge>=3) { Change(p,lunar,1); fx.MoonCharge=0; log.Add("三动回圆月"); }
+        }
+        if (fx.PierceTurns>0)
+        {
+            if (fx.Pierced==id && move.DamageType is not (1 or 2)) Change(p,slot,-1);
+            fx.PierceTurns--;
+        }
         fx.NeutralAttack = false;
         if (!miss && move.DamageType is 1 or 2 && Fx(target).Dodge && !target.Died)
             OtherPp(target,2398,1);

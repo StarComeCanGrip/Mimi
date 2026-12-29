@@ -81,7 +81,7 @@ internal static class DualAdviceChecks
         Take(callbacks)();
         Check(!slow.Planning, "结束对局时停止全局推理");
         CheckTerminal(board);
-        Console.WriteLine("双路并发、策略更新、按状态取消、high 推理参数及两种外部终端协议通过。");
+        Console.WriteLine("双路并发、策略更新、按状态取消、分路推理参数及两种外部终端协议通过。");
     }
 
     private static void CheckTerminal(AdviceBoard board)
@@ -175,7 +175,14 @@ internal static class DualAdviceChecks
     {
         Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
         string input = Console.In.ReadToEnd();
-        Check(Environment.GetEnvironmentVariable("MIMI_REASONING_EFFORT") == "high", "外部终端应收到 high");
+        bool strategy = arg == "prompt";
+        if (arg.StartsWith("hang|", StringComparison.Ordinal))
+        {
+            using var request = JsonDocument.Parse(input);
+            strategy = request.RootElement.GetProperty("role").GetString() == "strategy";
+        }
+        string expectedEffort = strategy ? "low" : "medium";
+        Check(Environment.GetEnvironmentVariable("MIMI_REASONING_EFFORT") == expectedEffort, "外部终端收到对应推理强度");
         if (arg.StartsWith("hang|",StringComparison.Ordinal))
         {
             File.WriteAllText(arg[5..],Environment.ProcessId.ToString());
@@ -191,7 +198,7 @@ internal static class DualAdviceChecks
         using var json = JsonDocument.Parse(input);
         var root = json.RootElement;
         Check(arg == "参数 含空格" && root.GetProperty("version").GetInt32() == 1 &&
-            root.GetProperty("reasoningEffort").GetString() == "high" &&
+            root.GetProperty("reasoningEffort").GetString() == "medium" &&
             root.GetProperty("role").GetString() == "turn" &&
             root.GetProperty("context").GetProperty("MirrorPairs").GetArrayLength() == 1 &&
             root.GetProperty("schema").GetProperty("properties").GetProperty("slot").GetProperty("enum")[0].GetInt32() == 1,

@@ -10,6 +10,8 @@ public sealed partial class GameForm
 {
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
+        TryReleaseWindowResource(DisposeAutoMatch);
+        TryReleaseWindowResource(StopAdviceClock);
         _linkWatcher = null;
         _adviceLink.Stop();
         _adviceGate.CancelReservation();
