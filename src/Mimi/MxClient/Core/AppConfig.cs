@@ -298,10 +298,10 @@ public sealed partial class AppConfig
 	public bool AutoExtractBattleExperience { get; set; } = true;
 
 	[JsonIgnore]
-	internal Combat.AdviceProviders? AdviceProviders { get; set; }
+	internal Combat.AdviceProviders? AdviceProviders { get; set; } = Combat.AdviceProviders.ZeroOnly;
 
 	[JsonIgnore]
-	public bool UseCodexAdvice => AdviceProviders != null;
+	public bool UseCodexAdvice => ShowBattleAdvice && AdviceProviders != null;
 
 	public bool MarkStages { get; set; }
 

@@ -129,20 +129,15 @@ internal static class Program
         var imported = Record("accounts/42/imported");
         var unrelated = Record("20261130", "notes.jsonl");
         var storage = T("Recovered.ReplayAccountStorage");
-        bool Clean(string? activePath) => (bool)Invoke(storage.GetMethod("DeleteExpiredRecordings", All)!,
-            null, root, today, activePath)!;
         string[] Visible(bool imports) => ((IEnumerable<FileInfo>)Invoke(storage.GetMethod("AccountFilesForDay", All)!,
             null, root, 42u, today, imports)!).Select(file => file.FullName).ToArray();
         if (!Visible(true).ToHashSet().SetEquals(new[] { current, imported }) || !Visible(false).SequenceEqual(new[] { current }))
             throw new Exception("Incorrect daily list or history.");
-        using (File.OpenRead(locked))
-        {
-            if (Clean(active) || File.Exists(old) || File.Exists(legacy) || !File.Exists(active) || !File.Exists(locked))
-                throw new Exception("Expired, locked or active replay handled incorrectly.");
-        }
-        if (!Clean(null) || File.Exists(locked) || File.Exists(active) ||
-            !new[] { current, imported, unrelated }.All(File.Exists))
-            throw new Exception("Retry or preserved recordings handled incorrectly.");
+        var all = ((IEnumerable<FileInfo>)Invoke(storage.GetMethod("EnumerateAccountFiles", All)!, null, root, 42u)!)
+            .Select(file => file.FullName).ToHashSet();
+        if (!all.SetEquals(new[] { current, old, active, imported }) ||
+            !new[] { old, legacy, active, locked, current, imported, unrelated }.All(File.Exists))
+            throw new Exception("Local history must include older recordings and isolate accounts.");
     }
 
     private static void CheckRecords()

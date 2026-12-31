@@ -97,7 +97,7 @@ def main():
         run('VideoPublicationChecks', assemblies[1])
         run('RecordingPolicyChecks', assemblies[1])
         run('RecordingStorageChecks', assemblies[1], '--merge')
-        run('RoutineCleanupChecks', ROOT / 'src/Mimi/MxClient/UI/GameForm.BattleRoutines.cs')
+        run('RoutineCleanupChecks', ROOT / 'src/Mimi/MxClient/UI/Automation/GameForm.BattleRoutines.cs')
         run('HoverAnimationChecks', assemblies[1])
         run('PpMigrationChecks', *assemblies, *records)
         for path in assemblies:

@@ -34,3 +34,18 @@ tests/**/obj/
 .codex/
 skills-full*.json
 **/BattleExperience/
+
+# Local model weights and training outputs
+*.net
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.weights
+*.py[cod]
+__pycache__/
+*.obj
+/.tmp-latency-probe/
+/--check
+/--check.*.png

@@ -76,7 +76,7 @@ static List<Observation> Exercise(Assembly assembly)
     Call("Guard", 1u, 9, 9);
     Call("DelayNotice", 1u, 1);
     Call("Note", "本局备注");
-    Read("compact round, guard deduplication, delay and note order", true,
+    Read("compact round, guard deduplication, delay and note order", true, 
     [
         "===Round:1===",
         "[防控] 我方 2  ｜  对方 0",
@@ -106,7 +106,7 @@ static List<Observation> Exercise(Assembly assembly)
     Entry(true, 1, 2, 2);
     Entry(false, 1, 2, 2);
     Entry(true, 0, 3, 2);
-    Read("verbose guard and valid entries in order", true,
+    Read("verbose guard and valid entries in order", true, 
     [
         "[Round-2] [防控] 我方 3  ｜  对方 4",
         "[Round-2] 我方1宠切换为2宠“#2”。",
@@ -135,7 +135,7 @@ static List<Observation> Exercise(Assembly assembly)
     Set(broadcast, "ShowExtras", false);
     Call("DelayNotice", 4u, 1);
     Call("DelayNotice", 4u, 2);
-    Read("compact display restored with one heading and two notices", true,
+    Read("compact display restored with one heading and two notices", true, 
     [
         "===Round:4===",
         "[卡秒] 检测到对方卡秒（本局第 1 次）",

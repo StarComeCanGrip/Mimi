@@ -7,18 +7,34 @@ namespace MxClient.UI;
 
 public sealed partial class GameForm
 {
+	private AiAssistantPanel CreateAiAssistant() =>
+		new(SetStatus, () => ExecuteAdvice(false), ToggleAdviceLink, ToggleAutoMatch, OpenCancanLocalDuel)
+		{
+			TrainBag = OpenBagTraining,
+			Bounds = fwi77cqedO(new Rectangle(0, 612, 959, 133)),
+			Visible = false,
+			AdviceModeChanged = () =>
+			{
+				ResetAdviceConsole();
+				RefreshAiControls();
+				RefreshBattleAdvice();
+			}
+		};
+
+	private void RefreshAiControls()
+	{
+		_aiAssistantPanel.SetAutomation(_adviceLink.Enabled, _autoMatch != null);
+		if (_workspaceButtons.TryGetValue("AI助手", out var button))
+			button.Text = AssistantTabLabel("AI助手");
+		rQSUAayTSL.CckDyTrlav();
+	}
+
 	private BattleAssistantPanel CreateBattleAssistant()
 	{
 		return new BattleAssistantPanel(SetStatus, gkk3YJs1oG, HqE3n3KuQJ, rjDaKCheOG, KUnn4ATKnb, GetMatchEvidence, SubmitManualEntry, GetEmergencyPets, SubmitManualSkill, w613GRvCGl, ORw7DfVFIY)
 		{
 			Bounds = fwi77cqedO(new Rectangle(0, 612, 959, 133)),
 			Visible = false,
-			AdviceModeChanged = () =>
-			{
-				ResetAdviceConsole();
-				rQSUAayTSL.CckDyTrlav();
-				RefreshBattleAdvice();
-			},
 			AntiBanChanged = OnAntiBanChanged,
 			BlockListAvoidanceChanged = OnBlockListAvoidanceChanged,
 			CardProbeChanged = OnCardProbeChanged,

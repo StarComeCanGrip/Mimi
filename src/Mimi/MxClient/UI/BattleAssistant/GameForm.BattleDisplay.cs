@@ -30,11 +30,13 @@ public sealed partial class GameForm
 	private AdviceSession? _adviceSession;
 	private AdviceConsole? _adviceConsole;
 	private DateTime? _adviceBattleStart;
+	private ZeroSearch? _winEstimator;
 
 	private void EndAdviceBattle()
 	{
 		_adviceSession?.Dispose();
 		_adviceSession = null;
+		_winEstimator = null;
 		_adviceBattleStart = null;
 	}
 
@@ -75,18 +77,21 @@ public sealed partial class GameForm
 		}
 		var catalog = _battleWatcher?.Catalog;
 		var forecast = BattleForecast.Build(snapshot.State, catalog);
-		var local = BattleAdvisor.Recommend(snapshot.State, catalog, forecast);
+		// Zero owns the entire decision, including replacement and preview.
+		// A missing local suggestion also disables the session's timeout fallback.
+		var local = useModel && config.AdviceProviders?.LocalZero == true
+			? null : BattleAdvisor.Recommend(snapshot.State, catalog, forecast);
 		if (!useModel) return _adviceLink.Linked ? null : local;
 		_adviceBattleStart = snapshot.State.StartedAt;
 		if (_adviceLink.Linked && snapshot.State.MyActive is { Died: true } && local is { Slot: < 0 } &&
 			!snapshot.State.MySpirits.Any(pet => pet.Index != -local.Slot && BattleAdvisor.CanEnter(snapshot.State, pet)))
 		{
 			_adviceSession?.Pause();
-			return local;
+			return snapshot.PreviewOnly ? null : local;
 		}
 		var providers = config.AdviceProviders!;
 		_adviceSession ??= new AdviceSession(providers.DecideAsync, action => BeginInvoke(action), RefreshBattleAdvice,
-			() => { SetStatus("AI 调用失败，请核对本回合建议"); RefreshBattleAdvice(); },
+			() => { SetStatus(providers.LocalSearch ? "本地推演不可用，请核对本回合建议" : "AI 调用失败，请核对本回合建议"); RefreshBattleAdvice(); },
 			report: notice =>
 			{
 				if (notice.Kind == AdviceKind.Turn)
@@ -95,8 +100,11 @@ public sealed partial class GameForm
 					notice = notice with { Text = $"{mode}  ·  {notice.Text}" };
 				}
 				_adviceConsole?.Write(notice);
-			}, plan: providers.PlanAsync);
-		return _adviceSession.UpdateForDisplay(AdviceBoard.Capture(snapshot.State, catalog, local, forecast),
+			}, plan: providers.LocalSearch ? null : providers.PlanAsync);
+        var board = AdviceBoard.Capture(snapshot.State, catalog, local, forecast);
+        if (providers.LocalSearch && catalog != null)
+            board = board with { Simulation = new LocalBattleInput(snapshot.State, catalog) };
+        return _adviceSession.UpdateForDisplay(board,
 			snapshot.PreviewOnly, _adviceLink.Linked);
 	}
 
@@ -106,6 +114,7 @@ public sealed partial class GameForm
 		{
 			if (SnapshotMode || IsDisposed) return;
 			_lastBattleSnapshot = snapshot;
+			ReportReplacement(snapshot);
 			if (snapshot.Phase == DecisionPhase.Loading) UpdateFrostSwordSkillOverlay(snapshot);
 			if (_battleWatcher != null)
 			{
@@ -194,7 +203,14 @@ public sealed partial class GameForm
 			var advice = snapshot.InBattle && state.Finished == 0 && (live || snapshot.PreviewOnly) ? GetBattleAdvice(snapshot, config) : null;
 			_adviceGate.ObserveRecommendation(advice);
 			if (live && !snapshot.PreviewOnly) _battleWatcher?.ShowDecision(snapshot, advice);
-			if (!live || (!showMarks && advice == null && (_frostSwordSkillOverlay == null || _frostSwordSkillOverlay.Host != host)))
+			BattleWinEstimate? winEstimate = null;
+			if (live && config.ShowBattleAdvice && config.AdviceProviders?.LocalZero == true &&
+				_battleWatcher is { InBattle: true, ReplayActive: false, Catalog: { } liveCatalog })
+			{
+				try { winEstimate = (_winEstimator ??= new ZeroSearch(liveCatalog)).EstimateLive(snapshot); }
+				catch (Exception error) { qtOILAAUid("win estimate failed: " + error.Message); }
+			}
+			if (!live || (!showMarks && advice == null && winEstimate == null && (_frostSwordSkillOverlay == null || _frostSwordSkillOverlay.Host != host)))
 			{
 				_frostSwordSkillOverlay?.Dispose();
 				_frostSwordSkillOverlay = null;
@@ -206,7 +222,7 @@ public sealed partial class GameForm
 				_frostSwordSkillOverlay = new MxClient.UI.Controls.BattleSkillEffectOverlay(host);
 			}
 			_frostSwordSkillOverlay.UpdatePresentation(state, showXiaoyu, showEnergy, showDew, showSword, showDragon, advice,
-				config.ShowBattleAdvice ? _battleWatcher?.Catalog : null);
+				config.ShowBattleAdvice ? _battleWatcher?.Catalog : null, winEstimate);
 			if (advice != null && config.UseCodexAdvice)
 			{
 				_shownAdvice = (snapshot, advice);

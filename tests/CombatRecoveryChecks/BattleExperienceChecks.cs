@@ -59,7 +59,10 @@ internal static class BattleExperienceChecks
         Check(CombatRound.ReceiveReport(model, rules, broadcast, first, null, null), "真实回合结算失败");
         var change = new ReplaceSpirit { Id = model.RivalUin, OldIndex = 1, NewIndex = 2, CanCombat = 1 };
         CombatRound.Switch(model, rules, broadcast, change, null);
+        var switchTail=state.SimHistory;
         CombatRound.Switch(model, rules, broadcast, change, null);
+        Check(switchTail is {Mine:false,Actor:1,Move:-2} && state.SimHistory==switchTail,
+            "重复换宠通知只记一次离场");
         var next = new FightResult { Round = 2, CombatResInfo = new CombatResultInfo() };
         void Add(uint owner, byte type, uint skill) => next.Blocks.Add(new FightBlock(0, FightBlockKind.Attack,
             new AttackResInfo { OffenseId = owner, OffenseIndex = 1, SkillType = type, SkillId = skill, IsShaut = true }));
@@ -123,6 +126,30 @@ internal static class BattleExperienceChecks
         Check(win is { Winner: "Mine", Outcome: "Win", Steps.Length: 0 }, "胜局学习我方且不串局");
         Check(Start()!.Finish(17, 3) is { Winner: null, Outcome: "Escape" } && Start()!.Finish(17, 9) is { Winner: null, Outcome: "Unknown" }, "逃跑和未知结算不能当成胜负");
 
+        var beforeExpel=ExperienceBoard.Capture(state);
+        var forced=new FightResult {Round=1, CombatResInfo=new CombatResultInfo {CanCombat=1}};
+        void Report(uint owner,byte index,byte type,uint id,byte target) =>
+            forced.Blocks.Add(new FightBlock(0,FightBlockKind.Attack,new AttackResInfo {
+                OffenseId=owner, OffenseIndex=index, SkillType=type, SkillId=id,
+                DefenseId=owner==model.MyUin?model.RivalUin:model.MyUin, DefenseIndex=target }));
+        Report(model.MyUin,1,1,1457,1);
+        Report(model.RivalUin,1,2,2,1);
+        CombatRound.Settle(model,rules,broadcast,forced,null,null);
+        var afterExpel=ExperienceBoard.Capture(state);
+        var expelled=state.SimHistory;
+        Check(state.RivalActiveIndex==2 && expelled is {Mine:false,Actor:1,Move:-2,Target:1,
+            Previous:{Mine:true,Move:1457,Target:1}},"仅结算帧驱逐，先记旅途再记目标退场");
+        CombatRound.Switch(model,rules,broadcast,change,null);
+        Check(state.SimHistory==expelled,"结算后换宠回显不重复记退场");
+        foreach(var actions in new ExperienceAction[][] {[],[new("Rival",1,"Switch",2,SwitchTo:2)]})
+            Check(BattleSimulation.RecordedEvents([new(1,beforeExpel,actions,afterExpel)]) is
+                {Mine:false,Actor:1,Move:-2,Target:1,Previous:null},"回放用最终阵位补漏，已记退场不重复");
+        forced=new FightResult {Round=2, CombatResInfo=new CombatResultInfo {CanCombat=1}};
+        Report(model.RivalUin,1,2,2,1);
+        Report(model.MyUin,1,1,3998,2);
+        CombatRound.Settle(model,rules,broadcast,forced,null,null);
+        Check(state.SimHistory is {Mine:true,Target:2,Move:3998} && state.SimHistory.Previous==expelled,
+            "显式通知后重复换宠帧不污染下一招目标");
         var directory = Directory.CreateTempSubdirectory("MimiExperience-");
         try
         {

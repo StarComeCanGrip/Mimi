@@ -46,9 +46,40 @@ internal static class MatchupThreatChecks
         CheckViolet(catalog);
         CheckWeather(catalog);
         CheckFieldEffects(catalog);
+        CheckControlImmunityProjection();
         CheckReferences(catalog);
         CheckForum(catalog);
         Console.WriteLine($"通用威胁、双控边界、两回合退出与专精路由 {checks} 项通过。");
+    }
+
+    private static void CheckControlImmunityProjection()
+    {
+        var lead = Pet(1, 108, 500, 19);
+        lead.FieldStatusKnown = true;
+        lead.ImmuneStatus = (ushort)(0x8000 | (1 << 7));
+        lead.ImmuneDebuff = true;
+        lead.ImmuneExpel = true;
+        var knownNone = Pet(2, 109, 500, 19);
+        knownNone.FieldStatusKnown = true;
+        var unknown = Pet(3, 110, 500, 19);
+        var state = State(lead, Pet(1, 111, 500, 19));
+        state.MySpirits.Add(knownNone);
+        state.MySpirits.Add(unknown);
+        var board = AdviceBoard.Capture(state, null, null);
+        using var payload = JsonDocument.Parse(CodexBattleAdvisor.Prompt(board, envelope: true));
+        var pets = payload.RootElement.GetProperty("context").GetProperty("Battle").GetProperty("Mine");
+        var projectedLead = pets[0];
+        Check(projectedLead.GetProperty("StatusImmunityKnown").GetBoolean() &&
+            projectedLead.GetProperty("ImmuneAllAbnormal").GetBoolean() &&
+            projectedLead.GetProperty("ImmuneStatusIds").GetString() == "8" &&
+            projectedLead.GetProperty("ImmuneDebuff").GetBoolean() && projectedLead.GetProperty("ImmuneExpel").GetBoolean(),
+            "AI 直接收到前台宠物已确认的逐项免疫、全异常免疫、免负面和免驱逐");
+        Check(pets[1].GetProperty("StatusImmunityKnown").GetBoolean() &&
+            pets[1].GetProperty("ImmuneStatusIds").GetString() == "",
+            "已确认无逐项免疫与未知免疫状态可区分");
+        Check(!pets[2].GetProperty("StatusImmunityKnown").GetBoolean() &&
+            !pets[2].TryGetProperty("ImmuneStatusIds", out _),
+            "场下宠物免疫未采集时不会误报为已确认不免疫");
     }
 
     private static void CheckUniversalPoem(CombatCatalog catalog)

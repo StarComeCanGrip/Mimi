@@ -53,6 +53,23 @@ py -3.13 -X utf8 "$dir/entry_report.py"
 - `repeat.csv` 使用新随机种子复测，`leads.csv` 用相同复测对手替换冠军首发，`elite.csv` 仅打前十六个方案，每个方案 600 局，包含镜像。`validation.csv` 保存复测对手和种子。`win.csv` 和 `loss.csv` 是样例，负数动作表示换入的宠物编号，选定动作可能被打断。
 - `first_moves.csv` 将第一名的首招逐一固定，对所有敌方首发各跑 5,125 局。动作 0 指自动选招。统计的是同一批对手、同一批随机种子下的整局胜率。
 
+## 毒后长回合专项
+
+在根目录使用已有的 `artifacts/League/data.h`、`depth.txt` 和六回合 `matrix.txt`。重新生成先验时按文首运行 prepare 和 league。专项在 CPU 上运行。
+
+```powershell
+$dir = 'tests/CombatRecoveryChecks/Simulation/League'
+& "$dir/build.cmd" teams
+& artifacts/League/teams.exe suo
+& "$dir/build.cmd" suo
+& artifacts/League/suo.exe suo
+& artifacts/League/suo.exe suo dec29
+& artifacts/League/suo.exe suo dec29r5
+py -3.13 -X utf8 "$dir/suo_report.py"
+```
+
+输出 `artifacts/League/毒后长回合对位.md` 和四份 `queen_suo*.csv`。study 0 为娑儿、1 为后排资源对照、2 为恶豹、3 为毒后内战。mask 的 1、2、4 位权分别表示我方恶豹、敌方恶豹、敌方毒后已倒。guard 对娑儿为 0 无保护、1 瘴满雾、2 萌生枝，对恶豹的 1 表示已有孤爪和蓄力。n 后均为各组累计值，turns 为所有对局的回合数之和，duel 仅统计第一次碰面。脚本和面板见 `queen_suo.h`，今日两套面板按技能编号映射槽位，复跑不需要读取私人记录。
+
 ## 适用边界
 
 `teams.exe pivots` 让对方在六回合对位估值低于 -200 时将换宠带来的对位改善权重翻倍，刚换上且未行动时除外。用与独立复测相同的对手和种子测试决赛队与毒后专项候选的并集，输出 `pivots.csv`。这是换宠策略的敏感性测试。

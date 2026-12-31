@@ -35,9 +35,18 @@ internal static class BattleAdviceChecks
         var board = AdviceBoard.Capture(state, catalog, BattleAdvisor.Recommend(state, catalog));
         if (followUp) board = board with { OpeningPlan = "巨魔先保免控，能安全出手就浴火压血；对位变化再调整", Round = 3 };
         var prompt = CodexBattleAdvisor.Prompt(board);
+        int auditStart = prompt.IndexOf("Reusable matchup knowledge and rules:\n", StringComparison.Ordinal) + "Reusable matchup knowledge and rules:\n".Length;
+        using (var auditJson = System.Text.Json.JsonDocument.Parse(prompt[auditStart..]))
+        {
+            var audit = auditJson.RootElement.GetProperty("DecisionAudit");
+            int count = audit.GetProperty("Candidates").GetArrayLength();
+            Check(count is >= 2 and <= 4 && audit.GetProperty("Rule").GetString()!.Contains("GuaranteedFinisher=true") &&
+                audit.GetProperty("Current").TryGetProperty("GuaranteedFinisherSlot", out _),
+                "候选表由本地估值生成并显式区分必杀线");
+        }
         Check(prompt.Contains("巨魔对柴可") && prompt.Contains("疾风回防"), "测速局面必须包含双方路线");
         using (var turnEnvelope = System.Text.Json.JsonDocument.Parse(CodexBattleAdvisor.Prompt(board, envelope: true)))
-            Check(turnEnvelope.RootElement.GetProperty("reasoningEffort").GetString() == "medium", "real-time turn uses medium reasoning");
+            Check(turnEnvelope.RootElement.GetProperty("reasoningEffort").GetString() == "high", "real-time turn uses high reasoning");
         using (var strategyEnvelope = System.Text.Json.JsonDocument.Parse(CodexBattleAdvisor.Prompt(board, strategy: true, envelope: true)))
             Check(strategyEnvelope.RootElement.GetProperty("reasoningEffort").GetString() == "low", "background strategy uses low reasoning");
         var times = new double[100];
@@ -305,7 +314,9 @@ internal static class BattleAdviceChecks
     {
         var catalog = CombatCatalog.Load(Path.Combine(directory, "data"));
         int matches = 0, replacements = 0, singles = 0;
-        foreach (string file in Directory.EnumerateFiles(records, "*.json"))
+        bool singleMatch = File.Exists(records);
+        IEnumerable<string> paths = singleMatch ? [records] : Directory.EnumerateFiles(records, "*.json");
+        foreach (string file in paths)
         {
             using var stream = File.OpenRead(file);
             var match = System.Text.Json.JsonSerializer.Deserialize<BattleExperience>(stream)!;
@@ -314,16 +325,32 @@ internal static class BattleAdviceChecks
             {
                 if (!step.Actions.Any(action => action is { Side: "Mine", Kind: "Switch" }) ||
                     step.Before.Mine.SingleOrDefault(pet => pet.Active) is not { Hp: 0, MaxHp: > 0 } fallen) continue;
-                var state = new CombatModel().State;
+                var state = BattleLab.RestoreTurn(match, Array.IndexOf(match.Steps, step));
                 state.Bar = CombatBar.From(1);
-                state.MyActiveIndex = fallen.Index;
-                state.RivalActiveIndex = step.Before.Rival.Single(pet => pet.Active).Index;
-                state.MySpirits.AddRange(step.Before.Mine.Select(pet => Restore(pet, state.Round)));
-                state.RivalSpirits.AddRange(step.Before.Rival.Select(pet => Restore(pet, state.Round)));
-                var snapshot = new BattleSnapshot { InBattle = true, State = state, Phase = DecisionPhase.Animation };
+                var preview = new BattleSnapshot { InBattle = true, State = state, Phase = DecisionPhase.Animation };
+                var snapshot = new BattleSnapshot { InBattle = true, State = state, Phase = DecisionPhase.Ready, DecisionOpenedAtMs = 1000 };
                 var choice = BattleAdvisor.Recommend(state, catalog);
+                if (singleMatch)
+                {
+                    var board = AdviceBoard.Capture(state, catalog, choice) with { Simulation = new(state, catalog) };
+                    if (board.AllowedSwitches.Length > 1)
+                        choice = AdviceProviders.ZeroOnly.DecideAsync(board, default).GetAwaiter().GetResult();
+                    Check(choice != null && board.StillLegal(board, choice), "补位搜索结果必须通过复核");
+                    Console.WriteLine($"R{step.Round} 选{-choice!.Slot}号 · {choice.Reason}");
+                }
+                Check(BattleAdvisor.CanPlan(preview) && !BattleAdvisor.CanChoose(preview), "历史补位先预选，等待开放");
+                int revisionlessClicks = 0;
+                var revisionless = new AdviceActionGate().TryClick(snapshot, choice, false, 0, action =>
+                {
+                    if (!action.Replacement) throw new InvalidOperationException("阵亡补位被解析为主动技能");
+                    revisionlessClicks++;
+                    return CombatBarClickResult.Clicked;
+                });
+                Check(revisionless == CombatBarClickResult.Clicked && revisionlessClicks == 1,
+                    "强制补位不因操作栏没有普通回合修订号而丢失建议");
                 var gate = new AdviceActionGate();
                 var actions = new List<AdviceAction>();
+                gate.TryClick(preview, choice, false, 1, _ => throw new InvalidOperationException("动画期间误提交"));
                 foreach (int revision in new[] { 1, 1, 2, 2, 3 })
                     gate.TryClick(snapshot, choice, false, revision, action =>
                     {
@@ -350,14 +377,7 @@ internal static class BattleAdviceChecks
         Codex.Load(data);
         using var stream = File.OpenRead(record);
         var match = System.Text.Json.JsonSerializer.Deserialize<BattleExperience>(stream)!;
-        var step = match.Steps[position - 1];
-        var state = RestorePosition(step);
-        foreach (var prior in match.Steps.Take(position - 1).Where(s => s.Round == state.Round))
-        {
-            if (prior.Actions.Any(a => a.Side == "Rival" && a.Kind == "Switch")) state.RivalHistory = default;
-            else if (prior.Actions.FirstOrDefault(a => a.Side == "Rival" && a.Kind == "Skill" && a.Skill == 2398) is { } cold)
-                state.RivalHistory = AdviceReplay.ObserveCommand(state.RivalHistory, prior, state.RivalActive!, cold);
-        }
+        var (step, state) = AdviceReplay.Positions(match).ElementAt(position - 1);
         var board = AdviceBoard.Capture(state, catalog, null);
         var local = BattleAdvisor.Recommend(state, catalog, board.Forecast);
         if (local != null) Console.Error.WriteLine($"R{step.Round} 本地：{AdviceSummary.Choice(board, local)}");
@@ -369,6 +389,8 @@ internal static class BattleAdviceChecks
         var state = new CombatModel().State;
         state.Bar = CombatBar.From(17);
         state.Round = step.Round - 1;
+        state.MyGuardianStats = step.Before.Mine.FirstOrDefault()?.Guardian;
+        state.RivalGuardianStats = step.Before.Rival.FirstOrDefault()?.Guardian;
         state.MyLingYa = step.Before.MyBud;
         state.RivalLingYa = step.Before.RivalBud;
         state.WeatherId = step.Before.Weather;
@@ -408,8 +430,8 @@ internal static class BattleAdviceChecks
         var spirit = new SpiritState
         {
             Index = pet.Index, Id = pet.Species, Hp = pet.Hp, MaxHp = pet.MaxHp, Shield = pet.Shield,
-            Level = (byte)pet.Level, TalentId = pet.TalentId, TalentLevel = pet.TalentLevel,
-            ImmuneStatus = pet.ImmuneStatus, FieldStatusKnown = pet.ImmuneStatus != 0, OwnPanelSpeed = pet.PanelSpeed, OwnStats = pet.Panel, CrystalExcited = pet.CrystalExcited,
+            Level = (byte)pet.Level, Affiliation = pet.Affiliation, Sex = pet.Sex, Closeness = pet.Closeness, TalentId = pet.TalentId, TalentLevel = pet.TalentLevel,
+            ImmuneStatus = pet.ImmuneStatus, FieldStatusKnown = pet.StatusImmunityKnown || pet.ImmuneStatus != 0, OwnPanelSpeed = pet.PanelSpeed, OwnStats = pet.Panel, CrystalExcited = pet.CrystalExcited,
             PowerBonus = pet.PowerBonus, HealingRate = pet.HealingRate, ExtraPp = pet.ExtraPp,
             ImmuneDebuff = pet.ImmuneDebuff, ImmuneExpel = pet.ImmuneExpel, SealTurns = pet.SealTurns,
             StageLockTurns = pet.StageLockTurns, Chorus = pet.Chorus, Melody = pet.Melody, Charmed = pet.Charmed,
@@ -419,9 +441,21 @@ internal static class BattleAdviceChecks
             LingNengCount = pet.EnergyCount, LingLu = pet.Dew, DaiShanExpelUsed = pet.ExpelUsed,
             Eagle = pet.Eagle, ControlledFaintRound = pet.ControlledFaintRound
         };
+        pet.Gear?.Restore(spirit);
         foreach (string mark in (pet.Growth ?? "").Split('，', StringSplitOptions.TrimEntries))
         {
-            if (mark == "协奏（推算）") spirit.OrpheusStates = OrpheusMechanics.ConcertoState;
+            if (mark is "雾灵" or "雾灵（推算）") spirit.TalentDisplayMarks["veil_fog"]=new("veil_fog","雾灵",null,true,"雾灵");
+            else if (mark is "仗剑" or "仗剑（推算）") spirit.TalentDisplayMarks["veil_blade"]=new("veil_blade","仗剑",null,true,"仗剑");
+            else if (mark.StartsWith("狡黠")) spirit.TalentDisplayMarks["field-resource/sly"]=new("sly_layers","狡黠",null,true,mark);
+            else if (mark.StartsWith("共鸣") || mark.StartsWith("狩猎") || mark.StartsWith("青蚨"))
+            {
+                var key=mark[..2] switch {"共鸣"=>"crane_resonance","狩猎"=>"crane_hunt",_=>"coins"};
+                var value=mark[2..].TrimStart().Split('/',' ','·')[0];
+                if(int.TryParse(value,out _))spirit.TalentDisplayMarks[key]=new(key,mark,value,false,mark);
+            }
+            else if (mark == "写生") spirit.TalentDisplayMarks["morpheus_sketch"]=new("morpheus_sketch",mark,null,false,mark);
+            else if (mark == "着色") spirit.TalentDisplayMarks["morpheus_color"]=new("morpheus_color",mark,null,false,mark);
+            else if (mark == "协奏（推算）") spirit.OrpheusStates = OrpheusMechanics.ConcertoState;
             else if (mark.StartsWith("电子1层", StringComparison.Ordinal))
                 spirit.TalentDisplayMarks["timed-target/crystal_electron"] =
                     new TalentDisplayMark("crystal_electron", "电子", "1", false, mark);
@@ -434,6 +468,18 @@ internal static class BattleAdviceChecks
             else if (mark is ['刻', '角', '续', '段', '预', '计', '余', >= '1' and <= '9', '回', '合'])
                 spirit.OrpheusEchoEndRound = round + (uint)(mark[7] - '0');
         }
+        if(pet.RuinQi is int ash)spirit.RuinQi=Math.Clamp(ash,0,10);
+        if(pet.QingFu is int coins)spirit.QingFu=Math.Clamp(coins,0,4);
+        spirit.Youling=pet.Youling;
+        spirit.DeerMarker=pet.DeerMarker;
+        if(pet.QingFuCollections is int count){spirit.BloodKey="qingfu";spirit.BloodCount=Math.Clamp(count,0,6);}
+        if(pet.DouQi is int fighting)spirit.DouQi=Math.Clamp(fighting,0,100);
+        spirit.Demon=Math.Clamp(pet.Demon,0,4);
+        spirit.PandoraShadow=pet.PandoraShadow;
+        spirit.PandoraShadowUnlocked=pet.PandoraShadowUnlocked;
+        if(pet.ArenaMarks!=null)
+            foreach(var (key,value) in pet.ArenaMarks)
+                spirit.TalentDisplayMarks["arena/"+key]=new TalentDisplayMark(key,"",int.TryParse(value,out _)?value:null,true,value);
         foreach (string value in (pet.BuffIds ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
             if (byte.TryParse(value, out byte status)) spirit.Buffs.Add(new BuffInfo(status, 1, 0));
         var stages = pet.Stages.Split(',');
@@ -472,10 +518,21 @@ internal static class BattleAdviceChecks
         state.MyActiveIndex = state.RivalActiveIndex = 1;
         var fallen = new SpiritState { Index = 1, Id = 3447, MaxHp = 500, PpKnown = true };
         var reserve = new SpiritState { Index = 2, Id = 3431, Hp = 400, MaxHp = 400, PpKnown = true };
-        var other = new SpiritState { Index = 4, Id = 3448, MaxHp = 600 };
+		var other = new SpiritState { Index = 4, Id = 3448, MaxHp = 600 };
         var rival = new SpiritState { Index = 1, Id = 3380, Hp = 300, MaxHp = 500 };
         state.MySpirits.AddRange([fallen, reserve, other]);
         state.RivalSpirits.Add(rival);
+		var replacementState = new CombatModel().State;
+		replacementState.StartedAt = state.StartedAt;
+		replacementState.Round = state.Round;
+		replacementState.Bar = CombatBar.From(1);
+		replacementState.MyActiveIndex = replacementState.RivalActiveIndex = 1;
+		replacementState.MySpirits.Add(new SpiritState { Index = 1, Id = 3447, MaxHp = 500, Hp = 0 });
+		replacementState.MySpirits.Add(new SpiritState { Index = 2, Id = 3431, MaxHp = 400, Hp = 400 });
+		replacementState.MySpirits.Add(new SpiritState { Index = 4, Id = 3448, MaxHp = 600, Hp = 600 });
+		replacementState.RivalSpirits.Add(new SpiritState { Index = 1, Id = 3380, MaxHp = 500, Hp = 300 });
+		var fallenBoard = AdviceBoard.Capture(replacementState, null, null);
+		Check(fallenBoard.AllowedSwitches.SequenceEqual([2, 4]), $"阵亡补位帧发布全部合法替补，即使普通出招栏关闭 [{string.Join(',', fallenBoard.AllowedSwitches)}]");
         fallen.SkillIds[0] = 4000;
         fallen.Pps[0] = 2;
         reserve.SkillIds[0] = 3983;
@@ -498,15 +555,19 @@ internal static class BattleAdviceChecks
         gate.TryClick(snapshot, change, false, 1, Click);
         state.Bar = CombatBar.From(17);
         gate.TryClick(snapshot, skill, false, 1, Click);
-        fallen.MaxHp = 0;
-        gate.TryClick(snapshot, change, false, 1, Click);
-        fallen.MaxHp = 500;
+		fallen.MaxHp = 0;
+		gate.TryClick(snapshot, change, false, 1, Click);
+		fallen.MaxHp = 500;
         gate.TryClick(new BattleSnapshot { State = state, InBattle = true, Delay = new(true, 1, 2, 0) }, change, false, 1, Click);
-        Check(clicks.Count == 0, "阵亡不能出招、禁换或已确认时不补位，不把未知血量当阵亡");
+		Check(clicks.Count == 0, $"阵亡不能出招、禁换或已确认时不补位，不把未知血量当阵亡 [{string.Join(';', clicks)}]");
         gate.TryClick(snapshot, change, true, 10, Click);
         gate.TryClick(snapshot, change, false, 15, Click);
         Check(clicks.SequenceEqual([new AdviceAction(1, 0, 2, reserve.Id, true)]), "唯一替补无需等待模型，重复快照不二次补位");
+        Check(gate.CheckReplacement(snapshot, long.MaxValue) is { Kind: AdviceKind.Warning } &&
+            gate.CheckReplacement(snapshot, long.MaxValue) == null, "等待补位确认只能提醒一次");
         state.MyActiveIndex = 2;
+        Check(gate.CheckReplacement(snapshot, long.MaxValue) is { Kind: AdviceKind.Info } &&
+            gate.CheckReplacement(snapshot, long.MaxValue) == null, "实际换入才确认，重复回报不再提示");
         gate.TryClick(snapshot, skill, false, 20, Click);
         gate.TryClick(snapshot, skill, false, 30, Click);
         Check(clicks.Count == 2 && clicks.Last() == new AdviceAction(2, 3983, 0, 0), "补位后同回合仍能正常选招一次");
@@ -524,6 +585,10 @@ internal static class BattleAdviceChecks
         gate.TryClick(snapshot, change, true, 3000, Click);
         gate.TryClick(snapshot, new BattleAdvice(-4, "模型补位", true), false, 3200, Click);
         Check(clicks.Count == 4 && clicks.Last().Target == 4, "模型及时到达时换入模型指定的存活替补");
+        state.MyActiveIndex = 2;
+        Check(gate.CheckReplacement(snapshot, long.MaxValue) is { Kind: AdviceKind.Warning } mismatch &&
+            mismatch.Text.Contains("请求 4 号，实际为 2 号"), "实际换入不同阵位必须明确告知");
+        state.MyActiveIndex = 1;
         state.Round++;
         rival.Hp = 0;
         Check(!BattleAdvisor.CanChoose(snapshot), "对方全灭等待结算");
@@ -536,10 +601,11 @@ internal static class BattleAdviceChecks
         Check(clicks.Count == 5, "新通知到达后补位成功");
         var animation = new BattleSnapshot { State = state, InBattle = true, BroadcastGeneration = 3, Phase = DecisionPhase.Animation };
         state.Round++;
-        gate.TryClick(animation, change, false, 1, _ => CombatBarClickResult.SelectionBarClosed);
+        gate.TryClick(animation, change, false, 1, _ => throw new InvalidOperationException("动画期间不应调用应急换宠"));
         gate.TryClick(animation, change, false, 2, Click);
+        Check(clicks.Count == 5 && !gate.Reserved && BattleAdvisor.CanPlan(animation), "动画期间可预选，不能提交或预约补点");
         gate.TryClick(snapshot, change, false, 3, Click);
-        Check(clicks.Count == 6 && clicks.Last().Replacement, "阵亡后可按战报补位，开栏后不重选");
+        Check(clicks.Count == 6 && clicks.Last().Replacement, "阵亡等到开栏后提交补位");
         state.Round++;
         gate.TryClick(animation, change, false, 1, _ => CombatBarClickResult.Unavailable);
         gate.TryClick(animation, change, false, 1, Click);
@@ -548,7 +614,7 @@ internal static class BattleAdviceChecks
         gate.TryClick(snapshot, change, false, 2, Click);
         Check(clicks.Count == 7, "确认未点选后可手动执行，后续开栏不重复提交");
         state.Round++;
-        gate.TryClick(animation, change, false, 95000, _ => CombatBarClickResult.ActionChosen);
+        gate.TryClick(snapshot, change, false, 95000, _ => CombatBarClickResult.ActionChosen);
         gate.TryClick(snapshot, change, false, 96000, Click);
         Check(clicks.Count == 7, "玩家已选替补，开栏后不重复补位");
         var ready = new BattleSnapshot { State = state, InBattle = true, BroadcastGeneration = 3, DecisionOpenedAtMs = 1000 };
@@ -575,6 +641,8 @@ internal static class BattleAdviceChecks
         Check(!gate.Reserved && clicks.Count == 8, "结果未知不能再次补位");
         var watcher = (BattleWatcher)RuntimeHelpers.GetUninitializedObject(typeof(BattleWatcher));
         void Field(string name, object value) => typeof(BattleWatcher).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(watcher, value);
+        void Observe(string name, params object[] args) =>
+            typeof(BattleWatcher).GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(watcher, args);
         Field("_stateLock", new object());
         Field("_socketTap", RuntimeHelpers.GetUninitializedObject(typeof(SocketTap)));
         Field("jSnywPdjHxo", model);
@@ -583,9 +651,21 @@ internal static class BattleAdviceChecks
         typeof(BattleWatcher).GetProperty("SceneReady")!.SetValue(watcher, true);
         typeof(BattleWatcher).GetProperty("InBattle")!.SetValue(watcher, true);
         Check(watcher.GetActionWindow(1, 0, 2, true)?.Species == reserve.Id, "最终窗口复核允许已确认阵亡的补位");
+        var early = new BattleSnapshot { State = state.Copy(), InBattle = true, Phase = DecisionPhase.Animation };
+        Field("YebywDuE9PB", early);
+        Check(watcher.SubmitEmergencySwitch(early, 2).Status == BattleWatcher.SwitchStatus.Unavailable,
+            "应急操作也不能在动画期间抢发");
+        Observe("ObserveEmergencyReady", false);
+        var opened = new BattleSnapshot { State = state.Copy(), InBattle = true, Phase = DecisionPhase.Ready };
+        Field("YebywDuE9PB", opened);
+        Check(watcher.SubmitEmergencySwitch(early, 2).Status == BattleWatcher.SwitchStatus.Changed &&
+            watcher.SubmitEmergencySwitch(opened, 2, replacement: new AdviceAction(1, 0, 2, other.Id, true)).Status ==
+                BattleWatcher.SwitchStatus.Changed, "当前快照及替补身份必须一致");
         typeof(BattleWatcher).GetMethod("NoteSubmission", BindingFlags.Instance | BindingFlags.NonPublic)!
             .Invoke(watcher, [1, 0u, 4, DecisionSource.Native]);
         Check(watcher.GetActionWindow(1, 0, 2, true)?.Submitted == true, "原生补位已提交时不得再选其他替补");
+        Check(watcher.SubmitEmergencySwitch(opened, 2, replacement: new AdviceAction(1, 0, 2, reserve.Id, true)).Status ==
+            BattleWatcher.SwitchStatus.AlreadySubmitted, "玩家先选时，联动不得覆盖或再次请求");
         state.Round++;
         Check(watcher.GetActionWindow(1, 0, 2, true)?.Submitted == false, "原生补位不跨回合占用");
         Check(watcher.GetActionWindow(1, 0, 2) == null && watcher.GetActionWindow(1, 4000, 2, true) == null,
@@ -609,12 +689,24 @@ internal static class BattleAdviceChecks
         rules.DecisionOpenedAtMs = 100;
         rules.Phase = DecisionPhase.Ready;
         rules.Delay.ActionAck(200);
-        CombatRound.Switch(model, rules, broadcast, new ReplaceSpirit { Id = state.MyUin, OldIndex = 1, NewIndex = 2, CanCombat = 17 }, null, 300);
+        Observe("ObserveEmergencyReady", false);
+        Observe("MarkSwitchSubmitted", 1, 4, DecisionSource.Linked);
+        Check(watcher.GetActionWindow(1, 0, 2, true) is { Submitted: true, Ready: true },
+            "补位请求只占用阵亡位，等待实际上场");
+        var arrived = new ReplaceSpirit { Id = state.MyUin, OldIndex = 1, NewIndex = 2, CanCombat = 17 };
+        CombatRound.Switch(model, rules, broadcast, arrived, null, 300);
+        Observe("ObserveEmergencySwitch", arrived);
+        Check(watcher.GetActionWindow(2, 3983) is { Submitted: false, Ready: true, Allowed: true },
+            "建议4号实际上2号，同回合2号首招不能被应急补位占用");
+        Check(watcher.SubmitEmergencySwitch(opened, 4).Status == BattleWatcher.SwitchStatus.Changed,
+            "实际换入后旧补位不能变成主动换宠");
         bool CanAct() => BattleAdvisor.CanChoose(new BattleSnapshot { State = state, InBattle = true, Delay = rules.Delay.Snapshot });
         Check(state.MyActiveIndex == 2 && CanAct() && rules.Delay.Snapshot.AckAt == null, "补位回报清除补位确认，不封锁新上场宠物");
         Check(rules.DecisionOpenedAtMs == 300, "补位后重新计算普通行动的等待时间");
         rules.Delay.ActionAck(400);
         Check(!CanAct(), "补位后正式出招已确认，不再点选");
+        Observe("MarkSwitchSubmitted", 2, 4, DecisionSource.ManualEmergency);
+        Check(watcher.GetActionWindow(2, 3983)?.Submitted == true, "普通应急换宠仍占用本回合行动");
         CombatRound.Switch(model, rules, broadcast, new ReplaceSpirit { Id = state.MyUin, OldIndex = 2, NewIndex = 4, CanCombat = 17 }, null, 500);
         Check(!CanAct() && rules.Delay.Snapshot.AckAt == 500, "普通主动换宠仍算本回合行动");
         Check(rules.DecisionOpenedAtMs == 300, "主动换宠不重置等待时间");
@@ -752,19 +844,63 @@ internal static class BattleAdviceChecks
             Screen(Read("战斗胜利", "确定")) is { Text: "确定" }, "Windows OCR 实测结算按钮");
     }
 
+    private static void CheckAiPanel()
+    {
+        var startup=System.Text.Json.JsonSerializer.Deserialize<MxClient.Core.AppConfig>("{}")!;
+        Check(startup.UseCodexAdvice && startup.AdviceProviders is {LocalZero:true,LocalCuda:false},
+            "旧配置未指定来源时默认启用灿灿号");
+        startup.ShowBattleAdvice=false;
+        var disabled=System.Text.Json.JsonSerializer.Deserialize<MxClient.Core.AppConfig>(
+            System.Text.Json.JsonSerializer.Serialize(startup))!;
+        Check(!disabled.UseCodexAdvice && !disabled.ShowBattleAdvice,"关闭推荐后重启保持关闭");
+        var events = new List<string>();
+        using var panel = new MxClient.UI.Recovered.AiAssistantPanel(_ => { }, () => events.Add("execute"),
+            () => events.Add("link"), () => events.Add("match"), () => events.Add("duel"))
+            {TrainBag=()=>events.Add("train")};
+        var controls = panel.Controls.Cast<Control>().ToArray();
+        var buttons = controls.OfType<Button>().ToArray();
+        var source=controls.OfType<ComboBox>().Single(c=>c.AccessibleName=="推荐来源");
+        var model=controls.OfType<ComboBox>().Single(c=>c.AccessibleName=="灿灿号模型");
+        Check(source.Items.Count == 5, "AI助手保留五种推荐来源");
+        source.SelectedIndex=3;
+        Check(!model.Visible,"选择 CUDA 时隐藏灿灿号模型");
+        source.SelectedIndex=4;
+        Check(model.Visible && model.Items.Contains(ZeroSearch.BuiltIn) &&
+              Equals(model.SelectedItem,ZeroSearch.SelectedName),"模型列表显示当前版本和内置备选");
+        Check(buttons.Select(b => b.Text).SequenceEqual(["执行推荐", "AI联动", "AI挂机", "灿灿号对弈", "训练当前背包"]), "实战、练习与训练按钮");
+        foreach (var button in buttons) button.PerformClick();
+        Check(events.SequenceEqual(["execute", "link", "match", "duel", "train"]), "每个按钮仅执行对应回调一次");
+        panel.SetAutomation(true, false);
+        Check(buttons[1].Text == "停止联动" && buttons[1].Enabled, "单局联动可停止");
+        panel.SetAutomation(true, true);
+        Check(buttons[2].Text == "停止挂机" && !buttons[1].Enabled, "连续匹配时只保留一个停止按钮");
+        panel.SetAutomation(false, false);
+        Check(buttons[1].Text == "AI联动" && buttons[1].Enabled && buttons[2].Text == "AI挂机", "停止后恢复初始状态");
+        foreach (float scale in new[] { 1f, 0.8f, 1.25f, 1.5f, 1f })
+        {
+            panel.Size = new Size((int)(959 * scale), (int)(133 * scale));
+            panel.ApplyScale(scale);
+            Check(controls.All(c => panel.ClientRectangle.Contains(c.Bounds)) &&
+                controls.All(a=>controls.All(b=>a==b || !a.Bounds.IntersectsWith(b.Bounds))), $"AI助手缩放 {scale} 无遮挡");
+        }
+    }
+
     internal static void Run(string directory)
     {
         var buildTabs = typeof(MxClient.UI.GameForm).GetMethod("BuildAssistantTabs", BindingFlags.Static | BindingFlags.NonPublic)!;
         foreach (bool concise in new[] { false, true })
         {
             var tabs = ((IEnumerable<ToggleRegionLayout>)buildTabs.Invoke(null, [concise])!).ToArray();
-            int thanks = Array.FindIndex(tabs, tab => tab.TabName == "致谢");
-            Check(thanks >= 0 && thanks + 1 < tabs.Length && tabs[thanks + 1].TabName == "AI推荐", "AI推荐须紧邻致谢右侧");
-            var button = tabs[thanks + 1].qw3ygsFxW1V.R;
-            Check(tabs[thanks].qw3ygsFxW1V.R.Right == button.Left && ClientControlLayoutDefaults.j3NyH470GU9.Contains(button), "AI推荐按钮不得重叠或越界");
-            Check(tabs.Skip(thanks + 2).Select(tab => tab.TabName).SequenceEqual(["AI联动", "执行推荐", "AI挂机"]) &&
-                tabs.All(tab => ClientControlLayoutDefaults.j3NyH470GU9.Contains(tab.qw3ygsFxW1V.R)), "联动、执行和挂机入口紧邻推荐且不越界");
+            Check(tabs.Count(tab => tab.TabName == "AI助手") == 1 &&
+                tabs.All(tab => tab.TabName is not ("AI推荐" or "AI联动" or "执行推荐" or "AI挂机" or "灿灿号")),
+                "主栏只保留一个 AI助手 入口");
+            Check(tabs[2].TabName == "对战助手" && tabs[3].TabName == "宠物助手" && tabs[4].TabName == "AI助手",
+                "AI助手未改变原有的对战和宠物页序号");
+            Check(tabs.All(tab => ClientControlLayoutDefaults.j3NyH470GU9.Contains(tab.qw3ygsFxW1V.R)) &&
+                tabs.Zip(tabs.Skip(1)).All(pair => pair.First.qw3ygsFxW1V.R.Right <= pair.Second.qw3ygsFxW1V.R.Left),
+                "主栏按钮不越界、不重叠");
         }
+        CheckAiPanel();
         using var host = new PictureBox();
         using var overlay = new BattleSkillEffectOverlay(host);
         var catalog = CombatCatalog.Load(Path.Combine(directory, "data"));
@@ -820,8 +956,21 @@ internal static class BattleAdviceChecks
         string[] Labels() => (string[])typeof(BattleSkillEffectOverlay).GetField("_skillLabels", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(overlay)!;
         overlay.UpdatePresentation(state, false, false, false, false, false, Local());
         Check(Labels()[1].StartsWith("★ 本地推荐·PP估算") && Labels().Count(label => label.Length > 0) == 1, "只在推荐技能上绘制，标记开关独立");
+        var estimator = new ZeroSearch(catalog);
+        var position = state.Copy();
+        Check(estimator.EstimateLive(new BattleSnapshot { InBattle = true, State = position }) == null,
+            "资料未齐时不显示胜率");
+        foreach (var member in position.MySpirits.Concat(position.RivalSpirits))
+            if (member.SkillIds[0] == 0) member.SkillIds[0] = 4002;
+        var reading = estimator.EstimateLive(new BattleSnapshot { InBattle = true, State = position });
+        Check(reading is { Probability: >= 0 and <= 1, Uncertain: true } && position.MyActive!.KnownPpAt(1)==null,
+            "估算 PP 的局面标记为粗估且不修改实况");
+        Check(estimator.EstimateLive(new BattleSnapshot { InBattle = true, State = position, Phase = DecisionPhase.Resolving }) == null &&
+            estimator.EstimateLive(new BattleSnapshot { InBattle = false, State = position }) == null, "结算或离场时隐藏胜率");
+        overlay.UpdatePresentation(state, false, false, false, false, false, null, winEstimate: reading);
+        Check(overlay.WinEstimate == reading && Labels().All(string.IsNullOrEmpty), "胜率不依赖可执行建议");
         overlay.UpdatePresentation(state, false, false, false, false, false, null);
-        Check(Labels().All(string.IsNullOrEmpty), "关闭后清除标签");
+        Check(Labels().All(string.IsNullOrEmpty) && overlay.WinEstimate == null, "关闭后清除标签与胜率");
         pet.PpKnown = false;
         Check(Local() == null && Capture().AllowedSlots.Length == 0 && Capture().Mine[0].Slot1?.Pp == null, "未知PP不当0也不推荐");
         pet.Id = 3448;
@@ -995,6 +1144,70 @@ internal static class BattleAdviceChecks
                 .Select(p => (p.GetProperty("Species").GetUInt32(), p.GetProperty("Mine").GetInt32(), p.GetProperty("Rival").GetInt32()))
                 .ToArray() : [];
         }
+        var rose = Lead(2378, 1438, 1761) with { Index = 1, Active = false };
+        var earl = Lead(2941, 2637, 2636) with
+        {
+            Index = 1, Slot3 = Lead(2941, 1132, 2635).Slot1, Slot4 = Lead(2941, 1132, 2635).Slot2
+        };
+        var receiver = Lead(3366, 3817, 3819) with { Index = 4, Active = false };
+        var vsEarl = empty with { Mine = [rose with { Active = true }, receiver], Rival = [earl], AllowedSwitches = [4] };
+        string? Hint(AdviceBoard position)
+        {
+            using var context = Context(position);
+            return context.RootElement.TryGetProperty("SwitchOpportunity", out var hint) ? hint.GetString() : null;
+        }
+        var dryEarl = earl with { Slot1 = earl.Slot1! with { Pp = 0 }, Slot2 = earl.Slot2! with { Pp = 0 },
+            Slot3 = earl.Slot3! with { Pp = 0 } };
+        Check(Entries(vsEarl).SequenceEqual([4]) && Hint(vsEarl)!.Contains("slot=-4") &&
+            Hint(vsEarl with { Mine = [vsEarl.Mine[0], receiver with { Index = 6 }], AllowedSwitches = [6] })!.Contains("slot=-6"),
+            "毒后对伯爵可以直接转入总长，使用实际阵位");
+        var trainAgainstQueen = vsEarl with
+        {
+            Mine = [receiver with { Active = true }, rose with { Index = 3 }],
+            Rival = [rose with { Active = true, Index = 3 }],
+            AllowedSwitches = [1, 3]
+        };
+        Check(CodexBattleAdvisor.Prompt(trainAgainstQueen).Contains("硬对位") &&
+            !CodexBattleAdvisor.Prompt(vsEarl).Contains("硬对位"),
+            "列车长对毒后时提示换出，毒后仍留伯爵时不误用");
+        var leopard = Lead(3174, 3277, 3278) with { Index = 4 };
+        var trainAgainstLeopard = empty with
+        {
+            Mine = [receiver with { Index = 4, Active = true }, rose with { Index = 1 }],
+            Rival = [leopard],
+            AllowedSwitches = [1]
+        };
+        Check(CodexBattleAdvisor.Prompt(trainAgainstLeopard).Contains("硬拦截") &&
+            !CodexBattleAdvisor.Prompt(trainAgainstLeopard with
+                { Mine = [trainAgainstLeopard.Mine[0], rose with { Slot1 = rose.Slot1! with { Pp = 0 } }] })
+                .Contains("硬拦截"),
+            "列车长对恶豹且毒后虚弱可用时标出换入，虚弱空PP不误用");
+        Check(Hint(vsEarl with { Rival = [dryEarl] })!.Contains("没有可删PP") &&
+            !Hint(vsEarl with { Rival = [dryEarl with { Slot1 = dryEarl.Slot1! with { Pp = null } }] })!.Contains("没有可删PP"),
+            "伯爵剩免删槽与未知槽分开");
+        Check(Hint(vsEarl with { AllowedSwitches = [] }) == null &&
+            Hint(vsEarl with { Rival = [giant] }) == null &&
+            Hint(vsEarl with { Mine = [vsEarl.Mine[0] with { Hp = 0 }, receiver] }) == null &&
+            !Hint(vsEarl with { Mine = [vsEarl.Mine[0], receiver with { Slot1 = receiver.Slot1! with { Pp = 0 } }] })!.Contains("slot=-4"),
+            "禁换、换对手、阵亡补位和囚界空槽时不指定总长换入");
+        var suo = Lead(3109, 3070, 3071) with { Index = 3 };
+        var waterQueen = Lead(2696, 2245, 2248) with { Index = 1 };
+        var intoWater = empty with { Mine = [giant, suo with { Active = false }], Rival = [waterQueen], AllowedSwitches = [3] };
+        Check(Entries(intoWater).SequenceEqual([3]) &&
+            Entries(intoWater with { Mine = [giant, suo with { Active = false, Slot2 = suo.Slot2! with { Pp = 0 } }] }).Length == 0 &&
+            Entries(intoWater with { AllowedSwitches = [] }).Length == 0 &&
+            !Plans(empty with { Mine = [Lead(3109, 3069, 3071)], Rival = [waterQueen] }).Any(line => line.Contains("灵渊")),
+            "娑儿接水王需要能换入且萌生枝与琪花可用，瘴满雾不套用萌生枝反打");
+        var intoSuo = empty with { Mine = [giant, rose], Rival = [suo], AllowedSwitches = [1] };
+        Check(Entries(intoSuo).SequenceEqual([1]) &&
+            Entries(intoSuo with { Mine = [giant, rose with { Slot1 = rose.Slot1! with { Pp = 0 } }] }).Length == 0 &&
+            Entries(intoSuo with { AllowedSwitches = [] }).Length == 0, "毒后接娑儿需要虚弱可用且能换入");
+        var faceSuo = intoSuo with { Mine = [rose with { Active = true }], AllowedSwitches = [] };
+        var bothLines = Plans(faceSuo);
+        Check(bothLines.Any(line => line.StartsWith("Mine:") && line.Contains("琪花")) &&
+            bothLines.Any(line => line.StartsWith("Rival:") && line.Contains("萌生枝")) &&
+            !Plans(faceSuo with { Rival = [giant] }).Any(line => line.Contains("琪花")),
+            "毒后和娑儿的双方路线分开，换人后撤掉旧路线");
         var troll = Lead(3446,3993,3995) with { Index = 4 };
         var aya = Lead(2744, 2324, 2326) with { Index = 2, Active = false };
         var train = Lead(3366, 3817, 3008) with { Index = 6 };
@@ -1201,7 +1414,7 @@ internal static class BattleAdviceChecks
         var board = Capture();
         Check(board.Forecast is { InDanger: true, Finisher.Slot: 2 } && board.Forecast.Race.Contains("双方"), "双方能击倒时优先选先手高的收尾技");
         Check(board.Forecast!.Incoming.Contains("克制"), "电打水克制");
-        Check(board.Allows(-2) && !board.Allows(-1) && !board.Allows(-3) && !board.Allows(-7), "只允许换存活且不在场的宠物");
+		Check(board.Allows(-2) && !board.Allows(-1) && !board.Allows(-3) && !board.Allows(-7), $"只允许换存活且不在场的宠物 [{string.Join(',', board.AllowedSwitches)}]");
         Check(AdviceSummary.Describe(board).Contains("第 1 回合") && AdviceSummary.Describe(board).Contains("电物攻 10速 PP 5"), "回合按选招时序，展示对手属性、速度和PP");
         rival.TalentDisplayMarks["computation/self"] = new TalentDisplayMark("data_computation", "不得发送原始说明", Summary: "演算 2/3");
         var updated = Capture();

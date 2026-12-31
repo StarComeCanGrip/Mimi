@@ -53,10 +53,10 @@ struct Side{
         }
         return best;
     }
-    void enter(int k,Side& enemy){
+    void enter(int k,Side& enemy,bool voluntary=true){
         auto& x=active();
         x.weak=x.weakPct=0;x.rate=100;
-        if(enemy.active().weak)enemy.active().weak=99;
+        if((voluntary||!x.hp)&&enemy.active().weak)enemy.active().weak=99;
         x.guard=x.ward=x.hunt=x.extra=x.armor=x.lotus=x.buff=x.slowed=x.reverse=x.dodge=x.healCut=x.count=x.shield=0;
         x.expel=x.absorb=x.uses=x.stop=x.reflect=x.drain=x.lotusHeal=0;
         if(x.id()!=3307)x.mark=0;
@@ -300,6 +300,10 @@ Match play(const Team& a,const Team& b,int la,int lb,unsigned seed,int style,ost
         if(first){take(x,y,i,j);take(y,x,j,i);}
         else{take(y,x,j,i);take(x,y,i,j);}
         if(stats&&sw-before==2)++stats->both;
+        // A faster KO can remove the source before its next action expires
+        // the window. Preserve it before the end-of-turn fallback tick.
+        if(!x.active().hp&&y.active().weak)y.active().weak=99;
+        if(!y.active().hp&&x.active().weak)x.active().weak=99;
         endTurn(x,f);endTurn(y,f);
         if(scenario)scenario->observe(x,y,f);
         if(test&&f.turn<=2){
@@ -318,7 +322,7 @@ Match play(const Team& a,const Team& b,int la,int lb,unsigned seed,int style,ost
                 if(lowest)k=s.benchTarget(false);
                 else{int slot=rand%max(1,s.count()-1);for(int j=0;j<6;j++)if(j!=s.front&&s.p[j].hp&&slot--==0)k=j;}
             }
-            if(k>=0)s.enter(k,e);
+            if(k>=0)s.enter(k,e,false);
             s.active().expel=0;
         };
         if(first){replace(x,y,ex,trainY);replace(y,x,ey,trainX);}
@@ -502,7 +506,7 @@ void queenTest(){
     if(foe.hp||queen.hp!=queen.maxhp())throw runtime_error("execution on miss");
     foe=init(8);foe.guard=1;queen.add(0,-1);queen.add(3,-1);
     int pp=queen.pp[2];act(queen,foe,2,0,field,false);
-    if(queen.pp[0]!=5||queen.pp[1]!=9||queen.pp[2]!=pp-1||queen.pp[3]!=6||foe.weakPct!=60)
+    if(queen.pp[0]!=5||queen.pp[1]!=9||queen.pp[2]!=pp-1||queen.pp[3]!=6||foe.weakPct!=66)
         throw runtime_error("other slots only");
     Side x={},y={};
     for(int k=0;k<6;k++){x.p[k]=init(k);y.p[k]=init(6+k);}

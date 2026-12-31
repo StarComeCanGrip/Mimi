@@ -25,6 +25,7 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 	private string _rivalMarks = "";
 	private string _switchLabel = "";
 	private BadgeRow[] _switchRows = [];
+	internal BattleWinEstimate? WinEstimate { get; private set; }
 
 	internal Control Host => _host;
 
@@ -77,7 +78,8 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		UpdatePresentation(state, showXiaoyu, showEnergy, showDew, true, true, null);
 
 	internal void UpdatePresentation(BattleState? state, bool showXiaoyu, bool showEnergy, bool showDew,
-		bool showSword, bool showDragon, BattleAdvice? advice, CombatCatalog? adviceCatalog = null)
+		bool showSword, bool showDragon, BattleAdvice? advice, CombatCatalog? adviceCatalog = null,
+		BattleWinEstimate? winEstimate = null)
 	{
 		if (IsDisposed || Disposing) return;
 		SpiritState? active = state?.MyActive;
@@ -88,7 +90,8 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 		bool sword = showSword && active != null && RuleBook.Is(active, PassiveKind.FrostSword);
 		bool showSkills = active is { Died: false } && rival is { Died: false } &&
 			(sword || dragon || longjing || (showXiaoyu && active.Id == 3431));
-		bool changed = false;
+		bool changed = WinEstimate != winEstimate;
+		WinEstimate = winEstimate;
 		string switchLabel = "";
 		if (advice is { Slot: < 0 } && state != null && state.MySpirits.Exists(pet => pet.Index == -advice.Slot && BattleAdvisor.CanEnter(state, pet)))
 			switchLabel = $"★ {(advice.FromCodex ? "AI" : "本地")}{(active?.Died == true ? "阵亡补位" : "推荐换宠")} → {-advice.Slot}号 {advice.SwitchName}\n✓ {advice.Reason}";
@@ -194,14 +197,15 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 	private static string Marks(SpiritState? pet, string side) => pet is { Died: false }
 		? $"{side}  剑气{pet.FrostSwordQi}/6  剑意{pet.FrostSwordIntent}/6" : "";
 
-	private bool HasSkillLabels() => _switchRows.Length != 0 || Array.Exists(_skillLabels, static label => label.Length > 0);
+	private bool HasContent() => WinEstimate.HasValue || _myMarks.Length != 0 || _rivalMarks.Length != 0 ||
+		_switchRows.Length != 0 || Array.Exists(_skillLabels, static label => label.Length > 0);
 
 	private void SyncWindow()
 	{
 		if (IsDisposed || Disposing) return;
 		if (_host.IsDisposed || _host.Disposing || _owner == null || _owner.IsDisposed || _owner.Disposing ||
 			!_host.Visible || !_owner.Visible || _owner.WindowState == FormWindowState.Minimized ||
-			_host.FindForm() != _owner || (_myMarks.Length == 0 && _rivalMarks.Length == 0 && !HasSkillLabels()))
+			_host.FindForm() != _owner || !HasContent())
 		{
 			if (Visible) Hide();
 			return;
@@ -223,9 +227,11 @@ internal sealed class BattleSkillEffectOverlay : Form, IThemeExcludedSurface
 	protected override void OnPaint(PaintEventArgs args)
 	{
 		base.OnPaint(args);
-		if (_myMarks.Length == 0 && _rivalMarks.Length == 0 && !HasSkillLabels()) return;
+		if (!HasContent()) return;
 		float sx = ClientSize.Width / (float)ReferenceWidth;
 		float sy = ClientSize.Height / (float)ReferenceHeight;
+		if (WinEstimate is { } estimate)
+			BattleWinBar.Draw(args.Graphics, estimate, ClientSize.Width / 2f, 8 * sy, 1.15f * Math.Min(sx, sy), false);
 		if (_switchRows.Length > 0)
 			DrawBadge(args.Graphics, ScaleRect(296, 82, 664, 90 + 16 * _switchRows.Length, sx, sy), _switchRows, Color.Gold, sx);
 		for (int slot = 0; slot < SkillCount; slot++)

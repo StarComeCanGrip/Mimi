@@ -32,6 +32,12 @@ internal static class Program
             return File.Exists(path) ? AssemblyLoadContext.Default.LoadFromAssemblyPath(path) : null;
         };
         AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directory, "Mimi.dll"));
+        Dispatch(args,directory);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Dispatch(string[] args,string directory)
+    {
         if (args[1] == "--advice-replay")
         {
             AdviceReplay.Run(directory, args.ElementAtOrDefault(2));
@@ -42,7 +48,17 @@ internal static class Program
             string path = args.ElementAtOrDefault(2) ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Mimi", "BattleExperience");
             int recent = args.Length > 3 ? int.Parse(args[3]) : 3;
             int interval = args.Length > 4 ? int.Parse(args[4]) : 15;
-            AdviceReplay.RunCodexAsync(directory, path, recent, interval).GetAwaiter().GetResult();
+            AdviceReplay.RunCodexAsync(directory, path, recent, interval, args.Contains("--with-plan")).GetAwaiter().GetResult();
+            return;
+        }
+        if (args[1] == "--advice-codex-position")
+        {
+            AdviceReplay.RunCodexPositionAsync(directory, args[2], int.Parse(args[3])).GetAwaiter().GetResult();
+            return;
+        }
+        if (args[1] == "--advice-cli-position")
+        {
+            AdviceReplay.RunCliPositionAsync(directory, args[2], int.Parse(args[3])).GetAwaiter().GetResult();
             return;
         }
         if (args[1] == "--deepseek-smoke")
@@ -204,7 +220,7 @@ internal static class Program
             return result;
         }
         void Switch(uint owner, byte from, byte to) => model.ApplyReplaceSpirit(new ReplaceSpirit { Id = owner, OldIndex = from, NewIndex = to, CanCombat = 1 });
-        Require(dragon.FrostPact == 6, "首发6层");
+        Require(dragon.FrostDragonEntryTier == 6 && dragon.FrostPact == 0, "首发6层当次结算");
         dragon.FrostPact = 12;
         model.NoteSkillSent(3998, 1);
         model.NoteActionAck(1, 1, 1, 4);

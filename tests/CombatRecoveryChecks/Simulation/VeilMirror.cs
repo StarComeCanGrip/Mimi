@@ -1,7 +1,7 @@
 using MxClient.Core.Combat;
 using static MirrorSearch;
-using Board = DuelBoard;
-using Pet = DuelPet;
+using Board = MxClient.Core.Combat.DuelBoard;
+using Pet = MxClient.Core.Combat.DuelPet;
 
 // Both players commit before either talent roll. Decisions on the next turn
 // are conditioned on the resulting marks, stages, protection and PP.
@@ -46,7 +46,7 @@ internal sealed partial class VeilMirror
             Id=(int)moves[i].Id,Slot=i,Reply=j,Level=100,Max=max,EnemyPp=max,MaxHp=hp,EnemyMax=hp,
             Offense=attack,Defense=defense,Relation=relation[i],Power=moves[i].PowerValue,
             Roll=roll,Crit=crit,First=first,Hurt=hurt,Mark=mark,Demon=true,Prison=true,TargetPrison=true,Veil=true,
-            Rate=(mark==Blade?1.15:1)*(Mark(j,y)==Fog?.85:1),ImmuneFear=t.Guard>0,BlockWeather=noMoon,
+            Rate=(mark==Blade?1.15:1)*(Mark(j,y)==Fog?.85:1),ImmuneFear=t.Guard>0,BlockReset=t.Guard>0,BlockWeather=noMoon,
             NoBench=!bench,Miss=miss && (i==Pierce && !first || i==Chain && (p.Marks&Blade)==0),
             Refund=x,PierceSlot=Pierce,DropMask=mask!=0?mask:forcedMask!=0?forcedMask:dropPhysical?23:x==Pierce?12:112
         };

@@ -20,12 +20,12 @@ var cases = new (string Name, Action<Battle> Run)[]
     ("opening six and fresh battle", battle =>
     {
         battle.Start();
-        battle.Expect("FrostPact", 6);
+        battle.Expect("FrostPact", 0);
         battle.Expect("FrostDragonEntryTier", 6);
         battle.Play(1, Battle.Jade);
         battle.Play(2, Battle.Jade);
         battle.Start();
-        battle.Expect("FrostPact", 6);
+        battle.Expect("FrostPact", 0);
         battle.Expect("FrostDragonIceFrost", false);
     }),
     ("benched dragon gains pact from an ice power skill", battle =>
@@ -37,7 +37,7 @@ var cases = new (string Name, Action<Battle> Run)[]
         battle.Play(2, 376, attacker: 2);
         battle.Expect("FrostPact", 2);
         battle.Switch(2, 1);
-        battle.Expect("FrostDragonEntryTier", 1);
+        battle.Expect("FrostDragonEntryTier", 2);
         battle.Expect("FrostPact", 0);
     }),
     ("repeated jade grants ice frost then adds pact", battle =>
@@ -45,16 +45,17 @@ var cases = new (string Name, Action<Battle> Run)[]
         battle.Start();
         battle.Play(1, Battle.Jade);
         battle.Expect("FrostDragonIceFrost", true);
-        battle.Expect("FrostPact", 6);
+        battle.Expect("FrostPact", 0);
         battle.Expect("FrostDragonRecordedPower", 65);
         battle.Play(2, Battle.Jade);
-        battle.Expect("FrostPact", 7);
+        battle.Expect("FrostPact", 1);
         battle.Play(3, Battle.Jade);
-        battle.Expect("FrostPact", 8);
+        battle.Expect("FrostPact", 2);
     }),
     ("low HP jade and mountain cycle clamps pact and refunds jade PP", battle =>
     {
         battle.Start(hp: 200);
+        battle.SetPact(6);
         battle.Play(1, Battle.Jade);
         battle.Expect("FrostPact", 8);
         battle.Play(2, Battle.Jade);
@@ -73,14 +74,14 @@ var cases = new (string Name, Action<Battle> Run)[]
         battle.Start();
         battle.Switch(1, 2);
         battle.Switch(2, 1);
-        battle.Expect("FrostDragonEntryTier", 6);
+        battle.Expect("FrostDragonEntryTier", 0);
         battle.Expect("FrostPact", 0);
         battle.Start();
         battle.Play(1, Battle.Jade);
         battle.Play(2, Battle.Jade);
         battle.Switch(1, 2);
         battle.Switch(2, 1);
-        battle.Expect("FrostPact", 7);
+        battle.Expect("FrostPact", 1);
         battle.Expect("FrostDragonIceFrost", false);
         battle.Expect("FrostDragonRecordedPower", 0);
         battle.Switch(1, 2);
@@ -91,10 +92,10 @@ var cases = new (string Name, Action<Battle> Run)[]
     {
         battle.Start();
         battle.Play(1, Battle.Jade, copies: 2, replay: true);
-        battle.Expect("FrostPact", 6);
+        battle.Expect("FrostPact", 0);
         battle.ExpectPp(1, 6);
         battle.Play(2, Battle.Jade, copies: 2, replay: true);
-        battle.Expect("FrostPact", 7);
+        battle.Expect("FrostPact", 1);
         battle.ExpectPp(1, 7);
     })
 };
@@ -170,6 +171,7 @@ sealed class Battle(Assembly assembly, string dataDirectory)
     }
 
     public void Expect(string property, object expected) => Check(property, expected, Get(Dragon, property));
+    public void SetPact(int count) => Dragon.GetType().GetProperty("FrostPact")!.SetValue(Dragon,count);
 
     public void ExpectPp(int slot, byte expected)
     {

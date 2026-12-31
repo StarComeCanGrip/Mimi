@@ -1,6 +1,7 @@
+using MxClient.Core.Combat;
 using static MirrorSearch;
-using Board=DuelBoard;
-using Pet=DuelPet;
+using Board=MxClient.Core.Combat.DuelBoard;
+using Pet=MxClient.Core.Combat.DuelPet;
 
 internal sealed partial class DisMirror
 {

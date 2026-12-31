@@ -54,8 +54,7 @@ public sealed partial class BattleWatcher
 			}
 			else if (skill == 0 || !active.SkillIds.Contains(skill)) return null;
 
-			bool submitted = _submittedRound == Model.Round ||
-				replacement && _submittedReplacement == (Broadcast.Generation, Model.Round, actor);
+			bool submitted = replacement ? ReplacementPending(actor) : _submittedRound == Model.Round;
 			return new(Broadcast.Generation, Model.Round, _readyRound == Model.Round,
 				submitted, target == 0 ? bar.CanAttack : bar.CanChangeSpirit,
 				Model.MyUin, Model.RivalUin, species);
@@ -98,8 +97,16 @@ public sealed partial class BattleWatcher
 	private void ObserveEmergencySwitch(ReplaceSpirit change)
 	{
 		SyncEmergencyRound();
-		if (!Model.IsMine(change.Id)) return;
-		_submittedReplacement = null;
+		if (!Model.IsMine(change.Id) || change.OldIndex == change.NewIndex || Model.MyActiveIndex != change.NewIndex) return;
+		if (ReplacementPending(change.OldIndex))
+		{
+			int requested = _submittedReplacement!.Value.Target;
+			_submittedReplacement = null;
+			// 先前阵亡位的普通出招记录也不能占用新宠的行动。
+			_submittedRound = _skillSubmittedRound = null;
+			RecordEmergency("replacement_confirmed", _sentRequest, requested == change.NewIndex ? "matched" : "different_target",
+				observedIndex: change.NewIndex);
+		}
 		if (_followupSlot != 0 && _followupSlot != change.NewIndex)
 		{
 			_emergencyToken++;
@@ -131,7 +138,7 @@ public sealed partial class BattleWatcher
 		RecordEmergency("native_sent", _sentRequest, "normal_game_request", 1);
 	}
 
-	// 下面两个提交入口仅供手动应急操作。预约和 AI 联动只点选游戏操作栏。
+	// 下面两个提交入口供应急操作和阵亡补位使用。普通预约与主动换宠仍点选游戏操作栏。
 	private bool CanSubmitEmergency() => !_disposed && InBattle && CanInject &&
 		!CurrentBattleByRoutine && !RoutineBattleLease && !_socketTap.ReplayActive;
 
@@ -160,32 +167,60 @@ public sealed partial class BattleWatcher
 		}
 	}
 
-	internal string SubmitEmergencySwitch(int target, long uiRequest = 0)
+	internal enum SwitchStatus { Sent, AlreadySubmitted, Changed, Unavailable, Unknown }
+	internal readonly record struct SwitchResult(SwitchStatus Status, string Message);
+
+	internal SwitchResult SubmitEmergencySwitch(BattleSnapshot snapshot, int target, long uiRequest = 0,
+		DecisionSource source = DecisionSource.ManualEmergency, AdviceAction? replacement = null)
 	{
 		lock (_stateLock)
 		{
+			if (snapshot != Snapshot || snapshot.BroadcastGeneration != Broadcast.Generation ||
+				snapshot.State.StartedAt != Model.State.StartedAt || snapshot.State.Round != Model.Round ||
+				Model.Finished != 0 || Model.MyActive is not { } active ||
+				snapshot.State.MyActive is not { } original || original.Index != active.Index ||
+				original.Id != active.Id || original.Died != active.Died ||
+				LivingReserve(active.Index, target) is not { } reserve ||
+				BattleState.Find(snapshot.State.MySpirits, target)?.Id != reserve.Id)
+				return new(SwitchStatus.Changed, "对局、出战宠或换宠目标已变化，本次未提交");
+			if (replacement is { } expected && (!active.Died || !BattleAdvisor.CanChoose(snapshot) ||
+				expected != new AdviceAction(active.Index, 0, target, reserve.Id, true) ||
+				snapshot.DecisionRevision != dKpywoERfBn.DecisionRevision))
+				return new(SwitchStatus.Changed, "补位建议已变化，本次未提交");
+			if (active.Died && (snapshot.Phase != DecisionPhase.Ready || dKpywoERfBn.Phase != DecisionPhase.Ready ||
+				_readyRound != Model.Round))
+				return new(SwitchStatus.Unavailable, "等待本回合补位开放");
+			SyncEmergencyRound();
+			if (active.Died ? ReplacementPending(active.Index) : _submittedRound == Model.Round)
+				return new(SwitchStatus.AlreadySubmitted, "已提交，请等待游戏确认");
 			var request = BeginEmergencyRequest(target, 0, uiRequest);
-			if (!CanSubmitEmergency()) return EmergencyResult(request, "当前无法应急换宠");
-			uint round = Model.Round;
-			if (_submittedRound == round)
-				return EmergencyResult(request, "本回合已提交应急操作，请等待游戏确认");
+			SwitchResult Result(SwitchStatus status, string message) => new(status, EmergencyResult(request, message));
+			if (!CanSubmitEmergency()) return Result(SwitchStatus.Unavailable, "当前无法应急换宠");
 			int actor = Model.MyActiveIndex;
 			if (actor is < 1 or > 6 || !Model.State.Bar.CanChangeSpirit)
-				return EmergencyResult(request, "当前无法换宠");
-			if (LivingReserve(actor, target) == null)
-				return EmergencyResult(request, "请选择存活的后排宠物");
+				return Result(SwitchStatus.Unavailable, "当前无法换宠");
 			if (!SendManualAction(2, actor, (uint)target))
-				return EmergencyResult(request, "换宠请求发送失败，可重试");
+				return Result(SwitchStatus.Unknown, "无法确认换宠请求是否已发送，请手动核对");
 
-			_submittedRound = _followupRound = round;
-			_confirmedSlot = 0;
-			_followupSlot = target;
 			_sentRequest = request;
+			MarkSwitchSubmitted(actor, target, source);
 			RecordEmergency("sent", request, type: 2);
-			NoteSubmission(actor, 0, target, DecisionSource.ManualEmergency);
-			Log?.Invoke($"emergency swap from={actor} to={target} round={round + 1} playback=client");
-			return EmergencyResult(request, $"已发送换上 {target} 号宠物的请求，等待游戏确认");
+			Log?.Invoke($"emergency swap from={actor} to={target} round={request.Round + 1} playback=client");
+			return Result(SwitchStatus.Sent, $"已发送换上 {target} 号宠物的请求，等待游戏确认");
 		}
+	}
+
+	private void MarkSwitchSubmitted(int actor, int target, DecisionSource source)
+	{
+		SyncEmergencyRound();
+		_confirmedSlot = 0;
+		if (Model.MyActive is { Died: true }) ClearSwitchFollowup();
+		else
+		{
+			_submittedRound = _followupRound = Model.Round;
+			_followupSlot = target;
+		}
+		NoteSubmission(actor, 0, target, source);
 	}
 
 	private string SendEmergencySkill(EmergencyRequest request)

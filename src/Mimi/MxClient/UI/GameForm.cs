@@ -24010,6 +24010,8 @@ awaiter = gameForm.ExecuteBattleRoutineAsync("奥德诺压防控", (BattleRoutin
 
 	private readonly BattleAssistantPanel _battleAssistantPanel;
 
+	private readonly AiAssistantPanel _aiAssistantPanel;
+
 	private readonly TeamManagementPanel _teamManagementPanel;
 
 	private CancellationTokenSource? Ejpm0VUsBW;
@@ -26028,6 +26030,9 @@ bool flag = default;
 		_battleAssistantPanel = CreateBattleAssistant();
 		_battleAssistantPanel.ApplyScale(n8MUvkLxHJ);
 		rQSUAayTSL.Controls.Add(_battleAssistantPanel);
+		_aiAssistantPanel = CreateAiAssistant();
+		_aiAssistantPanel.ApplyScale(n8MUvkLxHJ);
+		rQSUAayTSL.Controls.Add(_aiAssistantPanel);
 		_teamManagementPanel = new TeamManagementPanel
 		{
 			Bounds = fwi77cqedO(ClientControlLayoutDefaults.hCbyHesKAi1),
@@ -26833,18 +26838,6 @@ bool flag = default;
 			case "致谢":
 				ShowAcknowledgments();
 				return;
-			case "AI推荐":
-				_battleAssistantPanel.ToggleAiAdvice(this);
-				return;
-			case "AI联动":
-				ToggleAdviceLink();
-				return;
-			case "AI挂机":
-				ToggleAutoMatch();
-				return;
-			case "执行推荐":
-				ExecuteAdvice(false);
-				return;
 			case "联系对方":
 				CopyOpponentQq();
 				return;
@@ -26881,6 +26874,8 @@ bool flag = default;
 		SetQueryPanelVisible(false);
 		Vj9U14bgJf.Visible = tabIndex == 0;
 		_battleAssistantPanel.Visible = tabIndex == 2;
+		_aiAssistantPanel.Visible = tabName == "AI助手";
+		if (_aiAssistantPanel.Visible) _aiAssistantPanel.BringToFront();
 		_teamManagementPanel.Visible = tabIndex == 3;
 		if (Vj9U14bgJf.Visible)
 		{
@@ -28566,6 +28561,7 @@ bool flag = default;
 					case "娱乐助手":
 					case "查询助手":
 					case "外观助手":
+					case "AI助手":
 						flag3 = true;
 						break;
 					default:
@@ -36147,7 +36143,7 @@ int num3 = default;
 		};
 		(string Action, string Label)[] actions =
 		[
-			("基础设置", "设置"), ("对战助手", "对战"), ("宠物助手", "宠物"), ("回放助手", "回放"),
+			("基础设置", "设置"), ("对战助手", "对战"), ("宠物助手", "宠物"), ("AI助手", "AI助手"), ("回放助手", "回放"),
 			("更多功能", "更多"), ("战斗播报", "战斗播报"), ("本阵点兵", "本阵点兵"), ("全部归位", "全部归位")
 		];
 		for (int index = 0; index < actions.Length; index++)
@@ -36558,6 +36554,7 @@ int num3 = default;
 	private Control? JvNIwg1mP7()
 	{
 		string text = GetSelectedAssistantName();
+		if (text == "AI助手") return _aiAssistantPanel;
 		Control result;
 		if (text != null)
 		{

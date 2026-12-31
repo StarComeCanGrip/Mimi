@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 var sourcePath = args.SingleOrDefault() ?? Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,
-    "../../../../../src/Mimi/MxClient/UI/GameForm.BattleRoutines.cs"));
+    "../../../../../src/Mimi/MxClient/UI/Automation/GameForm.BattleRoutines.cs"));
 var source = CSharpSyntaxTree.ParseText(File.ReadAllText(sourcePath));
 var gameForm = source.GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>()
     .Single(declaration => declaration.Identifier.ValueText == "GameForm");

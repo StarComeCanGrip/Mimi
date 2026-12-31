@@ -25,14 +25,68 @@ internal static class AdviceSessionLifecycleChecks
         CheckAnimation(board);
         CheckAnimationState(board);
         CheckLinkedChoice(board, state);
+        CheckMarkRefresh(state.Copy(), catalog);
         CheckSpeedUpdates(board);
         CheckSettlement(catalog);
         CheckPauseAndResume(board);
         CheckStateCancellation(board, state);
         CheckStalledRequest(board);
         CheckTurnDeadline(board, state);
-        CheckReplacementDeadline(catalog);
+        CheckTurnDeadline(board with { Simulation = new(state,catalog) }, state);
+        CheckReplacementDeadline(catalog,false);
+        CheckReplacementDeadline(catalog,true);
         DualAdviceChecks.Run(board);
+    }
+
+    private static void CheckMarkRefresh(BattleState state, CombatCatalog catalog)
+    {
+        state.MySpirits.Add(new SpiritState { Index = 2, Id = 108, Hp = 300, MaxHp = 500 });
+        AdviceBoard Capture() => AdviceBoard.Capture(state, catalog, null) with { Simulation = new(state.Copy(), catalog) };
+        var original = Capture();
+        var marks = state.RivalActive!.TalentDisplayMarks;
+        marks["display"] = new("display_only", "展示");
+        Check(Capture().Rival[0].ArenaMarks == null && original.SamePosition(Capture()), "无关展示标记不能使建议失效");
+        marks["light"] = new("bright_light", "明光", "2");
+        marks["sea"] = new("sea_fury", "怒气", "30");
+        var before = Capture();
+        marks.Clear();
+        marks["sea"] = new("sea_fury", "怒气", "30");
+        marks["light"] = new("bright_light", "明光", "2");
+        var after = Capture();
+        Check(before.SamePosition(after) && before.SameBattleState(after) &&
+            before.Rival[0].GetHashCode() == after.Rival[0].GetHashCode(), "标记顺序不影响局面与哈希");
+        var json = JsonSerializer.Serialize(before.Rival[0]);
+        Check(JsonSerializer.Deserialize<AdvicePet>(json)?.ArenaMarks?.Equals(after.Rival[0].ArenaMarks) == true &&
+            JsonSerializer.Deserialize<AdvicePet>(json.Replace(JsonSerializer.Serialize(before.Rival[0].ArenaMarks), "{}"))?.ArenaMarks == null,
+            "兼容战报的非空和空标记对象");
+        marks["light"].Count = "3";
+        Check(!before.SameBattleState(Capture()) && !Capture().SearchLegal(before, 1), "真实层数改变必须丢弃旧搜索");
+        foreach (bool replacement in new[] { false, true })
+        {
+            int slot = replacement ? -2 : 1;
+            if (replacement)
+            {
+                state.MyActive!.Hp = 0;
+                state.Bar = CombatBar.From(1);
+            }
+            using var requests = new BlockingCollection<Request>();
+            using var callbacks = new BlockingCollection<Action>();
+            using var session = new AdviceSession((input, token) =>
+            {
+                var request = new Request(input, token);
+                requests.Add(request);
+                return request.Reply.Task;
+            }, callbacks.Add, () => { });
+            session.UpdateForDisplay(Capture(), true, true);
+            var pending = Take(requests);
+            session.UpdateForDisplay(Capture(), false, true);
+            Check(!pending.Token.IsCancellationRequested, "重复取帧开栏应沿用预选搜索");
+            pending.Reply.SetResult(new BattleAdvice(slot, "搜索") { Searched = true });
+            Take(callbacks)();
+            var result = session.UpdateForDisplay(Capture(), false, true);
+            Check(result?.Slot == slot && result.FromCodex && !session.WaitingForModel &&
+                AdviceActionGate.Resolve(state, slot)?.Replacement == replacement, "刷新后技能和补位均可执行");
+        }
     }
 
     private static void CheckConsole(AdviceBoard board)
@@ -148,7 +202,7 @@ internal static class AdviceSessionLifecycleChecks
             return request.Reply.Task;
         }, callbacks.Add, () => throw new InvalidOperationException("已撤销的请求不得刷新"));
         var ready = new BattleSnapshot { State = state, InBattle = true, DecisionOpenedAtMs = 12000 };
-        const long deadline = 12000 + AdviceSession.LinkedWaitMs;
+        long deadline = 12000 + (board.Simulation == null ? 8000 : 16500);
         session.Update(board, preview: true);
         var pending = Take(requests);
         Check(!session.TryExpireLinkedRequest(ready, deadline), "预选期间不计联动超时");
@@ -167,7 +221,7 @@ internal static class AdviceSessionLifecycleChecks
         Check(session.Update(board) == null && !session.WaitingForModel, "普通行动超时不再发起请求");
     }
 
-    private static void CheckReplacementDeadline(CombatCatalog catalog)
+    private static void CheckReplacementDeadline(CombatCatalog catalog,bool cuda)
     {
         var state = new CombatModel().State;
         state.StartedAt = new DateTime(2026, 12, 28);
@@ -183,6 +237,7 @@ internal static class AdviceSessionLifecycleChecks
         state.RivalSpirits.Add(new() { Index = 5, Id = 3159, Hp = 662, MaxHp = 662 });
         var local = new BattleAdvice(-5, "本地补位");
         var board = AdviceBoard.Capture(state, catalog, local);
+        if(cuda) board=board with { Simulation = new(state,catalog) };
         var ready = new BattleSnapshot { State = state, InBattle = true, DecisionOpenedAtMs = 10000 };
         var animation = new BattleSnapshot { State = state, InBattle = true, Phase = DecisionPhase.Animation };
         using var callbacks = new BlockingCollection<Action>();
@@ -196,7 +251,7 @@ internal static class AdviceSessionLifecycleChecks
         }, callbacks.Add, () => refreshed++);
         session.Update(board);
         var slow = Take(requests);
-        const long deadline = 10000 + AdviceSession.LinkedWaitMs;
+        long deadline = 10000 + 8000;
         Check(!session.TryExpireLinkedRequest(animation, deadline) && !session.TryExpireLinkedRequest(ready, deadline - 1),
             "动画时间不占用补位等待，截止前保留 AI 请求");
         state.Round++;
@@ -212,12 +267,15 @@ internal static class AdviceSessionLifecycleChecks
         Check(session.Update(board) == null && !session.WaitingForModel && refreshed == 0,
             "超时刷新采用本地建议，迟到答复不覆盖也不重发");
         session.Pause();
-        Check(session.UpdateForDisplay(board, false, true) == null, "多个替补等待 AI 时不发布本地补位");
+        Check(session.UpdateForDisplay(board, animation.PreviewOnly, true) == null, "多个替补等待 AI 时不发布本地补位");
         var fast = Take(requests);
         fast.Reply.SetResult(new BattleAdvice(-6, "及时鸣鹤"));
         Take(callbacks)();
-        Check(!session.TryExpireLinkedRequest(ready, deadline) && session.UpdateForDisplay(board, false, true) is { Slot: -6, FromCodex: true },
-            "有效 AI 补位已返回，定时检查不能换成本地目标");
+        Check(session.UpdateForDisplay(board, animation.PreviewOnly, true) == null && requests.Count == 0,
+            "动画期保留 AI 补位，不提前提交或重复请求");
+        Check(session.UpdateForDisplay(board, ready.PreviewOnly, true) is { Slot: -6, FromCodex: true } &&
+            !session.TryExpireLinkedRequest(ready, deadline) && requests.Count == 0,
+            "开放后复用有效 AI 补位，定时检查不能换成本地目标");
     }
 
     private static void CheckStalledRequest(AdviceBoard board)

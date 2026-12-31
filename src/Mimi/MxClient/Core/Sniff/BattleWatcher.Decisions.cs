@@ -7,7 +7,11 @@ namespace MxClient.Core.Sniff;
 
 public sealed partial class BattleWatcher
 {
-	private (int Generation, uint Round, int Actor)? _submittedReplacement;
+	// 补位只锁定阵亡位。普通行动仍由 _submittedRound 管理。
+	private (int Generation, uint Round, int Actor, int Target)? _submittedReplacement;
+
+	private bool ReplacementPending(int actor) => _submittedReplacement is { } pending &&
+		pending.Generation == Broadcast.Generation && pending.Round == Model.Round && pending.Actor == actor;
 
 	internal void ShowDecision(BattleSnapshot snapshot, BattleAdvice? advice)
 	{
@@ -59,7 +63,8 @@ public sealed partial class BattleWatcher
 			if (target is >= 1 and <= 6 && InBattle && !_socketTap.ReplayActive &&
 				Model.MyActive is { Died: true } fallen && fallen.Index == actor)
 			{
-				_submittedReplacement = (Broadcast.Generation, Model.Round, actor);
+				SyncEmergencyRound();
+				_submittedReplacement = (Broadcast.Generation, Model.Round, actor, target);
 				ExceptionDiagnostics.neggxWHy6IB("battle_replacement_submission", ExceptionDiagnostics.SFPgxqJyY4E(
 					("generation", Broadcast.Generation), ("round", Model.Round), ("actor", actor),
 					("target", target), ("source", source.ToString())));

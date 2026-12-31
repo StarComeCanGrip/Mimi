@@ -9,6 +9,8 @@
     <PlatformTarget>x64</PlatformTarget>
     <StartupObject>MxClient.Startup.ApplicationStartup</StartupObject>
     <DebugType>portable</DebugType>
+    <!-- Debug is also the playable client. Keep symbols, but optimize the in-process battle search. -->
+    <Optimize Condition="'$(Configuration)' == 'Debug'">true</Optimize>
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
   <PropertyGroup>
@@ -23,6 +25,13 @@
     <RootNamespace />
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Search/PoisonTreeSearch.cu" LogicalName="Mimi.TreeSearch.cu" />
+    <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/league38.net" LogicalName="Mimi.Zero.Live.net" />
+    <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/TrainingMoves.json" LogicalName="Mimi.Zero.Moves" />
+    <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/bag_fit.py" LogicalName="Mimi.Zero.BagFit" />
+    <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/league38.json" LogicalName="Mimi.Zero.Live.json" />
+    <Content Include="MxClient/Core/Combat/Simulation/Zero/league38.net" TargetPath="模型/系别版 · 38宠.net" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="MxClient/Core/Combat/Simulation/Zero/Models/*.net" TargetPath="模型/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../docs/使用说明.txt" LogicalName="Mimi.HelpText" />
     <EmbeddedResource Include="MxClient/UI/Controls/MatchButtons.ps1" LogicalName="Mimi.MatchButtons.ps1" />
     <EmbeddedResource Include="../../.agents/skills/mimi-battle-turn/SKILL.md" LogicalName="Mimi.BattleTurnSkill" />
@@ -90,11 +99,11 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Partial Form files share a class name; their designer resources need distinct output names. -->
-    <EmbeddedResource Update="MxClient/UI/GameForm.*.resx">
+    <EmbeddedResource Update="MxClient/UI/**/GameForm.*.resx">
       <ManifestResourceName>MxClient.UI.%(Filename)</ManifestResourceName>
       <LogicalName>MxClient.UI.%(Filename).resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Update="MxClient/UI/Recovered/BattleRecordingPanel.resx">
+    <EmbeddedResource Update="MxClient/UI/Replay/BattleRecordingPanel.resx">
       <DependentUpon>BattleRecordingPanel.cs</DependentUpon>
       <LogicalName>MxClient.UI.Recovered.BattleRecordingPanel.resources</LogicalName>
     </EmbeddedResource>
@@ -123,6 +132,25 @@
     <Content Include="../../content/replay-video/**/*" Exclude="../../content/replay-video/**/__pycache__/**/*" Link="replay-video/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <Content Include="../../docs/快速视频导出组件来源-2026-12-08.txt" Link="replay-video/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <Content Include="../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.exe;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.dll;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.deps.json;../ReplayVideoWorker/bin/$(Configuration)/net8.0-windows/ReplayVideoWorker.runtimeconfig.json" Link="replay-video/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <ItemGroup Label="Solution Explorer">
+    <!-- Local build outputs can coexist with the actual linked publish inputs. -->
+    <None Remove="artifacts/**/*;replay-video/**/*;@(EmbeddedResource);@(Content)" />
+    <Content Update="../../content/replay-video/**/*;../ReplayVideoWorker/bin/**/*;../../dependencies/WebView2Loader.dll;../../content/runtimes/**/*" Visible="false" />
+    <Content Update="../../content/replay-video/export_fast.py;../../content/replay-video/fast-export.html;../../content/replay-video/NativeBattlePlayer.as" Visible="true" />
+
+    <!-- Only the IDE paths change. Keep embedded names and content destinations intact. -->
+    <None Include="../../docs/主程序目录导读.md" Link="主程序目录导读.md" />
+    <EmbeddedResource Update="../../docs/*" Link="Docs\%(Filename)%(Extension)" />
+    <EmbeddedResource Update="../../.agents/skills/mimi-battle-turn/SKILL.md" Link="Resources\BattleSkills\SKILL.md" />
+    <EmbeddedResource Update="../../.agents/skills/mimi-battle-turn/references/*" Link="Resources\BattleSkills\References\%(Filename)%(Extension)" />
+    <EmbeddedResource Update="../../.agents/skills/mimi-battle-turn/references/forum/*" Link="Resources\BattleSkills\Forum\%(Filename)%(Extension)" />
+    <EmbeddedResource Update="../../content/protocol/combat/data/*.json" Visible="false" />
+    <Compile Update="MxClient/**/*.cs">
+      <_PartialParent>$([System.Text.RegularExpressions.Regex]::Replace('%(Filename)', '\..*$', '')).cs</_PartialParent>
+      <DependentUpon Condition="'%(_PartialParent)' != '%(Filename)%(Extension)' and Exists('%(RootDir)%(Directory)%(_PartialParent)')">%(_PartialParent)</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="MxClient/UI/**/*.resx" DependentUpon="%(Filename).cs" />
   </ItemGroup>
   <Target Name="CopyMimiPublishedLauncher" AfterTargets="Publish" Condition="Exists('$(PublishDir)$(AssemblyName).exe')">
     <Copy SourceFiles="$(PublishDir)$(AssemblyName).exe" DestinationFiles="$(PublishDir)奶龙微端$(Version).exe" SkipUnchangedFiles="true" />

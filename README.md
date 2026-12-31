@@ -17,11 +17,15 @@
 
 ## 源码导航
 
+按功能查找文件请看[主程序目录导读](docs/主程序目录导读.md)。
+
 重构前先看[业务需求与验收清单](docs/business-requirements.md)和[模块依赖、迁移顺序与本地对照方法](docs/migration-architecture.md)。
 
 | 目录 | 用途 |
 | --- | --- |
 | `src/Mimi` | Windows Forms 主程序、战斗模型、战报和界面 |
+| `src/Mimi/MxClient/UI/AI` | AI 助手、推荐控制台与人机对弈入口 |
+| `src/Mimi/MxClient/Core/Combat` | 战斗状态、规则、结算、推荐与本地模拟 |
 | `src/Mimi/MxClient/UI/BattleAssistant` | 宠物标记、条件提示和卡片显示 |
 | `src/Mimi/MxClient/UI/Rendering` | 动画、文字和控件绘制 |
 | `src/Mimi.Security` | 原工程引用的安全组件源码 |
@@ -32,6 +36,10 @@
 ## AI 对战接口
 
 实时选招优先使用 DeepSeek V4 Flash，用户只需填写 API key，Base URL 默认 DeepSeek 官方地址。key 在本机当前 Windows 用户下加密保存。Claude Code、OMP `pi`、请求格式与安全复核见 [AI 接口与接入说明](docs/AI终端接入.md)。
+
+## 灿灿号训练
+
+[战斗模拟与训练代码](tests/CombatRecoveryChecks/Simulation/Zero/)和[配招表](src/Mimi/MxClient/Core/Combat/Simulation/Zero/TrainingMoves.json)随源码提供。仓库不分发模型权重。项目引用的内置 `league38.net` 和可选的 `Models/*.net` 需在本地另行准备。训练方法见[自博弈训练说明](docs/zero-selfplay-training.md)。
 
 ## 构建边界
 

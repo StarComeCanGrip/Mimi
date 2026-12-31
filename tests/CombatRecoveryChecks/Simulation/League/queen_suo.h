@@ -87,6 +87,7 @@ struct TrialCase : Scenario {
             if(plan=="drain")i=pick(q,{3,1,0,2},i);
             if(plan=="seal")i=pick(q,{1,3,0,2},i);
             if(plan=="charm")i=pick(q,{r%2?2:3,3,1,0},i);
+            if(plan=="charmPivot")i=s.weak&&!q.bound?pivot:pick(q,{2,0,1,3},i);
             if(plan=="pivot"||plan=="weakPivot"||plan=="cut"||plan=="budget"){
                 bool protect=plan=="budget"&&y.p[1].hp&&(q.pp[0]<=2||q.pp[1]<=4||q.hp<q.maxhp()/2);
                 bool go=plan=="pivot"||(plan=="weakPivot"&&s.weak)||!s.pp[2]||protect;
@@ -101,6 +102,11 @@ struct TrialCase : Scenario {
             if(plan=="reflect")i=pick(q,{0,2,1,3},i);
             if(plan=="weakSeal"||plan=="charmSeal")
                 i=pick(q,{r%2?1:plan=="weakSeal"?3:2,0,1},i);
+            if(plan=="charmPivot"||plan=="charmWeakPivot"){
+                if(!r)i=2;
+                else if(r==1&&plan=="charmWeakPivot")i=3;
+                else if(!q.bound)i=pivot;
+            }
             if(plan=="weakExit"||plan=="sealExit"||plan=="guardExit"){
                 // Try one exchange only. Never count an attempted escape as completed.
                 if(!r)i=plan=="weakExit"?3:plan=="sealExit"?1:0;
@@ -148,6 +154,39 @@ void verify(){
     int step=0;
     auto check=[&](bool pass){++step;if(!pass)throw runtime_error("queen/suo regression "+to_string(step));};
     check(q.move(3).id==1438&&s.move(2).id==3071);
+    for(int guard:{0,1,2})for(int negatives:{0,1,2,3}){
+        Pet leopard=init(8),target=init(6);
+        target.guard=guard?4:0;target.mark=guard;
+        target.boost(0,1);target.boost(1,2);
+        check(target.stages(1,true)==2&&target.stages()==3);
+        for(int k=0;k<negatives;k++)target.boost(2+k,negatives==1?-4:-1);
+        const int loss=target.stages(-1);
+        check(target.stages(-1,true)==negatives);
+        Field testField={0,0,1};
+        act(leopard,target,1,0,testField,false);
+        // Mist shields non-forced resets. Branch only blocks status.
+        // +1/+2 vs no negatives or -1/-1 forces the reset. A single
+        // -4 or the equality case -1/-1/-1 leaves it non-forced.
+        bool blocked=guard==1&&(negatives==1||negatives==3);
+        check(target.stages()==(blocked?3:0)&&target.stages(-1)==(blocked?loss:0));
+    }
+    // Compare damage, not just final stages. Identical rolls with a cleared
+    // defense boost must match a neutral target on this very hit.
+    auto chargeDamage=[](int defense,int speed){
+        Pet a=init(8),b=init(6);Field field={0,0,1};
+        b.guard=4;b.mark=1;b.boost(1,defense);b.boost(4,speed);
+        act(a,b,1,0,field,false);return b.gap();
+    };
+    check(chargeDamage(3,0)==chargeDamage(0,0));
+    check(chargeDamage(3,-1)==chargeDamage(0,0));
+    check(chargeDamage(3,-3)<chargeDamage(0,0));
+    auto vineDamage=[](int boost,int negative){
+        Pet a=init(6),b=init(0);Field field={0,0,1};
+        a.boost(2,negative);b.boost(0,boost);
+        act(a,b,3,0,field,false);return b.gap();
+    };
+    check(vineDamage(3,-1)==vineDamage(0,0));
+    check(vineDamage(3,0)>vineDamage(3,-1));
     for(int r=1;r<=3;r++){
         q.resetTurn(1);s.resetTurn(2);
         check(lead(q,s,3,2,f,0,0));
@@ -167,6 +206,42 @@ void verify(){
     q=init(7);s=init(8);s.guard=4;s.boost(0,2);act(q,s,1,1,f,false);
     check(s.s[0]==-2&&!s.bound);
     s.weak=3;int normal=utility(s);s.weak=99;check(utility(s)==normal);
+    for(int slot:{2,3}){
+        Side x={},y={};
+        x.p[0]=init(7);x.p[1]=init(0);y.p[0]=init(8);y.p[1]=init(4);
+        auto& t=y.p[0];auto& caster=x.p[0];
+        t.guard=6;
+        int duration=slot==2?1:3,pct=slot==2?66:40;
+        act(caster,t,slot,0,f,false);
+        finish(t,f);check(t.weak==duration&&t.weakPct==pct);
+        for(int k=1;k<duration;k++){
+            t.resetTurn(1);caster.resetTurn(2);
+            act(caster,t,0,1,f,false);finish(t,f);check(t.weak==duration-k);
+        }
+        t.resetTurn(1);caster.resetTurn(2);
+        Side swapped=x,other=y;
+        other.enter(1,swapped);swapped.enter(1,other);
+        check(!other.active().weak&&!other.p[0].weak);
+        Side lost=x,survivor=y;
+        lost.active().hp=0;lost.enter(1,survivor,false);
+        check(survivor.active().weak==99&&survivor.active().weakPct==pct);
+        survivor.enter(1,lost);check(!survivor.p[0].weak&&!survivor.active().weak);
+        caster.bound=1;
+        check(!commit(x,y,11,0,f,false,5));finish(t,f);check(!t.weak&&!t.weakPct);
+        lost=x;survivor=y;lost.active().hp=0;lost.enter(1,survivor,false);
+        check(!survivor.active().weak);
+        caster.bound=0;t.weaken(pct,1);
+        check(commit(x,y,11,0,f,false,5));
+        for(int k=0;k<5;k++){t.resetTurn(k);act(x.active(),t,0,0,f,false);finish(t,f);}
+        check(t.weak==99&&t.weakPct==pct);
+        y.enter(1,x);check(!y.active().weak&&!t.weak&&!t.weakPct);
+        y.enter(0,x);check(!y.active().weak);
+    }
+    q=init(7);s=init(8);s.guard=5;act(q,s,2,0,f,false);
+    check(s.weakPct==66);act(q,s,3,0,f,false);check(s.weakPct==40&&s.weak==3);
+    act(q,s,2,0,f,false);check(s.weakPct==66&&s.weak==1);
+    s.weak=99;q.roll=5;act(q,s,3,0,f,true);check(s.weakPct==66&&s.weak==99);
+    act(q,s,3,0,f,false);check(s.weakPct==40&&s.weak==3);
 }
 struct Row{Study study;int mask,guard,n;string plan,response;};
 void run(string profile){
@@ -183,7 +258,7 @@ void run(string profile){
 #endif
     vector<Row> rows;
     for(int m=0;m<8;m++){
-        for(int g:{0,1,2})for(auto a:{"auto","pivot","weakPivot","drain","seal","cut","charm","budget"})
+        for(int g:{0,1,2})for(auto a:{"auto","pivot","weakPivot","drain","seal","cut","charm","budget","charmPivot"})
             for(auto b:{"auto","herb","vine","mist","branch","mix","exit"})
                 rows.push_back({Suo,m,g,180,a,b});
         for(auto a:{"intact","cutHerb","costlyCut","trimQ","trimEnemyQ","trimBothQ","loseQ","loseS","loseBoth","loseEnemyQ","tradeQ"})
@@ -192,7 +267,7 @@ void run(string profile){
         if(!(m&4))for(auto a:{"auto","duel","cleanse","pivot"})for(auto b:{"auto","duel","cleanse"})
             rows.push_back({Mirror,m,0,540,a,b});
     }
-    for(int g:{0,1})for(auto a:{"auto","reflect","weakSeal","charmSeal","adapt","spent","weakExit","sealExit","guardExit"})
+    for(int g:{0,1})for(auto a:{"auto","reflect","weakSeal","charmSeal","adapt","spent","weakExit","sealExit","guardExit","charmPivot","charmWeakPivot"})
         for(auto b:{"auto","rush","claw"})rows.push_back({Leopard,0,g,540,a,b});
     vector<string> output(rows.size());
     #pragma omp parallel for schedule(dynamic,1)

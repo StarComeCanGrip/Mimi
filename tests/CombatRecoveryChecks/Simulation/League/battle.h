@@ -36,7 +36,14 @@ struct Field {
 };
 struct Pet {
     int ix,hp,shield,pp[4],s[7],guard,last,prev,ward,mark,uses,charge;
-    int poison,bound,weak,weakPct,reverse,healCut,hunt,extra,buff,armor;
+    int poison,bound,weak,weakPct,weakTicked,reverse,healCut,hunt,extra,buff,armor;
+    // One target-bound percentage. A fresh application replaces even a
+    // lingering effect. Count the window at the source's next action.
+    F void weaken(int pct,int turns){weakPct=pct;weak=turns;weakTicked=1;}
+    F void tickWeak(){
+        if(!weakTicked&&weak>0&&weak!=99&&!--weak)weakPct=0;
+        weakTicked=1;
+    }
     int follow,count,stored,bonus,stolen,slowed,blade,drain,stars,expel,lock,lotus;
     int bench,benchHp,living,wing,types,lost,allHp,wave,teamHeal,single,donate,dl,fallen,flightHp,lotusHeal;
     int hurt,highest,lastHit,before,stop,dodge,absorb,reflect,rate,first,roll,variant;
@@ -94,7 +101,7 @@ struct Pet {
     }
     F void resetTurn(unsigned r){
         roll=int(r&0x7fffffff);rate=100;hurt=highest=lastHit=stop=first=0;
-        wave=single=teamHeal=donate=lotusHeal=0;prev=last;before=hp;
+        wave=single=teamHeal=donate=lotusHeal=weakTicked=0;prev=last;before=hp;
         if(id()==2998)dodge=0;
     }
 };
@@ -110,7 +117,8 @@ F int priority(Pet& p,int i){
     if(p.id()==3366&&m.type==16)n+=(p.roll&1)?-1:1;
     if(m.id==3818&&(p.mark&2))--n;
     if(p.id()==3305&&p.guard&&m.kind==3)--n;
-    return n-(p.slowed?1:0);
+    n-=p.slowed?1:0;
+    return p.bound>0 && n>0?(n+1)/2:n;
 }
 F bool lead(Pet& a,Pet& b,int i,int j,Field f,int tie,int slower){
     int delta=priority(a,i)-priority(b,j);
@@ -265,7 +273,7 @@ F void activeMove(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
         p.raw(p.hp);hit(p,t,n,f);p.wave+=n*35/100;break;
     case 1761:{
         bool bound=t.bound!=0;
-        if(!t.immune())t.bound=3;
+        if(!t.immune())t.bound=4;
         t.all(-2);
         if(!p.variant)t.clearPos(true);
         if(bound)d=hit(p,t,999,f);
@@ -277,7 +285,7 @@ F void activeMove(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
         if(!p.variant){
             if(!t.debuffImmune())for(int l=0;l<7;l++)if(p.s[l]<0)t.boost(l,p.s[l]);
             if(!t.immune()){t.poison=hi(t.poison,p.poison);t.bound=hi(t.bound,p.bound);}
-            t.weak=1;t.weakPct=60;
+            t.weaken(66,1);
         }else p.boost(2,2);
         p.clean();break;
     case 1763:
@@ -286,7 +294,7 @@ F void activeMove(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
     case 1438:
         if(miss)break;
         for(int l=0;l<4;l++)t.add(l,-(t.move(l).pp/4));
-        t.weak=3;t.weakPct=40;break;
+        t.weaken(40,3);break;
     case 3069:case 3070:
         f.summon(k==3069?8:16,5);p.mark=k==3069?1:2;
         if(p.mark==2)p.clean();
@@ -299,7 +307,7 @@ F void activeMove(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
     case 3072:
         if(miss)break;
         if(p.hp<=h/2)p.shield=hi(p.shield,lo(120,p.gap()*3/10));
-        if(!t.immune())t.bound=3;
+        if(!t.immune())t.bound=4;
         t.add(t.prev,-2);p.add(0,1);p.wave+=p.info().ma/10;
         if(p.poison||p.bound||p.stages(-1))t.clearPos();
         p.clean();for(int l=0;l<7;l++)n=hi(n,t.s[l]);
@@ -310,7 +318,10 @@ F void activeMove(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
     case 3277:
         if(!f.summon(13,4))f.summon(8,4);
         p.boost(0,1);if(!t.immune()&&!t.has(8))t.poison=1;
-        for(int l=0;l<7;l++)t.s[l]=0;
+        // Compare summed positive grades with absolute negative grades. Only the forced reset
+        // bypasses immunity to negative effects, independently of poison.
+        if(t.stages()>t.stages(-1)||!t.debuffImmune())
+            for(int l=0;l<7;l++)t.s[l]=0;
         d=attack(p,t,i,power,f);hit(p,t,d,f);break;
     case 3278:
         if(miss)break;
@@ -548,6 +559,7 @@ F void activeMove(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
 }
 F void act(Pet& p,Pet& t,int i,int j,Field& f,bool stress){
     if(!p.hp||!t.hp||p.stop||i>=4)return;
+    t.tickWeak();
     if(p.lotus&&p.move(i).id!=3001){
         p.heal(t.maxhp()/5,f.id);p.teamHeal+=t.maxhp()/5;
         hit(p,t,15*(p.stages(-1,true)+p.stages(-1)),f);p.clean();
@@ -592,7 +604,8 @@ F void finish(Pet& p,Field f){
     if(p.poison)p.raw(lo(p.id()==3109&&p.guard?hi(p.hp-1,0):p.hp,p.maxhp()/(p.poison==1?8:6)));
     if(p.has(5)&&f.id==16)p.heal(60,f.id);
     p.guard=dec(p.guard);p.extra=dec(p.extra);p.lotus=dec(p.lotus);
-    p.weak=dec(p.weak);p.healCut=dec(p.healCut);p.bound=dec(p.bound);p.buff=dec(p.buff);
+    p.tickWeak(); // no extension when the source's switch was blocked
+    p.healCut=dec(p.healCut);p.bound=dec(p.bound);p.buff=dec(p.buff);
     p.absorb=0;p.reverse=p.reverse==9?0:dec(p.reverse);p.reflect=dec(p.reflect);
     if(p.armor&&!--p.armor)p.shield=0;
     if(p.id()==2542&&p.guard&&p.hp)p.shield=hi(p.shield,150);

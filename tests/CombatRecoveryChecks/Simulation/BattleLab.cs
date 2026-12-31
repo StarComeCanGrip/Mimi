@@ -8,32 +8,6 @@ internal sealed record SimPet(uint Species, ushort Hp, ushort[] Skills, ushort S
     ushort MaxHp = 0, ushort Talent = 0, bool? Excited = null, BattlePanelStats? Panel = null,
     byte[]? Pp = null, int Shield = 0);
 
-internal sealed record ExpectedTurn(uint? Round = null, int[]? MineHp = null, int[]? RivalHp = null,
-    int[]? MinePp = null, int[]? RivalPp = null, int? MineLock = null, int? RivalLock = null)
-{
-    internal void Verify(BattleSimulation.Turn turn)
-    {
-        if (Round != null && turn.Round != Round || MineLock != null && turn.Mine.Lock != MineLock ||
-            RivalLock != null && turn.Rival.Lock != RivalLock)
-            throw new InvalidOperationException($"R{turn.Round} 回合或禁锢余量与预期不符");
-        Test(MineHp,turn.Mine.Hp,"我方血量");
-        Test(RivalHp,turn.Rival.Hp,"敌方血量");
-        Test(MinePp,turn.Mine.Pp,"我方前台PP");
-        Test(RivalPp,turn.Rival.Pp,"敌方前台PP");
-        static void Test(int[]? expected,int[] actual,string field)
-        {
-            if (expected != null && !expected.SequenceEqual(actual))
-                throw new InvalidOperationException($"{field} 预期 [{string.Join("/",expected)}] 实际 [{string.Join("/",actual)}]");
-        }
-    }
-}
-
-internal sealed record SimLine(string Name, int[][] Turns, double Roll = 0.5,
-    bool MineWinsTie = true, int[]? ThroughDodge = null, int[]? MissMine = null, int[]? MissRival = null,
-    int[]? Paralyzed = null, bool NewShieldImmediate = false, ExpectedTurn? Expect = null,
-    int[]? MineDraws = null, int[]? RivalDraws = null, int[]? MineDrops = null, int[]? RivalDrops = null,
-    byte ExpelChoice = 0);
-
 internal sealed record SimPlan(SimLine[] Lines, SimPet[]? Mine = null, SimPet[]? Rival = null,
     string? Match = null, int Step = 1, int Weather = 0, int WeatherLeft = 0, int? RivalMagic = null,
     int? RivalSpeed = null, bool PriorColdHit = false, int? RivalExtraActions = null);
@@ -45,6 +19,60 @@ internal static class BattleLab
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
+
+    private static void ReviewResources(SimPlan plan,BattleState state,CombatCatalog catalog)
+    {
+        var root=new BattleSimulation(catalog,state,new("资源复核",[]));
+        root.PrepareOutlook();
+        double Stock(BattleSimulation sim,bool own) => (own?sim.State.MySpirits:sim.State.RivalSpirits)
+            .Where(p=>!p.Died).Sum(p=>Enumerable.Range(0,4).Sum(i=>sim.StockValue(own,p,i)));
+        double a=Stock(root,true),b=Stock(root,false),basis=root.Score();
+        Console.WriteLine("按给定双方指令复算，分差相对开局，负数表示我方亏损。PP 分已计入总分。");
+        foreach(var line in plan.Lines)
+        {
+            var sim=root.Fork();
+            Console.WriteLine(line.Name);
+            foreach(var pair in line.Turns)
+            {
+                var result=sim.Play(pair[0],pair[1]);
+                var changed=sim.State.MySpirits.Where(p=>Enumerable.Range(0,4).Any(i=>
+                    p.KnownPpAt(i)!=state.MySpirits.Single(q=>q.Index==p.Index).KnownPpAt(i)))
+                    .Select(p=>$"#{p.Index} "+string.Join("/",Enumerable.Range(0,4).Select(i=>p.KnownPpAt(i))));
+                Console.WriteLine($"R{result.Round} {string.Join(" ",result.Actions)} 我方PP {string.Join(" ",changed)} 我耗{a-Stock(sim,true):F1} 敌耗{b-Stock(sim,false):F1} 总分差{sim.Score()-basis:F1}");
+            }
+        }
+        foreach(int move in root.LegalActions(true))
+        {
+            var choice=new BattleSearch(root,catalog,default).Run(null,[move],4);
+            Console.WriteLine($"{TwoPlyBattleSearch.Name(move,state,true,catalog)} {choice.Depth}回合 综合{choice.Value:F1} 保底{choice.Floor:F1} 防控{choice.GuardValue:F1}");
+        }
+    }
+
+    internal static BattleState RestoreTurn(BattleExperience match, int index)
+    {
+        var current=match.Steps[index];
+        if(index>0 && match.Steps[index-1] is {} prior && prior.Round==current.Round &&
+            prior.Actions is [{Side:"Rival",Kind:"Switch",Type:17 or 21}] &&
+            prior.Before.Rival.Any(p=>p.Active && p.Hp==0) &&
+            prior.Before.Mine.FirstOrDefault(p=>p.Active && p.Hp>0) is {} waiting)
+            current=current with {Before=BattleExperienceSession.BeforeQueuedCost(current.Before,waiting)};
+        // A replacement can also prepay its own queued move before the first action.
+        if(index>0 && match.Steps[index-1] is {} swap && swap.Round==current.Round &&
+            swap.Actions is [{Side:"Mine",Kind:"Switch",Type:17 or 21}] &&
+            swap.Before.Mine.Any(p=>p.Active && p.Hp==0) &&
+            swap.After.Mine.FirstOrDefault(p=>p.Active && p.Hp>0) is {} incoming)
+            current=current with {Before=BattleExperienceSession.BeforeQueuedCost(current.Before,incoming)};
+        var state = BattleAdviceChecks.RestorePosition(current);
+        state.SimHistory=BattleSimulation.RecordedEvents(match.Steps.Take(index));
+        // Import only the pre-decision state and already observed actions. Never replay a future result.
+        foreach (var step in match.Steps.Take(index))
+        {
+            if (step.Actions.Any(a => a.Side == "Rival" && a.Kind == "Switch")) state.RivalHistory = default;
+            else if (step.Actions.FirstOrDefault(a => a.Side == "Rival" && a.Kind == "Skill") is { } move)
+                state.RivalHistory = AdviceReplay.ObserveCommand(state.RivalHistory, step, state.RivalActive!, move);
+        }
+        return state;
+    }
 
     internal static BattleState Load(SimPlan plan, CombatCatalog catalog)
     {
@@ -58,14 +86,7 @@ internal static class BattleLab
             using var stream = File.OpenRead(files[0]);
             var match = JsonSerializer.Deserialize<BattleExperience>(stream)!;
             if (plan.Step < 1 || plan.Step > match.Steps.Length) throw new ArgumentException("Step 超出记录范围");
-            state = BattleAdviceChecks.RestorePosition(match.Steps[plan.Step - 1]);
-            // Import only the pre-decision state and already observed actions. Never replay a future result.
-            foreach (var step in match.Steps.Take(plan.Step - 1))
-            {
-                if (step.Actions.Any(a => a.Side == "Rival" && a.Kind == "Switch")) state.RivalHistory = default;
-                else if (step.Actions.FirstOrDefault(a => a.Side == "Rival" && a.Kind == "Skill") is { } move)
-                    state.RivalHistory = AdviceReplay.ObserveCommand(state.RivalHistory, step, state.RivalActive!, move);
-            }
+            state = RestoreTurn(match, plan.Step - 1);
         }
         else
         {
@@ -115,6 +136,69 @@ internal static class BattleLab
         var data = Path.Combine(directory,"data");
         var catalog = CombatCatalog.Load(data);
         Codex.Load(data);
+        if(args.Length>0 && args[0]=="--zero")
+        {
+            ZeroTrial.Run(catalog,args[1..]);
+            return;
+        }
+        if(args.Length>=2 && args[0]=="--trade-review")
+        {
+            EntryComparison.Review(DateOnly.ParseExact(args[1],"yyyyMMdd"),catalog);
+            return;
+        }
+        if(args.Length>=2 && args[0]=="--entry-survival")
+        {
+            EntrySurvival.Run(DateOnly.ParseExact(args[1],"yyyyMMdd"),catalog);
+            return;
+        }
+        if(args.Length>=3 && args[0]=="--entry-comparison")
+        {
+            EntryComparison.Run(DateOnly.ParseExact(args[1],"yyyyMMdd"),catalog,int.Parse(args[2]),args.Contains("--full"));
+            return;
+        }
+        if(args.Length>0 && args[0]=="--catalog-check")
+        {
+            CatalogMoveChecks.Run(catalog,directory);
+            return;
+        }
+        if(args.Length>=2 && args[0]=="--verify-acceleration")
+        {
+            DecisionAudit.VerifyAcceleration(args.Skip(1),catalog);
+            return;
+        }
+        if(args.Length>=2 && args[0] is "--depth-review" or "--adaptive-review")
+        {
+            DecisionAudit.CompareDepth(args.Skip(1),catalog,directory,args[0]=="--adaptive-review");
+            return;
+        }
+        if(args.Length>=2 && args[0]=="--lineup-review")
+        {
+            Parallel.ForEach(args.Skip(1).Distinct(),new ParallelOptions {MaxDegreeOfParallelism=4},
+                prefix=>DecisionAudit.ReplayLineup(prefix,catalog,directory));
+            return;
+        }
+        if(args.Length==2 && args[0]=="--calibration-review")
+        {
+            DecisionAudit.Profile(args[1]);
+            return;
+        }
+        if(args.Length==2 && args[0]=="--decision-review")
+        {
+            DecisionAudit.Run(args[1],catalog,directory);
+            return;
+        }
+        if(args.Length>=2 && args[0]=="--local-cuda")
+        {
+            LocalSearchChecks.Run(DateOnly.ParseExact(args[1],"yyyyMMdd"),catalog,args.Contains("--all"),directory);
+            return;
+        }
+        if(args.Length>0 && args[0] is "--today" or "--today-cuda")
+        {
+            using var gpu=args[0]=="--today-cuda"?new CudaSearch("PoisonTreeSearch.cu"):null;
+            var day=args.Length==2?DateOnly.ParseExact(args[1],"yyyyMMdd"):DateOnly.FromDateTime(DateTime.UtcNow.AddHours(8));
+            DaySearch.Run(day,catalog,gpu);
+            return;
+        }
         if (args.Length == 0 || args[0] == "--check")
         {
             BattleLabChecks.Run(catalog);
@@ -122,13 +206,31 @@ internal static class BattleLab
         }
         var plan = JsonSerializer.Deserialize<SimPlan>(File.ReadAllText(args[0]), Json)!;
         var initial = Load(plan, catalog);
+        if (args.Contains("--pp-review"))
+        {
+            ReviewResources(plan,initial,catalog);
+            return;
+        }
+        if (args.Contains("--two-ply"))
+        {
+            using var cuda = args.Contains("--cuda") ? new CudaSearch("PoisonTreeSearch.cu") : null;
+            var result = TwoPlyBattleSearch.Search(new BattleSimulation(catalog,initial,
+                new SimLine("two-ply",[]),plan.PriorColdHit,plan.RivalExtraActions),catalog,cuda);
+            Console.WriteLine(result.Summary());
+            Console.WriteLine("收益矩阵（我方行，对方列）");
+            Console.WriteLine("        "+string.Join(" | ",result.RivalActions));
+            for(int i=0;i<result.MineActions.Length;i++)
+                Console.WriteLine($"{result.MineActions[i],-14} "+string.Join(" | ",Enumerable.Range(0,result.RivalActions.Length)
+                    .Select(j=>result.Opening[i,j].ToString("0.0"))));
+            return;
+        }
         bool json = args.Contains("--json");
         bool summary = args.Contains("--summary") && !json;
         if (plan.Lines == null || plan.Lines.Length == 0 && !args.Contains("--matrix"))
             throw new ArgumentException("请填写 Lines");
-        if (args.Skip(1).Any(arg => arg is not ("--json" or "--matrix" or "--summary")))
+        if (args.Skip(1).Any(arg => arg is not ("--json" or "--matrix" or "--summary" or "--two-ply" or "--cuda")))
             throw new ArgumentException("可用 --matrix、--summary 或 --json");
-        if (!json) Console.WriteLine("离线条件推演。未知面板按种族估算，未实现的主动技能会停止该分支。");
+        if (!json) Console.WriteLine("离线条件推演。未知面板按种族估算，通用解析会标出未定效果，无法量化的分支止于施放。");
         IEnumerable<SimLine> lines = plan.Lines;
         if (args.Contains("--matrix"))
         {
@@ -138,7 +240,7 @@ internal static class BattleLab
                     from tie in canTie ? new[] { true, false } : new[] { true }
                     select new SimLine($"{a}/{b}" + (!canTie ? "" : tie ? " 我方赢同速" : " 对方赢同速"), [[a,b]], MineWinsTie:tie);
 
-            int Speed(SpiritState p) => BattlePetSpeeds.Effective(p,p.OwnPanelSpeed ?? BattlePetSpeeds.Maximum(p,catalog) ?? 0).Low;
+            int Speed(SpiritState p) => BattlePetSpeeds.Effective(p,BattlePanelEstimate.From(p,catalog.Spirit(p.Id),initial.MySpirits.Contains(p)?initial.MyGuardianStats:initial.RivalGuardianStats).Speed).Low;
         }
         int errors = 0;
         foreach (var line in lines)
@@ -155,11 +257,11 @@ internal static class BattleLab
                     var row = sim.Play(pair[0],pair[1]);
                     last = row;
                     if (!summary) Console.WriteLine(json ? JsonSerializer.Serialize(new { line.Name, Turn = row }, Json) : row.ToString());
-                    if (row.Finished) break;
+                    if (row.Finished || sim.Unresolved) break;
                 }
                 if (last != null) line.Expect?.Verify(last);
                 if (summary && last != null)
-                    Console.WriteLine($"{line.Name} | R{last.Round} | 我方净损 {last.MineLoss} | 敌方净损 {last.RivalLoss} | 我{last.Mine} | 敌{last.Rival}");
+                    Console.WriteLine($"{line.Name} | {string.Join("、",sim.PartialMoves)} | R{last.Round} | 我方净损 {last.MineLoss} | 敌方净损 {last.RivalLoss} | 我{last.Mine} | 敌{last.Rival}");
             }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or NotSupportedException)
             {

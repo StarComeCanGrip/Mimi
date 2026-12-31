@@ -52,7 +52,7 @@ internal static class NativeReplayPlanBuilder
         }).ToArray()).ToArray();
         if (teams.Any(t => t.Length == 0 || t.Length > 6)) throw new InvalidDataException("录像队伍数据无效");
         Asset("ball", "effects", Skill(17039362).Src, "Effect");
-        var replay = new BattleReplay { Catalog = catalog };
+        var replay = source.CreateReplay(start, catalog);
         var events = new List<object>();
         var weathers = new Dictionary<string, string>();
         int time = 0, previous = -1, origin = source.Steps[start].Ts;

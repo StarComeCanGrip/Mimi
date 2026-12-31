@@ -1,4 +1,5 @@
 using MxClient.Core.Combat;
+using MxClient.Core.Replay;
 
 internal static class AdviceStrategyChecks
 {
@@ -171,7 +172,10 @@ internal static class AdviceStrategyChecks
         rival.Guard.SkillId = 3991;
         rival.Guard.Turns = 2;
         var hit = FixedDamageForecast.Estimate(state, catalog, mine, rival, catalog.Skill(1768)!, new(300, 400), true);
-        Check(hit.Total.Min == 227 && hit.Total.Max == 227, "谜画限伤逐段计算：泰山175再加52固伤");
+        Check(hit.Total.Min == 240 && hit.Total.Max == 240, "谜画先扣10盾再限伤175，按185追加55固伤");
+        rival.Shield = 0;
+        hit = FixedDamageForecast.Estimate(state, catalog, mine, rival, catalog.Skill(1768)!, new(300, 400), true);
+        Check(hit.Total.Min == 227 && hit.Total.Max == 227, "谜画无盾逐段计算：泰山175再加52固伤");
         Check(AdviceStrategy.IsSupport(Pet(2, 108, 500, 3850, 3852), catalog) &&
             !AdviceStrategy.IsSupport(Pet(2, 3004, 500, 2797), catalog), "非墨菲斯奶妈和单招附带群疗分开");
     }
@@ -624,6 +628,37 @@ internal static class AdviceStrategyChecks
         bag[1] = Entry(mine, 386);
         Check(OwnBattlePanelEvidence.UpdatePanels(model, bag) && mine.OwnStats?.Attack == 425 &&
             ExperienceBoard.Capture(state).Mine[0].Panel == mine.OwnStats, "晚到面板同步并进入脱敏记录");
+        state.MyGuardianStats = new(20, 30, 40, 50, 60);
+        mine.Equips.Add(new EquipInfo(0, 1, 90, 0, 0));
+        var panels = RecordedPanels.Capture(state, catalog);
+        var line = panels.Line(5);
+        Check(!line.Contains("CatchTime") && !line.Contains("88880001") &&
+            panels.Mine[0].EstimatedTotal.Attack == 545 && panels.Rival[0].Panel == null &&
+            panels.Rival[0].PanelSpeed == null, "记录实测裸值和估算总值，敌方无实测值");
+        string path = Path.GetTempFileName();
+        try
+        {
+            const string start = "{\"cmd\":\"0x0B0001\",\"dir\":\"r\",\"hex\":\"00000000\",\"ts\":1}";
+            var missing = state.Copy();
+            missing.MySpirits[0].OwnStats = null;
+            missing.MySpirits[0].OwnPanelSpeed = null;
+            missing.MySpirits[0].OwnPanelEvidence = null;
+            File.WriteAllLines(path, [start, RecordedPanels.Capture(missing,catalog).Line(2), line,
+                "{\"t\":\"panels\",\"v\":1,\"pets\":{}}", start.Replace(":1}",":10}")]);
+            var plan = ReplayPlan.Load(path);
+            var replay = plan.SliceBattle(0).CreateReplay(0,catalog);
+            Check(plan.Steps.Count==2 && replay.OpeningPanels?.Count==2 &&
+                plan.CreateReplay(1,catalog).OpeningPanels==null, "本地面板不生成游戏帧，不串入下一场旧格式开局");
+            missing.MySpirits[1].OwnPanelSpeed = null;
+            missing.MySpirits[1].SkillIds[0] = 1;
+            foreach(var panel in replay.OpeningPanels!)panel.Restore(missing);
+            var restored = missing.MySpirits[0];
+            Check(restored.OwnStats == mine.OwnStats && restored.OwnPanelSpeed == 386 &&
+                restored.MaxHp == panels.Mine[0].MaxHp && missing.MySpirits[1].OwnPanelSpeed == null &&
+                BattlePanelEstimate.From(restored,catalog.Spirit(mine.Id),missing.MyGuardianStats).Attack == 545 &&
+                missing.RivalSpirits[0].OwnStats == null, "回读晚到的面板，装备守护只计一次，跳过错位与对方");
+        }
+        finally { File.Delete(path); }
     }
 
     private static void CheckCrystalSpeed(CombatCatalog catalog)

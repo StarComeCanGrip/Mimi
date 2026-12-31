@@ -1,0 +1,10 @@
+{
+  "Match": null,
+  "Lines": [],
+  "Mine": [
+    { "Species": 2378, "Hp": 452, "MaxHp": 680, "Skills": [1763, 1761, 1762, 1438], "Speed": 383 }
+  ],
+  "Rival": [
+    { "Species": 2378, "Hp": 460, "MaxHp": 680, "Skills": [1763, 1761, 1762, 1438], "Speed": 383 }
+  ]
+}

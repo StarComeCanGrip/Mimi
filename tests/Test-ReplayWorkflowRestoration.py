@@ -48,7 +48,8 @@ def extract(source, name):
 
 for variant in args.variant:
     if variant == 'restored':
-        files = [args.restored / f'GameForm.{part}.cs' for part in
+        replay = args.restored / 'Replay' if (args.restored / 'Replay' / 'GameForm.ReplayLibrary.cs').is_file() else args.restored
+        files = [replay / f'GameForm.{part}.cs' for part in
                  ('ReplayLibrary', 'ReplayPlayback', 'InGameReplay', 'InGameReplaySession')]
         code = '\n'.join(p.read_text(encoding='utf-8-sig') for p in files)
         names = json.loads(args.names.read_text(encoding='utf-8-sig')) if args.names else {}

@@ -19,7 +19,7 @@ builds = {
 pets, moves = db("spirits"), db("spirit_skills")
 banned="寂夜魔王 螣岚 迪斯佩尔 黑小虎 幻鸩毒王 如意毒王 美狄亚 凌羽圣翼王 希柯莉 凯路斯".split()
 def prepare():
-    chart=(ROOT/"src/Mimi/MxClient/Core/Combat/AttrChart.cs").read_text(encoding="utf-8")
+    chart=(ROOT/"src/Mimi/MxClient/Core/Combat/Catalog/AttrChart.cs").read_text(encoding="utf-8")
     rows=re.findall(r"-?\d+",chart.split("NetgDSrwZGp = new sbyte[21, 21]")[1])
     assert len(rows)==441
     defs=['CONST int matchup[441]={'+','.join(rows)+'};','CONST Spec spec[18]={']

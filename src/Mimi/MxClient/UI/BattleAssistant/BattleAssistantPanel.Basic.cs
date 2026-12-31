@@ -22,40 +22,6 @@ namespace MxClient.UI.Recovered;
 
 internal sealed partial class BattleAssistantPanel
 {
-	private readonly ComboBox _advicePicker = new();
-	internal Action? AdviceModeChanged { get; init; }
-
-	private static int AdviceMode(AppConfig config) => !config.ShowBattleAdvice ? 0 : config.UseCodexAdvice ? 2 : 1;
-
-	internal void ToggleAiAdvice(IWin32Window owner) =>
-		SetAdviceMode(owner, AdviceMode(ApplicationStartup.GetConfig()) == 2 ? 1 : 2);
-
-	private void SetAdviceMode(IWin32Window owner, int mode)
-	{
-		var config = ApplicationStartup.GetConfig();
-		if (mode == AdviceMode(config)) return;
-		AdviceProviders? providers = null;
-		if (mode == 2)
-		{
-			_advicePicker.SelectedIndex = AdviceMode(config);
-			if (!AdviceProviders.HasCustomTerminals(AdviceProviders.ConfigPath) && !DeepSeekKeyDialog.Configure(owner)) return;
-			try { providers = AdviceProviders.Load(AdviceProviders.ConfigPath); }
-			catch (AdviceFailure failure)
-			{
-				MessageBox.Show(owner, failure.Message, "实时选招推荐");
-				return;
-			}
-			if (MessageBox.Show(owner, providers.Description + "\n\nDeepSeek key 只在本机当前 Windows 用户下加密保存。微端发送双方宠物、技能、PP、血量和战斗状态，不附带账号、昵称或历史战报。全局分析会额外请求模型，可能消耗额度。\n\n默认仅建议，调用失败保留本地判断。确认启用？",
-				"启用 AI 推荐", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
-		}
-		config.ShowBattleAdvice = mode != 0;
-		config.AdviceProviders = providers;
-		_advicePicker.SelectedIndex = mode;
-		config.Save();
-		_setStatus?.Invoke(mode switch { 2 => "AI推荐已开启（仅本次启动）", 1 => "已切换到本地推荐", _ => "已关闭选招推荐" });
-		AdviceModeChanged?.Invoke();
-	}
-
 	private void CreateBasicControls()
 	{
 		var heightLabel = new Label
@@ -155,7 +121,7 @@ internal sealed partial class BattleAssistantPanel
 			Text = "标记排序",
 			Left = 762,
 			Top = 105,
-			Width = 84,
+			Width = 176,
 			Height = 22,
 			Font = _smallFont,
 			Cursor = Cursors.Hand
@@ -180,16 +146,7 @@ internal sealed partial class BattleAssistantPanel
 		{
 			_onCommand?.Invoke("执行方案");
 		};
-		var advicePicker = _advicePicker;
-		advicePicker.SetBounds(854, 105, 84, 22);
-		advicePicker.Font = _smallFont;
-		advicePicker.DropDownStyle = ComboBoxStyle.DropDownList;
-		advicePicker.AccessibleName = "实时选招推荐";
-		advicePicker.Items.AddRange(["推荐关闭", "本地推荐", "AI推荐"]);
-		advicePicker.SelectedIndex = AdviceMode(ApplicationStartup.GetConfig());
-		advicePicker.SelectionChangeCommitted += delegate { SetAdviceMode(this, advicePicker.SelectedIndex); };
-		_toolTip.SetToolTip(advicePicker, "在技能上方显示建议，不自动出招。AI推荐需单独授权，回放不发送。重启后恢复本地推荐。");
-		Control[] array = [heightLabel, heightPicker, outlinedActionButton3, outlinedActionButton, outlinedActionButton2, advicePicker];
+		Control[] array = [heightLabel, heightPicker, outlinedActionButton3, outlinedActionButton, outlinedActionButton2];
 		base.Controls.AddRange(array);
 		_basicControls.AddRange(array);
 	}

@@ -4,7 +4,7 @@
 
 ## 现有工程与边界
 
-范围是整个微端，不以宠物数量衡量进度。见[公开版模块盘点](project-inventory.md)：覆盖三个生产项目，分别列出主程序模块、独立进程、安全项目和配套工程。公开版有两个额外的零字节初始化器，测试和工具目录也与本地开发环境不同。在仓库根目录运行 `dotnet run -c Release --project tools/ProjectInventory` 可以复核。词法引用用于定位待查的代码，不等于运行时调用图或完成率。
+范围是整个微端，不以宠物数量衡量进度。见[模块盘点](project-inventory.md)：覆盖三个生产项目，分别列出主程序模块、独立进程、安全项目和配套工程。目录与文件命名见[主程序目录导读](主程序目录导读.md)。在仓库根目录运行 `dotnet run -c Release --project tools/ProjectInventory` 可以复核。词法引用用于定位待查的代码，不等于运行时调用图或完成率。
 
 | 模块 | 当前依赖与数据 | 迁移决策 |
 |---|---|---|
@@ -13,11 +13,11 @@
 | `Core/Net`、`Core/Sniff`、`Core/Replay` | 实时与回放是两种输入；`BattleWatcher`、`BattleReplay` 进入共同的 `CombatRound` 路径 | 保留接入层。回放只能产生离线结果，不能开启实战副作用。 |
 | `Core/Combat/CombatSession` | 另有 `DecodeFightResult → Model.ApplyRound → RoundSettled` 入口 | 修改结算前要用相同输入核对两条路径，不假设所有调用都过 `CombatRound`。 |
 | `Core/Data`、`Core/Resources` | `DataStore`、目录查询、资料更新、图片和图标缓存 | 资料读取与缓存由边界提供；规则只接收所需属性，未知不等于零。 |
-| `Core/Combat` | `CombatModel`、`CombatRules`、`BattleState`、`SpiritState`、机制表与事件；部分 `Recovered/BattleWatcher*` 反向引用 UI | 在原程序集先抽出无 UI 和 I/O 依赖的状态模型。后续将显示适配移出领域层，不直接移动整个旧目录。 |
+| `Core/Combat` | `CombatModel`、`CombatRules`、`BattleState`、`SpiritState`、机制表与事件；部分 `Reporting/BattleWatcherDisplayState` 反向引用 UI | 在原程序集先抽出无 UI 和 I/O 依赖的状态模型。后续将显示适配移出领域层，不直接移动整个旧目录。 |
 | `UI/BattleAssistant`、`UI/Rendering` | 消费战斗快照、显示设置、目录与图标。`Core/Behavior/PpReadout` 是显示文本解析，不是结算来源 | 保留显示键及历史配置。仅消费快照，布局变化和重绘不得再次结算。详见[卡片设计](../src/Mimi/MxClient/UI/BattleAssistant/README.md)。 |
 | 建议与经验 | `AdviceBoard`、`BattleForecast`、`BattleAdvisor`、`AdviceSession`、`BattleExperienceSession` 依赖状态投影；AI 进程和经验存储是独立副作用 | 本地判断与外部模型解耦。只读投影，执行前重新校验。模型失败不影响战斗。 |
-| 队伍、例程与维护 | `Core/Pet`、`Core/Behavior`、`Core/Diagnostics`、`UI/Recovered` | 先抽出计划和条件判断，再处理可取消的操作；遗留运营方服务继续隔离。 |
-| 录像与视频 | `Core/Diag`、`Core/Replay`、`Core/Media`、`content/replay-video`、独立视频进程 | 不改变文件格式、存储根、导入导出和进程协议。对照测试只用本地副本。 |
+| 队伍、例程与维护 | `Core/Pet`、`Core/Behavior`、`Core/Diagnostics`、`UI/Pets`、`UI/Automation` | 先抽出计划和条件判断，再处理可取消的操作；遗留运营方服务继续隔离。 |
+| 录像与视频 | `Core/Diagnostics/Reports`、`Core/Replay`、`Core/Media`、`content/replay-video`、独立视频进程 | 不改变文件格式、存储根、导入导出和进程协议。对照测试只用本地副本。 |
 
 ## 整体目标与迁移顺序
 
@@ -78,7 +78,7 @@
 | 1 | B05 | `SkillPpState` 统一四槽确认掩码、估算、预扣、修正和深拷贝。保留 `Pps` 数组兼容直接写入。`PpMigrationChecks` 比较两版；不改 B06 的技能特例和回包优先级。 |
 | 2 | B08 | `FieldWeather` 统一有效期与 `ActiveId`、`DisplayId`。状态保留原始字段和复制行为，内部评分仍可见有效的 100，展示与 AI 投影隐藏。`WeatherMigrationChecks` 分别验证两版。 |
 | 3 | B01–B04、B06 | 已切换 `CombatRound.ReceiveReport` 分片入口、`FightBlockOccurrenceTracker` 按次去重和 `PpSettlementLedger` 对账。未把各专属消耗公式合并成通用扣费。 |
-| 4 | B07、B09–B15 的部分规则 | 已将霜刺与冰龙资源规则拆至 `Core/Combat/Rules`，`CombatModel` 负责阵营、出招资格和数据目录适配。其他专属规则仍需逐项核对。 |
+| 4 | B07、B09–B15 的部分规则 | 已将霜刺与冰龙资源规则拆至 `Core/Combat/Rules/Pets`，`CombatModel` 负责阵营、出招资格和数据目录适配。其他专属规则仍需逐项核对。 |
 | 5 | B01–B07、V03 | `CombatRound.Entries`、`Settlement`、`Readout` 和 `Rendering` 分别维护换宠证据、结算顺序、只读结果和播报。对照 720 回合、60 次重复回报、15 次换宠的 1,635 份流水线快照。 |
 | 6 | B01–B04 | `CombatSession` 封装通知 FIFO、同步重入和动画完成事件。保留 `Model.ApplyRound` 独立入口，不二次运行 `CombatRound`。`CombatSessionChecks` 验证 13 组状态及事件行为。 |
 | 7 | V01、A02 | 同一轮卡片组装共用显示配置，技能和治疗目标不需要创建窗口。建议同回合补充局面时复核已有答案，跨回合取消旧请求，完成时再次检查请求身份。 |

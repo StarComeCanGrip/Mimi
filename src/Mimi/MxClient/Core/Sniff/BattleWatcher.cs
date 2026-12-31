@@ -3541,7 +3541,11 @@ public sealed partial class BattleWatcher : IDisposable
 
 			if (InBattle && account != 0 && account == jSnywPdjHxo.MyUin && !_socketTap.ReplayActive)
 			{
-				if (OwnBattlePanelEvidence.UpdatePanels(jSnywPdjHxo, pets)) dKpywoERfBn.DecisionRevision++;
+				if (OwnBattlePanelEvidence.UpdatePanels(jSnywPdjHxo, pets))
+				{
+					dKpywoERfBn.DecisionRevision++;
+					BattleRecorder.RecordPanels(jSnywPdjHxo.State, Catalog);
+				}
 				s2uywdLHTYm = true;
 			}
 		}
@@ -4994,6 +4998,7 @@ public sealed partial class BattleWatcher : IDisposable
 					if (RecordFrames && _hookActive && P_2 && (RecordFilter?.Invoke(startResponse.CombatType, startResponse.RivalInfo.Id) ?? RecordPolicy.IsPlayer(startResponse.CombatType, startResponse.RivalInfo.Id)))
 					{
 						BattleRecorder.Start($"b{startResponse.CombatType}-{startResponse.RivalInfo.Id:X}", startResponse.MyInfo.Id, RecordPolicy.IsPlayer(startResponse.CombatType, startResponse.RivalInfo.Id));
+						if (!_socketTap.ReplayActive) BattleRecorder.RecordPanels(jSnywPdjHxo.State, Catalog);
 					}
 					if (CurrentBattleByRoutine)
 					{
@@ -5183,7 +5188,6 @@ public sealed partial class BattleWatcher : IDisposable
 			case 720904u:
 				if (InBattle && CS_0024_003C_003E8__locals61.j6v0q8Z2kId.Length >= 4)
 				{
-					ObserveEmergencyReady(P_2);
 					long tickCount3 = Environment.TickCount64;
 					if (P_2)
 					{
@@ -5191,6 +5195,8 @@ public sealed partial class BattleWatcher : IDisposable
 						UqhywG3sNBd.eUbgSiAFfVl(tickCount3);
 					}
 					CombatRound.Ready(jSnywPdjHxo, dKpywoERfBn, Broadcast, Catalog, tickCount3);
+					// Ready 可能先结算分段战报，使用结算后的回合记录开放状态。
+					ObserveEmergencyReady(P_2);
 					HnrywYrtMn5 = true;
 					s2uywdLHTYm = true;
 				}

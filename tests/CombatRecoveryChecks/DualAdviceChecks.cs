@@ -181,7 +181,7 @@ internal static class DualAdviceChecks
             using var request = JsonDocument.Parse(input);
             strategy = request.RootElement.GetProperty("role").GetString() == "strategy";
         }
-        string expectedEffort = strategy ? "low" : "medium";
+        string expectedEffort = strategy ? "low" : "high";
         Check(Environment.GetEnvironmentVariable("MIMI_REASONING_EFFORT") == expectedEffort, "外部终端收到对应推理强度");
         if (arg.StartsWith("hang|",StringComparison.Ordinal))
         {
@@ -198,7 +198,7 @@ internal static class DualAdviceChecks
         using var json = JsonDocument.Parse(input);
         var root = json.RootElement;
         Check(arg == "参数 含空格" && root.GetProperty("version").GetInt32() == 1 &&
-            root.GetProperty("reasoningEffort").GetString() == "medium" &&
+            root.GetProperty("reasoningEffort").GetString() == "high" &&
             root.GetProperty("role").GetString() == "turn" &&
             root.GetProperty("context").GetProperty("MirrorPairs").GetArrayLength() == 1 &&
             root.GetProperty("schema").GetProperty("properties").GetProperty("slot").GetProperty("enum")[0].GetInt32() == 1,

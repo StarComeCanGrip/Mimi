@@ -45,7 +45,7 @@
 | B12 | 碎镜冰龙王 3447：首发加 6 霜契，场下冰系威力技可积累；8 速保留已有冰霜并再积累，下次登场才消耗冰霜。10 速超过 12 层时回首格，提示核对 8→10 而非强制插入 15。 | `FrostDragonRules`、`FrostDragonSkillDisplay` |
 | B13 | 帽兜小玉 3431：帽、衣、鞋跟随实际持有方，技能条件、删 PP 与续航对应显示；泷景 3380：灵能、灵露、驱逐次数、免驱逐、可替补和回 PP 分开判断。 | `XiaoyuSkillDisplay`、`LongjingSkillDisplay`、`PetBattleMarks` |
 | B14 | 阴阳 2/2 保留至匹配主动技能；灵芽全队授予与灵露上限、数据演算及加鲁鲁耗弹需要覆盖重复回包、零资源和结算超时。 | `YinYangChecks`、`LingYaChecks`、`DataComputationMechanics`、`GaruruMissileMechanics` |
-| B15 | 其他专属规则按机制逐项迁移，不凭显示名合并。包括共鸣、怒火、折射、回溯、望月、双生冰、魂链、守护、印记归属与场地资源。完整实现索引见下方。 | `RuleBook`、`CombatRules`、`Core/Combat/Recovered` |
+| B15 | 其他专属规则按机制逐项迁移，不凭显示名合并。包括共鸣、怒火、折射、回溯、望月、双生冰、魂链、守护、印记归属与场地资源。完整实现索引见下方。 | `RuleBook`、`CombatRules`、`Core/Combat/Rules/Pets` |
 
 ## 战斗显示、建议与经验
 
@@ -54,7 +54,7 @@
 | V01 | 双方卡片展示精力、护盾、PP、技能、异常、血脉、强化与标记。头像、计数、悬停说明、播报摘要保留设置键、别名、分组和顺序。 | `GameForm.PetCards`、`GameForm.CardMarks`、`BattleDisplayOptionCatalog`、`BattleMarkGroupCatalog` |
 | V02 | 联动提示位于对应技能上方，多行显示，满足的条件单独高亮。核对分辨率、缩放、文字裁切、遮挡与连续刷新，不在绘制时推进状态。 | `GameForm.BattleDisplay`、`SkillCondition`、`BattlePetCardRenderer`、`UI/Rendering` |
 | V03 | 播报支持连段、隐式结算、防控、阵亡和双方摘要；计数、命中统计、延迟与卡秒提示区分未知值。 | `BattleBroadcast`、`BattleReportForm`、`SkillAccuracyStatisticsForm`、`RoundDelayMonitor` |
-| A01 | 推荐关闭、本地、AI 三态同步两个入口。区分敌我确认与估算 PP、防控余量、范围和附带伤害。比较留场、换入承伤与控制、全队克制点、换子和波及收益。保留速度、增减伤、天气、发育和斩杀风险判断。AI 随请求附带内嵌的 `mimi-battle-turn` 选招规则、当局技能和天赋说明，不扫描本机其他 Skill 或历史战绩。 | `BattleAdvisor`、`BattleForecast`、`AdviceControl`、`AdviceGuard`、`AdviceStrategy`、`BattleMatchup`、`BattleDamageCalculator` |
+| A01 | 推荐关闭、本地、AI 三态同步两个入口。区分敌我确认与估算 PP、防控余量、范围和附带伤害。比较留场、换入承伤与控制、全队克制点、换子和波及收益。保留速度、增减伤、天气、发育和斩杀风险判断。AI 随请求加载内置 `mimi-battle-turn` Skill，不扫描个人技能或历史战绩。 | `BattleAdvisor`、`BattleForecast`、`AdviceControl`、`AdviceGuard`、`AdviceStrategy`、`BattleMatchup`、`BattleDamageCalculator` |
 | A02 | AI 仅本次授权；先本地后异步更新。开局计划可复用，局面补齐不反复请求；换宠、新回合、结束、关闭时丢弃过期建议。超时、非法选项或失败回退。 | `AdviceSession`、`AdviceBoard`、`CodexBattleAdvisor`、`AdviceConsole` |
 | A03 | 默认手动。单步仅执行当前建议一次；联动另行确认、仅当局、前台。每回合最多一次普通行动，阵亡补位按阵亡槽位单独去重。失焦、停用或结束即停止。回放、例程、估算 PP 等不可执行。 | `GameForm.AdviceActions`、`AdviceActionGate` |
 | A04 | 仅已启用且正常收到结算的实时玩家对局入本地经验库；区分胜、负、逃跑、未知。保留换宠、主动/续招、前后快照、估算值。不含身份、原始通信或自动上传。 | `BattleExperienceSession`、`BattleExperienceStore`、`RecordingStorageSettingsForm` |
@@ -69,7 +69,7 @@
 | R04 | 回放与录屏路径分开。改路径只影响新文件；迁移核对后才可清理原件，容量策略避开活动文件；经验库不参与迁移或清理。 | `RecordingStorage`、`RecordingStorageMigrator`、`GameForm.ReplayLibrary` |
 | X01 | 运营方验证、心跳、聊天、云查询、上传、同步、自动更新和远程停用维持关闭。官方游戏、手动资料更新及授权推荐不是同一通道。 | `LocalTestPrivacy`、`Core/Server`、`Core/Chat`、`Core/Update` |
 | X02 | 改模策略关闭；查询助手、外观助手、社群、折叠顶栏隐藏。定格状态、体验改进等占位不列入功能交付。旧帮助文本不作为启用证据。 | `ClientFeaturePolicy`、`GameForm.Features`、`BattleSimulationPanel` |
-| X03 | 历史车队、农场、回影档案和旧服务模型保留隔离；仅有源码不代表当前有可达入口。重新接入须独立确认。 | `Core/Motorcade`、`Mimi/Huiying`、`Core/Replay/Recovered` |
+| X03 | 历史车队、农场、回影档案和旧服务模型保留隔离；仅有源码不代表当前有可达入口。重新接入须独立确认。 | `Core/Motorcade`、`Mimi/Huiying`、`Core/Replay/Archive` |
 | X04 | 公开源码与本机可运行包分开。保留来源和许可说明；不提交私有运行资源、凭证、证书、账号、日志、数据库、对局文件或二进制。 | `README.md`、`docs/许可与来源说明.md`、`PrivacyChecks` |
 
 ## 核查方法与未决项

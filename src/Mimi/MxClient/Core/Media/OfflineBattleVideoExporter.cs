@@ -25,7 +25,7 @@ public static class OfflineBattleVideoExporter
     {
         var (plan, start) = ReplayPlan.LoadFirstBattle(recording);
         if (start < 0) throw new InvalidDataException("录像缺少开场数据");
-        var replay = new BattleReplay { Catalog = catalog };
+        var replay = plan.CreateReplay(start, catalog);
         long clock = 0;
         replay.Clock = () => clock;
         var scenes = new List<Scene>();

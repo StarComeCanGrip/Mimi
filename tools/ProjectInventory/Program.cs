@@ -114,13 +114,14 @@ static string ModuleFor(string[] parts)
     {
         var area = parts[2];
         if (area == "UI")
-            return $"UI / {(parts.Length > 4 ? parts[3] : UiArea(parts[^1]))}";
+            return $"UI / {(parts.Length > 4 ? parts[3] : "主窗口与启动")}";
         if (area == "Core")
         {
             var domain = parts.Length > 4 ? parts[3] : "基础";
             return domain switch
             {
                 "Resources" => "资源 / Core.Resources",
+                "Combat" when parts.Length > 5 => $"Core / Combat / {parts[4]}",
                 "Data" when parts.Length > 5 && parts[4] == "Update" => "Core / Data / Update",
                 _ => $"Core / {domain}"
             };
@@ -139,18 +140,6 @@ static string ModuleFor(string[] parts)
         _ => $"应用 / {parts[1]}"
     };
 }
-
-static string UiArea(string name) => name switch
-{
-    "LauncherForm.cs" or "GameForm.Login.cs" or "GameForm.Loading.cs" or "GameForm.Account.cs" => "启动与登录",
-    "GameForm.InGameReplaySession.cs" or "GameForm.InGameReplay.cs" or "GameForm.ReplayVideoExport.cs"
-        or "GameForm.ReplayPlayback.cs" or "GameForm.ReplayLibrary.cs" => "回放",
-    "GameForm.Pets.cs" or "GameForm.Intimacy.cs" or "PetOption.cs" => "宠物",
-    "GameForm.OneHpPressure.cs" or "GameForm.HealthPressure.cs" or "GameForm.BattleRoutines.cs"
-        or "CommonRoutineChoice.cs" or "SpecialRoutineChoice.cs" or "RoutinePreferences.cs" => "战斗操作",
-    "GameForm.Music.cs" or "MusicBounceFrameTimer.cs" or "MusicBouncePreview.cs" => "音频",
-    _ => "主窗口与通用界面"
-};
 
 static void WriteDependencies(SourceFile[] sources)
 {

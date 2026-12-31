@@ -1,7 +1,7 @@
 using MxClient.Core.Combat;
 using static MirrorSearch;
-using Pet = DuelPet;
-using Board = DuelBoard;
+using Pet = MxClient.Core.Combat.DuelPet;
+using Board = MxClient.Core.Combat.DuelBoard;
 
 // Dispel mirror. The front pets stay in. Compare orders and timing assumptions
 // independently instead of rolling an unknown hit rate for an unlocked target.

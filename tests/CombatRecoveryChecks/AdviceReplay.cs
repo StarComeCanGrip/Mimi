@@ -5,6 +5,19 @@ using MxClient.Core.Combat;
 
 internal static class AdviceReplay
 {
+    // Reconstruct from earlier steps only, including missed casts but not automatic effects.
+    internal static ObservedMineSkill? NextMineSkill(ObservedMineSkill? last, ExperienceStep step)
+    {
+        var actor = step.Before.Mine.FirstOrDefault(p => p.Active);
+        if (actor == null || step.Actions.Any(a => a.Side == "Mine" && a.Kind == "Switch") ||
+            !step.After.Mine.Any(p => p.Active && p.Index == actor.Index && p.Species == actor.Species)) return null;
+        if (last != null && (last.Index != actor.Index || last.Species != actor.Species)) last = null;
+        if (last?.Round == step.Round) return last;
+        var cast = step.Actions.FirstOrDefault(a => a.Side == "Mine" && a.Index == actor.Index &&
+            a.Kind == "Skill" && a.Skill > 0 && actor.Moves().Any(m => m.Id == a.Skill));
+        return cast?.Skill is uint id ? new(step.Round, actor.Index, actor.Species, (ushort)id, cast.Miss) : last;
+    }
+
     internal static RivalHistory ObserveCommand(RivalHistory history, ExperienceStep step, SpiritState enemy, ExperienceAction cast)
     {
         int loss = 0;
@@ -58,6 +71,7 @@ internal static class AdviceReplay
                 return Task.FromResult(CodexBattleAdvisor.ParsePlan(JsonSerializer.Serialize(new { plan = $"对局{battles}版本{++plans}" })));
             }, debounceMs: 0);
             uint lastRival = 0;
+            ObservedMineSkill? recent = null;
             RivalHistory history = default;
             foreach (var step in match.Steps)
             {
@@ -67,6 +81,8 @@ internal static class AdviceReplay
                 state.StartedAt = DateTime.UnixEpoch.AddDays(battles);
                 state.LastRivalSkillId = lastRival;
                 state.RivalHistory = history;
+                state.LastMineSkill = recent;
+                recent = NextMineSkill(recent, step);
                 // The forecast only sees the immutable pre-turn history. Update the next turn even on a skipped decision.
                 var enemy = state.RivalActive!;
                 var skills = step.Actions.Where(a => a.Side == "Rival" && a.Kind == "Skill" && a.Index == enemy.Index).ToArray();
@@ -178,15 +194,94 @@ internal static class AdviceReplay
         Console.WriteLine("回放按原历史继续，未模拟改招后的结果。计划假设在下一次决策前返回，以上数据不能推算模型延迟或胜率。");
     }
 
-    internal static async Task RunCodexAsync(string directory, string path, int recentBattles = 3, int intervalSeconds = 15)
+    internal static IEnumerable<(ExperienceStep Step, BattleState State)> Positions(BattleExperience match)
+    {
+        ObservedMineSkill? recent = null;
+        RivalHistory history = default;
+        uint lastRival = 0;
+        foreach (var step in match.Steps)
+        {
+            var state = BattleAdviceChecks.RestorePosition(step);
+            state.StartedAt = match.EndedUtc;
+            state.LastMineSkill = recent;
+            state.RivalHistory = history;
+            state.LastRivalSkillId = lastRival;
+            yield return (step, state);
+            recent = NextMineSkill(recent, step);
+            var enemy = state.RivalActive!;
+            if (step.Actions.Any(a => a.Side == "Rival" && a.Kind == "Switch"))
+            {
+                history = default;
+                lastRival = 0;
+                continue;
+            }
+            foreach (var cast in step.Actions.Where(a => a.Side == "Rival" && a.Kind == "Skill" && a.Index == enemy.Index))
+            {
+                history = ObserveCommand(history, step, enemy, cast);
+                lastRival = cast.Skill ?? lastRival;
+            }
+        }
+    }
+
+    internal static async Task RunCodexPositionAsync(string directory, string path, int round)
     {
         var data = Path.Combine(directory, "data");
         var catalog = CombatCatalog.Load(data);
         Codex.Load(data);
         var providers = AdviceProviders.Load(AdviceProviders.ConfigPath);
-        var records = Directory.EnumerateFiles(path, "*.json")
+        using var stream = File.OpenRead(path);
+        var match = JsonSerializer.Deserialize<BattleExperience>(stream) ?? throw new InvalidDataException("战局记录无效");
+        var (step, state) = Positions(match).Last(item => item.Step.Round == round);
+        if (state.MyActive!.Died) state.Bar = CombatBar.From(1);
+        var forecast = BattleForecast.Build(state, catalog);
+        var local = BattleAdvisor.Recommend(state, catalog, forecast);
+        var board = AdviceBoard.Capture(state, catalog, local, forecast);
+        if (!board.HasActions) throw new AdviceFailure("该历史帧没有合法动作");
+        Console.WriteLine($"真实 AI 单帧复核 R{round} 我方 {state.MyActive.Id} vs 对方 {state.RivalActive!.Id}，可换 {string.Join(',', board.AllowedSwitches)}，不执行点选。");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+        var answer = await providers.DecideAsync(board, timeout.Token).ConfigureAwait(false);
+        bool legal = answer != null && board.StillLegal(board, answer.Slot);
+        Console.WriteLine($"本地 {local?.Slot} {local?.Reason} · AI {(legal ? $"{answer!.Slot} {answer.Reason}" : "无合法回答")}");
+    }
+
+    internal static async Task RunCliPositionAsync(string directory, string path, int round)
+    {
+        var data = Path.Combine(directory, "data");
+        var catalog = CombatCatalog.Load(data);
+        Codex.Load(data);
+        using var stream = File.OpenRead(path);
+        var match = JsonSerializer.Deserialize<BattleExperience>(stream) ?? throw new InvalidDataException("战局记录无效");
+        var (step, state) = Positions(match).Last(item => item.Step.Round == round);
+        if (state.MyActive!.Died) state.Bar = CombatBar.From(1);
+        var forecast = BattleForecast.Build(state, catalog);
+        var local = BattleAdvisor.Recommend(state, catalog, forecast);
+        var board = AdviceBoard.Capture(state, catalog, local, forecast);
+        if (!board.HasActions) throw new AdviceFailure("该历史帧没有合法动作");
+        Console.WriteLine($"Codex CLI 单帧复核 R{round}，reasoning={CodexBattleAdvisor.TurnReasoningEffort}，可换 {string.Join(',', board.AllowedSwitches)}，不执行点选。");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+        var answer = await CodexBattleAdvisor.DecideAsync(board, timeout.Token).ConfigureAwait(false);
+        bool legal = answer != null && board.StillLegal(board, answer.Slot);
+        Console.WriteLine($"本地 {local?.Slot} {local?.Reason} · Codex {(legal ? $"{answer!.Slot} {answer.Reason}" : "无合法回答")}");
+    }
+
+    internal static async Task RunCodexAsync(string directory, string path, int recentBattles = 3, int intervalSeconds = 15, bool withPlan = false)
+    {
+        var data = Path.Combine(directory, "data");
+        var catalog = CombatCatalog.Load(data);
+        Codex.Load(data);
+        AdviceProviders providers;
+        try { providers = AdviceProviders.Load(AdviceProviders.ConfigPath); }
+        catch (AdviceFailure) when (!File.Exists(AdviceProviders.ConfigPath) && File.Exists(CodexBattleAdvisor.Executable))
+        {
+            // Try the installed Codex CLI when no app provider file exists.
+            // Its own process decides whether the current user is authenticated.
+            providers = new AdviceProviders();
+            Console.WriteLine("本地模型终端配置缺失，尝试 Codex CLI 回放。");
+        }
+        var records = (File.Exists(path) ? new[] { path } : Directory.EnumerateFiles(path, "*.json"))
             .Select(file => (File: file, Match: JsonSerializer.Deserialize<BattleExperience>(File.ReadAllText(file))))
             .Where(item => item.Match is { Version: 1 }).ToArray();
+        if (records.Length == 0) throw new InvalidOperationException("没有可回放的成品对局记录");
         DateTime today = DateTime.Today;
         DateTime targetDay = records.Any(item => item.Match!.EndedUtc.ToLocalTime().Date == today)
             ? today : records.Max(item => item.Match!.EndedUtc.ToLocalTime().Date);
@@ -194,19 +289,21 @@ internal static class AdviceReplay
             .OrderByDescending(item => item.Match!.EndedUtc).Take(recentBattles)
             .OrderBy(item => item.Match!.EndedUtc).ToArray();
         if (matches.Length == 0) throw new InvalidOperationException("今天没有可回放的成品对局记录");
-        Console.WriteLine($"AI 实时回放，今天最近 {matches.Length} 场，决策请求按 {intervalSeconds} 秒节拍发出。provider={providers.Description}; deepseek={providers.DeepSeek != null}; customTurn={providers.Turn != null}。每条建议只供复盘，不会点选游戏。");
+        Console.WriteLine($"AI 历史回放 {matches.Length} 场，实时模型 {providers.Turn?.GetType().Name ?? providers.DeepSeek?.TurnModel ?? "Codex"}，全局规划 {withPlan}。沿用历史局面，不会点选游戏。");
         int total = 0, succeeded = 0;
         long nextStart = 0;
         foreach (var entry in matches)
         {
             string file = Path.GetFileName(entry.File);
             int gameTurn = 0;
-            foreach (var step in entry.Match!.Steps)
+            using var callbacks = new BlockingCollection<Action>();
+            var planner = new StrategySession(async (input, token) =>
+                await providers.PlanAsync(input, token).WaitAsync(TimeSpan.FromSeconds(55), token),
+                callbacks.Add, null, debounceMs: 0);
+            foreach (var (step, state) in Positions(entry.Match!))
             {
                 var action = step.Actions.FirstOrDefault(a => a.Side == "Mine" && a.Kind is "Skill" or "Switch");
                 if (action == null) continue;
-                var state = BattleAdviceChecks.RestorePosition(step);
-                state.StartedAt = entry.Match.EndedUtc;
                 if (state.MyActive!.Died) state.Bar = CombatBar.From(1);
                 if (!BattleAdvisor.CanPlan(new BattleSnapshot { InBattle = true, State = state })) continue;
                 var forecast = BattleForecast.Build(state, catalog);
@@ -223,18 +320,42 @@ internal static class AdviceReplay
                 gameTurn++;
                 total++;
                 var timer = Stopwatch.StartNew();
+                string historical = action.Kind == "Switch" ? $"-{action.SwitchTo}" :
+                    action.Skill is uint used ? Array.FindIndex(state.MyActive.SkillIds, id => id == used) is int moveIndex && moveIndex >= 0
+                        ? (moveIndex + 1).ToString() : "技能槽未知" : "无动作";
+                string decision = action.Decision is { } recorded
+                    ? $"{recorded.Source}/{recorded.Recommendation?.Slot.ToString() ?? "无建议"}/{recorded.Matches}"
+                    : "无联动建议记录";
                 try
                 {
-                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(55));
+                    // Same-turn plans are not available to the concurrent turn request.
+                    if (withPlan)
+                    {
+                        planner.Observe(board);
+                        board = board with { OpeningPlan = planner.Current };
+                    }
+                    var switches = board.AllowedSwitches.Where(i => board.StillLegal(board, -i));
+                    Console.WriteLine($"R{step.Round} 可换 {string.Join(',', switches)}，沿用计划 {board.OpeningPlan != null}");
+                    using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
                     var answer = await providers.DecideAsync(board, timeout.Token).ConfigureAwait(false);
                     bool legal = answer != null && board.StillLegal(board, answer.Slot);
                     if (legal) succeeded++;
                     string ai = legal ? $"{answer!.Slot} {answer.Reason}" : "无有效回答";
-                    Console.WriteLine($"{file} R{step.Round} · 第{gameTurn}次 · {timer.Elapsed.TotalSeconds:F1}s · 本地 {local.Slot} {local.Reason} · Codex {ai}");
+                    Console.WriteLine($"{file} R{step.Round} · 第{gameTurn}次 · {timer.Elapsed.TotalSeconds:F1}s · 历史 {historical}（{decision}） · 本地 {local.Slot} {local.Reason} · AI {ai}");
                 }
                 catch (Exception error)
                 {
                     Console.WriteLine($"{file} R{step.Round} · 第{gameTurn}次 · {timer.Elapsed.TotalSeconds:F1}s · 失败 {error.GetType().Name}: {error.Message}");
+                    if (error is HttpRequestException || succeeded == 0) throw;
+                }
+                finally
+                {
+                    if (planner.Pending)
+                    {
+                        if (!callbacks.TryTake(out var complete, 60000)) throw new TimeoutException("等待全局分析超时");
+                        complete();
+                        Console.WriteLine($"R{step.Round} 新计划（后续可用） {planner.Current ?? "不可用"}");
+                    }
                 }
             }
         }
@@ -248,7 +369,7 @@ internal static class AdviceReplay
         var context = root.GetProperty("context");
         var board = context.GetProperty("Battle");
         if (root.GetProperty("role").GetString() != (strategy ? "strategy" : "turn") ||
-            root.GetProperty("reasoningEffort").GetString() != (strategy ? "low" : "medium") ||
+            root.GetProperty("reasoningEffort").GetString() != (strategy ? "low" : "high") ||
             board.TryGetProperty("Local", out _) || board.TryGetProperty("BattleStart", out _) ||
             (board.TryGetProperty("OpeningPlan", out var plan) ? plan.GetString() : null) != input.OpeningPlan)
             throw new InvalidOperationException("模型输入有误");
