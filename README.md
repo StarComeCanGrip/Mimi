@@ -6,14 +6,31 @@
 
 **修改后的代码须开源。** 据维护者转述，这是原作者对修改版提出的要求。维护者的 MIT 许可只覆盖其有权许可的贡献，不是整个微端的统一许可证。详见[许可与来源说明](docs/许可与来源说明.md)。
 
-## 对战 Skill 需要自行调试
+## 为什么实时选招改用本地模型
 
-仓库附带实时选招 Skill [mimi-battle-turn](.agents/skills/mimi-battle-turn/SKILL.md)。**请根据自己的阵容、配招和实战表现调整规则。** 建议先用本地推荐或手动选招核对几个关键回合，再决定是否启用联动。
+最初我们试过让在线大语言模型（LLM）逐回合选招。每回合把双方阵容、技能规则和当前局面发过去，等它回答该点哪个技能、该换哪只宠物。**实战里最先卡住的是首字延迟。** 有时对局已经进入选招倒计时，模型的第一个字还没回来。即便只要求它回复一个技能编号，也省不掉前面的等待。靠这条路线做实时推荐，跟不上对战节奏。
 
-- 通用选招规则在 [SKILL.md](.agents/skills/mimi-battle-turn/SKILL.md)。宠物、天气和技能的专项说明可从[资料索引](.agents/skills/mimi-battle-turn/references/index.md)查找，连招条件在 [combos.json](.agents/skills/mimi-battle-turn/references/combos.json)。
-- 主程序在编译时嵌入规则。修改后需重新构建主程序并重启微端。新增宠物资料时，还要在 [Mimi.csproj](src/Mimi/Mimi.csproj) 中登记对应的资源名。
-- [离线对线测试](tests/CombatRecoveryChecks/对线测试.md) 可比较俄尔对不同原阵位的协奏进度，以及阿努内战的先后手、四槽 PP 和反制路线。
-- 实时选招优先使用 DeepSeek V4 Flash，用户填写 API key 即可，Base URL 默认 DeepSeek 官方地址。Claude Code 与 OMP `pi` 可作为自定义终端。启用后会把选招规则和当局数据发给配置的模型服务，可能消耗额度。见 [AI 终端接入与离线回放](docs/AI终端接入.md) 和 [使用说明](docs/使用说明.txt)。
+现在实时对战主推 **AI 助手 → 灿灿号 · 本地模型**。准备好权重后，选招全程在本机完成，无需 API Key。实际耗时取决于硬件、局面复杂度和搜索次数。
+
+### 灿灿号怎么选招
+
+灿灿号借鉴了 AlphaZero 的自我博弈和树搜索思路。洛克王国里，双方先各自选好动作，再按先手值和速度结算。这一点直接决定了搜索怎么做。
+
+1. **列出双方能做的动作。** [战斗模拟器](src/Mimi/MxClient/Core/Combat/Simulation/BattleSimulation.cs)根据双方阵容、精力、PP、控制状态和换宠限制，列出各自能用的技能和可换上的宠物。
+2. **估计哪些选择值得多算。** [策略与价值网络](tests/CombatRecoveryChecks/Simulation/Zero/team_train.py)同时看场上对位和后排阵容，给出各动作的初始偏好和当前局面的胜负估计。
+3. **让双方同时选招，向后推演。** [树搜索](src/Mimi/MxClient/Core/Combat/Simulation/Zero/ZeroSearch.Tree.cs)让双方在看不到对方本回合选择的情况下各选一个动作，再模拟先后手、伤害波动、控制、换宠和后续回合。微端默认每次推荐搜索 4,096 次，最后给出一个技能或换宠建议。
+
+当前的混合模型用了两层注意力。第一层把双方最多 12 只宠物放在一起，学习场上对位、后排接替和队友配合。第二层从我方当前出战宠物的角度，结合对手各个技能槽的剩余 PP，判断哪些招式最值得留意。
+
+举个例子，同样是让海芙约特和对手互耗，如果后排有能给它回血的队友，保住它就可能换来第二次上场的机会。换一套没有续航的阵容，这笔交换就可能亏。训练时让模型从整局胜负里学习这种差别。
+
+### 怎么训练和检查退步
+
+离线训练用 CUDA 并行跑[六对六自我博弈](tests/CombatRecoveryChecks/Simulation/Zero/ZeroGpuSelfPlay.cs)，用搜索产生的动作分布和整局胜负[训练网络](tests/CombatRecoveryChecks/Simulation/Zero/unified_fit.py)。还会从同一局面固定对手的选择，尝试我方的两种出招，分别打到终局，比较哪种选择更有利。
+
+添加宠物或技能时，先扩展模型词表，检查旧局面的预测有没有意外变化。续训时混入历史对局，保留全参数训练。候选模型还要与现役模型用同一批新阵容换边对打，分别检查全宠池、旧阵容和当期系别。未通过验收的候选保留供复查。
+
+模拟器的规则覆盖和面板估计会影响推荐。遇到明显不合理的选择，可以先用[离线对线测试](tests/CombatRecoveryChecks/对线测试.md)核对先手、伤害、PP 和状态持续时间。模拟胜率仅供比较版本。
 
 ## 源码导航
 
@@ -33,11 +50,13 @@
 | `content/replay-video` | 回放导出脚本和页面源码，不含播放器二进制与游戏素材 |
 | `tests`、`scripts`、`tools` | 检查项目、构建脚本和维护工具 |
 
-## AI 对战接口
+## 可选的在线 AI 与 Skill
 
-实时选招优先使用 DeepSeek V4 Flash，用户只需填写 API key，Base URL 默认 DeepSeek 官方地址。key 在本机当前 Windows 用户下加密保存。Claude Code、OMP `pi`、请求格式与安全复核见 [AI 接口与接入说明](docs/AI终端接入.md)。
+在线推荐入口仍然保留。选择 DeepSeek V4 Flash 或配置 Claude Code、OMP `pi` 等终端后，选招规则和当局数据可能发给所配置的模型服务并产生费用。接入方法见 [AI 终端接入与离线回放](docs/AI终端接入.md)。
 
-## 灿灿号训练
+在线选招用的 [mimi-battle-turn](.agents/skills/mimi-battle-turn/SKILL.md) 提供[宠物和场地资料](.agents/skills/mimi-battle-turn/references/index.md)及[连招条件](.agents/skills/mimi-battle-turn/references/combos.json)。修改嵌入规则后需重新编译并重启微端。新增资料需在 [Mimi.csproj](src/Mimi/Mimi.csproj) 中登记。修改提示词不会更新灿灿号的模型权重。
+
+## 训练源码和模型权重
 
 [战斗模拟与训练代码](tests/CombatRecoveryChecks/Simulation/Zero/)和[配招表](src/Mimi/MxClient/Core/Combat/Simulation/Zero/TrainingMoves.json)随源码提供。仓库不分发模型权重。项目引用的内置 `league38.net` 和可选的 `Models/*.net` 需在本地另行准备。训练方法见[自博弈训练说明](docs/zero-selfplay-training.md)。
 
