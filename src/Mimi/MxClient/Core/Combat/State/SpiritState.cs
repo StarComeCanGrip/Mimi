@@ -235,7 +235,9 @@ public sealed class SpiritState
 
 	public int BloodCount { get; set; }
 
-	public int RuinQi { get; set; }
+	// 旧战报可能没有墟之气。明确记录的 0 表示已耗尽，不能按首发 6 层补回。
+	internal int? RecordedRuinQi { get; private set; }
+	public int RuinQi { get => RecordedRuinQi ?? 0; set => RecordedRuinQi = value; }
 
 	public int FireFeathers { get; set; }
 
@@ -468,6 +470,10 @@ public sealed class SpiritState
     {
         Hp=from.Hp;
         Shield=from.Shield;
+        MedeaMarks=from.MedeaMarks;
+        Demon=from.Demon;
+        PandoraShadow=from.PandoraShadow;
+        PandoraShadowUnlocked=from.PandoraShadowUnlocked;
         DeerMarker=from.DeerMarker;
         ControlledFaintRound=from.ControlledFaintRound;
         StageLockTurns=from.StageLockTurns;
@@ -480,9 +486,19 @@ public sealed class SpiritState
         Eagle=from.Eagle;
         FrostDragonIceFrost=from.FrostDragonIceFrost;
         FrostPact=from.FrostPact;
+        FrostDragonEntryTier=from.FrostDragonEntryTier;
+        FrostDragonFirstEntryGranted=from.FrostDragonFirstEntryGranted;
+        FrostDragonRecordedPower=from.FrostDragonRecordedPower;
+        Melody=from.Melody;
+        Chorus=from.Chorus;
+        Charmed=from.Charmed;
+        BloodKey=from.BloodKey;
+        BloodCount=from.BloodCount;
+        QingFu=from.QingFu;
         XiaoyuHat=from.XiaoyuHat;
         from._pp.CopyTo(_pp);
         from.Stages.AsSpan().CopyTo(Stages);
+        DanceGift = from.DanceGift;
         Buffs.Clear();
         if(from.Buffs.Count!=0) Buffs.AddRange(from.Buffs);
         Guard.CopyFrom(from.Guard);
@@ -574,7 +590,7 @@ public sealed class SpiritState
 		spiritState.QiYunTurns = QiYunTurns;
 		spiritState.BloodKey = BloodKey;
 		spiritState.BloodCount = BloodCount;
-		spiritState.RuinQi = RuinQi;
+		spiritState.RecordedRuinQi = RecordedRuinQi;
 		spiritState.HbvgFHPgCui(M4YgFgohWMw());
 		spiritState.R37gFuBfUO3(owbgFEvvb43());
 		spiritState.FireFeathers = FireFeathers;

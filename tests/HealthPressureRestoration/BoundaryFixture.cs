@@ -134,6 +134,19 @@ internal static partial class Probe
             if (Mode is "zero" or "small-max") Hp(target, 0);
             if (Mode == "small-max") MaxHp(target, 20);
             if (Mode is "ready" or "ready-pp-changed") target.Skills = [new(3383, 0)];
+#if CURRENT_AODENUO
+            if (Mode is "ready-zero" or "ready-hp-changed" or "ready-dead-helper") target.Skills = [new(3383, 0)];
+            if (Mode == "ready-zero") Hp(target, 0);
+            if (Mode == "mixed")
+            {
+                other.Skills = [new(2682, 4)];
+                var elena = Add(3, 2810, 104, 145, 300, new TeamSkill(2433, 6));
+                Arrange([OneHpPetKey.Of(other), OneHpPetKey.Of(elena), Target]);
+                if (AodenuoSuppression.SelectedAodenuoTarget(Snapshot())?.CatchTime != target.CatchTime ||
+                    AodenuoSuppression.SelectedAodenuoTarget([other, elena]) != null)
+                    throw new Exception("Wrong dedicated toolbar target");
+            }
+#endif
             if (Mode == "one-pp") target.Skills = [new(3383, 1)];
             if (Mode == "missing-skill") target.Skills = [];
             if (Mode == "conflicting-skill") target.Skills = [new(3383, 5), new(2682, 5)];
@@ -144,6 +157,7 @@ internal static partial class Probe
             if (Mode == "duplicate-team") Team = [Target, Target];
             var helper = Add(0, 1906, 103, 200, 300);
             if (Mode is "helper-zero" or "helper-zero-no-stock" or "helper-revive-bad") Hp(helper, 0);
+            if (Mode == "ready-dead-helper") Hp(helper, 0);
             if (Mode is "helper-invalid-hp" or "fallback-helper") Hp(helper, null);
             if (Mode == "helper-invalid-max") MaxHp(helper, 0);
             if (Mode == "helper-over-max") Hp(helper, 301);
@@ -422,7 +436,7 @@ internal partial class GameForm
 #endif
             return Probe.Snapshot();
         }, ct);
-        internal Task<ArchivePet[]> EPNHTW02q2Z(CancellationToken ct) => Probe.Call("archive", () => Probe.Archive, ct);
+        internal Task<ArchivePet[]> EPNHTW02q2Z(CancellationToken ct, bool reserveOnly = false) => Probe.Call("archive", () => Probe.Archive, ct);
         internal void BQGHTavp2bp(OneHpPetKey key) { Probe.Note("borrow:" + Probe.Key(key)); Probe.Mark("register-helper"); }
         internal Task<TeamPet[]> EiEHTqsThBd(OneHpPetKey[] keys, CancellationToken ct)
         {
@@ -465,6 +479,7 @@ internal partial class GameForm
             if (Probe.Mode == "teammate-hp-changed") Probe.Hp(Probe.Pets[original.Single(k => k != Probe.Target)], 122);
             if (Probe.Mode == "teammate-max-changed") Probe.MaxHp(Probe.Pets[original.Single(k => k != Probe.Target)], 301);
             if (Probe.Mode == "ready-pp-changed") Probe.Pets[Probe.Target].Skills = [new(3383, 1)];
+            if (Probe.Mode is "ready-hp-changed" or "cast-hp-changed") Probe.Hp(Probe.Pets[Probe.Target], 1);
             if (Probe.Mode == "final-pp-changed") Probe.Pets[Probe.Target].Skills = [new(3383, 2)];
 #if ONEHP
             if (Probe.Mode == "wrong-final-hp") Probe.Hp(Probe.Pets[Probe.Target], 2);
@@ -505,6 +520,10 @@ internal static class Program
                 ? test.Mode is "normal" or "talent" or "multi" or "lead-target" or "direct-potion" or "ready" or "zero" or "target-zero"
                 : test.Mode is "normal" or "multi" or "ready" or "all-ready" or "zero" or "emperor" or "siphon" or "helper-zero" or "bag-helper" or "fallback-helper";
 #endif
+#if CURRENT_AODENUO
+            if (test.Mode == "helper-revive-bad") successExpected = false;
+            if (test.Mode is "ready-zero" or "mixed") successExpected = true;
+#endif
             if (successExpected != (ok == true)) throw new Exception("Wrong baseline outcome: " + JsonSerializer.Serialize(test) + ":" + error + ":" + message);
             if (successExpected && test.Delay != "none" && suspensions == 0) throw new Exception("Success case did not suspend");
 #if AODENUO
@@ -518,11 +537,28 @@ internal static class Program
             if (test.Mode is "six-limit" or "sixth-zero" or "stalled-reset") Count("async:lower-hp", 6);
             if (test.Mode == "no-damage") Count("async:lower-hp", 2);
             if (test.Mode == "three-battles") Count("async:lower-hp", 3);
+#if CURRENT_AODENUO
+            if (test.Mode is "ready" or "ready-zero" or "ready-dead-helper")
+            {
+                Count("async:start", test.Mode == "ready" ? 1 : 0);
+                Count("async:stock", 0); Count("async:revive-helper", 0); Count("async:cast", 0);
+                if (successExpected && (Probe.Pets[Probe.Target].BagHp != 0 || AodenuoSuppression.Pp(Probe.Pets[Probe.Target]) != 0))
+                    throw new Exception("Expected zero PP and HP");
+            }
+            if (successExpected && !Probe.Team.SequenceEqual(Probe.OriginalTeam)) throw new Exception("Roster changed");
+            if (test.Mode is "normal" or "one-pp" or "mixed")
+            {
+                Count("async:cast", 1); Count("async:revive-helper", 1);
+                if (AodenuoSuppression.Pp(Probe.Pets[Probe.Target]) != (test.Mode == "one-pp" ? 0 : 4))
+                    throw new Exception("Unexpected PP after cast");
+            }
+#else
             if (test.Mode == "ready")
             {
                 Count("async:start", 0); Count("async:stock", 0); Count("async:revive-helper", 0);
                 if (!Probe.Trace.Contains("token:verify")) throw new Exception("Skipped flow missed final verification");
             }
+#endif
             if (test.Mode == "interrupted") Count("async:refresh-roster", 0);
             if (test.Mode == "only-original") Count("register-helper", 0);
             if (test.Mode == "helper-order" && !Probe.Trace.Where(s => s.StartsWith("borrow:"))
@@ -546,6 +582,9 @@ internal static class Program
         {
 #if AODENUO
             ["aodenuo"] = ["normal", "zero", "ready", "one-pp", "single", "small-max", "helper-zero", "helper-revive-bad", "unknown-archive-hp", "fallback-helper", "helper-twelfth", "helper-order", "three-battles", "sixth-zero", "stalled-reset",
+#if CURRENT_AODENUO
+                "ready-zero", "ready-hp-changed", "ready-dead-helper", "mixed", "cast-hp-changed",
+#endif
                 "missing-skill", "conflicting-skill", "missing-hp", "missing-max", "invalid-hp", "invalid-slot", "duplicate-team", "no-roster", "missing-target",
                 "helper-invalid-hp", "helper-invalid-max", "helper-over-max", "helper-zero-no-stock", "helper-low-level", "helper-high-level", "no-stock", "no-helper", "only-original", "invalid-archive", "helper-limit",
                 "no-damage", "six-limit", "missing-settlement-hp", "wrong-revive", "no-pp-use", "two-pp-use", "wrong-final-roster", "teammate-hp-changed", "teammate-max-changed", "ready-pp-changed", "final-pp-changed", "interrupted", "canceled"]

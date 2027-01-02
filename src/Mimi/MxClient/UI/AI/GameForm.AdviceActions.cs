@@ -12,7 +12,7 @@ namespace MxClient.UI;
 
 public sealed partial class GameForm
 {
-	private static string AdviceWaitText => $"开栏后普通出招本地 CUDA 和灿灿号最多等待 {AdviceSession.CudaLinkedWaitMs / 1000.0:0.#} 秒，其他 AI 和阵亡补位最多等待 {AdviceSession.LinkedWaitMs / 1000.0:0.#} 秒";
+	private static string AdviceWaitText => $"灿灿号开栏后搜索预算 {ZeroSearch.DecisionBudgetMs / 1000.0:0.#} 秒，本地 CUDA 普通出招最多等待 {AdviceSession.CudaLinkedWaitMs / 1000.0:0.#} 秒，其他 AI 和阵亡补位最多等待 {AdviceSession.LinkedWaitMs / 1000.0:0.#} 秒";
 	private readonly AdviceActionGate _adviceGate = new();
 	private (BattleSnapshot Snapshot, BattleAdvice Advice)? _shownAdvice;
 	private readonly AdviceLinkSession _adviceLink = new();
@@ -97,7 +97,7 @@ public sealed partial class GameForm
 	{
 		if (_adviceLink.Enabled)
 		{
-			StopAdviceLink(!_adviceLink.Linked ? "已取消下一局联动" : "联动已停止，恢复手动操作");
+			StopAdviceLink("联动已停止，恢复手动操作");
 			return;
 		}
 		if (!CanArmAdvice() || _battleWatcher is not { } watcher || watcher.InBattle && !CanLinkAdvice())
@@ -107,8 +107,8 @@ public sealed partial class GameForm
 		}
 		var snapshot = watcher.InBattle ? watcher.Snapshot : null;
 		bool currentGame = snapshot is { InBattle: true, State.Finished: 0 };
-		string scope = currentGame ? "仅本局" : "等待下一局实战，开局后仅联动一局";
-		if (MessageBox.Show(this, scope + "。自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。" + AdviceWaitText + "，超时或调用失败时使用可执行的本地建议。唯一替补直接换入。操作栏延迟开放时只在本回合预约补点，手动预约优先。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」可随时取消，对局结束即停止。关闭推荐控制台不能停止联动。确认开启？",
+		string scope = currentGame ? "从本局起" : "从下一局实战起";
+		if (MessageBox.Show(this, scope + "持续联动，每局结束后等待你手动开下一局，不自动匹配。自动点选推荐技能、主动换宠和阵亡补位。加载或战报结算后提前推理。" + AdviceWaitText + "，超时或调用失败时使用可执行的本地建议。唯一替补直接换入。操作栏延迟开放时只在本回合预约补点，手动预约优先。模型卡住时请及时手动选招，估算 PP 仍需手动核对。\n\n切到其他窗口仍会联动，最小化时暂停点选。点击「停止联动」可随时取消。关闭推荐控制台不能停止联动。确认开启？",
 			"AI联动", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 		var current = watcher.Snapshot;
 		if (!CanArmAdvice() || watcher != _battleWatcher || watcher.InBattle && !CanLinkAdvice() ||
@@ -120,7 +120,7 @@ public sealed partial class GameForm
 		}
 		ArmAdviceLink(watcher, current);
 		ReportAdviceAction(!_adviceLink.Linked ? "联动已就绪，等待下一局实战，点击「停止联动」可取消" :
-			"本局联动已开启，切出窗口仍会联动，点击「停止联动」可停止");
+			"持续联动已开启，点击「停止联动」可停止");
 		RefreshBattleAdvice();
 	}
 
@@ -146,7 +146,7 @@ public sealed partial class GameForm
 		bool linked = _adviceLink.Linked;
 		bool current = watcher?.Snapshot == snapshot;
 		// The watcher can already be out of battle while its final snapshot is being published.
-		if (_autoMatch != null && current && linked && _adviceLink.Matches(snapshot) && watcher is { InBattle: false }) return;
+		if (current && linked && _adviceLink.Matches(snapshot) && watcher is { InBattle: false }) return;
 		bool allowed = watcher == _linkWatcher && CanArmAdvice() &&
 			(!current || !snapshot.InBattle || snapshot.State.Finished != 0 || CanLinkAdvice());
 		if (allowed && current && _autoMatch is { } run)
@@ -157,22 +157,26 @@ public sealed partial class GameForm
 				StopAdviceLink("对局或模式变化，AI挂机已停止");
 				return;
 			}
-			if (linked && !_adviceLink.Linked)
-			{
-				_adviceGate.CancelReservation();
-				_queuedAdviceClick = null;
-				_manualNoticeRound = null;
-				ReportAdviceAction($"AI挂机已打完 {run.Session.Completed} 局，等待结算画面");
-			}
 		}
+		bool leaving = current && linked && !_adviceLink.Matches(snapshot);
 		_adviceLink.Observe(snapshot, current, allowed);
 		if (!_adviceLink.Enabled)
 		{
-			StopAdviceLink(!allowed ? "对战模式已变化，联动已停止" : "对局结束或已切换，本局联动已停止");
+			StopAdviceLink("对战模式已变化，联动已停止");
 			return;
 		}
-		if (linked || !_adviceLink.Linked) return;
-		ReportAdviceAction("已进入实战，本局联动已开启");
+		if (leaving)
+		{
+			_adviceGate.CancelReservation();
+			_queuedAdviceClick = null;
+			_manualNoticeRound = null;
+			if (!_adviceLink.Linked)
+				ReportAdviceAction(_autoMatch is { } match
+					? $"AI挂机已打完 {match.Session.Completed} 局，等待结算画面"
+					: "本局结束，AI联动保持开启，等待下一局");
+		}
+		if ((!linked || leaving) && _adviceLink.Linked)
+			ReportAdviceAction("已进入实战，AI联动中");
 	}
 
 	private void StopAdviceLink(string message)
@@ -220,8 +224,9 @@ public sealed partial class GameForm
 		{
 			var watcher = _battleWatcher;
 			var snapshot = watcher?.Snapshot;
-			if (automatic && _autoMatch != null && watcher == _linkWatcher &&
-				(watcher is { InBattle: false } || snapshot is { State.Finished: not 0 })) return;
+			// 已投递的旧回合回调可能比结算或下一局的 UI 刷新更早到达。
+			if (automatic && watcher != null && watcher == _linkWatcher &&
+				(!watcher.InBattle || snapshot == null || !_adviceLink.Matches(snapshot))) return;
 			if (!CanLinkAdvice() || watcher == null || snapshot is not { InBattle: true, State.Finished: 0 } ||
 				(!automatic && ActiveForm != this && (ActiveForm == null || !_aiAssistantPanel.Visible || ActiveForm != _aiAssistantPanel.FindForm())) ||
 				(automatic || _adviceLink.Enabled) && (_linkWatcher != watcher || !_adviceLink.Matches(snapshot)))

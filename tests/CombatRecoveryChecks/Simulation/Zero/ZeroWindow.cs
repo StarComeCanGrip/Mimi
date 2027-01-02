@@ -610,12 +610,17 @@ internal sealed partial class ZeroTrial
                 finished=true;
                 log.AppendText("模拟器遇到未定效果，已停止并保留状态。\r\n");
             }
-            bool aiAlive=sim.State.MySpirits.Any(p=>!p.Died);
-            bool humanAlive=sim.State.RivalSpirits.Any(p=>!p.Died);
-            if(!aiAlive||!humanAlive)
+            if(!sim.Unresolved && BattleResultRules.Resolve(sim.State,out int outcome,out var reason))
             {
                 finished=true;
-                log.AppendText(!aiAlive&&!humanAlive?"双方阵亡，平局。\r\n":!aiAlive?"你赢了。\r\n":"AI 赢了。\r\n");
+                string why=reason switch
+                {
+                    BattleEndReason.EmptyPp=>"存活宠物全队 PP 耗尽",
+                    BattleEndReason.Survivors=>"180 回合比较存活数量",
+                    BattleEndReason.AverageHp=>"180 回合比较存活宠物平均剩余精力比例",
+                    _=>"全队阵亡"
+                };
+                log.AppendText(why+"，"+(outcome==0?"平局。":outcome<0?"你赢了。":"AI 赢了。")+"\r\n");
             }
             if(finished)
             {

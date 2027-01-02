@@ -1,0 +1,90 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+record ReplayAccount(uint Id);
+class RecordingStorage
+{
+    public static bool SameFolder(string a,string b) => StringComparer.OrdinalIgnoreCase.Equals(a,b);
+}
+class BattleRecordingPanel
+{
+    public bool IsDisposed, Disposing;
+    public string? SelectedFile = "second";
+    public int Updates, Errors;
+    public void SetStatus(string message) => Errors++;
+    public void SetFiles(List<(string Label,string Path)> files,string? preferred)
+    {
+        Updates++;
+        SelectedFile = preferred ?? SelectedFile;
+        if(!files.Any(f=>f.Path==SelectedFile)) throw new Exception("Selection disappeared");
+    }
+}
+
+// The runner inserts the actual refresh and request methods from GameForm.
+class GameForm : BattleRecordingPanel
+{
+    BattleRecordingPanel _recordingPanel = new();
+    bool _replayListRefreshing, _replayListRefreshPending, MwcUZEOeLN, SnapshotMode;
+    string _replayRoot = "initial";
+    string? _preferredReplayFile;
+    string[] _replayFilePaths = [];
+    uint _selectedReplayAccount = 1;
+    Task observed = Task.CompletedTask;
+    int scans;
+    Action? duringScan;
+    bool fail;
+    void ObserveUiTask(Task task) => observed=task;
+    uint GetCurrentReplayAccount() => 1;
+    void SynchronizeReplayAccount(uint account) {}
+    void SelectReplayAccount(uint account) => _selectedReplayAccount=account;
+    void SynchronizeReplayFolder() {}
+    void UpdateReplayAccountOptions(BattleRecordingPanel panel,ReplayAccount[] accounts,uint current,uint selected) {}
+    void jWcWWYZS8Q(uint account) {}
+    async Task<T> RunScan<T>(Func<T> read)
+    {
+        scans++;
+        var action=duringScan;
+        duringScan=null;
+        action?.Invoke();
+        await Task.Yield();
+        if(fail) throw new IOException();
+        return read();
+    }
+    (ReplayAccount[], List<(string,string)>, string[]) ReadReplayLibrary(string root,uint current,uint selected,string? file)
+        => ([new(1),new(2)], [("1","first"),("2","second"),("3","third")], [root,selected.ToString()]);
+
+    public static async Task Check()
+    {
+        var form=new GameForm();
+        var list=form._recordingPanel;
+        async Task Refresh()
+        {
+            form.RequestReplayListRefresh();
+            await form.observed;
+            if(form._replayListRefreshing)throw new Exception("Refresh did not finish");
+        }
+        await Refresh();
+        if(list.SelectedFile!="second")throw new Exception("Refresh reset selected file");
+        form.duringScan=()=>{form.RequestReplayListRefresh("first");form.RequestReplayListRefresh("third");};
+        await Refresh();
+        if(list.SelectedFile!="third" || list.Updates!=2 || form.scans!=3)
+            throw new Exception("Pending selection lost or stale choices displayed");
+        form.duringScan=()=>{form._replayRoot="other";form._selectedReplayAccount=2;};
+        await Refresh();
+        if(!form._replayFilePaths.SequenceEqual(new[]{"other","2"}) || list.Updates!=3)
+            throw new Exception("Scan for previous folder or account was published");
+        form.fail=true;
+        await Refresh();
+        form.fail=false;
+        await Refresh();
+        if(list.Errors!=1 || list.Updates!=4 || list.SelectedFile!="third")
+            throw new Exception("Retry after scan failure lost selection");
+        form.duringScan=()=>list.IsDisposed=true;
+        await Refresh();
+        if(list.Updates!=4)throw new Exception("Disposed list updated");
+        Console.WriteLine("Replay refresh checks passed.");
+    }
+}

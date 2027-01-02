@@ -15,6 +15,19 @@ __device__ float linear(const float *x,const float *w,int cols,int rows,int j) {
 __device__ float project16(const float *z,const float *row) {
     return dot8(z,row,1)+dot8(z+8,row+8,1);
 }
+__device__ float project32(const float *z,const float *row) {
+    return project16(z,row)+project16(z+16,row+16);
+}
+__device__ float rms32(float v) {
+    float sum=v*v;
+    for(int m=1;m<32;m*=2)sum+=__shfl_xor_sync(0xffffffff,sum,m);
+    return v*rsqrtf(sum/32+1e-5f);
+}
+__device__ float rms16(float v) {
+    float sum=v*v;
+    for(int m=1;m<16;m*=2)sum+=__shfl_xor_sync(0xffffffff,sum,m,16);
+    return v*rsqrtf(sum/16+1e-5f);
+}
 extern "C" __global__ void search(const float *models,const float *input,float *output,int stride,int outStride) {
     int i=threadIdx.x;
     const float *x=input+blockIdx.x*stride+1;
@@ -231,5 +244,156 @@ extern "C" __global__ void search(const float *models,const float *input,float *
         float delta=linear(mix,head,32,n+1,k);
         if(k<n && version>=4)delta+=dot8(query,embed+8*k,1);
         y[k]=linear(a,baseOut,h,n+1,k)+gain*delta;
+    }
+    if(version>=8) {
+        const float *local=key+33*8+(2*8+16)*16+1+(2*8+32)*16;
+        const int *columns=meta+4;
+        int stride=meta[3],effects=3*stride,localWidth=effects+40;
+        __shared__ float vectors[4][100], layer[4][16];
+        __shared__ int move[4];
+        if(i<4) {
+            int id=-1;
+            for(int p=0;p<6;p++)if(team[p*16+2]==1)id=(int)team[p*16+8+2*i]-1;
+            move[i]=(id>=2 && id<n && x[columns[i*stride]]>0)?id:-1;
+        }
+        __syncthreads();
+        int slot=i/64,col=i%64;
+        if(move[slot]>=0)for(;col<localWidth;col+=64)
+            vectors[slot][col]=col<effects?x[columns[slot*stride+col/3]+(col%3)*n]:
+                col<effects+8?embed[move[slot]*8+col-effects]:mix[col-effects-8];
+        __syncthreads();
+        if(i<64 && move[i/16]>=0)
+            layer[i/16][i%16]=fmaxf(0,linear(vectors[i/16],local,localWidth,16,i%16));
+        __syncthreads();
+        if(i==0)for(int j=0;j<4;j++)if(move[j]>=0)y[move[j]]+=project16(layer[j],local+16*localWidth+16);
+        if(version==10) {
+            // 16-wide pet memory, four 8-wide heads, policy-only readout.
+            const float *role=local+16*localWidth+32,*read=role+64,*Q=read+64,*K=Q+1024,
+                        *V=K+512,*O=V+512,*up=O+1024,*down=up+2048,*project=down+2048;
+            __shared__ float mem[12][16],normalized[12][16],keys[12][32],values[12][32];
+            __shared__ float q[10][32],norm[10][32],residual[10][32],context[10][32],weights[40][16],ff[10][64];
+            if(i<192){
+                int p=i/16,j=i%16,kind=2*(p/6)+(team[16*p+2]==1);
+                float v=team[16*p]!=0?z[p][j]+role[16*kind+j]:0;
+                mem[p][j]=v;
+                normalized[p][j]=rms16(v);
+            }
+            __syncthreads();
+            int j=i%32;
+            for(int p=i/32;p<12;p+=8){
+                keys[p][j]=project16(normalized[p],K+16*j);
+                values[p][j]=project16(normalized[p],V+16*j);
+            }
+            for(int p=i/32;p<10;p+=8){
+                float v=p>=4?project16(mem[p-4],project+16*j):
+                             (move[p]>=0?project16(layer[p],project+16*j):0);
+                residual[p][j]=v;
+                norm[p][j]=rms32(v);
+            }
+            __syncthreads();
+            for(int p=i/32;p<10;p+=8)q[p][j]=project32(norm[p],Q+32*j);
+            __syncthreads();
+            for(int a=i/16;a<40;a+=16){
+                int pos=i%16,c=(a%4)*8;
+                bool use=pos<12 && team[16*pos]!=0;
+                float score=use?dot8(q[a/4]+c,keys[pos]+c,1)*.3535533905932738f:-__int_as_float(0x7f800000);
+                float top=score;
+                for(int m=8;m>0;m/=2)top=fmaxf(top,__shfl_xor_sync(0xffffffff,top,m,16));
+                float weight=use?expf(score-top):0,total=weight;
+                for(int m=8;m>0;m/=2)total+=__shfl_xor_sync(0xffffffff,total,m,16);
+                weights[a][pos]=use?weight/total:0;
+            }
+            __syncthreads();
+            for(int p=i/32;p<10;p+=8){
+                float sum=0;
+                for(int r=0;r<12;r++)sum+=weights[4*p+j/8][r]*values[r][j];
+                context[p][j]=sum;
+            }
+            __syncthreads();
+            for(int p=i/32;p<10;p+=8){
+                residual[p][j]+=project32(context[p],O+32*j);
+                norm[p][j]=rms32(residual[p][j]);
+            }
+            __syncthreads();
+            for(int u=i;u<640;u+=256)
+                ff[u/64][u%64]=fmaxf(0,project32(norm[u/64],up+32*(u%64)));
+            __syncthreads();
+            for(int p=i/32;p<10;p+=8){
+                float add=project32(ff[p],down+64*j)+project32(ff[p]+32,down+64*j+32);
+                norm[p][j]=rms32(residual[p][j]+add);
+            }
+            __syncthreads();
+            if(i==0){
+                for(int r=0;r<6;r++){
+                    int id=(int)team[16*r]-1;
+                    if(id>=2 && team[16*r+2]!=1)y[id]+=project32(norm[r+4],read+32);
+                }
+                for(int r=0;r<4;r++)if(move[r]>=0)y[move[r]]+=project32(norm[r],read);
+            }
+        } else if(version==9) {
+            // ActionTransformer: role, three zero-start readouts, Q/K/V/O, FFN.
+            const float *role=local+16*localWidth+32,*read=role+64,*Q=read+48,*K=Q+256,*V=K+256,
+                        *O=V+256,*up=O+256,*down=up+512;
+            __shared__ float mem[12][16],norm[12][16],keys[12][16],values[12][16];
+            __shared__ float q[10][16],context[10][16],w9[20][16],ff[10][32];
+            int p=i/16,j=i%16;
+            if(i<192){
+                int kind=2*(p/6)+(team[16*p+2]==1);
+                float v=team[16*p]!=0?z[p][j]+role[16*kind+j]:0;
+                mem[p][j]=v;
+                norm[p][j]=rms16(v);
+            }
+            __syncthreads();
+            if(i<192){
+                keys[p][j]=project16(norm[p],K+16*j);
+                values[p][j]=project16(norm[p],V+16*j);
+            }
+            float residual=0;
+            if(i<160){
+                residual=p<4?(move[p]>=0?layer[p][j]:0):mem[p-4][j];
+                context[p][j]=rms16(residual);
+            }
+            __syncthreads();
+            if(i<160)q[p][j]=project16(context[p],Q+16*j);
+            __syncthreads();
+            for(int a9=p;a9<20;a9+=16){
+                int c=(a9%2)*8;
+                bool use=j<12 && team[16*j]!=0;
+                float score=use?dot8(q[a9/2]+c,keys[j]+c,1)*.3535533905932738f:-__int_as_float(0x7f800000);
+                float top=score;
+                for(int m=8;m>0;m/=2)top=fmaxf(top,__shfl_xor_sync(0xffffffff,top,m,16));
+                float weight=use?expf(score-top):0,total=weight;
+                for(int m=8;m>0;m/=2)total+=__shfl_xor_sync(0xffffffff,total,m,16);
+                w9[a9][j]=use?weight/total:0;
+            }
+            __syncthreads();
+            if(i<160){
+                float sum=0;
+                for(int r=0;r<12;r++)sum+=w9[2*p+j/8][r]*values[r][j];
+                context[p][j]=sum;
+            }
+            __syncthreads();
+            if(i<160){
+                residual+=project16(context[p],O+j*16);
+                norm[p][j]=rms16(residual);
+            }
+            __syncthreads();
+            for(int u=i;u<320;u+=256)
+                ff[u/32][u%32]=fmaxf(0,project16(norm[u/32],up+16*(u%32)));
+            __syncthreads();
+            if(i<160){
+                float add=project16(ff[p],down+32*j)+project16(ff[p]+16,down+32*j+16);
+                norm[p][j]=rms16(residual+add);
+            }
+            __syncthreads();
+            if(i==0){
+                for(int r=0;r<6;r++){
+                    int id=(int)team[16*r]-1;
+                    if(id>=0 && team[16*r+2]==1)y[n]+=project16(norm[r+4],read+32);
+                    else if(id>=2)y[id]+=project16(norm[r+4],read+16);
+                }
+                for(int r=0;r<4;r++)if(move[r]>=0)y[move[r]]+=project16(norm[r],read);
+            }
+        }
     }
 }

@@ -10,7 +10,35 @@ internal static class BattleLabChecks
             if (!ok) throw new InvalidOperationException("模拟检查失败 "+why);
             count++;
         }
+        BattleResultChecks.Run(catalog,Check);
+        JanuaryFourthBattleChecks.Run(catalog,Check);
+        OverthrowFaithChecks.Run(catalog,Check);
+        CraneMistChecks.Run(catalog,Check);
+        ControlRecoveryChecks.Run(catalog,Check);
+        PhotographyChecks.Run(catalog,Check);
+        ZeroTrial.CheckReview(Check);
+        MedeaChecks.Run(catalog,Check);
+        NightKingChecks.Run(catalog,Check);
+        Night224Checks.Run(catalog,Check);
+        DianaChecks.Run(catalog,Check);
+        Dragon224Checks.Run(catalog,Check);
         LadderChecks.Run(catalog,Check);
+        DragonJanChecks.Run(catalog,Check);
+        PlannerChecks.Run(catalog,Check);
+        JanuaryReplayChecks.Run(catalog,Check);
+        JanuarySwordChecks.Run(catalog,Check);
+        Salem14Checks.Run(catalog,Check);
+        var receipt=new AttackResInfo {OffenseId=1,OffenseIndex=1,DefenseId=2,DefenseIndex=1,IsHurt=true};
+        receipt.AttackAffects.Add(new AttackAffect{Id=2,Index=1,HpVar=new(2,-50,500)});
+        receipt.AttackAffects.Add(new AttackAffect{Id=2,Index=1,HpVar=new(1,0,500)});
+        receipt.AttackAffects.Add(new AttackAffect{Id=2,Index=1,HpVar=new(1,20,520)});
+        receipt.AttackAffects.Add(new AttackAffect{Id=2,Index=2,HpVar=new(1,-10,700)});
+        receipt.AttackAffects.Add(new AttackAffect{Id=1,Index=1,HpVar=new(0,-15,500)});
+        Check(SimEvent.DamageHits(receipt,2,1)==3 && SimEvent.DamageHits(receipt,1,1)==1 &&
+            SimEvent.TargetHpLoss(receipt,2,1)==50,"合并多段和受击零伤分开计次，不重复扣血，不串后排、反伤和回血");
+        Check(ExperienceAction.HpChanges(receipt,2,1) is [{HitTimes:2,HpV:-50},{HpV:0},{HpV:20,HpLeft:520}] &&
+            ExperienceAction.HpChanges(receipt,1,1) is [{HpV:-15}] && ExperienceAction.HpChanges(receipt,2,0)==null,
+            "保留同一槽位各段精力变化的顺序，不拆分合并伤害，不混入反伤或后排");
         JadeWuChecks.Run(catalog,Check);
         JanNormalChecks.Run(catalog);
         JanStoneChecks.Run(catalog,Check);
@@ -59,7 +87,10 @@ internal static class BattleLabChecks
         Check(new BattleSimulation(catalog,delayed,new("慢",[])).Play(1768,2399) is { Mine.Lock:2,RivalLoss:>0 },
             "禁锢当轮后手仍能行动");
         var replay = Sim();
-        Check(replay.Play(0,2398).Mine.Hp[0]==535 && replay.Play(0,2398).Mine.Stages[0]==1,"策略按模拟后的状态重算");
+        var protectedOpening=replay.Play(0,2398);
+        Check(protectedOpening.Mine.Hp[0]==654 && protectedOpening.Mine.Shield==31 &&
+            replay.Play(0,2398).Mine.Stages[0]==1,
+            $"电荷首回合先加150盾，寒音扣119后策略按新状态重算，实际精力{protectedOpening.Mine.Hp[0]}，盾{protectedOpening.Mine.Shield}");
         var poet = new SimPet(2908,140,[2592,1401],308,659,Panel:new(179,338,467,311));
         var poetry = plan with {Mine=[poet,troll with {Hp=1,MaxHp=515}]};
         var guaranteed = new BattleSimulation(catalog,BattleLab.Load(poetry,catalog),new("必中",[])).Play(2592,2398);
@@ -241,7 +272,8 @@ internal static class BattleLabChecks
         Check(dragonflySceneChoice.Searched && !dragonflySceneChoice.LocalFallback && dragonflySceneChoice.PartialMoves.Any(x=>x.Contains("(2)")),
             "蜻蜓对位后排帕尔与未知技能仍参与搜索");
         var zeroBench=Decide(dragonflyScene,true);
-        Check(zeroBench is {Searched:true,LocalFallback:false,SearchNodes:4096} &&
+        int expectedVisits=ZeroSearch.FastEnabled?ZeroSearch.FastVisits:ZeroSearch.DefaultVisits;
+        Check(zeroBench is {Searched:true,LocalFallback:false} && zeroBench.SearchNodes==expectedVisits &&
             zeroBench.PartialMoves.Any(x=>x.Contains("(2)")),"灿灿号后排未定技能保留提示并完成搜索");
         dragonflyScene.MyActive.Hp=0;dragonflyScene.MySpirits[1].PpKnown=false;
         Check(Decide(dragonflyScene).Slot==-2 && dragonflyScene.MySpirits[1].KnownPpAt(0)==null,
@@ -258,7 +290,7 @@ internal static class BattleLabChecks
         missingId.RivalActive!.SkillIds[0]=65534;
         Check(Decide(missingId).PartialMoves.Any(x=>x.Contains("65534")),"目录外新编号仍有明确提示和合法建议");
         var zeroUnknown=Decide(missingId,true);
-        Check(zeroUnknown is {Searched:true,LocalFallback:false,SearchNodes:4096} &&
+        Check(zeroUnknown is {Searched:true,LocalFallback:false} && zeroUnknown.SearchNodes==expectedVisits &&
             zeroUnknown.Reason.Contains("65534") && zeroUnknown.Reason.Contains("停止展开"),
             "灿灿号仅终止缺失技能分支，前排目录外编号也不触发整队回退");
         var spells=plain with {Skills=[1305,2345,3453,2590]};
@@ -504,42 +536,56 @@ internal static class BattleLabChecks
         var counterTurn=moonTest.Play(3412,1459);
         Check(counterTurn.Mine.Hp[0]==0 && counterTurn.Rival.Hp[0]==80,$"反伤归零后结算本次血月 {counterTurn}");
         var controlSeed=BattleLab.Load(new([], [delora,rose], [countPet,rose]),catalog);
-        var frozen=new BattleSimulation(catalog,controlSeed,new("freeze",[]));
+        var freezeBoard=BattleLab.Load(new([], [delora with {Skills=[3412,551]}], [countPet,rose]),catalog);
+        var frozen=new BattleSimulation(catalog,freezeBoard,new("freeze",[])){SkillRoll=159999};
         var frozenTurn=frozen.Play(3412,-2);
-        Check(frozenTurn.Rival is {Active:1,ControlLeft:3} && frozen.LegalActions(false) is [0],
-            "先手冰冻拦截本轮换宠，余三次停动");
+        Check(frozen.ControlReading(frozen.State.RivalActive!)==(4,0,false),"冰冻无四回合上限");
+        var fixedFreeze=new BattleSimulation(catalog,freezeBoard,new("对照",[])){SkillRoll=0,AuditFourStops=true};
+        Check(fixedFreeze.Play(3412,-2).Rival.ControlLeft==3 && fixedFreeze.Fork().AuditFourStops,"离线固定四次停动对照");
+        for(int n=2;n>=0;n--)Check(fixedFreeze.Play(551,0).Rival.ControlLeft==n,"仅对照组冰冻按停动次数解除");
+        Check(frozenTurn.Rival is {Active:1,ControlLeft:1} && frozen.LegalActions(false) is [0],
+            "冰冻未解时拦截本轮换宠");
+        var thawed=new BattleSimulation(catalog,controlSeed,new("回放冰冻秒解",[])
+            {RecordedAccuracy=true,AuditInstantThaw=true});
+        Check(thawed.Play(3412,-2).Rival.Active==2 && !HardControl.Active(thawed.State.RivalSpirits[0]),
+            "回放可单独复算冰冻秒解后换宠");
         var frozenPp=frozenTurn.Rival.Pp;
-        for(int left=2;left>=0;left--)
+        for(int left=3;left>=0;left--)
         {
-            var skippedTurn=frozen.Play(3411,left==1?-2:2635);
-            Check(skippedTurn.Rival.ControlLeft==left && skippedTurn.Rival.Active==1 &&
-                skippedTurn.Rival.Pp.SequenceEqual(frozenPp),"硬控期间不能换宠也不耗主动PP");
+            var skippedTurn=frozen.Play(551,left==1?-2:2635);
+            Check(skippedTurn.Rival.ControlLeft==1 && skippedTurn.Rival.Active==1 &&
+                skippedTurn.Rival.Pp.SequenceEqual(frozenPp),$"硬控期间不能换宠也不耗主动PP {skippedTurn}");
         }
+        frozen.SkillRoll=0;
+        frozen.Play(551,0);
         Check(frozen.LegalActions(false).Contains(-2) && frozen.LegalActions(false).Contains(2635) &&
-            !HardControl.Active(frozen.State.RivalActive!),"第四次停动后恢复技能和换宠");
+            !HardControl.Active(frozen.State.RivalActive!),"冰冻超过四回合也能继续，抽中解冻后恢复技能和换宠");
         var late=new BattleSimulation(catalog,controlSeed,new("late",[]));
         var lateTurn=late.Play(3413,2637);
         Check(lateTurn.Mine.ControlLeft==0,"非控制伤害不能阻止选招");
         var backControl=new BattleSimulation(catalog,BattleLab.Load(new([], [countPet with {Skills=[2635,2636,2637,1132]},rose],
             [delora with {Skills=[3411,3412,3413,1762]}]),catalog),new("late fear",[]));
         var backTurn=backControl.Play(2636,1762);
+        Check(backControl.ControlReading(backControl.State.RivalActive!)==(1,4,false),"后手恐惧上限四次");
         Check(backTurn.Rival.ControlLeft==4 && backTurn.Rival.Pp[3]==catalog.Skill(1762)!.PpMax-1 &&
-            backControl.LegalActions(false) is [0],"后手恐惧保留对面已经打出的动作，下轮起停四次");
+            backControl.LegalActions(false) is [0],"后手恐惧保留对面已经打出的动作，下轮起最多停四次");
         var rear=Pair(delora with {Speed=550},countPet with {Speed=180});
+        rear.SkillRoll=159999;
         var after=rear.Play(3412,2636);
-        Check(after.Mine.ControlLeft+after.Rival.ControlLeft==3,"抢在对手前施控时仅一方停动");
+        Check(after.Rival.ControlLeft==1 && after.Mine.ControlLeft==0,"抢在对手前施控时仅一方停动");
         var beforeLate=BattleLab.Load(new([], [delora,rose], [countPet]),catalog);
         beforeLate.MyActive!.Buffs.Add(new BuffInfo(1,1,0));
         var sleep=new BattleSimulation(catalog,beforeLate,new("sleep",[]));
+        Check(sleep.ControlReading(sleep.State.MyActive!)==(2,4,false),"普通催眠与沉睡输入分开");
         Check(!AdviceBoard.Capture(beforeLate,catalog,null).HasActions && sleep.LegalActions(true) is [0],
             "实读睡眠挡住技能栏和换宠栏");
         beforeLate.Round=3;
         var memo=SimEvent.ObserveControl(null,true,1,1,1,true);
-        Check(memo!.Left==4,"后手控从下回合起停四次");
+        Check(memo!.Left==4,"后手控从下回合起最多停四次");
         memo=SimEvent.ObserveControl(memo,true,1,1,2,false);
         memo=SimEvent.ObserveControl(memo,true,1,1,2,false);
         beforeLate.SimHistory=SimEvent.ObserveControl(memo,true,1,1,3,false);
-        Check(new BattleSimulation(catalog,beforeLate,new("snapshot",[])).Play(-2,2635).Mine.ControlLeft==1,
+        Check(new BattleSimulation(catalog,beforeLate,new("snapshot",[])){SkillRoll=159999}.Play(-2,2635).Mine.ControlLeft==1,
             "从快照恢复硬控剩余次数，同轮只扣一次");
         beforeLate.MyActive.Hp=0;
         Check(AdviceBoard.Capture(beforeLate,catalog,null).AllowedSwitches is [2] &&
@@ -1149,7 +1195,7 @@ internal static class BattleLabChecks
             new(catalog,BattleLab.Load(new([], [p],[p with {Speed=faster}]),catalog),line??new("互点",[]));
         var d=Duel(dis,232,new("锁定穿闪",[],MissMine:[2]));
         var start=d.Play(3907,3907);
-        Check(start is {Field:13,FieldLeft:5,Mine.Hp:[554],Rival.Hp:[500]},"互贪后手补满，血月含本轮");
+        Check(start is {Field:13,FieldLeft:6,Mine.Hp:[554],Rival.Hp:[500]},"互贪后手补满并刷新六回合血月");
         Check(d.Play(3908,3908) is {Mine.Hp:[411],Rival.Hp:[328],Mine.Pp:[8,6,10,5],Rival.Pp:[8,6,10,5]},
             "锁定巨口穿闪与双方定删");
         Check(d.Play(2399,3908) is {Mine.Pp:[8,6,5,5],Rival.Pp:[6,2,8,4]},"迪斯慢呼啸保巨口");

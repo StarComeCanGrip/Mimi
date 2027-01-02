@@ -104,6 +104,8 @@ public sealed partial class GameForm
 			AddObservedMarks(card, pet, team, config, showPandora);
 			BattleCardProjection.FinalizeCardSummary(card, pet, config, readout.Bud);
 			card.TalentTooltip = BuildTalentTooltip(card);
+            if(!mine && snapshot.InBattle)
+                card.TalentTooltip += "\n"+RivalPanelEvidence.Describe(pet,state.RivalEvidence,state.MyActive?.OwnStats==null);
 			return card;
 		}
 

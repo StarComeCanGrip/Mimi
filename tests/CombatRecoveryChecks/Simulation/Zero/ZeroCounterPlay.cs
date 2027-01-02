@@ -4,9 +4,15 @@ using MxClient.Core.Combat;
 internal sealed partial class ZeroTrial
 {
     // Swap only the policies. Both matches share teams, initial panels and seeds.
-    private void CounterArena(string report,string held,string folder,string challenger="paired",string defender="ordinary",int visits=64,bool gpu=true,bool compareReplies=false)
+    private void CounterArena(string report,string held,string folder,string challenger="paired",string defender="ordinary",
+        int visits=64,bool gpu=true,bool compareReplies=false,bool policyOnly=false,int randomRepeats=1,string? controlAudit=null)
     {
-        if(visits is <1 or >DefaultVisits)throw new ArgumentOutOfRangeException(nameof(visits));
+        if(policyOnly)
+        {
+            if(!gpu || compareReplies)throw new ArgumentException("policy-only arena requires CUDA and compareReplies=false");
+            visits=0;
+        }
+        else if(visits is <1 or >DefaultVisits)throw new ArgumentOutOfRangeException(nameof(visits));
         bool mixed=report.Length==0;
         BagMember[] template=mixed?[]:JsonSerializer.Deserialize<JsonElement>(File.ReadAllText(report))
             .GetProperty("mine").Deserialize<BagMember[]>()!;
@@ -14,76 +20,160 @@ internal sealed partial class ZeroTrial
         string Hash(string id)=>HashFile(Path.Combine(folder,id+".net"));
         string openings=Path.Combine(held,"starts.json");
         string startsHash=HashFile(openings);
-        var starts=JsonSerializer.Deserialize<JsonElement>(File.ReadAllText(openings))
-            .GetProperty("starts").EnumerateArray().ToArray();
+        var manifest=JsonSerializer.Deserialize<JsonElement>(File.ReadAllText(openings));
+        var starts=manifest.GetProperty("starts").EnumerateArray().ToArray();
+        // Archived suites keep their historical sequence. A fresh draw supplies
+        // an independent RNG seed per pair, shared by the two swapped games.
+        bool useStartSeed=manifest.TryGetProperty("useStartSeed",out var useSeed) && useSeed.GetBoolean();
         var (keys,paired,panels)=ReadExternal(folder,challenger);
         var (other,ordinary,samePanels)=ReadExternal(folder,defender);
         string challengerHash=Hash(challenger),defenderHash=Hash(defender);
-        if(panels!=samePanels || !other.All(keys.Contains))throw new InvalidDataException("vocabulary mismatch");
+        // BatchArena encodes each side independently for different vocabularies,
+        // including policy-only games against the original deployed checkpoint.
+        if(panels!=samePanels || !other.All(keys.Contains))
+            throw new InvalidDataException("vocabulary mismatch");
         Vocabulary(keys,panels);
         // Give each policy its own mapping. Missing species or moves must use
         // the deployed network's unknown slot, never the challenger's column.
         var opponent=new ZeroTrial(catalog);
         opponent.Vocabulary(other,samePanels);
         string suffix=visits==64?"":$"-v{visits}";
-        string name=mixed?$"{challenger}-vs-{defender}{suffix}":"head";
+        string name=mixed?$"{challenger}-vs-{defender}{suffix}":policyOnly?"head-v0":"head";
+        if(randomRepeats>1)name+=$"-rng{randomRepeats}";
+        if(controlAudit!=null)name+="-control-"+controlAudit;
         string target=Path.Combine(folder,name+".json");
         if(File.Exists(target))throw new IOException("result already exists: "+target);
-        using var log=visits==64?null:new StreamWriter(new FileStream(Path.Combine(folder,name+".jsonl"),
+        using var log=visits==64 || policyOnly?null:new StreamWriter(new FileStream(Path.Combine(folder,name+".jsonl"),
             FileMode.CreateNew,FileAccess.Write,FileShare.Read)){AutoFlush=true};
         int completed=0;
-        var scores=new int[starts.Length*2];
+        var scores=new int[checked(starts.Length*2*randomRepeats)];
+        var gameSearches=new int[scores.Length];
+        var depthStats=gpu && !policyOnly ? new int[scores.Length*2][] : null;
+        var depthSums=new long[scores.Length*2];
+        var actualVisits=new long[scores.Length*2];
+        var endings=new BattleEndReason[scores.Length];
+        var gamePolicyEvaluations=new int[scores.Length];
+        var observed=controlAudit==null?null:new List<object>[scores.Length];
         int workers=visits==64?(mixed?11:8):Math.Clamp(Environment.ProcessorCount-2,1,18);
+
+        static int PriorMove(Arm[] arms)
+        {
+            // PolicyArms preserves LegalActions order and MaxBy keeps the first maximum.
+            var best=arms.MaxBy(a=>a.Prior);
+            if(best==null || !double.IsFinite(best.Prior))throw new InvalidDataException("invalid policy decision");
+            return best.Move;
+        }
+
         IEnumerable<Leaf> PlayGame(int j)
         {
-            var g=starts[j/2];
+            int repeat=j/2/starts.Length;
+            var g=starts[j/2%starts.Length];
             var a=g.GetProperty("a").Deserialize<LeaguePet[]>()!;
             var b=g.GetProperty("b").Deserialize<LeaguePet[]>()!;
-            int seed=704003+g.GetProperty("i").GetInt32()*7919;
+            int seed=useStartSeed?g.GetProperty("seed").GetInt32():704003+g.GetProperty("i").GetInt32()*7919;
             var builder=new BagTrainer(catalog);
             BagMember[] own=mixed?[]:builder.Start(template,a,seed+1).RivalSpirits.Select((p,i)=>
                 new BagMember(a[i],p.MaxHp,p.OwnStats??throw new InvalidDataException(),
                     p.OwnPanelSpeed!.Value,p.Affiliation,p.Sex,p.Closeness,"arena")).ToArray();
             var initial=mixed?MixedStart(a,b,seed):builder.Start(own,b,seed+2);
-            var actual=new Frame(this,initial);
-            var probe=new Frame(this,initial);
+            int battleSeed=unchecked(seed+repeat*100000007);
+            var actual=new Frame(this,initial,battleSeed);
+            if(observed!=null)
+            {
+                observed[j]=[];
+                actual.Sim.AuditFourStops=controlAudit=="four";
+            }
+            var probe=policyOnly?null:new Frame(this,initial);
             if(actual.Sim.PartialMoves.Length!=0)throw new InvalidDataException("incomplete roster");
             bool first=j%2==0;
-            var env=new Random(seed);
+            // 固定面板和搜索采样种子，只改实际执行时的战斗随机流。第一组复现实验原种子。
+            var env=new Random(battleSeed);
             var leaf=new Leaf();
+            if(policyOnly)
+            {
+                leaf.Engine=first?this:opponent;
+                leaf.RightEngine=first?opponent:this;
+                leaf.Position=actual.Sim;
+            }
             scores[j]=3;
-            for(int k=0;k<190 && actual.Sim.SimulatedTurns<150;k++)
+            for(int k=0;k<LadderSteps && actual.Sim.SimulatedTurns<LadderRounds;k++)
             {
                 int turn=actual.Sim.SimulatedTurns;
-                int token=unchecked(seed*397+k*7919);
                 int moveA=0,moveB=0;
-                for(int side=0;side<2;side++)
+                if(policyOnly)
                 {
-                    bool left=side==0;
-                    var legal=actual.Sim.LegalActions(left);
-                    bool candidate=first==left;
-                    var engine=candidate?this:opponent;
-                    int move;
-                    if(legal.Length==1)move=legal[0];
-                    else if(gpu)
+                    yield return leaf;
+                    moveA=PriorMove(leaf.Result.A);
+                    moveB=PriorMove(leaf.Result.B);
+                    gamePolicyEvaluations[j]+=2;
+                    if(observed!=null)
                     {
-                        foreach(var request in engine.SearchCuda(leaf,probe,actual.Sim,left,visits,new Random(left?token:~token),compareReplies && candidate))
-                            yield return request;
-                        move=leaf.Move;
+                        var sim=actual.Sim;
+                        var state=sim.State;
+                        var mine=sim.ControlReading(state.MyActive!);
+                        var rival=sim.ControlReading(state.RivalActive!);
+                        bool left=rival.Kind!=0 && !rival.Pending && leaf.Result.A.Length>1;
+                        if((left || mine.Kind!=0 && !mine.Pending && leaf.Result.B.Length>1)
+                            && !state.MyActive!.Died && !state.RivalActive!.Died)
+                        {
+                            var actualArms=left?leaf.Result.A:leaf.Result.B;
+                            var alt=new Leaf{Engine=leaf.RightEngine!,RightEngine=leaf.Engine,Position=sim};
+                            yield return alt;
+                            gamePolicyEvaluations[j]+=2;
+                            var otherArms=left?alt.Result.A:alt.Result.B;
+                            var (kind,remaining,_)=left?rival:mine;
+                            object Describe(Arm[] arms)
+                            {
+                                int move=PriorMove(arms);
+                                return new {move,entropy=-arms.Sum(a=>a.Prior>0?a.Prior*Math.Log(a.Prior):0),
+                                    power=move>0 && catalog.Skill((uint)move)?.DamageType is 1 or 2};
+                            }
+                            observed[j].Add(new {turn,kind,remaining,left,
+                                candidate=Describe(left==first?actualArms:otherArms),
+                                incumbent=Describe(left==first?otherArms:actualArms)});
+                        }
                     }
-                    else
+                }
+                else
+                {
+                    int token=unchecked(seed*397+actual.DecisionKey*7919);
+                    for(int side=0;side<2;side++)
                     {
-                        var root=engine.Search(probe,actual.Sim,turn,null,candidate?paired:ordinary,
-                            visits,new Random(left?token:~token));
-                        if(root.Visits!=visits)throw new InvalidDataException("incomplete search");
-                        move=Choose(left?root.A:root.B);
+                        bool left=side==0;
+                        var legal=actual.Sim.LegalActions(left);
+                        bool candidate=first==left;
+                        var engine=candidate?this:opponent;
+                        int move;
+                        if(legal.Length==1)move=legal[0];
+                        else
+                        {
+                            if(gpu)
+                            {
+                                foreach(var request in engine.SearchCuda(leaf,probe!,actual.Sim,left,visits,new Random(left?token:~token),compareReplies && candidate))
+                                    yield return request;
+                                move=leaf.Move;
+                                int index=2*j+(candidate?0:1);
+                                var histogram=depthStats![index]??=new int[SearchDepth+1];
+                                histogram[leaf.Deepest]++;
+                                depthSums[index]+=leaf.DepthSum;
+                                actualVisits[index]+=leaf.Visits;
+                            }
+                            else
+                            {
+                                var root=engine.Search(probe!,actual.Sim,turn,null,candidate?paired:ordinary,
+                                    visits,new Random(left?token:~token));
+                                if(root.Visits!=visits)throw new InvalidDataException("incomplete search");
+                                move=Choose(left?root.A:root.B);
+                            }
+                            gameSearches[j]++;
+                        }
+                        if(left)moveA=move;else moveB=move;
                     }
-                    if(left)moveA=move;else moveB=move;
                 }
                 actual.Play(moveA,moveB,ref turn,env,catalog);
                 if(actual.Sim.PartialMoves.Length!=0 || actual.Sim.AppliedPartial || actual.Sim.Unresolved)
                     throw new InvalidDataException("partial turn");
-                if(!Done(actual.Sim.State,out int score))continue;
+                if(!BattleResultRules.Resolve(actual.Sim.State,out int score,out endings[j]))continue;
                 scores[j]=score==0?2:(score>0)==first?0:1;
                 break;
             }
@@ -100,13 +190,28 @@ internal sealed partial class ZeroTrial
             using var game=PlayGame(j).GetEnumerator();
             if(game.MoveNext())throw new InvalidOperationException("unexpected GPU request");
         });
+        long searches=gameSearches.Sum(n=>(long)n),searchVisits=searches*visits;
+        if(depthStats!=null && actualVisits.Sum()!=searchVisits)
+            throw new InvalidDataException("fixed search budget mismatch");
+        long policyEvaluations=gamePolicyEvaluations.Sum(n=>(long)n);
+        if(policyOnly && (searches!=0 || cuda?.Rows!=policyEvaluations))
+            throw new InvalidDataException("invalid policy-only CUDA evaluation counts");
         var totals=Enumerable.Range(0,4).Select(k=>scores.Count(x=>x==k)).ToArray();
         Console.WriteLine($"{challenger} vs {defender} {string.Join('/',totals)}");
         if(Hash(challenger)!=challengerHash || Hash(defender)!=defenderHash || HashFile(openings)!=startsHash)
             throw new InvalidDataException("arena inputs changed during evaluation");
         using var file=new FileStream(target,FileMode.CreateNew);
-        JsonSerializer.Serialize(file,new {challenger,defender,visits,scores,totals,backend=gpu?"cuda":"cpu",cuda,
-            startsHash,challengerHash,defenderHash,compareReplies,
+        if(observed!=null)
+        {
+            JsonSerializer.Serialize(file,new {controlAudit,startsHash,challengerHash,defenderHash,scores,totals,
+                observed,cuda,pairedRandom="round-side-v1"},Options);
+            return;
+        }
+        JsonSerializer.Serialize(file,new {challenger,defender,visits,scores,totals,roundLimit=LadderRounds,
+            adjudication=BattleResultRules.Protocol,endings=endings.Select(r=>r.ToString()).ToArray(),
+            randomRepeats,pairedRandom="round-side-v1",backend=gpu?"cuda":"cpu",cuda,
+            startsHash,challengerHash,defenderHash,compareReplies,policyOnly,searches,searchVisits,policyEvaluations,useStartSeed,
+            depthStats,depthSums,actualVisits,
             challengerPets=keys.Skip(2).Count(x=>x<0),defenderPets=other.Skip(2).Count(x=>x<0)},Options);
     }
 
@@ -131,7 +236,7 @@ internal sealed partial class ZeroTrial
         string Key(LeaguePet[] t)=>string.Join(",",t.Select(p=>p.Id).Order());
         HashSet<string> seen=unified?[]:root.GetProperty("validation").Deserialize<LeaguePet[][]>()!.Select(Key).ToHashSet();
         seen.Add(Key(template.Select(m=>m.Pet).ToArray()));
-        var options=JsonSerializer.Deserialize<LeaguePet[]>(File.ReadAllText(Path.Combine(folder,"builds.json")))!
+        var options=ReadTrainingLoadouts(folder)
             .Where(p=>(unified || p.Id!=2179 && rule!.Issue(p)==null) && keys.Contains(-(int)p.Id)
                 && p.Moves.All(m=>keys.Contains((int)m))).GroupBy(p=>p.Id).Select(g=>g.ToArray()).ToArray();
         var rng=new Random(44013);
@@ -157,7 +262,8 @@ internal sealed partial class ZeroTrial
         }
         // Continue the same deterministic roster stream past earlier train and holdout sets.
         int count=resume?2*games:games;
-        var starts=Enumerable.Range(0,count+skip).Select(i=>new {i,a=Draw(i),b=Draw(i+1+i/games),seed=(unified?4100017:550001)+i*1009})
+        var starts=Enumerable.Range(0,count+skip).Select(i=>new {i,a=Draw(i),b=Draw(i+1+i/games),seed=(unified?4100017:550001)+i*1009,
+            lightSnowBelow20=unified && (skip==0 || resume)})
             .Where(g=>g.i>=skip).ToArray();
         Directory.CreateDirectory(output);
         using(var stream=new FileStream(Path.Combine(output,"starts.json"),FileMode.CreateNew))
@@ -169,7 +275,7 @@ internal sealed partial class ZeroTrial
             BagMember[] own=unified?[]:builder.Start(template,game.a,game.seed+1).RivalSpirits.Select((p,i)=>
                 new BagMember(game.a[i],p.MaxHp,p.OwnStats??throw new InvalidDataException(),
                     p.OwnPanelSpeed!.Value,p.Affiliation,p.Sex,p.Closeness,"self-play")).ToArray();
-            var initial=unified?MixedStart(game.a,game.b,game.seed):builder.Start(own,game.b,game.seed+2);
+            var initial=unified?MixedStart(game.a,game.b,game.seed,game.lightSnowBelow20):builder.Start(own,game.b,game.seed+2);
             var live=new Frame(this,initial);
             var probe=new Frame(this,initial);
             if(live.Sim.PartialMoves.Length!=0)throw new InvalidDataException("incomplete rules");
@@ -201,7 +307,7 @@ internal sealed partial class ZeroTrial
                 if(f.Sim.AppliedPartial || f.Sim.Unresolved)throw new InvalidDataException("incomplete turn");
             }
             int? result=null;
-            for(int step=0;step<190 && live.Sim.SimulatedTurns<150;step++)
+            for(int step=0;step<LadderSteps && live.Sim.SimulatedTurns<LadderRounds;step++)
             {
                 int turn=live.Sim.SimulatedTurns;
                 int token=unchecked(game.seed+step*7919);
@@ -273,7 +379,7 @@ internal sealed partial class ZeroTrial
                     var f=new Frame(this,initial);
                     f.Sim.ResetSearchFrame(sim);
                     var random=new Random(seed);
-                    for(int step=pick.Step;step<190 && f.Sim.SimulatedTurns<150;step++)
+                    for(int step=pick.Step;step<LadderSteps && f.Sim.SimulatedTurns<LadderRounds;step++)
                     {
                         if(step!=pick.Step)
                         {

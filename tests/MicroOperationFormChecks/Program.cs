@@ -69,10 +69,11 @@ internal static class Program
         const string empty = "请先点「刷新队伍」。列表仍为空时，请在游戏里打开宠物背包后再试。";
         const string noSkills = "当前宠物暂无可选技能，请更换宠物或刷新队伍。";
         const string refreshed = "队伍已刷新。";
-        const string rejected = "暂时无法刷新，可继续使用当前队伍。";
+        string rejected = "暂时无法刷新，执行前会重新确认队伍。";
         const string busy = "正在刷新队伍…";
         const string triple = "妙舞凝睇可连用 3 次，按回合结算核对 PP。";
         bool legacyForm = typeof(TForm).GetProperty("CancelBloodline") == null;
+        if (legacyForm) rejected = "暂时无法刷新，可继续使用当前队伍。";
 
         void CheckHint(string name, string text, string expected)
         {
@@ -104,7 +105,7 @@ internal static class Program
         void Check(TForm form, string name, int pet, int skill, int maximum, int count, bool cancel, string hint)
         {
             var ui = new CommonPage(form);
-            bool enabled = hint is ready or refreshed or rejected or triple;
+            bool enabled = hint is ready or refreshed or triple || hint == rejected;
             var state = new
             {
                 pets = ui.Pets.Items.Cast<object>().Select(item => item.ToString()).ToArray(),

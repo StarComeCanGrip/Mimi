@@ -5,20 +5,27 @@ internal static class JanLeagueChecks
     internal static void Run(CombatCatalog catalog,Action<bool,string> check)
     {
         const string bans="革凡普王 赛诺拉斯 姝绒 戟叶蓼 混沌石王 阿尔贝西 史小韵 圣湮伊莱娜 御械女帝 雪莉再生机 织魇帅帅";
-        uint[] selected=[2374,2474,2762,3044,3114,3233,3333,2579,3149,3170,3205,3299,3300,3338,2743,2862,3116,3175];
+        uint[] selected=[2374,2474,2762,3044,3114,3233,3333,2579,3149,3170,3205,3299,3300,3338,2743,2862,3116,3175,3400];
         var league=new BagLeague(catalog,"普通 石 机械",bans);
         var roster=BagLeague.Defaults().Where(p=>selected.Contains(p.Id)).ToArray();
         // Independent of any local replay directory. Derived from the final forms in luoke.db.
         (uint species,int start,int end)[] families=[
-            (2374,1638,1640),(2474,1861,1864),(2762,2416,2418),(3044,2919,2921),
+            (2374,1639,1640),(2474,1861,1864),(2762,2416,2418),(3044,2919,2921),
             (3114,3132,3135),(3233,3423,3425),(3333,3730,3732),(2579,2343,2346),
             (3149,3216,3218),(3170,3259,3261),(3205,3363,3365),(3299,3647,3649),
             (3300,3650,3652),(3338,3744,3748),(2743,2352,2354),(2862,2638,2640),
-            (3116,3108,3116),(3175,3286,3288)];
+            (3116,3108,3116),(3175,3286,3288),(3400,3890,3893)];
         foreach(var (species,start,end) in families)
             for(int m=start;m<=end;m++)
                 check(roster.Any(p=>p.Id==species && p.Moves.Contains((ushort)m)) &&
                     BattleSimulation.HasDedicatedRule(m),$"missing exclusive {species}/{m}");
+        var monarch=roster.Single(p=>p.Id==2374);
+        check(monarch.Talent==0 && monarch.Moves is [1640,1639,1410,1442] && BattleSimulation.HasDedicatedRule(1638),
+            "先锋君主训练固定恶魔形态，旧回放保留白与黑");
+        var old=monarch with { Moves=[1638,1639,1640,1442] };
+        var restored=BagLeague.TrainingLoadouts([old,monarch with { Moves=[1410,1640,1639,1442] },monarch]).ToArray();
+        check(restored is [{Moves:[1640,1639,1410,1442]}] && old.Moves[0]==1638,
+            "合并训练目录和历史配招只选今天的君主，不修改旧记录");
         SimPet Pet(LeaguePet p)=>new(p.Id,1200,p.Moves,310,1200,p.Talent,Panel:new(360,350,360,350));
         BattleSimulation Game(SimPet[] a,SimPet[] b,int field=0,bool first=true) =>
             new(catalog,BattleLab.Load(new([],a,b,Weather:field,WeatherLeft:field==0?0:6),catalog),
@@ -79,7 +86,7 @@ internal static class JanLeagueChecks
             foe.Stages[4]=1;
             var result=sim.Play(2346,247);
             check(result.Rival.Stages[3]==(mode==1?2:0),$"朱红烈焰清强 {mode}");
-            check(result.Rival.Pp[0]==other-(mode==1?2:0) && result.Rival.Pp[1]==budget-1-(mode==2?0:mode==1?4:2),
+            check(result.Rival.Pp[0]==other-(mode==1?2:0) && result.Rival.Pp[1]==budget-1-(mode==2?0:2),
                 $"朱红烈焰删 PP 分支 {mode} {string.Join(',',result.Rival.Pp)}");
             if(mode==0 || mode==3)
             {
@@ -117,7 +124,7 @@ internal static class JanLeagueChecks
         charged.Play(1305,247);
         charged.Play(1305,247);
         check(charged.State.MyActive!.CrystalExcited==true,"电磁风暴不消耗攻击次数");
-        var basic=Game([Pet(roster.Single(p=>p.Id==3300 && p.Moves.Contains((ushort)3652))) with {Excited=true}],[target]);
+        var basic=Game([Pet(roster.Single(p=>p.Id==3300 && p.Moves is [3650,3651,3652,1768])) with {Excited=true}],[target]);
         basic.Play(3652,247);
         basic.Play(3652,247);
         check(basic.State.MyActive!.CrystalExcited==false,"两次荷旋互生触发退回基态");

@@ -5,32 +5,29 @@ namespace MxClient.Core.Combat;
 internal sealed partial class BattleSimulation
 {
     private static bool JanRule(int id) => JanNormalRule(id) || JanStoneRule(id) ||
-        JanMachineRule(id) || id is 1647 or >=3108 and <=3116;
+        JanMachineRule(id) || id is 1647 or >=3108 and <=3116 or >=3890 and <=3893;
 
     private void JanMove(SpiritState p,SpiritState t,CombatSkill m,int enemy,bool first,bool miss)
     {
         int id=(int)m.Id;
-        if(JanNormalRule(id))JanNormalMove(p,t,m,enemy,first,miss);
+        if(id is >=3890 and <=3893)OathMove(p,t,m,enemy,first,miss);
+        else if(JanNormalRule(id))JanNormalMove(p,t,m,enemy,first,miss);
         else if(JanStoneRule(id))JanStoneMove(p,t,m,enemy,first,miss);
         else if(JanMachineRule(id))JanMachineMove(p,t,m,enemy,first,miss);
         else if(!miss)ArsenalMove(p,t,m);
     }
 
     private bool JanImmune(SpiritState p,byte status) =>
-        JanNormalStatusImmune(p,status) || JanStoneImmune(p,status) ||
-        p.Id==3300 && Talent(p,105) && p.Shield>0;
+        Carries(p,1406) || JanNormalStatusImmune(p,status) || JanStoneImmune(p,status) ||
+        p.Id==3300 && Talent(p,105) && p.Shield>0 ||
+        p.Id==3400 && (Fx(p).Oath.Berserk || Carries(p,3890) && status is 1 or 10 or 11 or 13);
 
-    private void JanEnter(SpiritState p,bool initial)
+    private void JanEnter(SpiritState p,bool initial,bool replacingFainted=false)
     {
         JanStoneEnter(p,initial);
-        CrystalEnter(p,initial);
+        CrystalEnter(p,initial,replacingFainted);
         ref var a=ref Fx(p).Arsenal;
-        if(!a.Loaded && Talent(p,50))
-        {
-            a.Loaded=true;
-            a.Missiles=30;
-            a.Axes=1;
-        }
+        if(!a.Loaded && Talent(p,50))LoadArsenal(ref a);
     }
 
     private void JanEnd(SpiritState p,SpiritState t)
@@ -38,7 +35,6 @@ internal sealed partial class BattleSimulation
         JanNormalTick(p,t);
         JanStoneRoundEnd(p,t);
         JanMachineEnd(p,t);
-        if(p.Id==3300 && !p.Died && Has(p,3650) && CrystalReserve(p)==0)Shield(p,150,ShieldMode.Stack,400);
         ref var a=ref Fx(p).Arsenal;
         if(a.Breath>0)a.Breath--;
         if(a.CapTurns>0)a.CapTurns--;
@@ -52,7 +48,64 @@ internal sealed partial class BattleSimulation
     private struct ArsenalState
     {
         internal bool Loaded;
+        internal uint LeftRound,GuardThrough;
         internal int Missiles,Axes,Launched,Cycle,Flame,Breath,CapTurns,Cap,ColdTurns,Cold;
+    }
+
+    private static void LoadArsenal(ref ArsenalState a)
+    {
+        a.Loaded=true;
+        a.Missiles=30;
+        a.Axes=1;
+    }
+
+    // 重建已消耗的弹药，不重复扣除实际 PP 或结算伤害。
+    private void RestoreArsenal(SimEvent e,SpiritState p,SpiritState t)
+    {
+        if(e.Follow)return;
+        ref var a=ref Fx(p).Arsenal;
+        ref var b=ref Fx(t).Arsenal;
+        if(e.Move<0)
+        {
+            ArsenalExit(p,t);
+            if(a.Loaded)a.LeftRound=e.Round;
+            if(BattleState.Find(Team(e.Mine),-e.Move) is {} next && Talent(next,50))
+            {
+                ref var arriving=ref Fx(next).Arsenal;
+                if(!arriving.Loaded)LoadArsenal(ref arriving);
+                else if(arriving.LeftRound>0 && e.Round>arriving.LeftRound)
+                    arriving.Missiles=Math.Min(30,arriving.Missiles+3*(int)(e.Round-arriving.LeftRound));
+            }
+            return;
+        }
+        if(!Talent(p,50) || e.Missed)return;
+        if(!a.Loaded)LoadArsenal(ref a);
+        int elapsed=Math.Max(0,(int)State.Round-(int)e.Round+1);
+        switch(e.Move)
+        {
+            case 3112:
+                a.GuardThrough=e.Round+5;
+                break;
+            case 3113:
+                if(a.Axes>0)a.Axes--;
+                if(a.Missiles>=2)
+                {
+                    Launch(ref a,2);
+                    b.Cap=250-5*a.Missiles;
+                    b.CapTurns=Math.Max(0,5-elapsed);
+                }
+                break;
+            case 3114 when e.TargetLoss>0:
+                bool full=e.AxePpBefore is int pp && pp>=catalog.Skill(3113)!.PpMax;
+                b.Cold=full?90:50;
+                b.ColdTurns=Math.Max(0,(full?6:5)-elapsed);
+                break;
+            case 3115:
+                LaunchColdStore(ref a,out _);
+                break;
+        }
+        if(e.Round>0 && e.Round<=a.GuardThrough && (e.Facts==0?e.DefeatedTarget:(e.Facts&SimEvent.HitFacts.Knockout)!=0))
+            ResupplyArsenal(ref a);
     }
 
     private void ArsenalExit(SpiritState old,SpiritState opponent)
@@ -60,6 +113,7 @@ internal sealed partial class BattleSimulation
         ref var a=ref Fx(old).Arsenal;
         ref var b=ref Fx(opponent).Arsenal;
         a.Flame=a.Breath=a.ColdTurns=a.CapTurns=0;
+        a.GuardThrough=0;
         b.Breath=b.ColdTurns=b.CapTurns=0;
     }
 
@@ -86,15 +140,28 @@ internal sealed partial class BattleSimulation
         ref var a=ref Fx(p).Arsenal;
         if(a.Loaded && !p.Died)
         {
-            if(t.Died && Has(p,3112))
-            {
-                a.Missiles=Math.Min(30,a.Missiles+6);
-                a.Axes=Math.Min(3,a.Axes+1);
-            }
+            if(t.Died && Has(p,3112))ResupplyArsenal(ref a);
             Heal(p,a.Missiles);
             Heal(p,a.Axes);
         }
         if(a.Breath>0 && !p.Died)Damage(p,80);
+    }
+
+    private static void ResupplyArsenal(ref ArsenalState a)
+    {
+        a.Missiles=Math.Min(30,a.Missiles+6);
+        a.Axes=Math.Min(3,a.Axes+1);
+    }
+
+    private static int LaunchColdStore(ref ArsenalState a,out bool extra)
+    {
+        // 与实战 GaruruMissileMechanics 一致。12:27 R25/29/31 实耗 4、6、8。
+        extra=false;
+        if(a.Missiles==0)return 0;
+        int fired=Launch(ref a,2*(1+a.Cycle));
+        a.Cycle=(a.Cycle+1)%3;
+        extra=a.Missiles>0;
+        return extra?fired+Launch(ref a,2):fired;
     }
 
     private static int Launch(ref ArsenalState a,int count)
@@ -127,7 +194,8 @@ internal sealed partial class BattleSimulation
             case 3110:
                 if(p.Stages[1]<3)Up(p,1);
                 if(p.Stages[3]<3)Up(p,3);
-                int fixedHit=Math.Min(200,50+30*Positive(p));
+                // 01-02 10:06 R11/R13 双防强化后分别为1、2级正强，实测波及60、90。
+                int fixedHit=Math.Min(200,30+30*Positive(p));
                 c.Fixed(fixedHit);
                 Bench(t==Mine,fixedHit);
                 c.Hit(Field is 0 or 21 or 100?0:Math.Min(50,25*Positive(p)));
@@ -178,7 +246,8 @@ internal sealed partial class BattleSimulation
                 Slot(p,3113,1);
                 if(!frozen)
                 {
-                    int drain=Math.Min(200,t.MaxHp/5);
+                    // 2027-01-01 15:08 R37 目标上限653，实扣及回复均为163。旧资料为20%。
+                    int drain=Math.Min(200,t.MaxHp/4);
                     c.Fixed(drain);
                     Heal(p,drain);
                     bool full=pp==PpOf(p,3113);
@@ -187,22 +256,12 @@ internal sealed partial class BattleSimulation
                 }
                 break;
             case 3115:
-                int fired=0;
-                if(a.Missiles>0)
-                {
-                    fired=Launch(ref a,1+a.Cycle);
-                    a.Cycle=(a.Cycle+1)%3;
-                    if(a.Missiles>0)
-                    {
-                        fired+=Launch(ref a,2);
-                        c.Delete(2);
-                        c.Fixed(Math.Min(120,t.Hp*15/100));
-                    }
-                }
-                int parts=Math.Max(1,fired);
-                int raw=PowerRoll(p,t,m,30*fired);
-                for(int i=0;i<parts && !t.Died && !p.Died;i++)
-                    ApplyPower(p,t,m,raw/parts+(i<raw%parts?1:0));
+                int fired=LaunchColdStore(ref a,out bool extra);
+                // R31 械龙限伤90，实扣90后再扣99。固伤按威力前662精力的15%算。
+                int additional=extra?Math.Min(120,t.Hp*15/100):0;
+                if(extra)c.Delete(2);
+                c.Hit(30*fired);
+                if(additional>0 && !t.Died)c.Fixed(additional);
                 break;
             case 3116:
                 b.Breath=4;

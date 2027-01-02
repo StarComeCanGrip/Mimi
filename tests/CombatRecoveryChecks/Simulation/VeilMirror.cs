@@ -20,7 +20,7 @@ internal sealed partial class VeilMirror
     {
         moves=new uint[]{3817,3819,3818,3008}.Select(id=>c.Skill(id)!).ToArray();
         max=new(moves[0].PpMax,moves[1].PpMax,moves[2].PpMax,moves[3].PpMax);
-        relation=moves.Select(m=>Math.Pow(2,BattleMatchup.Relation(m.Property,c.Spirit(3366),0,false))).ToArray();
+        relation=moves.Select(m=>BattleMatchup.DamageMultiplier(BattleMatchup.Relation(m.Property,c.Spirit(3366),0,false))).ToArray();
         if (!moves.Select(m=>m.Speed).SequenceEqual([14,10,8,8]) || !relation.SequenceEqual([.25,.25,.5,.5]))
             throw new InvalidOperationException("列车长配招变动");
     }

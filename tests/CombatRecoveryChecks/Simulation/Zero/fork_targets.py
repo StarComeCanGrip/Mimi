@@ -13,6 +13,15 @@ def advantages(outcomes, repeats):
     return sum(pairs)/repeats, len(pairs), sum(p!=0 for p in pairs)
 
 
+def outcome_loss(logit_change, gap):
+    """Fit the relative policy update to paired terminal advantages.
+
+    Opposing results cancel. Unsettled or identical outcomes supply no gradient.
+    """
+    return torch.nn.functional.binary_cross_entropy_with_logits(
+        logit_change, (1+gap)*.5, weight=gap.abs())
+
+
 def read_forks(folder, data, ids):
     path=folder/"play"
     evidence=read(path/"forks.json")
@@ -55,4 +64,5 @@ def read_forks(folder, data, ids):
         raise ValueError("illegal fork label")
     return sample,actions,torch.as_tensor(gap,device=data.device,dtype=torch.float32),dict(
         positions=len(rows), pairs=len(rows)*evidence["repeats"], complete=finished, discordant=discordant,
-        informative=int(np.count_nonzero(gap)), visits=evidence["visits"], sha256=digest(path/"forks.json"))
+        informative=int(np.count_nonzero(gap)), visits=evidence["visits"], sha256=digest(path/"forks.json"),
+        uncertainty=evidence.get("uncertainty",False))

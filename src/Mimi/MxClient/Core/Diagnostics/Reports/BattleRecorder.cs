@@ -737,7 +737,7 @@ public static class BattleRecorder
 		}
 	}
 
-	internal static void RecordPanels(Combat.BattleState state, Combat.CombatCatalog? catalog)
+	internal static void RecordPanels(Combat.BattleState state, Combat.CombatCatalog? catalog, RecordedPanels? panels=null)
 	{
 		lock (jWlgMRDsjgZ)
 		{
@@ -745,7 +745,7 @@ public static class BattleRecorder
 			if (session == null || session.Q280pR0R2IY() != state.MyUin) return;
 			var ts = (int)(DateTimeOffset.Now - session.c9U0p2pAdPG()).TotalMilliseconds;
 			session.ANi0pAvyyon().SjNHjGAvQak(new Entry(ts, false, 0, 0, 0, null)
-				{ Panels = RecordedPanels.Capture(state, catalog) });
+				{ Panels = panels ?? RecordedPanels.Capture(state, catalog) });
 		}
 	}
 

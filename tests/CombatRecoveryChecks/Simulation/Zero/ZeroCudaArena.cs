@@ -59,7 +59,7 @@ internal sealed partial class ZeroTrial
         var meta=MemoryMarshal.Cast<byte,int>(bytes.AsSpan());
         var data=MemoryMarshal.Cast<byte,float>(bytes.AsSpan()).ToArray();
         int version=meta[0]-0x5a455230,width=meta[1],n=meta[2];
-        if(version is <1 or >7 || width!=engine.Width || n!=engine.Actions ||
+        if(version is <1 or >10 || width!=engine.Width || n!=engine.Actions ||
            !meta.Slice(3,n).SequenceEqual(engine.ids))throw new InvalidDataException("CUDA model header");
         int h=meta[n+3],depth=version==1?1:meta[n+4],cursor=n+(version==1?4:5);
         void Matrix(int rows,int cols)
@@ -82,6 +82,17 @@ internal sealed partial class ZeroTrial
             if(version>=4)Matrix(8,32);
             if(version>=6)cursor+=2*8*16+16*16+1;
             if(version>=7)cursor+=(2*8+32)*16;
+            if(version>=8)
+            {
+                // The packed copy uses the vocabulary for a count and per-slot offsets.
+                var columns=Network.ActionColumns(engine.ids);
+                var packed=MemoryMarshal.Cast<float,int>(data.AsSpan(3,n));
+                packed[0]=columns.Length/4;
+                columns.CopyTo(packed[1..]);
+                Matrix(16,40+columns.Length*3/4);
+                cursor+=16;
+                cursor+=version switch {9=>2160,10=>7808,_=>0}; // row-major attention weights
+            }
         }
         if(cursor+width+(version>=3?TeamWidth:0)+n+1!=data.Length)
             throw new InvalidDataException("CUDA model length");
@@ -93,38 +104,47 @@ internal sealed partial class ZeroTrial
     private sealed class Leaf
     {
         public ZeroTrial Engine=null!;
+        public ZeroTrial? RightEngine;
         public BattleSimulation Position=null!;
         public Node Result=null!;
-        public int Move;
+        public int Move,Visits,BaseMove;
+        public int Deepest;
+        public long DepthSum;
         public int Row;
 
         public void EncodeRow(Span<float> row,bool mine,int offset)
         {
             row[0]=BitConverter.Int32BitsToSingle(offset);
-            Engine.Encode(Position.State,mine,row.Slice(1,Engine.Width),simulation:Position);
-            Engine.EncodeTeams(Position.State,mine,row.Slice(1+Engine.Width,TeamWidth));
+            var engine=mine?Engine:RightEngine??Engine;
+            engine.Encode(Position.State,mine,row.Slice(1,engine.Width),simulation:Position);
+            engine.EncodeTeams(Position.State,mine,row.Slice(1+engine.Width,TeamWidth));
         }
 
         public void Finish(ReadOnlySpan<float> left,ReadOnlySpan<float> right)
         {
             var state=Position.State;
             int n=Engine.Actions;
+            var rival=RightEngine??Engine;
             Result=new Node(Engine.PolicyArms(state,true,Position.LegalActions(true),left),
-                Engine.PolicyArms(state,false,Position.LegalActions(false),right),
-                .5*(Math.Tanh(left[n])-Math.Tanh(right[n])));
+                rival.PolicyArms(state,false,Position.LegalActions(false),right),
+                .5*(Math.Tanh(left[n])-Math.Tanh(right[rival.Actions])));
         }
     }
 
     private IEnumerable<Leaf> SearchCuda(Leaf leaf,Frame probe,BattleSimulation actual,
-        bool left,int visits,Random rng,bool compareReplies=false,bool allowPartial=false)
+        bool left,int visits,Random rng,bool compareReplies=false,bool allowPartial=false,bool adaptive=false,bool both=false,
+        int factor=AdaptiveTree.MaxFactor)
     {
         leaf.Engine=this;
         leaf.Position=actual;
+        leaf.Deepest=0;
+        leaf.DepthSum=0;
         yield return leaf;
         var root=leaf.Result;
         var replies=compareReplies && root.A.Length>1 && root.B.Length>1?new ReplyTable(root):null;
-        var path=new (Node Node,Arm A,Arm B)[SearchDepth];
-        for(int i=0;i<visits;i++)
+        var tree=adaptive ? new AdaptiveTree(visits,left,both,factor) : null;
+        var path=new (Node Node,Arm A,Arm B)[adaptive?AdaptiveTree.MaxDepth:SearchDepth];
+        for(int i=0;tree?.Continue(root) ?? (i<visits);i++)
         {
             probe.Sim.ResetSearchFrame(actual);
             int turn=actual.SimulatedTurns,depth=0;
@@ -133,10 +153,20 @@ internal sealed partial class ZeroTrial
             while(true)
             {
                 var table=depth==0?replies:null;
-                var a=table==null?Pick(node.A,node.Visits,rng):PickReply(node.A,node.Visits,rng,table);
-                var b=table==null?Pick(node.B,node.Visits,rng):PickReply(node.B,node.Visits,rng,table,false);
+                var (a,b)=tree?.Select(node,depth,rng) ?? (table==null?Pick(node.A,node.Visits,rng):PickReply(node.A,node.Visits,rng,table),
+                    table==null?Pick(node.B,node.Visits,rng):PickReply(node.B,node.Visits,rng,table,false));
                 path[depth++]=(node,a,b);
-                long chance=probe.Play(a.Move,b.Move,ref turn,rng,catalog,allowUnknown:allowPartial,searching:true);
+                long chance;
+                try { chance=probe.Play(a.Move,b.Move,ref turn,rng,catalog,allowUnknown:allowPartial,searching:true); }
+                catch (ArgumentException e)
+                {
+                    var s=probe.Sim.State;
+                    string Describe(bool mine,Arm[] arms)=>string.Join(",",arms.Select(x=>x.Move))+" => "+
+                        string.Join(",",probe.Sim.LegalActions(mine));
+                    throw new InvalidDataException($"turn {turn} visit {i} depth {depth}, {s.MyActive!.Id}#{s.MyActiveIndex} vs {s.RivalActive!.Id}#{s.RivalActiveIndex}, actions {a.Move}/{b.Move}, " +
+                        $"A {Describe(true,node.A)} B {Describe(false,node.B)}",e);
+                }
+                if(allowPartial && (probe.Sim.Unresolved || probe.Sim.AppliedPartial))root.LimitedVisits++;
                 if(allowPartial && probe.Sim.Unresolved){value=node.Estimate;break;}
                 if(allowPartial && probe.Sim.AppliedPartial)
                 {
@@ -158,19 +188,26 @@ internal sealed partial class ZeroTrial
                     value=leaf.Result.Estimate;
                     break;
                 }
-                if(depth==SearchDepth){value=child.Estimate;break;}
+                if(depth==(tree?.DepthLimit??SearchDepth)){value=child.Estimate;break;}
                 node=child;
             }
+            tree?.ObserveDepth(depth);
+            leaf.Deepest=Math.Max(leaf.Deepest,depth);
+            leaf.DepthSum+=depth;
             while(depth>0)
             {
                 var (parent,a,b)=path[--depth];
                 if(depth==0)replies?.Record(a,b,value);
+                if(depth==0)tree?.Record(root,a,b,value);
                 a.Sum+=value; b.Sum-=value;
                 a.Visits++; b.Visits++; parent.Visits++;
             }
         }
-        if(root.Visits!=visits)throw new InvalidDataException("incomplete CUDA search");
-        leaf.Move=Choose(left?root.A:root.B);
+        if(root.Visits<visits || root.Visits>visits*(adaptive?AdaptiveTree.MaxFactor:1))
+            throw new InvalidDataException("incomplete CUDA search");
+        leaf.Visits=root.Visits;
+        leaf.Move=tree is {CompletedVisits:>0}?tree.Committed:Choose(left?root.A:root.B);
+        leaf.BaseMove=tree is {CompletedVisits:>0}?tree.BaseMove:leaf.Move;
     }
 
     private sealed record GpuRun(int Batches,long Rows,int MaxBatch,double Seconds,float ReferenceError);
@@ -183,6 +220,7 @@ internal sealed partial class ZeroTrial
         if(capacity<=0 || 2*capacity*outputs>CudaSearch.Batch)throw new InvalidDataException("CUDA batch size");
         var first=PackNetwork(firstFile,this);
         var second=PackNetwork(secondFile,other);
+        bool sharedEncoding=Width==other.Width && ids.AsSpan().SequenceEqual(other.ids);
         var rows=new float[2*capacity*stride];
         var predictions=new float[2*capacity*outputs];
         using var cuda=new CudaSearch("ZeroBatchSearch.cu");
@@ -232,8 +270,24 @@ internal sealed partial class ZeroTrial
                     var req=lane.Current;
                     int offset=req.Engine==this?0:first.Length;
                     int row=req.Row=Interlocked.Add(ref pending,2)-2;
-                    req.EncodeRow(rows.AsSpan(row*stride,stride),true,offset);
-                    req.EncodeRow(rows.AsSpan((row+1)*stride,stride),false,offset);
+                    var left=rows.AsSpan(row*stride,stride);
+                    var right=rows.AsSpan((row+1)*stride,stride);
+                    req.EncodeRow(left,true,offset);
+                    int rightOffset=(req.RightEngine??req.Engine)==this?0:first.Length;
+                    if(!sharedEncoding && req.RightEngine!=null && req.RightEngine!=req.Engine)
+                    {
+                        req.EncodeRow(right,false,rightOffset);
+                        return;
+                    }
+                    // Same features from opposite seats. Preserve both model offsets
+                    // and the four global features, swap side and team blocks.
+                    right[0]=BitConverter.Int32BitsToSingle(rightOffset);
+                    left.Slice(1,4).CopyTo(right[1..]);
+                    int side=(req.Engine.Width-4)/2,team=1+req.Engine.Width;
+                    left.Slice(5,side).CopyTo(right[(5+side)..]);
+                    left.Slice(5+side,side).CopyTo(right[5..]);
+                    left.Slice(team,TeamWidth/2).CopyTo(right[(team+TeamWidth/2)..]);
+                    left.Slice(team+TeamWidth/2,TeamWidth/2).CopyTo(right[team..]);
                 });
                 if(pending==0)break;
                 cuda.PredictBatch(rows,predictions,pending,stride,outputs);

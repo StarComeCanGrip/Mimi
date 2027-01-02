@@ -7,13 +7,24 @@ internal sealed partial class BattleSimulation
     private void RestoreLeagueEvent(SimEvent e)
     {
         if(e.Move==0)return;
+        if((e.Move<0 || e.Move is >=3112 and <=3116) &&
+            BattleState.Find(Team(e.Mine),e.Actor) is {} actor &&
+            BattleState.Find(Team(!e.Mine),e.Target) is {} foe)RestoreArsenal(e,actor,foe);
         if(e.Move<0)
         {
             if(BattleState.Find(Team(e.Mine),-e.Move) is {} next)
+            {
                 Fx(next).TigerEntry=BloodRules.HasAwakenedTalent(next,41);
+                if(Talent(next,21))Fx(next).JanStone.EntranceGuard=true;
+                Fx(next).JanMachine.CurseNext=false;
+            }
             if(BattleState.Find(Team(e.Mine),e.Actor) is {} old)
             {
                 ref var exited=ref Fx(old);
+                exited.JanStone.EntranceGuard=false;
+                exited.JanStone.FurnaceFirst=exited.JanStone.FurnaceBonus=false;
+                exited.JanStone.RitualHeal=0;
+                exited.JanMachine.CurseNext=false;
                 exited.Flight=exited.BurnCombo=exited.Nature=exited.MagicMark=exited.TeaseTurns=0;
                 exited.RepeatLeft=exited.Battlefield=exited.War=exited.TigerClaw=exited.HeavyPunch=0;
                 exited.DarkHealTurns=exited.SoulBlade=exited.EyeTurns=0;
@@ -26,7 +37,21 @@ internal sealed partial class BattleSimulation
         ref var a=ref Fx(p);ref var b=ref Fx(target);
         if(!e.Follow)
         {
+            if(p.Id==2579 && e.OpponentCast(State.SimHistory) is {} other)
+            {
+                if(catalog.Skill((uint)e.Move)?.Speed==catalog.Skill((uint)other.Move)?.Speed)
+                    a.JanStone.FurnaceFirst=false;
+                if(e.Move==2344)
+                {
+                    a.JanStone.FurnaceBonus=e.EarlierOpponentCast()!=null;
+                    if(a.JanStone.FurnaceBonus)a.JanStone.FurnaceFirst=true;
+                }
+            }
+            if(p.Id==3300 && p.CrystalExcited==true && Talent(p,105) && catalog.Skill((uint)e.Move) is {Property:4 or 17,DamageType:1 or 2})
+                a.CrystalHits=(a.CrystalHits+1)%2;
             CancelRecast(ref a,e.Move);
+            if(e.Move is >=2343 and <=2346)a.JanStone.EntranceGuard=false;
+            if(e.Move==1645 && !e.Missed)b.JanMachine.CurseNext=true;
             a.TigerEntry=false;
             a.IceSlow&=~SlotBit(p,e.Move);
             a.IceType&=~SlotBit(p,e.Move);
@@ -34,6 +59,18 @@ internal sealed partial class BattleSimulation
                 TigerUse(p,Array.IndexOf(p.SkillIds,(ushort)e.Move));
         }
         int age=(int)Math.Max(0L,(long)State.Round-e.Round);
+        // 亡灵续曲首回合后还有三回合。被控未出手也要保留阵亡锁场、群删判定。
+        if (!e.Follow && e.Move==2797 && age<3)
+        {
+            a.RepeatId=2797;
+            a.RepeatLeft=3-age;
+        }
+        if(!e.Follow && e.Move==2452 && age==0 && e.FieldBefore is not (0 or 100) &&
+            !AdviceField.CanSummon(e.FieldBefore,16,catalog))a.JanStone.RitualHeal=State.Round+1;
+        if(!e.Follow && e.Move==2343 && age<=1 && p.Shield>0)a.CloudShield=2-age;
+        if(!e.Follow && e.Move==1321 && age==0 &&
+            e.EarlierOpponentCast() is {} prior && PpOf(target,prior.Move)>0 &&
+            (!e.Missed || a.LastActive==1321))b.RepeatMove=prior.Move;
         if(e.Move==2026 && !e.Follow)a.HeavyPunch=Math.Max(0,1-age);
         if(!e.Follow)
         {
@@ -60,6 +97,10 @@ internal sealed partial class BattleSimulation
         }
         switch(e.Move)
         {
+            case 1305:
+                a.RepeatId=1305;
+                a.RepeatLeft=e.Follow?Math.Max(0,a.RepeatLeft-1):2;
+                break;
             // Never replay a rolled heal, stage increase or shield onto a live snapshot.
             // Only restore the pending shield refresh, cancelled by exit or a recorded follow-up.
             case 1330:

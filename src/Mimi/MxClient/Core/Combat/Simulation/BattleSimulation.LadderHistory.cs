@@ -37,17 +37,29 @@ internal sealed partial class BattleSimulation
 
     private void InitializeLadder()
     {
-        ladder=State.MySpirits.Concat(State.RivalSpirits).Any(p=>p.Id is MoonSpecies or 3403 or 3262 or 3266 or 3361 or 3171 or 3297 or 2315
-            or 3308 or 3018 or 3306 or 2949 or 2962 or 3220 or 3159 or 2368 or 3407 or 2768 or 3422 ||
-            p.SkillIds.Any(x=>LadderMove(x) || JanStoneRepeat(x)));
+        ladder=Field==10 || State.MySpirits.Concat(State.RivalSpirits).Any(p=>p.Id is YakSpecies or MoonSpecies or 3403 or 3262 or 3266 or 3361 or 3171 or 3297 or 2315 or 3447
+            or 3308 or 3018 or 3306 or 2949 or 2962 or 3039 or 3220 or 3159 or 2368 or 3407 or 2768 or 3422 ||
+            p.SkillIds.Any(x=>x==1584 || LadderMove(x) || JanStoneRepeat(x)));
         if(!ladder)return;
-        foreach(ref var effect in effects.AsSpan())effect.Ladder=default;
+        foreach(ref var effect in effects.AsSpan())
+        {
+            effect.Ladder=default;
+            effect.Yak=default;
+        }
         var history=new System.Collections.Generic.Stack<SimEvent>();
         var left=Mine;var right=Rival;
         for(var e=State.SimHistory;e!=null;e=e.Previous)
         {
-            if(e.Move==0 || e.Follow && e.Move is not (3496 or 3667) && !e.DeerRestored && e.Facts<=SimEvent.HitFacts.Observed &&
-                (e.TargetLoss==0 || BattleState.Find(Team(!e.Mine),e.Target) is not {Id:3317}))continue;
+            if(e.Move==0)continue;
+            if(e.Follow && e.PassiveEffect && e.Move is not (399 or 1665 or 3496 or 3648 or 3667) && !MachineMove(e.Move) && !e.DeerRestored && e.Facts<=SimEvent.HitFacts.Observed)
+            {
+                var target=BattleState.Find(Team(!e.Mine),e.Target);
+                bool targetDamage=target is {Id:3159} && (e.TargetLoss>0 || e.TargetDamageHits>0 || e.LionFallenMask!=0) ||
+                    target is {Id:3317} && e.TargetLoss>0 ||
+                    target is {Id:2862} && (e.TargetDamageHits??e.TargetLoss)>0;
+                bool reflected=e.ActorDamageHits>0 && BattleState.Find(Team(e.Mine),e.Actor) is {Id:2862};
+                if(!targetDamage && !reflected && !e.TargetDragonSoul.HasValue && !e.ActorDragonSoul.HasValue)continue;
+            }
             history.Push(e);
             if(BattleState.Find(Team(e.Mine),e.Actor) is not {} p)continue;
             if(e.Mine)left=p;else right=p;
@@ -83,14 +95,45 @@ internal sealed partial class BattleSimulation
             if(Talent(t,92) && (e.Facts==0?e.TargetBelowHalf:(e.Facts&SimEvent.HitFacts.BelowHalf)!=0))
                 b.Visit.Burst=true;
             bool killed=e.Facts==0?e.DefeatedTarget:(e.Facts&SimEvent.HitFacts.Knockout)!=0;
+            // 飞龙激濑只有一段固伤。春水在后续回合仍沿用该笔减免。
+            if(e.Move==3495 && e.DirectHit>0 && Carries(t,3263))b.Visit.SpringFixed=e.DirectHit;
             MoonHistory(p,t,e,!e.Follow && e.Round!=round);
             if(Carries(t,3699) && e.Move>0 && e.TargetLoss>0)
             {
                 b.Visit.Wheel.Recorded+=e.TargetLoss;
                 if(e.Round==State.Round)b.Visit.Wheel.DamageSegments++;
             }
+            if(e.Move>0)
+            {
+                if(Talent(t,44) && e.TargetDragonSoul is {} targetSoul &&
+                    !(e.Move==3496 && Element(t,6)) && e.EarlierOpponentCast() is not {Move:2940,Missed:false})
+                    RestoreDragonSoul(ref b.Visit,targetSoul);
+                if(Talent(p,44) && e.ActorDragonSoul is {} actorSoul)
+                    RestoreDragonSoul(ref a.Visit,actorSoul);
+                // 与天机洞破全盾反弹一致。保留原始掉血记录，仅调整机甲受击计数。
+                int actorHits=e.ActorDamageHits.GetValueOrDefault();
+                if(actorHits>0 && !e.Follow && Talent(p,31) && e.FieldBefore==14 &&
+                    MachineMove(e.Move) && !Element(p,12))actorHits--;
+                if(actorHits>0 && e.Move is 2638 or 2639 or 2640 && !e.Missed &&
+                    t.Id==3114 && Talent(t,54) && e.TargetLoss==0 && e.TargetDamageHits>0)
+                    actorHits--;
+                RestoreMachineDamage(p,actorHits);
+                RestoreMachineDamage(t,e.TargetDamageHits ?? (e.TargetLoss>0 || e.DirectHit>0?1:0),e.TargetLoss,e.MachineTargetChanges);
+            }
             if(e.Follow)
             {
+                if(!e.PassiveEffect)ConsumeBlade(p,e.Move);
+                if(e.Move==3648 && e.ArrowPp is int arrow)Fx(p).JanStone.ArrowPp=arrow;
+                if(Talent(t,76) && !e.Missed && (e.TargetLoss>0 || e.TargetDamageHits>0 || e.LionFallenMask!=0) && Attack(e.Move))
+                {
+                    b.Fighting=Math.Min(100,b.Fighting+10*Team(!e.Mine).Count(q=>Math.Abs(q.Index-t.Index)==1));
+                    RestoreLionNeighbours(e,p,t,true);
+                }
+                if(e.Move==1665 && !e.Missed)a.Visit.BlizzardHit=true;
+                if(e.Move==399)a.Visit.SecondStrike=false;
+                if(MachineMove(e.Move))
+                    a.Visit.Machines[e.Move-2638]=default;
+                if(killed && e.Round>0)DeferMachineTails(ref a.Visit.Machines,e.Round-1);
                 if(e.Move==3667)
                 {
                     ref var chain=ref Fx(p);
@@ -102,20 +145,32 @@ internal sealed partial class BattleSimulation
                         a.Lies=DramaLayers(a.Lies,selected<=0?3667:selected,opposing);
                     }
                 }
-                if(e.Move==3496 && !e.Missed && e.Round==round && firstSide==e.Mine)
+                // 204024 R17 只有鹤一侧的动作，R18 塞勒姆实回 392。单边记录不能
+                // 证明先后手，只有双方出招顺序可核实时才从历史补记平波的三回合降疗。
+                // R12 美狄亚同回合先补位再出招。补位不能遮住后面的主动技能。
+                if(e.Move==3496 && !e.Missed && e.Round==round && firstSide==e.Mine &&
+                    e.OpponentCast(State.SimHistory)!=null)
                     b.Visit.Cut=Math.Clamp(2-(int)(State.Round-e.Round),0,2);
                 if(killed && Talent(p,92) && IsGodPet(t))a.GodKill=true;
                 continue;
             }
             if(e.Move<0)
             {
+                if(Carries(p,1604) && a.IceCover>0 && a.IceCover>=e.Round)
+                    foreach(var q in Team(e.Mine))Fx(q).Ladder.IceCover=-1;
+                if(Carries(p,1750))ExtendBlessing(p,e.EntryRound??e.Round);
                 bool milk=a.Visit.MilkGuard>0;
                 WheelLeave(p,null,true);
-                LeaveLadder(p,t,true);
+                bool justReplaced=e.EntryRound==State.Round;
+                // 织梦来源阵亡时，补位快照可能仍带上轮额耗开关。不能把它当成新的独立额耗。
+                if(justReplaced && b.Visit.DreamCost>0 && Fx(t).Extra==1)Fx(t).Extra=0;
+                LeaveLadder(p,t,true,e.EntryRound??e.Round);
                 if(LadderMove(Fx(p).RepeatId) || JanStoneRepeat(Fx(p).RepeatId))Fx(p).RepeatLeft=0;
                 if(BattleState.Find(Team(e.Mine),-e.Move) is {} next)
                 {
-                    EnterLadder(next,t,false,true);
+                    EnterLadder(next,t,false,true,e.EntryRound??e.Round,replacement:justReplaced);
+                    if(e.EntryRound==null && Talent(next,31) && !Carries(next,1571) && e.Round==State.Round)
+                        Fx(next).Ladder.Visit.MachineGuard=next.ImmuneDebuff;
                     if(milk)MilkTransfer(p,next,e.Round!=State.Round || next.AbsorbingShield>0 || history.Count>0);
                 }
                 continue;
@@ -124,8 +179,39 @@ internal sealed partial class BattleSimulation
             if(first)firstSide=e.Mine;
             round=e.Round;
             int id=e.Move;
+            // 先手自灭使另一方整次行动取消，未打出的连段留到补位后。
+            if(first && id==1369 && !e.Missed && e.Round>0)
+            {
+                DeferMachineTails(ref b.Visit.Machines,e.Round-1);
+                if(e.Round==State.Round)Fx(t).LastCommittedBeforeSkip=e.SkippedChoice;
+            }
             bool power=Attack(id);
+            // 孤爪只影响当回合的后手回复，上一回合回执的50%不能继续扣下一回合。
+            RestoreYakCast(p,e,first,power);
+            if(Talent(p,131) || Carries(p,3968))
+                RestorePhoto(p,t,e,history);
+            if(Talent(p,31) && !Carries(p,1571))a.Visit.MachineGuard=first;
+            // 10:06 的首发在多次受击后仍连续七次只回 200，尾段也符合零增威。
+            // 只根据本次在场已经出现的提示回血修正技能读数，不清除血脉的受击次数。
+            if(id==2638 && a.Visit.Odd && a.Visit.Reduction>=5 && MachineChanges(p)==0 &&
+               e.PlasmaHeal is 200 or 300)
+                a.Visit.NoChargeObserved=e.PlasmaHeal==200;
+            // Pair the two active casts, ignoring carried hits and switches. A stopped
+            // opponent may have no visible choice, so do not guess a blocked slot.
+            if((id==2639 || Carries(t,2639)) && e.EarlierOpponentCast() is {} earlier)
+            {
+                if(id==2639 && !e.Missed)SealBlade(ref b,t,earlier.Move);
+                if(earlier.Move==2639 && !earlier.Missed)SealBlade(ref a,p,id);
+            }
+            ConsumeBlade(p,id);
+            if(killed && e.Round>0)DeferMachineTails(ref a.Visit.Machines,e.Round-1);
+            if(MachineMove(id))
+                a.Visit.Machines[id-2638]=MachineChain.Start(id,e.Round,t.Id,e.Missed,e.OpponentBenchHp);
+            if(id==1571)a.Visit.MachineIronThrough=e.Round+1;
+            if(b.Visit.MachineIronThrough>=e.Round)b.Visit.MachineIronReaction=e.Round;
             RestoreRockAndRuin(p,e,first,power);
+            if(id==2674 && (e.FieldBefore is 0 or 21 or 100 || e.OpeningFieldLeft-1<=(first?3:2)))
+                a.FireCost=b.FireCost=Math.Clamp(3-(int)(State.Round-e.Round),0,3);
             if(id==2104 && !e.Missed)a.DawnAwakened=true;
             if(id==2103)
             {
@@ -159,12 +245,18 @@ internal sealed partial class BattleSimulation
                 }
                 if(power && b.Coins==4){b.Coins=1;a.Collections=Math.Min(6,a.Collections+1);}
             }
-            if(id==3490)StarBloom(p,t,true);
-            if(FlowerUser(p))FlowerCast(p,t,id,true);
+            // 224629 R37、R41：已经采过的队友后来阵亡，不能倒推为滋养时就已阵亡。
+            if(id==3490)StarBloom(p,t,true,e.FlowerTargets);
+            if(FlowerUser(p))FlowerCast(p,t,id,true,e.FlowerTargets);
+            // 含英结算后立即判半血，之后的翠芽续段或对手回血都不改变这次判定。
+            if(power)a.Visit.Pierce=id==3492 && (e.Receipt?.FlowerHpLeft is int leftHp
+                ? leftHp*2>=t.MaxHp
+                : !(e.DefeatedTarget || e.TargetBelowHalf ||
+                    (e.Facts&(SimEvent.HitFacts.BelowHalf|SimEvent.HitFacts.Knockout))!=0));
             RememberThunder(p,t,id,killed);
             if(id==3383 && Angel(p) && !history.Any(x=>x.Mine==e.Mine && x.Actor==e.Actor && x.Move==3383))
                 a.AngelSeen=true;
-            if(Talent(t,76) && power && !e.Missed)
+            if(Talent(t,76) && power && !e.Missed && !killed && !e.DefeatedTarget)
                 b.Fighting=Math.Min(100,b.Fighting+10*Team(!e.Mine).Count(q=>Math.Abs(q.Index-t.Index)==1));
             if(Talent(p,27))a.MirrorPool=Math.Min(p.MaxHp,a.MirrorPool+30);
             if(id==2565)
@@ -180,32 +272,54 @@ internal sealed partial class BattleSimulation
                 b.Aura=Math.Min(t.MaxHp,marker*100);
             if(Talent(p,36))
             {
+                if(id==2857 && a.Spirit && a.Clears<3 && BloodRules.IsEnvironment(e.FieldBefore,catalog))a.Clears++;
                 int slot=Array.IndexOf(p.SkillIds,(ushort)id);
                 if(slot>=0)a.Distinct|=1<<slot;
                 if(System.Numerics.BitOperations.PopCount((uint)a.Distinct)>=(a.Spirit?4:3))a.Distinct=0;
             }
-            if(id==3225)a.White-=a.White/2;
-            if(id==3228 && a.White>=5)a.White-=2;
-            if(Talent(p,76) && e.DefeatedTarget)White(p);
-            if(Talent(p,76) && (a.Visited & 1<<t.Index)==0){White(p);a.Visited|=1<<t.Index;}
-            if(Talent(p,76) && e.ObservedWhite is >=1 and <=5)a.White=e.ObservedWhite;
+            a.Visit.LionSlow=false;
+            if(Talent(p,76) || Talent(t,76) || id==3228)RestoreLion(e,p,t,power);
             if(id==2412)a.Opened=true;
             if(id==1730 && !e.Missed)a.Dance=true;
             if(id==2939){a.Visit.DragonSoul=Math.Min(5,a.Visit.DragonSoul+3);a.Visit.DragonBuff=6;}
+            if(Talent(p,44) && catalog.Skill((uint)id) is {DamageType:3})
+                a.Visit.DragonSoul=Math.Min(5,a.Visit.DragonSoul+DragonSoulGain(RecordedMartialPriority(p,e)));
+            if(id is 3493 or 3496 && e.TargetDragonSoul==null && !e.Missed && Talent(t,44) &&
+                !(id==3496 && Element(t,6)) && e.EarlierOpponentCast() is not {Move:2940,Missed:false})
+                RestoreDragonSoul(ref b.Visit,new(id==3493?2:1,null));
+            if(id==3998 && !e.Missed)
+            {
+                a.Visit.FrostRecordRound=e.Round;
+                p.FrostDragonRecordedPower=e.EarlierOpponentCast() is {} opponent && Attack(opponent.Move)
+                    ?catalog.Skill((uint)opponent.Move)!.PowerValue:0;
+            }
+            if(power && b.Visit.FrostRecordRound==e.Round)
+                t.FrostDragonRecordedPower=catalog.Skill((uint)id)!.PowerValue;
+            if(id==1586 && !e.Missed)a.Visit.DragonArmorRound=e.Round;
+            if(id==2942 && !DragonTookDamageBefore(e))
+                a.DragonPower=Math.Min(40,a.DragonPower+15);
             if(id==2277 || id==2864){a.Visit.ExpelGuard=a.Visit.Controls=5;if(id==2864)a.Visit.Turtle=5;}
             if(id==1743)a.Visit.Wall=4;
+            if(id==1839)a.Visit.Wall=0;
+            if(id==1838 && !a.Visit.WallUsed && Ready(p,1839))
+            {
+                a.Visit.WallUsed=true;
+                a.Visit.Wall=3;
+            }
+            if(id==2365 && !e.Missed && !killed && !DragonTookDamageBefore(e))Fx(t).Mark=true;
             if(id==3195)a.Visit.Lucky=5;
             if(a.Visit.Lucky>0 && id!=3195)a.Visit.Lucky--;
             if(a.Visit.Turtle>0)a.Visit.Turtle--;
             if(a.Visit.ExpelGuard>0)a.Visit.ExpelGuard--;
             if(a.Visit.DragonBuff>0)a.Visit.DragonBuff--;
-            if(a.Visit.Wall>0)a.Visit.Wall--;
+            if(a.Visit.Wall>0 && (!Carries(p,1838) || !killed))a.Visit.Wall--;
+            if(Carries(p,2855))a.Visit.DeerCutThrough=first?e.Round+1:0;
             if(id==2856){Fx(p).RepeatId=2856;Fx(p).RepeatLeft=1;}
             else if(Fx(p).RepeatId==2856)Fx(p).RepeatLeft=0;
             if(id==1252 && !e.Missed)Weaken(t,2,50);
             if(id==3204 && !e.Missed)a.Visit.DoubleNext=true;
             else a.Visit.DoubleNext=false;
-            if(id==1714)b.Visit.Doom=3;
+            if(id==1714)a.Visit.DoomRound=e.Round+2;
             if(id==1757 && !e.Missed && history.FirstOrDefault(x=>x.Round==e.Round && x.Mine!=e.Mine && x.Move>0) is {} later)
             {b.Visit.Compelled=later.Move;b.Visit.CompelLeft=3;}
             else if(id==1757 && !e.Missed && e.Previous is {Move:>0} prior && prior.Round==e.Round && e.Mine!=prior.Mine)
@@ -217,7 +331,7 @@ internal sealed partial class BattleSimulation
                 b.Torn=true;
                 b.Visit.DragonCost=Math.Clamp(4-(int)(State.Round-e.Round+1),0,3);
             }
-            if(id==1842)b.Visit.RockCost=3;
+            if(id==1842)MarkShatteredRock(p,t,e.Round);
             a.Visit.ScreenCasts=id==3016?a.Visit.ScreenCasts+1:0;
             if(id==3016){a.Visit.Screen=true;a.Visit.ScreenPower=0;}
             if(power && !e.Missed && b.Visit.Screen)
@@ -234,8 +348,17 @@ internal sealed partial class BattleSimulation
             if(Talent(p,46) && e.TargetBelowHalf)SeaMomentum(p);
             if(id==3634 && p.Stages[4]<=0)a.Visit.Fast=false;
             if(id==399 && !e.Missed)a.Visit.SecondStrike=!a.Visit.SecondStrike;
-            if(a.Visit.RockCost>0)a.Visit.RockCost--;
-            if(a.Visit.Doom>0)a.Visit.Doom--;
+            if(!killed || id==3640)a.Visit.DreamGuard=id==3640 && !e.Missed && p.ImmuneDebuff;
+            // R26 扬灵后免负保留至 R30，期间刷新浮影不能覆盖它。
+            if(id==3494 && !e.Missed && p.ImmuneDebuff)
+                a.Visit.NoDrop=4;
+            else if(a.Visit.NoDrop>0 && !killed)
+                a.Visit.NoDrop--;
+            // R41 天气挡住乐园，R42 对焦先锁场，均触发织梦额耗。旧战报只有额耗开关。
+            if(id==3640 && !e.Missed && t.ExtraPp && State.Round>=e.Round && State.Round-e.Round<4 &&
+                (!AdviceField.CanSummon(e.FieldBefore,24,catalog) ||
+                 e.EarlierOpponentCast() is {Move:3969,Missed:false} && e.FieldBefore is not (0 or 100)))
+                b.Visit.DreamCost=4-(int)(State.Round-e.Round);
             if(id==1604)a.Awakening=6;
             else if(a.Awakening>0)a.Awakening--;
             if(id==1434)a.Scorpion=5;
@@ -250,21 +373,26 @@ internal sealed partial class BattleSimulation
             TransferJade(ref a.Visit,ref b.Visit,id);
             if(id==3387)
             {
-                a.Visit.Jade=b.Visit.Light;a.Visit.Controls=4;
+                a.Visit.Jade=b.Visit.Light;
                 if(a.Visit.Jade>=2)a.Visit.HalfDrop=4;
             }
             if(a.Visit.Controls>0)a.Visit.Controls--;
             if(a.Visit.HalfDrop>0)a.Visit.HalfDrop--;
             if(power && Carries(p,3497)){a.Chorus=Math.Min(4,a.Chorus+b.Visit.Hunt);b.Visit.Hunt=0;}
-            if(power && first && Talent(p,98) && a.Chorus==4)
-                a.Chorus=Math.Max(1,3-Math.Max(0,p.Stages[0]));
+            bool fullCrane=power && first && Talent(p,98) && a.Chorus==4;
+            if(fullCrane)
+                a.Chorus=CraneRemainingChorus(p);
             if(id==3495)
             {
-                b.Visit.Hunt=Math.Min(8,b.Visit.Hunt+a.Chorus);
+                b.Visit.Hunt=Math.Min(8,b.Visit.Hunt+2*a.Chorus);
                 if(a.Chorus>0){a.Visit.Dragon=4;a.Visit.DragonBonus=20+15*a.Chorus;}
                 a.Chorus=0;
             }
             if(id==3496)a.Chorus=Math.Min(4,a.Chorus+1);
+            // R5 首段被抵抗，即使只打到护盾也要恢复这层共鸣，R7 飞龙转化三层。
+            if(power && !fullCrane && Talent(p,98) && !e.Missed &&
+                BattleMatchup.Relation(catalog.Skill((uint)id)!.Property,catalog.Spirit(t.Id),e.FieldBefore,false)<0)
+                a.Chorus=Math.Min(4,a.Chorus+1);
             if(id==3668 && a.Lies>=8 && !e.Missed)a.Lies=0;
             if(Carries(p,3665) && catalog.Skill((uint)id)?.Property==16)a.Lies=Math.Min(10,a.Lies+2);
             if(id==3666 && !e.Missed)a.Visited|=1<<t.Index;
@@ -279,13 +407,18 @@ internal sealed partial class BattleSimulation
             }
             if(id==3665)a.Visit.Mask=4;
             if(id==1749)a.Visit.Protect=4;
-            if(id==1750 && p.StageLockTurns>0 && State.MySpirits.Concat(State.RivalSpirits).All(q=>q.StageLockTurns>0))
-                foreach(var q in State.MySpirits.Concat(State.RivalSpirits))Fx(q).Ladder.Locked=true;
             if(id==1750)
-                foreach(var q in Team(e.Mine)){Fx(q).Ladder.Bless=p.Closeness;Fx(q).Ladder.BlessLeft=5;}
-            if(Carries(p,1750) && id!=1750 && a.BlessLeft>0)
-                foreach(var q in Team(e.Mine))if(--Fx(q).Ladder.BlessLeft==0)Fx(q).Ladder.Bless=0;
-            if(id==1604)foreach(var q in Team(e.Mine))Fx(q).Ladder.IceCover=6;
+                StartBlessing(p,e.Mine,e.Round,e.BlessLocked ??
+                    (p.StageLockTurns>0 && State.MySpirits.Concat(State.RivalSpirits).All(q=>q.StageLockTurns>0)));
+            if(id==1604)foreach(var q in Team(e.Mine))Fx(q).Ladder.IceCover=(int)e.Round+5;
+            if(Talent(p,132))
+            {
+                if((a.Visit.Pending==1 && catalog.Skill((uint)id)?.Property==18) ||
+                   (a.Visit.Pending==2 && catalog.Skill((uint)id)?.Property!=18))
+                    a.Visit.Pending=0;
+                if(id==3940 && !e.Missed)a.Visit.Pending=Kinds(p)<=2?1:2;
+            }
+            if(id is 1584 or 1877 && !e.Missed)StartTeamCover(p,e.Mine,id,e.Round,e.CoverAllies);
             if(power)foreach(var q in Team(e.Mine))if(q!=p && Talent(q,132))
             {
                 ref var r=ref Fx(q).Ladder;
@@ -297,21 +430,51 @@ internal sealed partial class BattleSimulation
             if(a.Visit.Dragon>0)a.Visit.Dragon--;
             a.Visit.Count++;
             ref var f=ref Fx(p);
-            if(id==f.RepeatId || id==3911)CancelRecast(ref f,id);
+            // 普通技能的续段已由 RestoreLeagueEvent 按顺序恢复，不能在第二次遍历时抹掉。
+            if(id==3911 || id==f.RepeatId && (LadderMove(id) || JanStoneRepeat(id)))CancelRecast(ref f,id);
             // A knockout by the selected skill leaves no target for a follow-up.
             if(!killed && f.RepeatLeft>0 && (LadderMove(f.RepeatId) || JanStoneRepeat(f.RepeatId)) && id!=f.RepeatId)
             {
                 f.RepeatLeft--;
+                if(f.RepeatId==3491 && f.RepeatLeft==0 && b.Bud is >0 and <4)b.Bud++;
                 if(f.RepeatId==3496)a.Chorus=Math.Min(4,a.Chorus+1);
                 if(f.RepeatId==2683)a.Visit.Wave++;
+            }
+            if(id==3971 && !e.Missed && NoPhotoField(e.FieldBefore))
+            {f.RepeatId=id;f.RepeatLeft=2;}
+            if(id==3268 && !e.Missed)
+            {
+                f.RepeatId=id;
+                f.RepeatLeft=QiExtraTurns(e.Mine);
+                a.Visit.QiHeal=e.QiRecovery?.HpV??40;
+                a.Visit.QiBase=e.QiRecovery is {} startHeal && startHeal.HpLeft<p.MaxHp
+                    ?Math.Max(40,(p.MaxHp-startHeal.HpLeft+startHeal.HpV)/4):40;
+                a.Visit.QiLow=e.QiRecovery is {} hp && hp.HpLeft<p.MaxHp && (hp.HpLeft-hp.HpV)*2<=p.MaxHp;
+            }
+            if(QiUser(p) && (power || id==3268) && catalog.Skill((uint)id) is {} strike)
+            {
+                ApplyQiStrike(p,t,strike);
+                if(killed && e.TargetLoss>0)RecoverQi(p,t);
+            }
+            if(id==1665 && State.CombatType!=2)
+            {f.RepeatId=id;f.RepeatLeft=2;a.Visit.BlizzardHit=!e.Missed;}
+            // 有盾分支才有第二段。只在实测首段可拆、结算时仍有盾时恢复一次续段。
+            if(id==3633 && !e.Missed && e.PanelHit>0 && p.Shield>0 && e.Round==State.Round)
+            {
+                // 回执仅含扣血量。游灵未消耗时可还原此段固定减免。
+                int waveBase=e.PanelHit;
+                if(Carries(t,3642) && t.Youling?.Souls is int souls)
+                    waveBase+=SoulFlatReduction(souls);
+                a.Visit.Wave=Math.Min(150,waveBase*35/100);
+                if(a.Visit.Wave>0){f.RepeatId=id;f.RepeatLeft=1;}
             }
             if(id==3641 && !e.Missed)
             {
                 if((e.Facts&SimEvent.HitFacts.SoulRepeat)!=0 || e.DirectHit>=200)
                 {f.RepeatId=id;f.RepeatLeft=3;}
-                else if(e.DirectHit is >0 and <200)
+                else if(e.DirectHit is >0 and <200 || e.TargetDamageHits==1 && e.TargetLoss<200)
                 {
-                    var opposed=first?history.FirstOrDefault(x=>x.Round==e.Round && x.Mine!=e.Mine && !x.Follow):e.Previous;
+                    var opposed=e.OpponentCast(State.SimHistory);
                     if(opposed is {Move:>0} && opposed.Mine!=e.Mine && opposed.Round==e.Round)
                     {
                         a.Visit.Evade=opposed.Move;
@@ -319,11 +482,26 @@ internal sealed partial class BattleSimulation
                     }
                 }
             }
+            if(id==195)a.Visit.SandLeft=e.Missed?0:4;
+            else if(!killed && a.Visit.SandLeft>0)a.Visit.SandLeft--;
+            if(id==1516){f.RepeatId=id;f.RepeatLeft=1;}
+            if(id==2965)
+            {
+                int delta=RecordedMartialPriority(p,PreviousMartialCast(e))-RecordedMartialPriority(p,e);
+                f.RepeatId=id;
+                f.RepeatLeft=MartialFollowTurns(delta);
+            }
+            if(Carries(p,2965) && e.Round==State.Round)f.LastMartialPriority=RecordedMartialPriority(p,e);
+            if(id==2453)
+            {
+                f.RepeatId=id;
+                f.RepeatLeft=2;
+            }
             if(id==3648 && !e.Missed)
             {
                 f.RepeatId=id;
                 f.RepeatLeft=2;
-                f.JanStone.ArrowPp=TotalPp(p);
+                f.JanStone.ArrowPp=e.ArrowPp??TotalPp(p);
             }
             if(id==3001)
             {
@@ -354,16 +532,25 @@ internal sealed partial class BattleSimulation
                 f.RepeatId=id;
                 f.RepeatLeft=BloodRules.IsEnvironment(e.FieldBefore,catalog)?1:2;
             }
-            if(!e.Missed && id is 3491 or 3496 or 3805 or 3667 or 2414 or 3676 or 3913 or 3941 or 1840 or 1915 or 2332 or 2638 or 2639 or 2640 or 3999)
+            if(!e.Missed && id==HickoryLotus && e.Receipt is {LotusStages:>0} lotus)
+            {
+                f.Hickory.LotusStages=lotus.LotusStages;
+                f.RepeatId=id;
+                f.RepeatLeft=Math.Min(4,lotus.LotusStages);
+            }
+            if(id==1878 || !e.Missed && (id is 3491 or 3496 or 3805 or 3667 or 2414 or 3676 or 3913 or 1840 or 1915 or 2332 or 3999 ||
+                id==3941 && PrismRepeated(e)))
             {
                 f.RepeatId=id;
                 f.RepeatLeft=id switch
                 {
-                    3491 or 2414 or 3941 or 1840 or 2332 or 3999=>2,
+                    1878 or 3491 or 2414 or 3941 or 1840 or 2332 or 3999=>2,
                     3913 when (e.Facts&SimEvent.HitFacts.PandoraOpening)!=0=>
                         (e.Facts&SimEvent.HitFacts.PandoraThird)!=0?2:1,
                     3913 when !Team(e.Mine).Exists(q=>q.Hp>1 && Math.Abs(p.Index-q.Index)==1)=>2,
-                    3496 when e.Reading is {} start && first && (e.Mine?start.MySpeed:start.RivalSpeed)!=0=>2,
+                    3496 when e.Receipt is {WaveExtended:true}=>2,
+                    3496 when e.Reading is {} start && (e.Mine?start.MySpeed:start.RivalSpeed)!=0 &&
+                        !e.DamagedBeforeCast()=>2,
                     3496 when e.Reading==null && p.Stages[4]==0 && Talent(p,57)=>2,
                     3676=>Rewinds(p),
                     3805 when e.Reading is {} speed=>Math.Abs((e.Mine?speed.MySpeed-speed.RivalSpeed:speed.RivalSpeed-speed.MySpeed)-1)>=2?3:1,
@@ -378,8 +565,17 @@ internal sealed partial class BattleSimulation
         foreach(var q in State.MySpirits.Concat(State.RivalSpirits))
         {
             ref var a=ref Fx(q).Ladder;
+            if(a.IceCover>0)a.IceCover=Math.Max(0,a.IceCover-(int)State.Round);
             if(q==Mine || q==Rival)
             {
+                if(a.Visit.DragonArmorRound>0)
+                {
+                    int turns=4-(int)(State.Round-a.Visit.DragonArmorRound+1);
+                    if(turns>0 && !Has(q,1586))GrantImmunity(q,1586,turns);
+                    if(Has(q,1586))q.ImmuneDebuff=true;
+                }
+                if(a.Photos.Full)q.ImmuneDebuff=true;
+                if((a.Visit.PhotoCost || a.Visit.DreamCost>0) && q.ExtraPp && Fx(q).Extra==1)Fx(q).Extra=0;
                 if(a.Thunder>0 && !Has(q,3383))GrantImmunity(q,3383,a.Thunder);
                 if(a.Awakening>0 && !Has(q,1604)){GrantImmunity(q,1604,a.Awakening);q.ImmuneDebuff=true;}
                 if(a.Scorpion>0 && !Has(q,1434)){GrantImmunity(q,1434,a.Scorpion);q.ImmuneDebuff=true;}
@@ -399,6 +595,7 @@ internal sealed partial class BattleSimulation
                 {
                     if(soul.Souls is >=0 and <=3)a.Souls=soul.Souls.Value;
                     a.Immune|=soul.Immunities;
+                    ReconcileSoulImmunities(q,soul);
                 }
                 if(Talent(q,104))
                 {
@@ -413,14 +610,22 @@ internal sealed partial class BattleSimulation
                     a.Aura=Math.Min(q.MaxHp,hundreds*100);
                 q.Shield=q.AbsorbingShield;
                 q.DeerMarker=a.Aura/100;
+                if(a.Spirit){q.FieldStatusKnown=true;q.ImmuneStatus=32768;}
             }
-            if(q.RuinQi>0)a.Ash=Math.Min(10,q.RuinQi);
+            if(Talent(q,33) && q.RecordedRuinQi is int ash)a.Ash=Math.Clamp(ash,0,10);
             RestoreMoon(q);
+            if(q.TalentDisplayMarks.TryGetValue("yak/self",out var yak))RestoreYakMarks(q,yak.Summary);
             if(Carries(q,3699) && q.TalentDisplayMarks.TryGetValue("field-resource/rabbit",out var wheel) &&
                wheel.TimeWheel is {} progress)
                 a.Visit.Wheel.Recorded=Math.Max(a.Visit.Wheel.Recorded,(int)Math.Clamp(progress.Min,0,int.MaxValue));
             if(q==Mine || q==Rival)
             {
+                // 18:18 R11 对面孤爪先手后，明光一层应为105%，回执仍为52%，
+                // 电戟应回31。仅在当前明光与面板确认减半时保留这一回合。
+                var foe=q==Mine?Rival:Mine;
+                if(Talent(q,92) && Has(foe,3276) && q.HealingRate is byte observedRate &&
+                    observedRate==(100+5*Fx(foe).Ladder.Visit.Light)/2)
+                    Fx(q).HalfHeal=true;
                 if(Has(q,2104))a.DawnAwakened=true;
                 else if(a.DawnAwakened)DawnGuard(q);
                 if(Has(q,2103) && a.Visit.DawnMistTurns==0)
@@ -434,7 +639,7 @@ internal sealed partial class BattleSimulation
             {
                 a.Awake|=q.PandoraShadowUnlocked;
                 a.Energy=Math.Clamp(q.Demon,0,4);
-                if(a.Energy>0 && Carries(q,3910))q.ImmuneDebuff=true;
+                if(a.Energy>0 && Carries(q,3910) && (q==Mine || q==Rival))q.ImmuneDebuff=true;
             }
             if((Talent(q,98) || Carries(q,3497)) && q.Chorus>0)a.Chorus=Math.Min(4,q.Chorus);
             foreach(var mark in q.TalentDisplayMarks.Values)
@@ -444,6 +649,9 @@ internal sealed partial class BattleSimulation
                     a.Lies=Math.Clamp(count,0,10);
                 if(mark.Summary is {} label)
                 {
+                    if(mark.Key=="dragon_soul" && label.StartsWith("龙魂 ") && label.EndsWith("/5") &&
+                        int.TryParse(label.AsSpan(3,label.Length-5),out int dragonSoul))
+                        a.Visit.DragonSoul=Math.Clamp(dragonSoul,0,5);
                     // Retain historical estimates when the live client has several candidates.
                     if(mark.Key=="mirror_phoenix" && label.StartsWith("镜影"))
                     {
@@ -490,7 +698,49 @@ internal sealed partial class BattleSimulation
                     case "lies":a.Lies=Math.Clamp(value,0,10);break;
                 }
             }
+            // 飞龙的狩猎层数和全队回血可交叉确认实际共鸣。仅在无其他增减疗时校正估算标记。
+            if(Carries(q,3497) && q==Lead(q.SimulationSlot<State.MySpirits.Count) &&
+                q.HealingRate is byte rate && rate is >=105 and <=120 && rate%5==0 &&
+                Field is not (8 or 24) && a.Bud<=1 && !a.Visit.Weaken && a.Visit.Cut==0 &&
+                a.Embedded==0 && a.Visit.MoonCut==0 && a.Visit.FireCut==0 &&
+                (q==Mine?Rival:Mine).Id!=3018 && Has(q,3497))
+                a.Chorus=(rate-100)/5;
         }
+    }
+
+    private static void RestoreDragonSoul(ref VisitState visit,SimEvent.DragonSoulReceipt receipt)
+    {
+        if(receipt.Remaining is int remaining)visit.DragonSoul=Math.Clamp(remaining,0,5);
+        else if(!visit.Scale)visit.DragonSoul=Math.Max(0,visit.DragonSoul-receipt.Attempts);
+    }
+
+    private void RestoreMachineDamage(SpiritState pet,int hits,int loss=0,HpVar[]? changes=null)
+    {
+        if(hits<=0 || !Talent(pet,31))return;
+        ref var visit=ref Fx(pet).Ladder.Visit;
+        if(visit.Odd)visit.Reduction=Math.Min(8,visit.Reduction+hits);
+        // 冷库两条精力回执分别扣90、99，HitTimes各为8。逐条检查限伤，不用总伤或动画次数替代。
+        else if(changes is {Length:>0})
+        {
+            foreach(var hp in changes)
+                if(hp.HpV<0 && hp.HpLeft>0 && -hp.HpV==MachineShellLimit(pet,visit.Limit))
+                    visit.Limit=Math.Min(3,visit.Limit+1);
+        }
+        // 旧记录缺分段时，只接受明确的单次受击。
+        else if(hits==1 && loss==MachineShellLimit(pet,visit.Limit))visit.Limit=Math.Min(3,visit.Limit+1);
+    }
+
+    private bool PrismRepeated(SimEvent cast)
+    {
+        // 一啸长空只对连续同属性或对面未行动触发续段。补位后新目标无前招。
+        if(cast.OpponentCast(State.SimHistory) is not {} other)return true;
+        for(var previous=cast.Previous;previous!=null && previous.Round+1>=cast.Round;previous=previous.Previous)
+        {
+            if(previous.Mine==cast.Mine || previous.Follow || previous.Round==cast.Round || previous.Move==0)continue;
+            return previous.Move>0 && previous.Actor==cast.Target &&
+                catalog.Skill((uint)previous.Move)?.Property==catalog.Skill((uint)other.Move)?.Property;
+        }
+        return false;
     }
 
     private static int DramaSelected(SimEvent e,System.Collections.Generic.Stack<SimEvent> later,bool mine)

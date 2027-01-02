@@ -2,7 +2,7 @@ using System;
 
 namespace MxClient.Core.Combat;
 
-// One confirmation authorizes one live battle. An idle refresh must not consume it.
+// Enabled belongs to the window. Only the current live battle may receive actions.
 internal sealed class AdviceLinkSession
 {
     private (int Generation, DateTime Start)? _battle;
@@ -31,12 +31,7 @@ internal sealed class AdviceLinkSession
         if (!Enabled) return;
         if (!allowed) { Stop(); return; }
         if (!current) return;
-        if (Linked)
-        {
-            if (!Matches(snapshot)) Stop();
-            return;
-        }
-        if (snapshot.InBattle && snapshot.State.Finished == 0)
-            _battle = (snapshot.BroadcastGeneration, snapshot.State.StartedAt);
+        _battle = snapshot.InBattle && snapshot.State.Finished == 0
+            ? (snapshot.BroadcastGeneration, snapshot.State.StartedAt) : null;
     }
 }

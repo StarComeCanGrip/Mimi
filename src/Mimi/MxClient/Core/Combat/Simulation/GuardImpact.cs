@@ -61,8 +61,13 @@ internal readonly record struct GuardImpact(int Damage,int Attack,int Defense,in
         if(source?.Id!=3366 || target?.Id!=3366 || catalog.Skill(3819) is not {} skill) return 0;
         var attacker=BattlePanelEstimate.From(source,catalog.Spirit(source.Id),mine?state.RivalGuardianStats:state.MyGuardianStats);
         var defender=BattlePanelEstimate.From(target,catalog.Spirit(target.Id),mine?state.MyGuardianStats:state.RivalGuardianStats);
+        if(state.RivalEvidence is {} evidence)
+        {
+            if(mine)attacker=evidence.Apply(source,attacker);
+            else defender=evidence.Apply(target,defender);
+        }
         int power=skill.PowerValue+Bonus+VeilRules.PierceBonus(Negatives,Positives);
-        double relation=Math.Pow(2,BattleMatchup.Relation(skill.Property,catalog.Spirit(target.Id),13,false));
+        double relation=BattleMatchup.DamageMultiplier(BattleMatchup.Relation(skill.Property,catalog.Spirit(target.Id),13,false));
         int uses=SimEvent.CurrentUses(guard,mine,target.Index,3817);
         if(BattleDamageCalculator.Power(source.Level,power,attacker.Attack,defender.Defense,Attack,Defense,
             relation*1.3) is not {} range) return 0;

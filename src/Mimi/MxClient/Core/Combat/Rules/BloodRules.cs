@@ -712,7 +712,8 @@ public sealed class BloodRules
 		return catalog?.Weather(field)?.Tooltip.Contains("环境：", StringComparison.Ordinal) == true;
 	}
 
-	internal static double SalemSongMultiplier(int songs) => 1 + 0.5 * Math.Clamp(songs - 1, 0, 2);
+	// 223359 R25 首次吟唱，R65/66 宣叙打石王357/691。提升一倍即原威力的两倍。
+	internal static double SalemSongMultiplier(int songs) => songs <= 0 ? 1 : 1.5 + 0.5 * Math.Min(songs, 3);
 
 	private static ushort[] Hquga591meF(SpiritState? sp, bool P_1)
 	{
@@ -810,7 +811,7 @@ public sealed class BloodRules
 				{
 					num5 = Math.Min(6, num5);
 				}
-				if (num5 >= num4 && bloodlineCounterRange.vwoEuzdAQFS < 3)
+                if (num5 >= num4)
 				{
 					num5 -= num4;
 					jpKgaOiY96O(bloodlineCounterRange);

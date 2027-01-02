@@ -8,7 +8,7 @@ internal sealed partial class ZeroTrial
     private Result Game(Start start,int seed,int visits,Network? net,int side,BinaryWriter? file,int? forced=null,int milliseconds=0,int? forcedRival=null,
         int? secondMine=null,int? secondRival=null,List<string>? trace=null)
     {
-        var actual=new Frame(this,start.State);
+        var actual=new Frame(this,start.State,file==null && side!=0?seed:null);
         if(actual.Sim.PartialMoves.Length!=0) throw new InvalidDataException(string.Join(",",actual.Sim.PartialMoves));
         var search=new Frame(this,start.State);
         var s=actual.Sim.State;
@@ -41,11 +41,11 @@ internal sealed partial class ZeroTrial
             }
             samples.Add((row,mine?1:-1));
         }
-        for(int step=0;turn<150 && step<190;step++)
+        for(int step=0;turn<LadderRounds && step<LadderSteps;step++)
         {
             int[]? legal=step==0?start.Legal:null;
             // Separate RNG streams by seat so a policy swap doesn't also swap chance outcomes.
-            int key=unchecked(seed*397+step*7919);
+            int key=unchecked(seed*397+(file==null && side!=0?actual.DecisionKey:step)*7919);
             var first=Decide(legal,side<0?null:net,key);
             var other=side==0?first:Decide(legal,side>0?null:net,~key);
             Save(first.A,true);

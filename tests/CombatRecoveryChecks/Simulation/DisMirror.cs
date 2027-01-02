@@ -25,7 +25,7 @@ internal sealed partial class DisMirror
         max = new(moves[0].PpMax,moves[1].PpMax,moves[2].PpMax,moves[3].PpMax);
         power = moves.Select(m=>m.PowerValue).ToArray();
         priority = moves.Select(m=>m.Speed).ToArray();
-        relation = moves.Select(m=>Math.Pow(2,BattleMatchup.Relation(m.Property,c.Spirit(3406),0,false))).ToArray();
+        relation = moves.Select(m=>BattleMatchup.DamageMultiplier(BattleMatchup.Relation(m.Property,c.Spirit(3406),0,false))).ToArray();
         if (!priority.SequenceEqual([12,10,10,10]) || !relation.SequenceEqual([.5,.5,.5,1.0])
             || !moves.Select(m=>m.DamageType).SequenceEqual([2,1,2,1])) throw new InvalidOperationException("迪斯配招数据变动");
     }

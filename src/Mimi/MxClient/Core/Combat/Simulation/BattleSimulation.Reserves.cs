@@ -164,8 +164,8 @@ internal sealed partial class BattleSimulation
     {
         foreach(var status in p.Buffs)
         {
-            if(RejectStatus(t,status.Id))continue;
-            if(HardControl.IsHard(status.Id))Stop(t,status.Id);
+            if(RejectStatus(t,status.Id,Fx(p).DeepSleep))continue;
+            if(HardControl.IsHard(status.Id))Stop(t,status.Id,Fx(p).DeepSleep);
             else if(status.Id==13)Bind(t);
             else t.Buffs.Add(status);
         }

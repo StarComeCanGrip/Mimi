@@ -1286,7 +1286,8 @@ public sealed class ThunderAngelMechanics
 					hashSet2.Add(item3.b33uBWr2IpW());
 					List<Candidate> list4 = new List<Candidate>();
 					Candidate item2 = item3;
-					item2.O44uBlN2uTK(Math.Min(3, item3.cy5uBVM5oDM() + item3.b33uBWr2IpW()));
+					// 220719 R10–13：瑜华在下一招结算后才转为明光。提前转移会把
+					// 满层追伤和护盾算在 R11，且 R13 多算一层明光的回血与删 PP。
 					item2.pASuBqKsybo(0);
 					item2.XScuBj0p1HQ(P_0: false);
 					list4.Add(item2);
@@ -1358,6 +1359,10 @@ public sealed class ThunderAngelMechanics
 								candidate5.O44uBlN2uTK((num == 0 && !a.IsMiss) ? Math.Min(3, candidate.cy5uBVM5oDM() + 1) : candidate.cy5uBVM5oDM());
 								candidate = candidate5;
 							}
+						}
+						if (flag8 && a.SkillId != Galaxy && item3.BaruBBPll8O())
+						{
+							candidate.O44uBlN2uTK(Math.Min(3, candidate.cy5uBVM5oDM() + item3.b33uBWr2IpW()));
 						}
 						hashSet.Add(candidate);
 					}

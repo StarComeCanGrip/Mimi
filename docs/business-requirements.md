@@ -56,7 +56,7 @@
 | V03 | 播报支持连段、隐式结算、防控、阵亡和双方摘要；计数、命中统计、延迟与卡秒提示区分未知值。 | `BattleBroadcast`、`BattleReportForm`、`SkillAccuracyStatisticsForm`、`RoundDelayMonitor` |
 | A01 | 推荐关闭、本地、AI 三态同步两个入口。区分敌我确认与估算 PP、防控余量、范围和附带伤害。比较留场、换入承伤与控制、全队克制点、换子和波及收益。保留速度、增减伤、天气、发育和斩杀风险判断。AI 随请求加载内置 `mimi-battle-turn` Skill，不扫描个人技能或历史战绩。 | `BattleAdvisor`、`BattleForecast`、`AdviceControl`、`AdviceGuard`、`AdviceStrategy`、`BattleMatchup`、`BattleDamageCalculator` |
 | A02 | AI 仅本次授权；先本地后异步更新。开局计划可复用，局面补齐不反复请求；换宠、新回合、结束、关闭时丢弃过期建议。超时、非法选项或失败回退。 | `AdviceSession`、`AdviceBoard`、`CodexBattleAdvisor`、`AdviceConsole` |
-| A03 | 默认手动。单步仅执行当前建议一次；联动另行确认、仅当局、前台。每回合最多一次普通行动，阵亡补位按阵亡槽位单独去重。失焦、停用或结束即停止。回放、例程、估算 PP 等不可执行。 | `GameForm.AdviceActions`、`AdviceActionGate` |
+| A03 | 默认手动。单步仅执行当前建议一次。AI 联动经确认后在当前窗口跨局保持，每局结束清除预约并等待手动开局。可随时停止，最小化暂停点选。每回合最多一次普通行动，阵亡补位按阵亡槽位单独去重。回放、例程、估算 PP 等不可执行。 | `GameForm.AdviceActions`、`AdviceActionGate` |
 | A04 | 仅已启用且正常收到结算的实时玩家对局入本地经验库；区分胜、负、逃跑、未知。保留换宠、主动/续招、前后快照、估算值。不含身份、原始通信或自动上传。 | `BattleExperienceSession`、`BattleExperienceStore`、`RecordingStorageSettingsForm` |
 
 ## 回放、录制与分发

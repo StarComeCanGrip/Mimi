@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace MxClient.Core.Combat;
 
@@ -13,9 +14,46 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
     internal bool Mine { get; } = mine;
     internal int Actor { get; } = actor;
     internal int Target { get; } = target;
+    // 花蕾滋养取出招时的存活名单。0 表示旧记录未提供，位0为已记录标志。
+    internal int FlowerTargets {get;init;}
+    internal int CoverAllies {get;init;}
+    internal HpVar? QiRecovery {get;init;}
     internal int Move { get; } = move;
     internal bool Missed { get; } = missed;
     internal bool Follow { get; } = follow;
+    // Follow 也用于存放被动伤害。只有实际出招才消耗铦钢刃的次数。
+    internal bool PassiveEffect {get;init;}
+
+    // 204024 R5/R10 平波鹤唳后手但未受伤，仍能提速并延长一回合。
+    // 同回合的带出招也计入，不能仅用主动招先后或回合末血量判断。
+    internal bool DamagedBeforeCast()
+    {
+        for (var e=Previous; e!=null && e.Round==Round; e=e.Previous)
+        {
+            if (e.Mine==Mine && e.Move<0 && -e.Move==Actor) break;
+            if (e.Mine!=Mine && e.Target==Actor && (e.TargetLoss>0 || e.DirectHit>0 || e.TargetDamageHits>0))
+                return true;
+            if (e.Mine==Mine && e.Actor==Actor && e.ActorDamageHits>0) return true;
+        }
+        return false;
+    }
+
+    internal SimEvent? EarlierOpponentCast()
+    {
+        for(var e=Previous;e!=null && e.Round==Round;e=e.Previous)
+            if(e.Mine!=Mine && !e.Follow && e.Move>0)
+                return e.Actor==Target && e.Target==Actor?e:null;
+        return null;
+    }
+
+    internal SimEvent? OpponentCast(SimEvent? history)
+    {
+        if (EarlierOpponentCast() is {} earlier) return earlier;
+        for (var e=history; e!=null && e!=this; e=e.Previous)
+            if (e.Round==Round && e.Mine!=Mine && !e.Follow && e.Move>0 && e.Actor==Target && e.Target==Actor)
+                return e;
+        return null;
+    }
 
     // End-of-round observations, separate from skill and switch events. Only
     // a continuing status consumes another turn. Duplicate frames do not.
@@ -23,13 +61,87 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
     internal uint Round {get;init;}
     internal DuelReading? Reading {get;init;}
     internal int DirectHit {get;init;}
+    // 仅供结算后反推面板。只拆顺序明确、完整且没有击倒或复活的多段回执。
+    internal int PanelHit {get;init;}
+    internal static int PowerSegment(uint id,HpVar[]? hits)
+    {
+        if(hits is not {Length:>=2} || hits.Any(h=>h.HpV>=0 || h.HpLeft<=1 || h.HitTimes!=1))return 0;
+        // 多段扣血完全相同常见于逐段限伤，不能据此确定攻击面板。
+        if(id!=3633 && hits.All(h=>h.HpV==hits[0].HpV))return 0;
+        return id switch
+        {
+            3812 or 3813 or 3913 or 3633 when hits.Length==2 => -hits[0].HpV,
+            3642 when hits.Length<=3 => -hits[0].HpV,
+            3814 when hits.Length<=3 => -hits[^1].HpV,
+            3914 when hits.Length==2 => -hits[^1].HpV,
+            _=>0
+        };
+    }
+    internal int? NightPowerHpLeft {get;init;}
     // Multi-hit and critical damage matters to turn effects, but must not
     // enter the single-hit sample used to estimate offensive stats.
     internal int TargetLoss {get;init;}
+    internal int? TargetDamageHits {get;init;}
+    internal HpVar[]? MachineTargetChanges {get;init;}
+    internal int? ActorDamageHits {get;init;}
+    internal readonly record struct DragonSoulReceipt(int Attempts,int? Remaining);
+    internal DragonSoulReceipt? TargetDragonSoul {get;init;}
+    internal DragonSoulReceipt? ActorDragonSoul {get;init;}
+
+    internal static DragonSoulReceipt? DragonSoulFromHp(uint skill,HpVar[]? changes,bool actor)
+    {
+        if(actor?skill!=1540:skill is not (3493 or 3496))return null;
+        int? remaining=DragonSoulHeal(changes);
+        if(remaining.HasValue)return new(0,remaining);
+        return actor?null:new(skill==3493?2:1,null);
+    }
+
+    private static int? DragonSoulHeal(IEnumerable<HpVar>? changes) =>
+        changes?.Where(h=>h.HpV is >=1 and <=4).Select(h=>(int?)h.HpV).Min();
+
+    internal static DragonSoulReceipt? ReadDragonSoul(AttackResInfo attack,uint owner,int slot,
+        SpiritState? dragon,bool actor,bool follow)
+    {
+        if(dragon is not {TalentId:44,TalentLevel:>0} || attack.IsMiss)return null;
+        var changes=ExperienceAction.HpChanges(attack,owner,slot);
+        var known=follow || actor?null:DragonSoulFromHp(attack.SkillId,changes,false);
+        var affected=attack.AttackAffects.Where(h=>!h.IsPp && h.Id==owner && h.Index==slot).ToArray();
+        var immune=affected.SelectMany(h=>h.ImmunityVars).Where(i=>i.TypeId is >=1 and <=13)
+            .ToLookup(i=>(int)i.TypeId);
+        var applied=affected.SelectMany(h=>h.BuffVars).Where(b=>b.BuffType==1 && b.Id is >=1 and <=13)
+            .ToLookup(b=>(int)b.Id);
+        int attempts=immune.Select(i=>i.Key).Union(applied.Select(b=>b.Key))
+            .Sum(status=>Math.Max(immune[status].Count(),applied[status].Count()));
+        return attempts>0?new(attempts,DragonSoulHeal(changes)??known?.Remaining):known;
+    }
+    internal bool WuThunderExecuted {get;init;}
+    internal bool WuSurvivalObserved {get;init;}
+    internal int? OpponentBenchHp {get;init;}
+    internal int? ArrowPp {get;init;}
+    internal int? PlasmaHeal {get;init;}
+    internal int SkippedChoice {get;init;}
+    internal uint? EntryRound {get;init;}
+    internal int? AxePpBefore {get;init;}
+    internal bool RaisedOffense {get;init;}
+    internal bool HitReserve {get;init;}
     internal int HuntShieldLoss {get;init;}
     internal int OpeningFieldLeft {get;init;}
+    internal int? RuinAtCast {get;init;}
+    internal bool? BlessLocked {get;init;}
+    internal bool? SalemTargetCharmed {get;init;}
+    internal bool? SalemActorCharmed {get;init;}
+    internal int? HickorySwitchPp {get;init;}
+    internal int? HickoryEntryPp {get;init;}
+    internal bool HickorySpinReset {get;init;}
+    internal int HickoryPurifiedBench {get;init;}
+    internal int MedeaDrainGain {get;init;}
+    internal int YakRageGain {get;init;}
+    internal string? YakBefore {get;init;}
+    internal int? MedeaFarewellPp {get;init;} // 主动使用扣费后的余量
+    internal int? MedeaFarewellHeal {get;init;}
     internal sealed record CastReceipt(int? TorrentHeal=null,bool MilkMark=false,bool MilkBonus=false,bool MilkLock=false,
-        int RuinPp=0,bool BurnFailed=false,bool FullGuard=false);
+        int RuinPp=0,bool BurnFailed=false,bool FullGuard=false,int LotusStages=0,bool WaveExtended=false,
+        int? FlowerHpLeft=null,bool? MedeaPhysical=null);
     internal CastReceipt? Receipt {get;init;}
     internal static int? RuinPpAt(SpiritState? actor)
     {
@@ -40,6 +152,31 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
     internal static CastReceipt? ReadReceipt(AttackResInfo attack,uint owner,int slot,IEnumerable<AttackResInfo>? earlier=null,
         int openingPp=0,int afterPp=-1,int maxHp=0)
     {
+        if(attack.SkillId==2646)
+        {
+            foreach(var hit in attack.AttackAffects)
+                if(!hit.IsPp && hit.Id==attack.OffenseId && hit.Index==attack.OffenseIndex &&
+                    hit.HpVar is {HpV:1 or -1} indication)return new(MedeaPhysical:indication.HpV==1);
+            return null;
+        }
+        if(attack.SkillId==3492)
+        {
+            int? left=null;
+            foreach(var hit in attack.AttackAffects)
+                if(!hit.IsPp && hit.Id==owner && hit.Index==slot && hit.HpVar is {} hp &&
+                    (hp.HpV!=0 || hp.HitTimes>0))left=hp.HpLeft;
+            return left.HasValue?new(FlowerHpLeft:left):null;
+        }
+        if(!attack.IsMiss && attack.SkillId is 3617 or 3496)
+        {
+            foreach(var hit in attack.AttackAffects)
+            {
+                if(hit.IsPp || hit.Id!=attack.OffenseId || hit.Index!=attack.OffenseIndex)continue;
+                if(attack.SkillId==3617 && hit.ProVars.Ma<0)return new(LotusStages:Math.Min(6,-hit.ProVars.Ma));
+                if(attack.SkillId==3496 && hit.ProVars.Ve<=-2)return new(WaveExtended:true);
+            }
+            return null;
+        }
         if(attack.SkillId==2690 && !attack.IsMiss && openingPp>0)
             return new(RuinPp:openingPp,BurnFailed:afterPp==0);
         if(attack.SkillId==2810 && maxHp>0 && !attack.IsMiss)
@@ -81,6 +218,18 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
         }
         return attack.SkillId==3911?new(given):new(null,mark,bonus);
     }
+    // HitTimes can combine several hits into one HP entry. Never multiply
+    // the HP loss itself or include recovery, PP, or a different team slot.
+    internal static int DamageHits(AttackResInfo attack,uint owner,int slot)
+    {
+        if(slot is <1 or >6)return 0;
+        int count=0;
+        foreach(var hit in attack.AttackAffects)
+            if(!hit.IsPp && hit.Id==owner && hit.Index==slot && hit.HpVar is {} hp &&
+               (hp.HpV<0 || hp.HpV==0 && hp.HitTimes>0 && attack.IsHurt && owner==attack.DefenseId))
+                count+=Math.Max(1,(int)hp.HitTimes);
+        return count;
+    }
     internal static int TargetHpLoss(AttackResInfo attack,uint owner,int slot)
     {
         if(owner==attack.OffenseId || slot is <1 or >6)return 0;
@@ -95,9 +244,10 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
     internal int FieldBefore {get;init;}
     internal int RefreshedField {get;init;}
     internal int? AfterDeerMarker {get;init;}
-    // After stack changes the lion heals one point per stack. Only trust a
-    // unique, unclipped self heal from a completed active cast.
+    // 1月1日20:15 R9-20：满血时也广播实际层数，另有独立的血月+80。
+    // 只认唯一的小额回血，不能把多段回血或血月计入白堕。
     internal int ObservedWhite {get;init;}
+    internal int LionFallenMask {get;init;}
     internal static int WhiteFromHeal(AttackResInfo attack,SpiritState? actor)
     {
         if(actor is not {Id:3159,TalentId:76,MaxHp:>0} || attack.SkillType!=1)return 0;
@@ -105,7 +255,7 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
         foreach(var h in attack.AttackAffects)
         {
             if(h.IsPp || h.Id!=attack.OffenseId || h.Index!=actor.Index ||
-                h.HpVar is not {HpV:>=1 and <=5} hp || hp.HpLeft>=actor.MaxHp)continue;
+                h.HpVar is not {HpV:>=1 and <=5} hp)continue;
             if(stacks!=0)return 0;
             stacks=(int)hp.HpV;
         }
@@ -170,6 +320,10 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
             if(hp.HpV>0)
             {
                 if(hp.HpLeft==threshold)return true;
+                // 223359 R26 宣叙凝华先出现0伤害，随后392→441。
+                // 70%线458，缺66，减疗25%后只回49。须同段有保命记录。
+                if(attack.SkillId==3814 && preventedAt is int prior && prior<threshold &&
+                    hp.HpV==(threshold-prior)*3/4 && hp.HpLeft==prior+hp.HpV)return true;
                 // A harvested target recovers 50 less. Require the prevented hit
                 // and the matching heal in the same cast before spending its one revival.
                 if(source is {TalentId:99 or 100,TalentLevel:>0} && hp.HpLeft==threshold-50 &&
@@ -267,7 +421,7 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
         if(!bound && !HardControl.IsHard(status)) return tail;
         // Binding counts rounds, even when the pet acted. Unlike a hard stop
         // the application round is the first of four, including a late hit.
-        int left=bound?BindRules.Duration-1:HardControl.Duration-(acted?0:1);
+        int left=bound?BindRules.Duration-1:status==4?1:HardControl.Duration-(acted?0:1);
         uint? departure=null;
         for(var e=tail;e!=null;e=e.Previous)
         {
@@ -299,13 +453,47 @@ internal sealed class SimEvent(SimEvent? previous,bool mine,int actor,int target
     }
 
     internal static void Append(BattleState state,bool own,int slot,int move,bool miss=false,int target=0,bool follow=false,uint round=0,bool forced=false,bool counter=false,
-        DuelReading? reading=null,int directHit=0,bool critical=false,ClawTrigger claw=ClawTrigger.None,bool? groupDrain=null,bool veilRefill=false,GuardImpact? guardImpact=null,bool deerRestored=false,int observedWhite=0,HitFacts facts=0,int refreshedField=0,int targetLoss=0,CastReceipt? receipt=null,int huntShieldLoss=0)
+        DuelReading? reading=null,int directHit=0,bool critical=false,ClawTrigger claw=ClawTrigger.None,bool? groupDrain=null,bool veilRefill=false,GuardImpact? guardImpact=null,bool deerRestored=false,int observedWhite=0,HitFacts facts=0,int refreshedField=0,int targetLoss=0,CastReceipt? receipt=null,int huntShieldLoss=0,
+        int? targetDamageHits=null,int? actorDamageHits=null,int? axePpBefore=null,
+        bool raisedOffense=false,bool hitReserve=false,bool? salemTargetCharmed=null,int? nightPowerHpLeft=null,
+        int lionFallenMask=0,int? medeaFarewellHeal=null,int? medeaFarewellPp=null,
+        DragonSoulReceipt? targetDragonSoul=null,DragonSoulReceipt? actorDragonSoul=null,
+        int? arrowPp=null,int? plasmaHeal=null,int? bladeBench=null,int skippedChoice=0,bool passiveEffect=false,
+        HpVar[]? machineTargetChanges=null,bool? salemActorCharmed=null,int panelHit=0,HpVar? qiRecovery=null)
     {
         if(target is <1 or >6) target=own?state.RivalActiveIndex:state.MyActiveIndex;
         if(slot is <1 or >6 || target is <1 or >6) return;
+        int? bench=null;
+        if(move==2639 && !follow && !miss)
+        {
+            bench=0;
+            foreach(var q in own?state.RivalSpirits:state.MySpirits)
+                if(q.Index!=target)bench+=q.Hp;
+        }
         state.SimHistory=new(state.SimHistory,own,slot,target,move,miss,follow,claw,state.CombatType==2){Round=round,ForcedExit=forced,CounterAfterDamage=counter,Reading=reading,DirectHit=directHit,Critical=critical,GroupDrain=groupDrain,VeilRefill=veilRefill,GuardImpact=guardImpact,
+            OpponentBenchHp=bladeBench??bench,ArrowPp=arrowPp,PlasmaHeal=plasmaHeal,SkippedChoice=skippedChoice,
+            RuinAtCast=move==2675?BattleState.Find(own?state.MySpirits:state.RivalSpirits,slot)?.RuinQi:null,
+            RaisedOffense=raisedOffense,HitReserve=hitReserve,NightPowerHpLeft=nightPowerHpLeft,
+            LionFallenMask=lionFallenMask,
+            PassiveEffect=passiveEffect,
+            QiRecovery=qiRecovery,
+            CoverAllies=move==1877 ? (own?state.MySpirits:state.RivalSpirits)
+                .Aggregate(1,(mask,q)=>q.Died?mask:mask|(1<<q.Index)):0,
+            FlowerTargets=!follow && BattleState.Find(own?state.MySpirits:state.RivalSpirits,slot) is
+                {TalentId:99 or 100,TalentLevel:>0}
+                ? (own?state.RivalSpirits:state.MySpirits).Aggregate(1,(mask,q)=>q.Died?mask:mask|(1<<q.Index)):0,
+            MedeaFarewellHeal=medeaFarewellHeal,MedeaFarewellPp=medeaFarewellPp,
+            SalemTargetCharmed=salemTargetCharmed,
+            SalemActorCharmed=salemActorCharmed,
+            PanelHit=panelHit,
+            AxePpBefore=axePpBefore,
+            EntryRound=move<0 && BattleState.Find(own?state.MySpirits:state.RivalSpirits,slot)?.Died==true
+                ? state.Round : null,
             FieldBefore=reading?.Field??state.Weather.ActiveId,OpeningFieldLeft=reading?.FieldLeft??0,
             Facts=facts,RefreshedField=refreshedField,TargetLoss=targetLoss,Receipt=receipt,HuntShieldLoss=huntShieldLoss,
+            TargetDamageHits=targetDamageHits,ActorDamageHits=actorDamageHits,
+            MachineTargetChanges=machineTargetChanges,
+            TargetDragonSoul=targetDragonSoul,ActorDragonSoul=actorDragonSoul,
             ObservedWhite=observedWhite,DeerRestored=deerRestored,TargetBelowHalf=BattleState.Find(own?state.RivalSpirits:state.MySpirits,target) is {} other && other.Hp*2<other.MaxHp,
             AfterDeerMarker=BattleState.Find(own?state.RivalSpirits:state.MySpirits,target)?.AuraHundreds,
             DefeatedTarget= BattleState.Find(own?state.RivalSpirits:state.MySpirits,target)?.Died==true,
@@ -320,6 +508,14 @@ internal sealed partial class BattleSimulation
 {
     private void RestoreEvents(SimEvent? history)
     {
+        RestoreMedeaHistory(history);
+        foreach(ref var effect in effects.AsSpan())
+        {
+            effect.Arsenal=default;
+            effect.Salem=default;
+            effect.Dispel=default;
+            effect.Duel.Marked=false;
+        }
         // Live switch frames can clear the outgoing flag before the new lead's
         // immunity arrives. Count actions, not the number of snapshots.
         Span<int> guardLeft=stackalloc int[2];
@@ -329,7 +525,9 @@ internal sealed partial class BattleSimulation
         guardLeft.Clear();
         caster.Clear();
         var stack=new Stack<SimEvent>();
+        bool hasWuSheng = State.MySpirits.Any(p => p.Id == 3316) || State.RivalSpirits.Any(p => p.Id == 3316);
         for(var e=history;e!=null;e=e.Previous) stack.Push(e);
+        RestoreHickoryHistory(stack);
         while(stack.TryPop(out var ev))
         {
             // Count one guard mark per round with observed damage. A miss or a
@@ -367,8 +565,13 @@ internal sealed partial class BattleSimulation
                 }
                 Observe(ev);
                 RestoreLeagueEvent(ev);
+                RestoreJanNormalEvent(ev,history);
+                RestoreOath(ev,history);
+                RestoreSalem(ev,history);
+                RestoreDispelEvent(ev,history);
                 if(ev.Move==3647 && !ev.Follow && !ev.Missed)RestoreHunt(ev,history);
-                if(ev.Move is 3309 or 3310 or 3696 or 3697 || ev.Move<0 || ev.DirectHit>0 || ev.TargetLoss>0)RestoreJadeWu(ev);
+                if(ev.Move is 3309 or 3310 || ev.Move<0 || ev.DirectHit>0 || ev.TargetLoss>0)RestoreJade(ev);
+                if (hasWuSheng) RestoreWu(ev,history);
                 if(!ev.Follow && Team(ev.Mine).Find(p=>p.Index==ev.Actor) is {} actor)
                 {
                     ref var star=ref Fx(actor);
@@ -416,8 +619,30 @@ internal sealed partial class BattleSimulation
                 pet.Buffs.Exists(b=>b.Id==ev.Control))
             {
                 Fx(pet).ControlLeft=ev.Left;
+                if(ev.Control==1)Fx(pet).DeepSleep=SleepSource(ev);
             }
         }
+        FinishRestoreJanNormal();
+    }
+
+    // 录像里催眠与沉睡共用图标 1。沿连续受控记录找到首次施加的技能，
+    // 不能把后来攻击睡眠目标的招式认成新来源。
+    private bool SleepSource(SimEvent control)
+    {
+        uint start=control.Round;
+        for(var e=control.Previous;e!=null && e.Round+1>=start;e=e.Previous)
+        {
+            if(e.Mine!=control.Mine || e.Actor!=control.Actor)continue;
+            if(e.Control==1)start=e.Round;
+            else if(e.Move<0)break;
+        }
+        for(var e=control.Previous;e!=null && e.Round>=start;e=e.Previous)
+        {
+            if(e.Round!=start || e.Mine==control.Mine || e.Target!=control.Actor || e.Move<=0)continue;
+            if(!e.Missed && HardControl.DeepSleepMove(catalog.Skill((uint)e.Move)))return true;
+            if(BattleState.Find(Team(e.Mine),e.Actor)?.Id==3233)return true;
+        }
+        return false;
     }
 
     // A living passive replacement after a Veil cast is evidence even when
@@ -482,6 +707,9 @@ internal sealed partial class BattleSimulation
         fx.LastSkill=id;
         if(id==1762) fx.CharmReplacement=0;
         if(Fx(foe).WeakTurns>0 && --Fx(foe).WeakTurns==0) Weaken(foe,0,100);
+        // 折锐只有威力段受未命中影响。换下时由上面的通用虚弱逻辑结算。
+        if(id==2675 && ev.RuinAtCast is >0 and var ash)
+            Weaken(foe,1,100-Math.Min(40,ash*5));
         if(fx.Storm>0)
         {
             fx.Storm--;

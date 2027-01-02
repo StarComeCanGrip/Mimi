@@ -200,6 +200,13 @@ internal static class MatchupThreatChecks
             crystal.Stages.All(x => x == 0), "推演不写回真实强化或电子");
         var board = AdviceBoard.Capture(state,catalog,null,forecast);
         Check(JsonSerializer.Serialize(board).Contains("NextTurn"), "两路AI看到条件推演");
+        state.Round=5;
+        Check(BattleForecast.Build(state,catalog).NextTurn?.Contains("下轮强化泰山")==true,"中途无电子也提示极矩强化");
+        troll.TalentDisplayMarks["timed-target/crystal_electron"] =
+            new TalentDisplayMark("crystal_electron","电子","1",false,"电子1层");
+        Check(BattleForecast.Build(state,catalog).NextTurn==null,"已有电子不预支重复双防");
+        troll.TalentDisplayMarks.Clear();
+        state.Round=0;
         crystal.SetKnownPp(2,0);
         Check(BattleForecast.Build(state,catalog).NextTurn == null, "极矩空槽不预设成型");
         crystal.SetKnownPp(2,8);
@@ -211,6 +218,11 @@ internal static class MatchupThreatChecks
             new TalentDisplayMark("crystal_electron","电子","1",false,"电子1层");
         var marked = FixedDamageForecast.Estimate(state,catalog,crystal,troll,catalog.Skill(1768)!,new(100,100),false);
         Check(bare.Total.Max == 130 && marked.Total.Max == 162, "电子只放大威力一次，泰山固伤按放大后威力派生");
+        var mirror=crystal.Copy();
+        mirror.TalentDisplayMarks["timed-target/crystal_electron"]=troll.TalentDisplayMarks["timed-target/crystal_electron"];
+        var capped=FixedDamageForecast.Estimate(state,catalog,crystal,mirror,catalog.Skill(1768)!,new(400,400),false);
+        Check(capped.Total.Max==270 && capped.Details.Contains("120～120"),
+            "激发态泰山威力段限120，固伤按限伤前的500派生，后排不继承电子");
     }
 
     private static void CheckViolet(CombatCatalog catalog)

@@ -17,6 +17,14 @@ internal static class NativeReplayPlanBuilder
     {
         var (source, start) = ReplayPlan.LoadFirstBattle(recording);
         if (start < 0) throw new InvalidDataException("录像缺少开场数据");
+        return BuildPlan(source, start, dataDirectory, mirror, cancellation);
+    }
+
+    internal static string BuildBattle(ReplayRecording.Battle battle, string dataDirectory, bool mirror, CancellationToken cancellation) =>
+        BuildPlan(ReplayPlan.LoadBattle(battle, cancellation), 0, dataDirectory, mirror, cancellation);
+
+    private static string BuildPlan(ReplayPlan source, int start, string dataDirectory, bool mirror, CancellationToken cancellation)
+    {
         source = source.WithPerspective(start, mirror);
         var opening = CombatCodec.DecodeStartResponse(source.Steps[start].Body);
         var catalog = CombatCatalog.Load(dataDirectory);

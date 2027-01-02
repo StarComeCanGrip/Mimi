@@ -115,6 +115,7 @@ public sealed partial class GameForm
 			LayoutQuickPrintButton();
 			LayoutTitleMusicControls();
 			if (_themeButton != null) _themeButton.Bounds = fwi77cqedO(GetThemeButtonBounds());
+			if (_aodenuoButton != null) _aodenuoButton.Bounds = fwi77cqedO(GetAodenuoButtonBounds());
 		}
 	}
 

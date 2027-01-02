@@ -56,6 +56,8 @@ internal sealed partial class BattleSimulation
             if(missed)return;
             int raw=sim.PowerRoll(user,target,skill);
             sim.ApplyPower(user,target,skill,raw);
+            // 恶豹的等额追加沿用全队减威后的数值，再独立结算固伤减免。
+            if(skill.Id is 3277 or 3278 or 3279)raw=sim.AfterTeamCover(target,raw);
             int follow=BattleDamageCalculator.FixedFromPower(raw,percent,cap);
             for(int i=0;i<count && !target.Died && !user.Died;i++) Fixed(follow);
         }
@@ -78,14 +80,15 @@ internal sealed partial class BattleSimulation
             state.RepeatId=(int)skill.Id;
             state.RepeatLeft=additionalTurns;
         }
-        internal bool Control(byte status=8)
+        internal bool Control(byte status=8,bool deepSleep=false)
         {
             if(status==13)return sim.Bind(target);
-            if(status==4 && sim.Element(target,6) || sim.RejectStatus(target,status))return false;
-            if(sim.TryTransferFallenAilment(target,status))return true;
+            deepSleep=status==1 && (deepSleep || HardControl.DeepSleepMove(skill));
+            if(sim.RejectStatus(target,status,deepSleep))return false;
+            if(sim.TryTransferFallenAilment(target,status,deepSleep))return true;
             if(status==2)sim.Fx(target).Paralyzed=true;
             else if(status is 7 or 11)sim.Fx(target).Confused=1;
-            else sim.Stop(target,status);
+            else sim.Stop(target,status,deepSleep);
             return true;
         }
     }

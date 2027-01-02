@@ -6834,163 +6834,6 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 			}
 		}
 
-		[StructLayout(LayoutKind.Auto)]
-		[CompilerGenerated]
-		private struct WarehouseStateMachine : IAsyncStateMachine
-		{
-			public int _003C_003E1__state;
-
-			public AsyncTaskMethodBuilder<ArchivePet[]> _003C_003Et__builder;
-
-			public OneHpRecoverySession _003C_003E4__this;
-
-			public CancellationToken ct;
-
-			private long _003CidleDeadline_003E5__2;
-
-			private ArchiveSnapshot _003Cprevious_003E5__3;
-
-			private long _003Ccycle_003E5__4;
-
-			private TaskAwaiter _003C_003Eu__1;
-
-			private long _003Cuntil_003E5__5;
-
-			private void MoveNext()
-			{
-				int num2 = _003C_003E1__state;
-				OneHpRecoverySession rk8R9UHT7Xp3nTWIyfFo = _003C_003E4__this;
-				ArchivePet[] result;
-				try
-				{
-					if (num2 != 0)
-					{
-						if (num2 != 1)
-						{
-							rk8R9UHT7Xp3nTWIyfFo.fkfHTn17mGX();
-							_003CidleDeadline_003E5__2 = Environment.TickCount64 + 3500;
-							goto IL_0048;
-						}
-						goto IL_017e;
-					}
-					TaskAwaiter awaiter = _003C_003Eu__1;
-					_003C_003Eu__1 = default(TaskAwaiter);
-					num2 = (_003C_003E1__state = -1);
-					goto IL_0092;
-					IL_017e:
-					try
-					{
-						if (num2 != 1)
-						{
-							ct.ThrowIfCancellationRequested();
-							rk8R9UHT7Xp3nTWIyfFo.fkfHTn17mGX();
-							if (!rk8R9UHT7Xp3nTWIyfFo.dsrHTXe636B.GetRoutineWatcher().KAJymsUXBRs(rk8R9UHT7Xp3nTWIyfFo.pRFHT2TefX8, rk8R9UHT7Xp3nTWIyfFo.RwTHThZlYC1.MAhC4fOL8n, out _003Ccycle_003E5__4))
-							{
-								throw new InvalidOperationException("仓库读取请求未发送，当前可能有其他仓库请求，请稍后重试");
-							}
-							_003Cuntil_003E5__5 = Environment.TickCount64 + 12000;
-							goto IL_0252;
-						}
-						awaiter = _003C_003Eu__1;
-						_003C_003Eu__1 = default(TaskAwaiter);
-						num2 = (_003C_003E1__state = -1);
-						goto IL_02af;
-						IL_0252:
-						if (Environment.TickCount64 >= _003Cuntil_003E5__5)
-						{
-							throw new InvalidOperationException("仓库普通/扩展列表未收齐，未按残缺列表取宠，请稍后重试");
-						}
-						ct.ThrowIfCancellationRequested();
-						rk8R9UHT7Xp3nTWIyfFo.fkfHTn17mGX();
-						ArchiveSnapshot archiveSnapshot = rk8R9UHT7Xp3nTWIyfFo.RwTHThZlYC1.MAhC4fOL8n.fEKypmi3xLG(rk8R9UHT7Xp3nTWIyfFo.pRFHT2TefX8).FirstOrDefault((ArchiveSnapshot s) => s.Kind == "warehouse");
-						if ((object)archiveSnapshot == null || !archiveSnapshot.Complete || (object)archiveSnapshot == _003Cprevious_003E5__3)
-						{
-							awaiter = Task.Delay(20, ct).GetAwaiter();
-							if (!awaiter.IsCompleted)
-							{
-								num2 = (_003C_003E1__state = 1);
-								_003C_003Eu__1 = awaiter;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-								return;
-							}
-							goto IL_02af;
-						}
-						result = archiveSnapshot.Pets.Where(delegate(ArchivePet p)
-						{
-							uint? instance = p.Instance;
-							return instance.HasValue && instance.GetValueOrDefault() != 0;
-						}).ToArray();
-						goto end_IL_017e;
-						IL_02af:
-						awaiter.GetResult();
-						goto IL_0252;
-						end_IL_017e:;
-					}
-					finally
-					{
-						if (num2 < 0 && _003Ccycle_003E5__4 != 0L)
-						{
-							rk8R9UHT7Xp3nTWIyfFo.RwTHThZlYC1.MAhC4fOL8n.i9AypINnZVt(rk8R9UHT7Xp3nTWIyfFo.pRFHT2TefX8, _003Ccycle_003E5__4, _003Cprevious_003E5__3);
-						}
-					}
-					goto end_IL_003f;
-					IL_0048:
-					if (!rk8R9UHT7Xp3nTWIyfFo.RwTHThZlYC1.MAhC4fOL8n.lQTypti3YPL(rk8R9UHT7Xp3nTWIyfFo.pRFHT2TefX8))
-					{
-						if (Environment.TickCount64 >= _003CidleDeadline_003E5__2)
-						{
-							throw new InvalidOperationException("仓库列表仍在读取或边界未确认，请关闭仓库后重试");
-						}
-						awaiter = Task.Delay(100, ct).GetAwaiter();
-						if (!awaiter.IsCompleted)
-						{
-							num2 = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = awaiter;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted(ref awaiter, ref this);
-							return;
-						}
-						goto IL_0092;
-					}
-					_003Cprevious_003E5__3 = rk8R9UHT7Xp3nTWIyfFo.RwTHThZlYC1.MAhC4fOL8n.fEKypmi3xLG(rk8R9UHT7Xp3nTWIyfFo.pRFHT2TefX8).FirstOrDefault((ArchiveSnapshot s) => s.Kind == "warehouse");
-					_003Ccycle_003E5__4 = 0L;
-					goto IL_017e;
-					IL_0092:
-					awaiter.GetResult();
-					rk8R9UHT7Xp3nTWIyfFo.fkfHTn17mGX();
-					goto IL_0048;
-					end_IL_003f:;
-				}
-				catch (Exception exception)
-				{
-					_003C_003E1__state = -2;
-					_003Cprevious_003E5__3 = null;
-					_003C_003Et__builder.SetException(exception);
-					return;
-				}
-				_003C_003E1__state = -2;
-				_003Cprevious_003E5__3 = null;
-				_003C_003Et__builder.SetResult(result);
-			}
-
-			void IAsyncStateMachine.MoveNext()
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-				this.MoveNext();
-			}
-
-			[DebuggerHidden]
-			private void SetStateMachine(IAsyncStateMachine stateMachine)
-			{
-				_003C_003Et__builder.SetStateMachine(stateMachine);
-			}
-
-			void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-			{
-				//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-				this.SetStateMachine(stateMachine);
-			}
-		}
-
 		[CompilerGenerated]
 		private GameForm RwTHThZlYC1;
 
@@ -7097,16 +6940,50 @@ num5 = Array.FindIndex(result, (TeamPet p) => OneHpPetKey.Of(p) == callbackState
 			return stateMachine._003C_003Et__builder.Task;
 		}
 
-		[AsyncStateMachine(typeof(WarehouseStateMachine))]
-		public Task<ArchivePet[]> ReadRoutineWarehouseAsync(CancellationToken P_0)
+		public async Task<ArchivePet[]> ReadRoutineWarehouseAsync(CancellationToken ct, bool reserveOnly = false)
 		{
-			WarehouseStateMachine stateMachine = default(WarehouseStateMachine);
-			stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder<ArchivePet[]>.Create();
-			stateMachine._003C_003E4__this = this;
-			stateMachine.ct = P_0;
-			stateMachine._003C_003E1__state = -1;
-			stateMachine._003C_003Et__builder.Start(ref stateMachine);
-			return stateMachine._003C_003Et__builder.Task;
+			var collector = RwTHThZlYC1.MAhC4fOL8n;
+			uint account = pRFHT2TefX8;
+			fkfHTn17mGX();
+			long idleDeadline = Environment.TickCount64 + 3500;
+			while (!collector.lQTypti3YPL(account))
+			{
+				if (Environment.TickCount64 >= idleDeadline)
+					throw new InvalidOperationException("仓库列表仍在读取，请关闭仓库后重试");
+				await Task.Delay(100, ct);
+				fkfHTn17mGX();
+			}
+			ArchiveSnapshot? Current() => collector.fEKypmi3xLG(account).FirstOrDefault(s => s.Kind == "warehouse");
+			var previous = Current();
+			long cycle = 0;
+			try
+			{
+				ct.ThrowIfCancellationRequested();
+				if (!dsrHTXe636B.GetRoutineWatcher().KAJymsUXBRs(account, collector, out cycle))
+					throw new InvalidOperationException("仓库读取请求未发送，请稍后重试");
+				long deadline = Environment.TickCount64 + 12000;
+				while (true)
+				{
+					ct.ThrowIfCancellationRequested();
+					fkfHTn17mGX();
+					if (Current() is { Complete: true } snapshot && !ReferenceEquals(previous, snapshot))
+						return snapshot.Pets.Where(p => p.Instance.GetValueOrDefault() != 0).ToArray();
+					if (reserveOnly && collector.OrdinaryReserves(account, cycle) is {} pets)
+					{
+						var candidates = pets.Where(p => p.Level >= 20 && p.Instance.GetValueOrDefault() != 0 &&
+							!yO8HTRcY2il.Contains(new OneHpPetKey((int)p.Species, p.Instance.Value))).ToArray();
+						if (candidates.Length > 0) return candidates;
+					}
+					if (Environment.TickCount64 >= deadline)
+						throw new InvalidOperationException("仓库未返回可用的完整列表，未取宠。请稍后重试");
+					await Task.Delay(20, ct);
+				}
+			}
+			finally
+			{
+				if (reserveOnly) collector.EndReserveRead(account, cycle, previous);
+				else collector.i9AypINnZVt(account, cycle, previous);
+			}
 		}
 
 		[AsyncStateMachine(typeof(SetAsyncStateMachine))]
@@ -18342,6 +18219,8 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 
 		public int species;
 
+		public uint catchTime;
+
 		public ushort skill;
 
 		public int slot;
@@ -18577,7 +18456,6 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 							_ = num2 - 1;
 							try
 							{
-								bool result;
 								switch (num2)
 								{
 								case 2:
@@ -18630,14 +18508,18 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 										goto IL_069d;
 									}
 									IL_0928:
-									result = awaiter.GetResult();
-									gameForm.SetStatus("战前微操" + (result ? $"：完成（ack={_003Cb_003E5__2.ActionAcks}）" : $"：失败 ack={_003Cb_003E5__2.ActionAcks} last={_003Cb_003E5__2.LastActionCode}"));
+									awaiter.GetResult();
 									goto end_IL_04e1;
 									IL_08c7:
 									awaiter2.GetResult();
 									goto IL_0536;
 									IL_0750:
 									awaiter2.GetResult();
+									if (!gameForm.HasMicroOperationTarget(_003Cb_003E5__2, slot, species, catchTime, skill))
+									{
+										gameForm.SetStatus("战前微操：所选宠物、技能或 PP 已变化，请刷新后重试");
+										break;
+									}
 									if (!_003CxikeliDance_003E5__3)
 									{
 										awaiter2 = gameForm.j3PaqkoaPy(803648u, 0, 0, 0).GetAwaiter();
@@ -18683,7 +18565,7 @@ RecoveryPolicy.HospitalStep hospitalStep = default;
 										gameForm.SetStatus("战前微操：" + GetRoutineStartFailureMessage(_003Cb_003E5__2));
 										break;
 									}
-									awaiter = gameForm.RunBattleActionStageAsync(slot, skill, rounds).GetAwaiter();
+									awaiter = gameForm.RunMicroActionStageAsync(_003Cb_003E5__2, slot, species, catchTime, skill, rounds).GetAwaiter();
 									if (awaiter.IsCompleted)
 									{
 										goto IL_0928;
@@ -28356,7 +28238,7 @@ bool flag = default;
 		int brandX = versionX + Measure(version, numberFont) + Scale(12);
 		DrawLabel(brand, titleFont, brandX, Scale(7), ClientSkinPalette.IsKobe ? ClientSkinPalette.Accent : frostSkin ? SkinArtworkCache.SjUyILSI3YO : ClientThemeManager.vE9yHfQ4kRh(Color.FromArgb(154, 154, 154)));
 
-		int toolbarLeft = GetThemeButtonBounds().Left;
+		int toolbarLeft = GetAodenuoButtonBounds().Left;
 		int rankX = brand.Length == 0 ? brandX : brandX + Measure(brand, titleFont) + Scale(18);
 		int rankRight = Scale(toolbarLeft - 6);
 		var rankBounds = new Rectangle(rankX, Scale(6), Math.Max(0, rankRight - rankX), Scale(18));
@@ -31040,13 +30922,14 @@ int num3 = default;
 	}
 
 	[AsyncStateMachine(typeof(RunMicroStateMachine))]
-	private Task V8X3vwUp78(int P_0, int P_1, ushort P_2, int P_3, bool P_4)
+	private Task V8X3vwUp78(int P_0, int P_1, uint catchTime, ushort P_2, int P_3, bool P_4)
 	{
 		RunMicroStateMachine stateMachine = default(RunMicroStateMachine);
 		stateMachine._003C_003Et__builder = AsyncTaskMethodBuilder.Create();
 		stateMachine._003C_003E4__this = this;
 		stateMachine.slot = P_0;
 		stateMachine.species = P_1;
+		stateMachine.catchTime = catchTime;
 		stateMachine.skill = P_2;
 		stateMachine.rounds = P_3;
 		stateMachine.cancelBloodline = P_4;
@@ -39072,7 +38955,7 @@ int num3 = default;
 			SetStatus($"回放助手：快进到第 {P_0} 回合");
 		};
 		_recordingPanel.ImportRequested += ckhW2vVwEn;
-		_recordingPanel.ExportRequested += oxrW94Xs0x;
+		_recordingPanel.ExportRequested += file => ObserveUiTask(ExportReplayDataAsync(file));
 		_recordingPanel.ExportVideoRequested += (file, mirror) => ObserveUiTask(ExportReplayVideoAsync(file, mirror));
 		_recordingPanel.DeleteRequested += delegate(string P_0)
 		{
@@ -39291,7 +39174,7 @@ int num3 = default;
 		_replayReport?.Close();
 		_preferredReplayFile = null;
 		_recordingPanel?.SetFiles(Array.Empty<(string, string)>());
-		_recordingPanel?.SetStatus((P_0 == 0) ? "请先登录游戏账号。" : "选择一份录像，再点「开始回放」。");
+		_recordingPanel?.SetStatus((P_0 == 0) ? "请先登录游戏账号。" : "选择录像后可回放或导出。多局录像会列出对局供选择。");
 		BattleRecordingPanel? go2XdBhWv = _recordingPanel;
 		if (go2XdBhWv == null)
 		{
@@ -39335,7 +39218,7 @@ int num3 = default;
 
 	private bool IsSelectedReplayCurrent(string P_0)
 	{
-		if (_replayLibraryAccount != 0 && _replayLibraryAccount == GetCurrentReplayAccount())
+		if (_replayLibraryAccount != 0 && _replayLibraryAccount == GetCurrentReplayAccount() && RecordingStorage.SameFolder(_replayRoot, BattleRecorder.RootDir))
 		{
 			return StringComparer.OrdinalIgnoreCase.Equals(P_0, _recordingPanel?.SelectedFile);
 		}
@@ -39488,42 +39371,6 @@ int num3 = default;
 			}
 		}
 	}
-
-	private void oxrW94Xs0x(string P_0)
-	{
-		if (!IsSelectedReplayCurrent(P_0))
-		{
-			return;
-		}
-		using SaveFileDialog saveFileDialog = new SaveFileDialog
-		{
-			Title = "导出回放",
-			Filter = "奶龙对局录制 (*.jsonl)|*.jsonl",
-			FileName = Path.GetFileName(P_0),
-			DefaultExt = "jsonl",
-			RestoreDirectory = true,
-			ClientGuid = new Guid("ce5e4004-f13d-4c44-a264-42fc39ee975e")
-		};
-		if (saveFileDialog.ShowDialog(this) != DialogResult.OK || !IsSelectedReplayCurrent(P_0))
-		{
-			return;
-		}
-		if (!ReplayAccountStorage.IsExportOutsideRoot(saveFileDialog.FileName, ".jsonl", z61Ur9m9Gh()))
-		{
-			SetStatus("回放助手：请在录屏文件夹以外的位置保存 JSONL 回放。");
-			return;
-		}
-		try
-		{
-			File.Copy(P_0, saveFileDialog.FileName, overwrite: true);
-			SetStatus("回放助手：已导出到 " + saveFileDialog.FileName);
-		}
-		catch (Exception ex)
-		{
-			SetStatus("回放助手：导出失败（" + ex.Message + "）");
-		}
-	}
-
 
 	private async Task<bool> RepairStaleResourceHostsAsync()
 	{

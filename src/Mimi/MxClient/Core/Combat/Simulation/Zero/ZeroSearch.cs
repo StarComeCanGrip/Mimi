@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -22,8 +23,10 @@ internal readonly record struct BattleWinEstimate(double Probability, bool Uncer
 internal partial class ZeroSearch(CombatCatalog source)
 {
     protected readonly CombatCatalog catalog=source;
-    internal static string LiveModelName=>"灿灿号 · "+SelectedModel.Name;
+    internal static string LiveModelName=>SelectedModel.DisplayName;
     internal const int DefaultVisits=4096;
+    internal const int FastVisits=128;
+    internal static bool FastEnabled=>Environment.GetEnvironmentVariable("MIMI_ZERO_SEARCH")!="classic";
 
     protected static (int[], Network, bool) LoadLiveModel()
     {
@@ -38,21 +41,58 @@ internal partial class ZeroSearch(CombatCatalog source)
         return (keys,new Network(Resource("net"),keys,width),panels);
     }
 
-    internal (int Move,string Reason) Recommend(BattleSimulation actual,int[] legal,CancellationToken token)
+    internal const int DecisionBudgetMs=8000;
+    internal (int Move,string Reason,int Visits) Recommend(BattleSimulation actual,int[] legal,CancellationToken token,
+        long? openedAtMs=null,bool reviewEnabled=true)
     {
+        var clock=Stopwatch.StartNew();
+        long elapsed=openedAtMs.HasValue?Math.Max(0,Environment.TickCount64-openedAtMs.Value):0;
+        int budget=(int)Math.Max(0,DecisionBudgetMs-elapsed);
         var model=SelectedModel;
         var (keys,net,panels)=model.Data;
         Vocabulary(keys,panels);
         var state=actual.State;
+        bool unseen=OutsideVocabulary(state);
+        bool fast=reviewEnabled && FastEnabled;
+        // With no reserves the game can end within a short rollout. Reserve
+        // part of the same budget to check actual outcomes beyond the tree.
+        bool endgame=state.MySpirits.Count(p=>!p.Died)==1 && state.RivalSpirits.Count(p=>!p.Died)==1;
+        var tree=!fast && reviewEnabled && legal.Length>1 && !unseen && !actual.Unresolved && !actual.AppliedPartial &&
+            actual.PartialMoves.Length==0 ? new AdaptiveTree(DefaultVisits,factor:endgame?2:AdaptiveTree.MaxFactor) : null;
         // The simulation restores previous events. Its future draws start at zero in each fresh frame.
-        var root=Search(new Frame(this,state),actual,0,legal,net,DefaultVisits,
-            new Random(unchecked((int)state.Round*7919)),cancellation:token,allowUnknown:true);
-        int move=Choose(root.A);
+        var root=Search(new Frame(this,state),actual,0,legal,net,fast?FastVisits:DefaultVisits,
+            new Random(unchecked((int)state.Round*7919)),clock,budget,cancellation:token,allowUnknown:true,adaptive:tree);
+        int move=tree is {CompletedVisits:>0} ? tree.Committed : Choose(root.A);
+        string review=tree!=null && root.Visits>DefaultVisits ?
+            $" · 自适应搜索最深 {tree.Deepest} 步 · 采用 {tree.CompletedVisits} 次时的 {TwoPlyBattleSearch.Name(move,state,true,catalog)}" : "";
+        if(fast && root.Visits==FastVisits && root.A.Length>1 && clock.ElapsedMilliseconds<budget &&
+           !actual.Unresolved && !actual.AppliedPartial)
+        {
+            try
+            {
+                var plan=FastReview(actual,root,net,token,clock,budget,out var steps,out _);
+                if(plan.Complete && clock.ElapsedMilliseconds<budget)
+                {
+                    move=plan.Decide();
+                    review=$" · 并行续推最深 {steps.Max()} 步，选 {TwoPlyBattleSearch.Name(move,state,true,catalog)} · 原搜索";
+                }
+                else review=" · 续推未完成，沿用原搜索";
+            }
+            catch(AggregateException ex) when(ex.Flatten().InnerExceptions.All(e=>e is InvalidDataException))
+            {
+                review=" · 续推结算不完整，沿用原搜索";
+            }
+        }
+        if(endgame && tree!=null && tree.CompletedVisits==root.Visits && clock.ElapsedMilliseconds<budget)
+        {
+            move=ReviewDecision(actual,root,net,token,clock,budget,out string verification);
+            review+=verification;
+        }
+        token.ThrowIfCancellationRequested();
         string top=string.Join(" / ",root.A.OrderByDescending(a=>a.Visits).Take(3)
             .Select(a=>$"{TwoPlyBattleSearch.Name(a.Move,state,true,catalog)} {a.Visits}"));
-        bool unseen=OutsideVocabulary(state);
-        return (move,$"灿灿号 · {model.Name} · {root.Visits} 次搜索 · {top}"+(unseen?" · 含训练外宠物或技能":"")+
-            (root.LimitedVisits>0?$" · {root.LimitedVisits} 次在未定技能处停止展开":""));
+        return (move,$"{model.DisplayName} · {root.Visits} 次搜索{review} · {top}"+(unseen?" · 含训练外宠物或技能":"")+
+            (root.LimitedVisits>0?$" · {root.LimitedVisits} 次在未定技能处停止展开":""),root.Visits);
     }
 
     private bool OutsideVocabulary(BattleState state)=>state.MySpirits.Concat(state.RivalSpirits).Any(p=>!p.Died &&
@@ -68,6 +108,7 @@ internal partial class ZeroSearch(CombatCatalog source)
         {
             if(pet.Died)continue;
             if(pet.Id==0 || pet.MaxHp==0 || !pet.SkillIds.Any(id=>id!=0))return null;
+            if(pet.Level==0)estimated=true;
             for(int i=0;i<4;i++)
                 if(pet.SkillIds[i]!=0 && pet.KnownPpAt(i)==null)estimated=true;
         }
@@ -92,16 +133,9 @@ internal partial class ZeroSearch(CombatCatalog source)
     protected BattleSimulation Create(BattleState state,SimLine scenario)
     {
         var sim=new BattleSimulation(catalog,state,scenario);
-        foreach(var p in sim.State.MySpirits.Concat(sim.State.RivalSpirits).Where(p=>!p.Died))
-        for(int i=0;i<4;i++)
-            if(p.SkillIds[i]!=0 && p.KnownPpAt(i)==null)
-                p.SetKnownPp(i,p.DisplayPpAt(i)??(byte)Math.Clamp(catalog.Skill(p.SkillIds[i])?.PpMax??1,1,255));
+        sim.FillUnknownPp();
         return sim;
     }
-    protected static bool Done(BattleState s,out int score)
-    {
-        bool a=s.MySpirits.Exists(p=>!p.Died),b=s.RivalSpirits.Exists(p=>!p.Died);
-        score=(a?1:0)-(b?1:0);
-        return !(a&&b);
-    }
+    protected const int LadderRounds=BattleResultRules.RoundLimit, LadderSteps=LadderRounds+40;
+    protected static bool Done(BattleState s,out int score)=>BattleResultRules.Resolve(s,out score,out _);
 }

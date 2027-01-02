@@ -60,7 +60,7 @@ public sealed record OwnBattlePanelEvidence(ushort Attack, uint CatchTime, long 
         return changed;
     }
 
-    private static TeamPet? MatchTeamPet(SpiritState pet, IReadOnlyList<TeamPet> team)
+    internal static TeamPet? MatchTeamPet(SpiritState pet, IReadOnlyList<TeamPet> team)
     {
         if (pet.Index is < 1 or > 6 || pet.Level == 0)
             return null;

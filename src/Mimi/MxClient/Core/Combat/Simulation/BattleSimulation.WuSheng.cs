@@ -8,12 +8,19 @@ internal sealed partial class BattleSimulation
     private struct WuState
     {
         internal bool Marked, Survived, SavedThisCast, CastingPower, MarkedPower, Expelled;
-        internal bool ActionProgress, WeakProgress, ResistProgress, StartGlow, Dodge;
+        internal bool ActionProgress, WeakProgress, ResistProgress, DelayedResist, StartGlow, Dodge;
         internal int Layers, Uses, RecordedElement, GlowLeft, EnemySegments, BonusPower, CastBonus;
-        internal uint ProtectThrough, ImmuneRound, HealThrough, CriticalRound, RecordRound, LockRound;
+        internal bool NextPowerCritical, RenewedMark;
+        internal uint ProtectThrough, ImmuneRound, HealThrough, RecordRound, LockRound;
     }
 
     private uint WuRound => State.Round + 1;
+
+    private static WuState AfterWuExit(WuState previous) => new()
+    {
+        Marked = previous.Marked, Survived = previous.Survived,
+        RecordedElement = previous.RecordedElement
+    };
 
     internal (float, float) WuFeatures(SpiritState p, SpiritState t) =>
         (Fx(p).Wu.Layers / 4f, Fx(t).Wu.Marked ? 1f : 0f);
@@ -27,32 +34,118 @@ internal sealed partial class BattleSimulation
             foreach (var pet in team)
             {
                 ref var wu = ref Fx(pet).Wu;
-                wu.Marked = pet.WuShengMarked;
+                wu.Marked |= pet.WuShengMarked;
                 if (pet.Id != 3316) continue;
-                wu.Survived = opponents.Any(q => q.WuShengSurvivalSourceIndex == pet.Index);
-                wu.Layers = Math.Clamp(pet.ZhanYe, 0, 4);
-                wu.ActionProgress = pet.ZhanActionProgressStates == 2;
-                wu.WeakProgress = pet.ZhanWeakProgressStates == 2;
-                wu.ResistProgress = pet.ZhanResistProgressStates == 2;
+                wu.Survived |= opponents.Any(q => q.WuShengSurvivalSourceIndex == pet.Index);
+                if (Carries(pet,3694) && (pet.ZhanYeStates != 0 || pet.ZhanYe != 0))
+                {
+                    wu.Layers = Math.Clamp(pet.ZhanYe, 0, 4);
+                    wu.ActionProgress = pet.ZhanActionProgressStates == 2;
+                    wu.WeakProgress = pet.ZhanWeakProgressStates == 2;
+                    wu.ResistProgress = pet.ZhanResistProgressStates == 2;
+                }
                 var guard = pet.Guards.FirstOrDefault(g => g.SkillId == 3694 && g.Active && !g.CountdownUnknown);
                 if (guard != null && guard.Turns > 0) wu.ProtectThrough = State.Round + (uint)guard.Turns;
             }
         }
     }
 
-    private bool WuExpulsionImmune(SpiritState pet) => Fx(pet).Wu.ProtectThrough >= WuRound;
+    // Rebuild counters from already settled events so an old replay does not
+    // start each turn at zero layers. HP and PP still come from the snapshot.
+    private void RestoreWu(SimEvent e, SimEvent? history)
+    {
+        var actor = BattleState.Find(Team(e.Mine), e.Actor);
+        var target = BattleState.Find(Team(!e.Mine), e.Target);
+        if (actor == null || target == null) return;
+        ref var wu = ref Fx(actor).Wu;
+        ref var defender = ref Fx(target).Wu;
+        if (e.Move < 0)
+        {
+            if (Talent(target, 108) && e.EntryRound == null) wu.Marked = true;
+            if (actor.Id == 3316) wu = AfterWuExit(wu);
+            if (target.Id == 3316 && e.ForcedExit && e.EarlierOpponentCast()?.Move == 3697)
+                defender.Expelled = true;
+            // 选宠补位也是一次主动登场。EntryRound 只用于区分发生在哪个回合。
+            if (!e.ForcedExit && BattleState.Find(Team(e.Mine), -e.Move) is {} next)
+                WuAction(next);
+            return;
+        }
+        if (actor.Id != 3316 && target.Id != 3316 || e.Move == 0) return;
+        var skill = WuOpponentSkill(e.Move);
+        if (!e.Missed && actor.Id == 3316 && !e.Follow)
+        {
+            if (WuPowerSkill(skill))
+            {
+                wu.NextPowerCritical = false;
+                // 本次消耗的是出手前的魔障，威光赫奕在本次新赋予的魔障要保留。
+                if (Talent(actor,108)) defender.Marked = false;
+            }
+            switch (e.Move)
+            {
+                case 3694:
+                    wu.ProtectThrough = e.Round + 5;
+                    break;
+                case 3697:
+                    wu.HealThrough = e.Round + 2;
+                    if (e.OpponentCast(history) is {} recordedCast &&
+                        WuRecordableElement(WuOpponentSkill(recordedCast.Move)) is > 0 and var element)
+                        wu.RecordedElement = element;
+                    if (e.EarlierOpponentCast() is {} opening)
+                    {
+                        if (WuPowerSkill(WuOpponentSkill(opening.Move))) wu.NextPowerCritical = true;
+                        else if (WuOpponentSkill(opening.Move)?.DamageType == 3 && wu.Layers > 0) wu.Layers--;
+                    }
+                    break;
+                case 3696:
+                    wu.Uses++;
+                    break;
+                case 3695 when wu.Layers == 4 && e.OpponentCast(history) is {} reply &&
+                    WuPowerSkill(WuOpponentSkill(reply.Move)):
+                    wu.Layers = 0;
+                    defender.Marked = true;
+                    break;
+                case 3698 when e.WuThunderExecuted:
+                    wu.Layers = 2;
+                    break;
+            }
+        }
+        if (!e.Follow && !e.Missed && WuPowerSkill(skill) && (e.DirectHit > 0 || e.TargetLoss > 0 || e.TargetDamageHits > 0))
+        {
+            int relation = BattleMatchup.Relation(skill!.Property, catalog.Spirit(target.Id), e.FieldBefore, false);
+            if (e.Move == 3696 && wu.Layers >= 2) relation = Math.Max(0, relation);
+            // The old aggregate counts include fixed hits. One observed power
+            // cast is evidence for one hit unless its segments are classified.
+            if (relation > 0) WuProgress(target, ref defender.WeakProgress);
+            if (relation < 0) WuProgress(actor, ref wu.ResistProgress);
+        }
+        if (e.WuSurvivalObserved && Talent(target, 108) && !defender.Survived)
+        {
+            defender.Survived = true;
+            wu.Marked = true;
+        }
+        if (!e.Follow) WuAction(actor);
+    }
+
+    private bool WuExpulsionImmune(SpiritState pet) => Fx(pet).Wu.ProtectThrough >= WuRound || Has(pet,3694);
 
     private bool WuSuppressChanceCritical() =>
         !Mine.Died && WuExpulsionImmune(Mine) || !Rival.Died && WuExpulsionImmune(Rival);
 
+    private bool WuAbnormalImmune(SpiritState pet) =>
+        Fx(pet).Wu.ImmuneRound == WuRound || WuExpulsionImmune(pet);
+
     private bool WuStatusImmune(SpiritState pet, byte status) =>
-        pet.Id == 3316 && status == 8 || Fx(pet).Wu.ImmuneRound == WuRound || WuExpulsionImmune(pet);
+        status == 8 && Carries(pet,3694) || WuAbnormalImmune(pet);
 
     private bool WillWuDodge(SpiritState pet) => Fx(pet).Wu.Dodge;
 
-    private int WuInitiative(SpiritState pet, SpiritState target, int skill, int priority) =>
-        Talent(pet,108) && skill > 0 && !Fx(pet).Duel.Repeat && Fx(target).Wu.Marked
-            ? Math.Min(15, priority + (skill == 3695 ? 3 : 2)) : priority;
+    private int WuInitiative(SpiritState pet, SpiritState target, int skill, int priority)
+    {
+        if (skill <= 0 || Fx(pet).Duel.Repeat || !Fx(target).Wu.Marked) return priority;
+        // 威光赫奕自带的 +1 与诸武空相的 +2 分开计算。
+        int bonus = (Talent(pet,108) ? 2 : 0) + (skill == 3695 ? 1 : 0);
+        return bonus == 0 ? priority : Math.Min(15, priority + bonus);
+    }
 
     private void WuSwitch(SpiritState old, SpiritState next, SpiritState foe, bool voluntary)
     {
@@ -60,8 +153,9 @@ internal sealed partial class BattleSimulation
         if (old.Id == 3316 && Fx(foe).Wu.LockRound == WuRound) Fx(foe).Wu.LockRound = uint.MaxValue;
         ref var wu = ref Fx(old).Wu;
         if (wu.LockRound != 0 && old.StageLockTurns == byte.MaxValue) old.StageLockTurns = 0;
-        wu = new WuState { Marked = wu.Marked, Survived = wu.Survived };
-        if (Fx(next).Wu.Marked) WuLowerDefense(next);
+        wu = AfterWuExit(wu);
+        if (Fx(next).Wu.Marked && next.StageLockTurns == 0)
+            next.Stages[1] = Math.Max(-6, next.Stages[1] - 1);
         if (voluntary) WuAction(next);
     }
 
@@ -87,13 +181,29 @@ internal sealed partial class BattleSimulation
     private int WuMitigate(SpiritState target, SpiritState source, int amount, bool power)
     {
         int layers = Fx(target).Wu.Layers;
-        if (power && layers > 0) return Math.Max(1, amount * (100 - Math.Min(40, 25 + 5 * layers)) / 100);
+        if (power && Carries(target,3694))
+        {
+            // 待复核，203905-battle-0b0979：瑶鹿后手极横四海，魔攻+1、未暴击。
+            // R28 迷雾余1，涤尘回血321且化境未覆盖，推算斩业1层，固伤33吻合，
+            // 威力实扣319，模拟389～486。R30 化境余6，推算受击前2层，实扣272在271～338内。
+            // 下次同对位对照场地、受击前层数、魔防和各伤害段，暂不据单场追加减伤。
+            int percent = Math.Min(40, 25 + 5 * layers);
+            int reduced = Math.Max(1, amount * (100 - percent) / 100);
+            log?.Add($"斩业{layers}层，威力减伤{percent}%（{amount}→{reduced}）");
+            return reduced;
+        }
         if (!power && WuExpulsionImmune(target))
-            return Math.Max(1, amount - 50 - 10 * Team(source == Mine).Count(p => Fx(p).Wu.Marked));
+            return Math.Max(1, amount - 60 - 10 * Team(source == Mine).Count(p => Fx(p).Wu.Marked));
         return amount;
     }
 
     private bool WuDamageBlocked(SpiritState target) => Fx(target).Wu.SavedThisCast;
+
+    // 诸武空相只挡同一技能剩余的伤害段。独立带出的技能重新开始判定。
+    private void EndWuDamageSequence(SpiritState p, SpiritState t)
+    {
+        Fx(p).Wu.SavedThisCast = Fx(t).Wu.SavedThisCast = false;
+    }
 
     private bool WuSave(SpiritState target, SpiritState source)
     {
@@ -104,14 +214,23 @@ internal sealed partial class BattleSimulation
         return true;
     }
 
-    private void WuReceived(SpiritState target, SpiritState source, bool power, int relation, int amount, bool self)
+    private void WuReceived(SpiritState target, SpiritState source, int powerSkill, int relation, int amount, bool self)
     {
         if (self || amount <= 0) return;
         ref var wu = ref Fx(target).Wu;
         if (wu.StartGlow) wu.EnemySegments++;
-        if (!power) return;
+        ref var cast = ref Fx(source);
+        if (powerSkill == 0 || cast.LastActiveRound != WuRound || cast.LastActive != powerSkill ||
+            cast.Ladder.Visit.Follow || cast.Duel.Repeat) return;
         if (relation > 0) WuProgress(target, ref wu.WeakProgress);
-        if (relation < 0) WuProgress(source, ref Fx(source).Wu.ResistProgress);
+        if (relation < 0)
+        {
+            ref var attacker = ref Fx(source).Wu;
+            // 先按出招前的斩业判定威光／一默，再累加这次威力被抵抗的进度。
+            if (attacker.CastingPower && Fx(source).LastSkill is 3695 or 3698)
+                attacker.DelayedResist = true;
+            else WuProgress(source, ref attacker.ResistProgress);
+        }
     }
 
     private static bool WuPowerSkill(CombatSkill? move) => move?.DamageType is 1 or 2;
@@ -120,7 +239,8 @@ internal sealed partial class BattleSimulation
 
     private HitRule WuAccuracy(SpiritState p, SpiritState t, CombatSkill move, int enemy, bool active, HitRule rule)
     {
-        if (active && Talent(p,108) && Fx(t).Wu.Marked && WuPowerSkill(move)) return HitRule.Guaranteed;
+        if (active && WuPowerSkill(move) && (Fx(p).Wu.NextPowerCritical ||
+            Talent(p,108) && Fx(t).Wu.Marked)) return HitRule.Guaranteed;
         return move.Id switch
         {
             3194 or 3694 or 3697 or 3698 => HitRule.Guaranteed,
@@ -130,7 +250,7 @@ internal sealed partial class BattleSimulation
         };
     }
 
-    private void BeginWuCast(SpiritState p, SpiritState t, CombatSkill move, int enemy, bool active, bool miss)
+    private void BeginWuCast(SpiritState p, SpiritState t, CombatSkill move, bool active, bool miss)
     {
         ref var wu = ref Fx(p).Wu;
         if (!active || p.Id!=3316) return;
@@ -138,33 +258,46 @@ internal sealed partial class BattleSimulation
         bool marked = Talent(p,108) && Fx(t).Wu.Marked;
         if (marked) wu.ImmuneRound = WuRound;
         wu.MarkedPower = wu.CastingPower && marked && !miss;
-        if (wu.MarkedPower || wu.CastingPower && wu.CriticalRound == WuRound) Fx(p).Critical = true;
+        if (wu.CastingPower)
+        {
+            if (wu.MarkedPower || wu.NextPowerCritical) Fx(p).Critical = true;
+            wu.NextPowerCritical = false;
+        }
         wu.CastBonus = wu.BonusPower;
         wu.BonusPower = 0;
         if (move.Id == 3695) wu.GlowLeft = 0;
     }
 
-    private void FinishWuCast(SpiritState p, SpiritState t, CombatSkill move, int enemy, bool active, bool miss)
+    private void FinishWuCast(SpiritState p, SpiritState t)
     {
         ref var wu = ref Fx(p).Wu;
         if (wu.MarkedPower)
         {
             OtherPp(t, 0, -2);
-            OtherPp(p, (int)move.Id, 1);
-            Fx(t).Wu.Marked = false;
+            OtherPp(p, 0, 1);
+            Fx(t).Wu.Marked = wu.RenewedMark;
         }
-        wu.MarkedPower = wu.CastingPower = false;
+        wu.RenewedMark = wu.MarkedPower = wu.CastingPower = false;
         wu.CastBonus = 0;
-        wu.SavedThisCast = Fx(t).Wu.SavedThisCast = false;
+        EndWuDamageSequence(p, t);
+        if (wu.DelayedResist)
+        {
+            wu.DelayedResist = false;
+            WuProgress(p, ref wu.ResistProgress);
+        }
     }
+
+    // 203905 R29 般若固伤45、回血74，R31/33 一默如雷188/81。
+    // 暂按武圣读取鹿的灵气标记作盾值，普通护盾仍独立结算，不推广到其他宠物的破盾判定。
+    private static int WuTargetShield(SpiritState t) => t.AbsorbingShield + (t.AuraHundreds ?? 0);
 
     private void WuPower(SpiritState p, SpiritState t, CombatSkill move, ref int bonus, ref int offense, ref double rate)
     {
         ref var wu = ref Fx(p).Wu;
         if (!wu.CastingPower || Fx(p).LastSkill != move.Id) return;
         bonus += 15 * wu.Layers + wu.CastBonus;
-        if (WuExpulsionImmune(p) && t.Shield > 0) offense = 1;
-        if (wu.MarkedPower) rate *= 1.2;
+        if (move.DamageType == 1 && WuExpulsionImmune(p) && WuTargetShield(t) > 0) offense = 1;
+        if (wu.MarkedPower) rate *= (120 + 5 * wu.Layers) / 100d;
     }
 
     private int WuRelation(SpiritState p, CombatSkill move, int relation) =>
@@ -172,7 +305,8 @@ internal sealed partial class BattleSimulation
 
     private void WuAttackHeal(SpiritState p, int hit)
     {
-        if (Fx(p).Wu.HealThrough >= WuRound) Heal(p, Math.Min(120, 40 + hit * 30 / 100));
+        if (Fx(p).Wu.CastingPower && Fx(p).Wu.HealThrough >= WuRound)
+            Heal(p, Math.Min(120, 40 + hit / 4));
     }
 
     private void ResolveWuMove(SpiritState p, SpiritState t, CombatSkill move, int enemy, bool first, bool miss)
@@ -187,11 +321,12 @@ internal sealed partial class BattleSimulation
                 Cleanse(p);
                 Heal(p, p.MaxHp / 2);
                 Guard(p, 3694, 6, false);
+                p.ImmuneExpel=true;
                 Summon(11, 6);
                 wu.ProtectThrough = WuRound + 5;
                 break;
             case 3697:
-                int fixedHit = Math.Min(150, (Stat(p, 0) * 15 + t.Shield * 30) / 100);
+                int fixedHit = Math.Min(150, (Fx(p).Panel[0] * 15 + WuTargetShield(t) * 30) / 100);
                 cast.Fixed(fixedHit);
                 Heal(p, fixedHit);
                 wu.HealThrough = WuRound + 2;
@@ -210,8 +345,9 @@ internal sealed partial class BattleSimulation
                 if (!first && Fx(t).LastActiveRound == WuRound)
                 {
                     WuRecordElement(p, t, move, Fx(t).LastActive);
-                    if (WuPowerSkill(WuOpponentSkill(enemy))) wu.CriticalRound = WuRound + 1;
-                    else if (WuOpponentSkill(enemy)?.DamageType == 3 && wu.Layers > 0)
+                    var reply = WuOpponentSkill(Fx(t).LastActive);
+                    if (WuPowerSkill(reply)) wu.NextPowerCritical = true;
+                    else if (reply?.DamageType == 3 && wu.Layers > 0)
                     {
                         wu.Layers--;
                         int slot = Enumerable.Range(0, t.SkillIds.Length)
@@ -236,13 +372,16 @@ internal sealed partial class BattleSimulation
                 break;
             case 3698:
                 int result = cast.Hit(Math.Min(130, 30 * opponents.Count(q => q != t && Fx(q).Wu.Marked)));
-                cast.Delete(Empty(p) > 0 || Empty(t) > 0 ? 2 : 1);
+                cast.Delete(Empty(p) > 0 ? 2 : 1);
                 cast.Control(8);
                 cast.Refund();
-                int relation = BattleMatchup.Relation(wu.RecordedElement, catalog.Spirit(t.Id), Field, false);
-                if (BattleDamageCalculator.Power(p.Level, 120, Stat(p, 0), Stat(t, 1),
-                    p.Stages[0], t.Stages[1], Math.Pow(2, relation)) is {} range)
-                    cast.Fixed(Math.Min(200, BattleDamageCalculator.ResolvePower(range, DamageRoll(p), false, 100)));
+                if (wu.RecordedElement != 0)
+                {
+                    int relation = BattleMatchup.Relation(wu.RecordedElement, catalog.Spirit(t.Id), Field, false);
+                    if (BattleDamageCalculator.Power(p.Level, 120, Stat(p, 0), Stat(t, 1),
+                        p.Stages[0], t.Stages[1], BattleMatchup.DamageMultiplier(relation)) is {} range)
+                        cast.Fixed(Math.Min(200, BattleDamageCalculator.ResolvePower(range, DamageRoll(p), false, 100)));
+                }
                 if (wu.Layers == 4)
                 {
                     if (Empty(t) < 2) Shield(t, 30, ShieldMode.Stack);
@@ -262,6 +401,7 @@ internal sealed partial class BattleSimulation
                 {
                     wu.Layers = 0;
                     Heal(p, 80);
+                    wu.RenewedMark = true;
                     Fx(t).Wu.Marked = true;
                 }
                 if (!same) Slot(t, enemy, -2);
@@ -286,13 +426,15 @@ internal sealed partial class BattleSimulation
         }
     }
 
+    private static int WuRecordableElement(CombatSkill? skill) =>
+        skill?.Property is 10 or 11 or 19 or 20 or 21 ? skill.Property : 0;
+
     private void WuRecordElement(SpiritState p, SpiritState t, CombatSkill move, int enemy)
     {
         ref var wu = ref Fx(p).Wu;
         wu.RecordRound = 0;
-        if (WuOpponentSkill(enemy)?.Property is not (10 or 11 or 19 or 20 or 21) ||
-            WuOpponentSkill(enemy) is not {} observed) return;
-        int element = observed.Property;
+        int element = WuRecordableElement(WuOpponentSkill(enemy));
+        if (element == 0) return;
         wu.RecordedElement = element;
         int matching = t.SkillIds.Count(id => catalog.Skill(id)?.Property == element);
         new MoveEffects(this, p, t, move, false).Fixed(50 * matching);
@@ -326,7 +468,7 @@ internal sealed partial class BattleSimulation
         if (WuOpponentSkill(active)?.DamageType == 3) wu.Dodge = true;
         bool previousCritical = Fx(p).Critical;
         Fx(p).Critical = false;
-        WuAttackHeal(p, Power(p, t, move, power ? Math.Min(70, (p.MaxHp - p.Hp) * 15 / 100) : 0));
+        Power(p, t, move, power ? Math.Min(70, (p.MaxHp - p.Hp) * 15 / 100) : 0);
         Fx(p).Critical = previousCritical;
         Fx(t).Wu.SavedThisCast = false;
     }

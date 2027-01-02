@@ -15,6 +15,17 @@ internal static class MilkAndTorrentChecks
         }
         var maze=Game([panda],[idle],14,s=>s.MyActive!.GetOrCreateGuard(3910).SetDuration(1));
         check(maze.Play(1097,1097).Mine.Hp[0]==480,"魔能初现末回合仍减免迷宫固伤60点");
+        var ending=Game([panda],[idle],setup:s=>{
+            s.Round=2;
+            s.MyActive!.GetOrCreateGuard(3910).SetDuration(1);
+            SimEvent.Append(s,true,1,3911,target:1,round:1);
+            SimEvent.Append(s,true,1,1097,target:1,round:2);
+            SimEvent.Append(s,true,1,3911,target:1,round:2,follow:true);
+        });
+        ending.Play(3912,1097);
+        check(ending.State.MyActive is {Demon:1,ImmuneDebuff:true} &&
+            !ending.State.MyActive.Guards.Any(g=>g.SkillId==3910 && g.Active),
+            "204024 R29 湮沦末段获得魔能，防控结束不清被动免负");
         var start=Game([milk,idle with{Hp=1000}],[idle]);
         check(start.State.MyActive is {Shield:200,ImmuneStatus:32768},"柴可半血以下登场盾及异常免疫");
         var half=Game([milk with{Hp=200,MaxHp=400}],[idle]);
@@ -119,6 +130,10 @@ internal static class MilkAndTorrentChecks
         var normal=high.Play(3911,1097);
         check(normal.Rival.Hp[0]==1520 && normal.Rival.Pp[1]==25 && normal.Mine.Pp[1]==1,
             "高于半血回复消耗的一半，不删回PP");
+        check(normal.Mine.Hp[1]==1960,"220719 R4 湮沦首用不回补满血邻位刚付出的40");
+        var mixed=Game([idle,panda,idle with {Hp=1000,MaxHp=2000}],[idle],setup:s=>s.MyActiveIndex=2);
+        check(mixed.Play(3911,1097).Mine.Hp.SequenceEqual([1960,500,2000]),
+            "湮沦按左右队友各自的出招前精力决定首用回复");
         var party=Game([panda with{Pp=null},idle with{Hp=1000}],[idle with{Species=3407}],24,s=>{
             s.MyActive!.PandoraShadowUnlocked=true;
             s.MyActive.Demon=4;
@@ -148,6 +163,21 @@ internal static class MilkAndTorrentChecks
         }).Play(3912,1097);
         check(reset.Rival.Stages[0]==0 && reset.Rival.Stages[1]==1 && reset.Rival.Stages[2]==0,
             "缚影漩涡优先重置较高等级的强化");
+        foreach(int count in new[]{0,1,2,3})
+        {
+            var vortex=Game([panda with {Talent=0,Pp=[1,1,2,1]},idle with {Hp=31}],
+                [idle with {Skills=[1097],Pp=[5]}],setup:s=>{
+                    s.MyActive!.Stages[2]=count==0?2:1;
+                    for(int i=0;i<count;i++)s.RivalActive!.Stages[i]=1;
+                },first:false).Play(3912,1097);
+            bool cleared=count is 1 or 2;
+            check(vortex.Mine.Stages[2]==2 && vortex.Mine.Pp[3]==(count==0?1:2) &&
+                vortex.Mine.Pp[0]==(cleared?2:1) && vortex.Rival.Pp[0]==(cleared?0:1) &&
+                // 剩一项时追加80固伤，乐园下萌系回复80×1.25。
+                vortex.Mine.Hp[1]==(count==0?31:1) && vortex.Mine.Hp[0]==(count==3?600:500) &&
+                vortex.Field==(count==0?0:24),
+                $"缚影面对{count}项正面，魔攻、返删PP、相邻消耗和重置后追伤回血 {vortex}");
+        }
 
         var attack=new AttackResInfo{OffenseId=2,OffenseIndex=2,DefenseIndex=1,SkillId=3911};
         attack.AttackAffects.Add(new(){Id=1,Index=1,HpVar=new(1,100,216)});

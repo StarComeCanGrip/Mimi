@@ -2312,16 +2312,19 @@ public sealed class FieldResourceMechanics
 		if (!P_1.tr5Evv01DTH && !P_1.KpQEvZ7YYo3 && P_2.HpLeft > 1)
 		{
 			int num4 = BattleSimulation.DeerReduction(P_1.ChwEvB0tgxA, P_1.kBCEvI0flTi);
-			BattleDamageCalculator.DamageRange damageRange = BattleDamageCalculator.aZdgY57yCjt(num2, 0, num4);
-			int num5 = damageRange.Min;
-			int num6 = damageRange.Max;
+			// loss=floor(basis*keep/100)，已知 loss 时，灵气增量为 basis-loss。
+			var (num5, num6) = BattleSimulation.DeerSavedRange(num2, num4);
 			if (P_3.HasValue)
 			{
 				BattleDamageCalculator.DamageRange valueOrDefault = P_3.GetValueOrDefault();
-				if (num2 >= valueOrDefault.Min * (100 - num4) / 100 && num2 <= (valueOrDefault.Max * (100 - num4) + 99) / 100)
+				// 自伤原额含灵气标记，反推百分比减免时先扣除标记，和模拟器的逐段顺序一致。
+				int minBasis = Math.Max(0, valueOrDefault.Min - P_1.m9TEviptYQy / 100);
+				int maxBasis = Math.Max(0, valueOrDefault.Max - P_1.hjGEveus36O / 100);
+				if (num2 >= Math.Max(1, minBasis * (100 - num4) / 100) &&
+					num2 <= Math.Max(1, maxBasis * (100 - num4) / 100))
 				{
-					num5 = Math.Max(num5, valueOrDefault.Min * num4 / 100);
-					num6 = Math.Min(num6, valueOrDefault.Max * num4 / 100);
+					num5 = Math.Max(num5, minBasis - num2);
+					num6 = Math.Min(num6, maxBasis - num2);
 				}
 			}
 			P_1.hjGEveus36O = Math.Min(num, P_1.hjGEveus36O + ((AYPg9cvfD3f(P_0, 36) == 2) ? num5 : 0));
@@ -2863,7 +2866,7 @@ public sealed class FieldResourceMechanics
 						}
 					}
 				}
-				string text8 = text7 + "\n灵珏御光：每满4层灵气增威1点，最多150点。灵气最多为最大精力、上限650，换下保留。\n灵气不足300时，每次主动使用技能＋30；远举云中续段不重复增加。\n每轮逐段减伤20%/40%/50%，通灵后为50%/30%/20%。自伤也加灵气，每段减免单独舍去小数。每满100层显示1点灵气标记，不抵挡伤害。\n按威力伤害×灵气×0.1%回复精力，上限180；不与华采若英低血量＋40%伤害混算。\n通灵保命全局最多一次：消费致命伤害等额灵气；未阵亡才有后续回复。";
+				string text8 = text7 + "\n灵珏御光每满4层灵气增威1点，最多150点。灵气上限为最大精力且不超过650层，换下保留。\n灵气不足300时，每次主动使用技能＋30，远举云中续段不重复增加。\n每满100层显示1点灵气标记。按回放推算，每段先减标记值，再依次减伤20%/40%/50%，通灵后为50%/30%/20%。剩余伤害向下取整，自伤也计次。\n按威力伤害×灵气×0.1%回复精力，上限180，不与华采若英低血量＋40%伤害混算。\n通灵保命全局最多一次，消费致命伤害等额灵气，未阵亡才有后续回复。";
 				if (resourceCounterState.qdiEvmGfxcl.Length > 0)
 				{
 					text8 = text8 + "\n" + resourceCounterState.qdiEvmGfxcl;

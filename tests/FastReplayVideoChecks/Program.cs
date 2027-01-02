@@ -2,12 +2,14 @@ using System.Reflection;
 using System.Text.Json;
 using MxClient.Core.Media;
 
-internal static class Program
+internal static partial class Program
 {
     [STAThread]
     private static void Main(string[] args)
     {
         CheckPanel();
+        CheckBattleSelection();
+        if (args.Length == 1 && args[0] == "--selection-only") return;
         SynchronizationContext.SetSynchronizationContext(null);
         CheckExports(args).GetAwaiter().GetResult();
     }

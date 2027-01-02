@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "奶龙微端": {
+      "commandName": "Project",
+      "workingDirectory": "$(TargetDir)"
+    }
+  }
+}

@@ -1074,13 +1074,16 @@ public sealed class WuShengMechanics
 			if (RuleBook.Is(spiritState2, PassiveKind.WuSheng) && !MVYHitN80it.ContainsKey((item, item3)))
 			{
 				bool flag = ((IEnumerable<ushort>)spiritState2.SkillIds).Contains((ushort)3694);
+				// 主动换宠已有 SkillType 2 计数，阵亡补位只有换人通知。
+				// 只在建立本次在场的计数器时记一次，重复同步不会再次加层。
+				int entry = item2 != item3 && lIcHiS6Xq6w(item, item2)?.Died == true ? 1 : 0;
 				HashSet<Counter> hashSet = new HashSet<Counter>
 				{
-					new Counter(0, 0, 0, 0, false, flag)
+					new Counter(0, flag ? entry : 0, 0, 0, false, flag)
 				};
 				if (!flag && spiritState2.SkillIds.Any((ushort id) => id == 0))
 				{
-					hashSet.Add(new Counter(0, 0, 0, 0, false, true));
+					hashSet.Add(new Counter(0, entry, 0, 0, false, true));
 				}
 				MVYHitN80it[(item, item3)] = hashSet;
 			}
@@ -2262,7 +2265,7 @@ public sealed class WuShengMechanics
 		{
 			text4 = text4 + ((CS_0024_003C_003E8__locals9.ycLuzEKbw7j != 2) ? "·携带时" : "") + "·行动" + GG9HiUJsbPb(sp.ZhanActionProgressStates) + "·克制" + GG9HiUJsbPb(sp.ZhanWeakProgressStates) + "·抵抗" + GG9HiUJsbPb(sp.ZhanResistProgressStates);
 		}
-		return new Readout(count, "斩业之力\n当前斩业：" + text + "\n" + text3 + "\n行动次数：" + CS_0024_003C_003E8__locals9.BHUuzH2hINH(sp.ZhanActionProgressStates) + "\n受克制：" + CS_0024_003C_003E8__locals9.BHUuzH2hINH(sp.ZhanWeakProgressStates) + "\n造成抵抗：" + CS_0024_003C_003E8__locals9.BHUuzH2hINH(sp.ZhanResistProgressStates) + "\n三项分别每满2次各得1层，各自保留余数，不合并为0.5层；换下清空。\n次数只记0或1；某项为1时，该条件再触发一次才加层，不是下回合自动加层。\n主动行动包括主动换上、主动技能和使用道具；仅补位通知不计次数。" + ((array.Length > 1) ? "\n技能/PP或同块得层与消耗时序不足，保留候选值。" : ""), text4);
+		return new Readout(count, "斩业之力\n当前斩业：" + text + "\n" + text3 + "\n行动次数：" + CS_0024_003C_003E8__locals9.BHUuzH2hINH(sp.ZhanActionProgressStates) + "\n受克制：" + CS_0024_003C_003E8__locals9.BHUuzH2hINH(sp.ZhanWeakProgressStates) + "\n造成抵抗：" + CS_0024_003C_003E8__locals9.BHUuzH2hINH(sp.ZhanResistProgressStates) + "\n三项分别每满2次各得1层，各自保留余数，不合并为0.5层；换下清空。\n次数只记0或1；某项为1时，该条件再触发一次才加层，不是下回合自动加层。\n主动换上、阵亡后选宠补位、主动使用技能和道具各记一次，重复通知不累加。" + ((array.Length > 1) ? "\n技能/PP或同块得层与消耗时序不足，保留候选值。" : ""), text4);
 	}
 
 	[CompilerGenerated]

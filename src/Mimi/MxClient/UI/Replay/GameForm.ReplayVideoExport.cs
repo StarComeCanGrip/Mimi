@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -18,12 +17,15 @@ public sealed partial class GameForm
     {
         if (_fastVideoCancellation != null || _replayCancellation != null || !IsSelectedReplayCurrent(file))
             return;
+        var battle = await ChooseReplayBattleAsync(file);
+        if (battle == null || _fastVideoCancellation != null || _replayCancellation != null)
+            return;
         using var dialog = new SaveFileDialog
         {
             Title = "导出对战视频（无声 MP4）",
             Filter = "MP4 视频|*.mp4",
             DefaultExt = "mp4",
-            FileName = Path.GetFileNameWithoutExtension(file) + ".mp4",
+            FileName = ReplayExportName(battle) + ".mp4",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),
             RestoreDirectory = true
         };
@@ -46,7 +48,7 @@ public sealed partial class GameForm
         try
         {
             if (_recordingPanel is { IsDisposed: false } panel) panel.SetVideoExporting(true);
-            await FastReplayVideoExporter.ExportAsync(file, dialog.FileName, mirror, cancellation.Token,
+            await FastReplayVideoExporter.ExportBattleAsync(battle, dialog.FileName, mirror, cancellation.Token,
                 new Progress<string>(Report));
             Report($"视频已保存（{clock.Elapsed.TotalSeconds:F1} 秒）：{dialog.FileName}");
         }

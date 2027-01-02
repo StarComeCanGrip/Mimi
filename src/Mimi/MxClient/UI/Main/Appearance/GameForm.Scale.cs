@@ -66,6 +66,8 @@ public sealed partial class GameForm
                 qOWt8litlb.Font = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 9f * n8MUvkLxHJ);
             if (_mergeWindowButton != null)
                 _mergeWindowButton.Font = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 8.5f * n8MUvkLxHJ);
+            if (_aodenuoButton != null)
+                _aodenuoButton.Font = ClientFontManager.Xi3yi1K7ByU("Microsoft YaHei UI", 8.5f * n8MUvkLxHJ);
             LayoutGameWindow();
             Yqv7Sa1A6M();
             UpdateEmergencyButton();

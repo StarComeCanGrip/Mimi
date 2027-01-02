@@ -10,7 +10,9 @@ internal sealed record SimPet(uint Species, ushort Hp, ushort[] Skills, ushort S
 
 internal sealed record SimPlan(SimLine[] Lines, SimPet[]? Mine = null, SimPet[]? Rival = null,
     string? Match = null, int Step = 1, int Weather = 0, int WeatherLeft = 0, int? RivalMagic = null,
-    int? RivalSpeed = null, bool PriorColdHit = false, int? RivalExtraActions = null);
+    int? RivalSpeed = null, bool PriorColdHit = false, int? RivalExtraActions = null,
+    int? RivalAttack = null, int? RivalDefense = null,
+    SimLine.FollowRoll[]? FollowRolls = null, bool TracePower = false);
 
 internal static class BattleLab
 {
@@ -99,6 +101,11 @@ internal static class BattleLab
             state.RivalSpirits.AddRange(Team(plan.Rival));
         }
         var rival = state.RivalActive!;
+        // 与 RivalMagic 一致，传入不含装备及守护的能力值。仅影响本次离线推演。
+        if (plan.RivalAttack is int attack)
+            rival.OwnStats = (rival.OwnStats ?? new(null,null,null,null)) with { Attack = checked((ushort)attack) };
+        if (plan.RivalDefense is int defense)
+            rival.OwnStats = (rival.OwnStats ?? new(null,null,null,null)) with { Defense = checked((ushort)defense) };
         if (plan.RivalMagic is int magic)
             rival.OwnStats = (rival.OwnStats ?? new(null,null,null,null)) with { MagicAttack = checked((ushort)magic) };
         if (plan.RivalSpeed is int speed) rival.OwnPanelSpeed = checked((ushort)speed);
@@ -136,6 +143,15 @@ internal static class BattleLab
         var data = Path.Combine(directory,"data");
         var catalog = CombatCatalog.Load(data);
         Codex.Load(data);
+        if(args is ["--stone-2456-check"])
+        {
+            Stone2456Checks.Run(catalog, (ok, message) =>
+            {
+                if(!ok)throw new InvalidOperationException(message);
+                Console.WriteLine(message);
+            });
+            return;
+        }
         if(args.Length>0 && args[0]=="--zero")
         {
             ZeroTrial.Run(catalog,args[1..]);
@@ -249,7 +265,11 @@ internal static class BattleLab
             try
             {
                 if (line.Turns == null || line.Turns.Length == 0) throw new ArgumentException("路线为空");
-                var sim = new BattleSimulation(catalog, initial, line, plan.PriorColdHit, plan.RivalExtraActions);
+                var scenario = line with { FollowRolls = plan.FollowRolls ?? line.FollowRolls };
+                if (plan.TracePower && !json && !summary)
+                    scenario = scenario with { ObservePower = (mine, skill, hit) =>
+                        Console.WriteLine($"  {(mine ? "我" : "敌")}{skill} 威力伤害{hit}（含溢出）") };
+                var sim = new BattleSimulation(catalog, initial, scenario, plan.PriorColdHit, plan.RivalExtraActions);
                 BattleSimulation.Turn? last = null;
                 foreach (var pair in line.Turns)
                 {

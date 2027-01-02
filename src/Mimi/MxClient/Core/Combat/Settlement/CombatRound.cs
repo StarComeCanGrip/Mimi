@@ -227,11 +227,12 @@ public static partial class CombatRound
 	public static bool Settle(CombatModel model, CombatRules rules, BattleBroadcast broadcast, FightResult result, CombatCatalog? cat, Action<string>? trace, long? receivedAtMs = null, bool partialReport = false)
 	{
 		var before = rules.Experience?.Before(model.State, result.Round);
-		if (!new Settlement(model, rules, broadcast, result, cat).Run(trace, receivedAtMs, partialReport)) return false;
+		var settlement = new Settlement(model, rules, broadcast, result, cat);
+		if (!settlement.Run(trace, receivedAtMs, partialReport)) return false;
 		rules.DecisionOpenedAtMs = null;
 		rules.Phase = partialReport || result.CombatResInfo == null ? DecisionPhase.Resolving : DecisionPhase.Animation;
 		if (rules.Phase == DecisionPhase.Animation) rules.DecisionRevision++;
-		rules.Experience?.Settled(before, model.State, result, rules.Continuations);
+		rules.Experience?.Settled(before, model.State, result, rules.Continuations, settlement.ContinuationPhases);
 		return true;
 	}
 }

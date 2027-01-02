@@ -7,6 +7,26 @@ namespace MxClient.Core.Combat;
 // deterministic scenarios used for marks, rolls and follow-up effects.
 internal sealed partial class BattleSimulation
 {
+    // The live snapshot can show only the permanent passive under the same skill ID.
+    private void RestorePlannerGuard(SpiritState pet)
+    {
+        bool mine=State.MySpirits.Contains(pet);
+        if(Lead(mine)!=pet)return;
+        int remaining=6;
+        for(var e=State.SimHistory;e!=null && remaining>0;e=e.Previous)
+        {
+            if(e.Mine!=mine || e.Follow || e.Control!=0 || e.Move==0)continue;
+            if(e.Move<0 || e.Actor!=pet.Index)return;
+            if(e.Move==1406 && !e.Missed)
+            {
+                pet.GetOrCreateGuard(1406).SetDuration(remaining);
+                pet.ImmuneDebuff=true;
+                return;
+            }
+            remaining--;
+        }
+    }
+
     private void RosterMove(bool mine,SpiritState p,SpiritState t,CombatSkill m,int enemy,bool first,bool miss)
     {
         if(LadderMove((int)m.Id))
@@ -39,6 +59,31 @@ internal sealed partial class BattleSimulation
                 break;
             case 1207:
                 if(!miss){if(p.StageLockTurns==0)Up(p,0);cast.Hit();}
+                break;
+            case 1405:
+                cast.Hit();
+                // Forum 152843 #2108: five mutually exclusive outcomes, probabilities unknown.
+                int branch = SkillRoll is int plannerSeed ? (mine ? plannerSeed : plannerSeed / 400) % 5 : Sample(mine,5,id);
+                if (line.RecordedAccuracy && (mine ? line.MinePlannerRecoil : line.RivalPlannerRecoil))
+                    branch = 4;
+                switch (branch)
+                {
+                    case 0: Weaken(t,3,33); break;
+                    case 1: if (!Curse(t)) cast.Fixed(175); break;
+                    case 2: if (!t.Died && !cast.Control(4)) cast.Fixed(175); break;
+                    case 3: cast.Delete(5); break;
+                    case 4:
+                        if (!p.Died)
+                        {
+                            Damage(p,max,self:true);
+                            a.PlannerRecoil = true;
+                        }
+                        break;
+                }
+                break;
+            case 1406:
+                cast.Protect(6,true);
+                Heal(p,max);
                 break;
             case 1459:
                 int empty=Empty(t);
@@ -250,7 +295,10 @@ internal sealed partial class BattleSimulation
                 if(a.SeaDrain) cast.Delete(2);
                 a.SeaDefense=true;
                 cast.Hit(10*n);
-                Bench(!mine,30*Colors(!mine,true));
+                // 15:08 R21 首次着色也波及30，实际写入和储能仍交给 FinishPainting。
+                int painted=Colors(!mine,true);
+                if(!t.Died && !b.Painted && Talent(p,114) && Colors(!mine)<3)painted++;
+                Bench(!mine,30*painted);
                 break;
             case 3747:
                 if(miss) break;
@@ -316,9 +364,12 @@ internal sealed partial class BattleSimulation
                 a.Reflect=first; Guard(p,m.Id,1,false); break;
             case 1566: cast.Fixed(50+100*Empty(p)+60*Negative(p)); break;
             case 1605:
-                cast.HealTeam(max*3/10); Up(p,2); Guard(p,m.Id,2,false);
+                cast.HealTeam(max*3/10); Up(p,2); GrantImmunity(p,m.Id,2);
                 if(team.Where(q=>q!=p && !q.Died).MinBy(q=>q.Hp) is {} low)
-                    for(int i=0;i<4;i++) if(catalog.Skill(low.SkillIds[i]) is {} sk) Slot(low,(int)sk.Id,1+sk.PpMax*3/10);
+                {
+                    for(int i=0;i<4;i++) if(catalog.Skill(low.SkillIds[i]) is {} sk && Refundable((int)sk.Id)) Slot(low,(int)sk.Id,1+sk.PpMax*3/10);
+                    Up(low,0);Up(low,0,-1);
+                }
                 if(Has(p,1604)) Heal(p,max*4/10);
                 break;
             case 1606: cast.Refund(); if(p.Hp*10<max*3) cast.Fixed(9999); break;
@@ -435,15 +486,8 @@ internal sealed partial class BattleSimulation
                 if(!miss) Slot(p,2324,2);
                 if(Positive(t)>0) {if(!t.ImmuneDebuff) Invert(t);} else Up(p,0);
                 cast.Hit(); cast.Repeat(1); break;
-            case 2380:
-                Summon(3,5); n=Positive(t)+Negative(t); Clear(t,true,true); cast.Fixed(Math.Min(200,50+30*n));
-                if(t.Buffs.Count==0)
-                {
-                    if(!cast.Control(4)) {n=30+7*Speed(t)/100;Heal(p,n);Bench(!mine,n);}
-                    cast.Hit();
-                }
-                else {cast.Hit(8*a.Marks); cast.HealTeam(50+20*a.Marks);}
-                break;
+            case 2380: DianaClear(p,t,cast); break;
+            case 1038: IceShatter(t,cast,miss); break;
             case 2447:
                 cast.Protect(6,true,AdviceField.CanSummon(Field,13,catalog)?13:5,6);
                 Shield(p,150);
@@ -552,32 +596,72 @@ internal sealed partial class BattleSimulation
                 if(p.Hp*4>=3*max) Damage(p,10+(max-p.Hp)/5,self:true);else Heal(p,100);
                 break;
             case 2856:
-                if(weather) Summon(6,5);
-                cast.Protect(2); Array.Clear(p.Stages); Heal(p,lost*3/10); a.WindDodge=first;
+                cast.Protect(2,field:6,duration:5); Array.Clear(p.Stages); Heal(p,lost*3/10); a.WindDodge=first;
                 foreach(var x in t.SkillIds)if(Attack(x)==Attack(a.Previous))Slot(t,x,-2);
                 if(a.Previous is not (2856 or 2858)) Slot(p,a.Previous,1);
                 n=Math.Min(120,80+gap/10); cast.Fixed(n); if(first) Damage(p,n,self:true); cast.Repeat(1);break;
-            case 2857: case 2858:
-                if(id==2857)
+            case 2858:
+            {
+                // 睡眠和沉睡共用状态 1。任意一项不免疫时走同类群删。
+                if(WuAbnormalImmune(t) || VioletRules.TripleImmune(t,Field))
                 {
-                    if(!t.ImmuneDebuff) {t.Stages[0]=Math.Min(0,t.Stages[0]); t.Stages[2]=Math.Min(0,t.Stages[2]);}
-                    cast.Delete(enemy>0 && b.Previous>0 && Attack(enemy)==Attack(b.Previous)?2:1);
+                    Slot(t,b.Previous,-3);
+                    cast.Refund();
                 }
-                else if(VioletRules.TripleImmune(t,Field)) {Slot(t,b.Previous,-3);cast.Refund();}
                 else
                 {
-                    Guard(p,m.Id,3,false);OtherPp(p,0,1);
-                    if(enemy>0) foreach(ushort x in t.SkillIds) if((catalog.Skill(x)?.DamageType==3)==(catalog.Skill((uint)enemy)?.DamageType==3)) Slot(t,x,-4);
+                    if(!Has(p,2858))Guard(p,m.Id,3,Has(p,2855));
+                    OtherPp(p,0,1);
+                    if(enemy>0 && catalog.Skill((uint)enemy) is {} chosen)
+                        foreach(ushort x in t.SkillIds)
+                            if(x!=0 && catalog.Skill(x) is {} other && (other.DamageType==3)==(chosen.DamageType==3))
+                                Slot(t,x,-4);
+                    // 203905 R18～20、25：同类群删时先出现 10 点回复，再结算自伤。
+                    Heal(p,10);
                 }
-                if(id==2857 && a.Ladder.Spirit && a.Ladder.Clears<3 && FieldTime>0)
+                // 判定一次。自伤与固伤独立于锁强，强制置级也不能穿过锁强。
+                int hp=p.Hp;
+                double rate=1;
+                if(hp*4>=3*max)
+                {
+                    int amount=Math.Min(120,50+(hp*4-3*max)*45/400);
+                    Damage(p,amount,self:true);
+                    cast.Fixed(amount);
+                    if(p.StageLockTurns==0)p.Stages[2]=1;
+                }
+                else
+                {
+                    if(p.StageLockTurns==0)p.Stages[2]=0;
+                    rate+=.7*(max-hp)/max;
+                }
+                cast.Hit(rate:rate);
+                break;
+            }
+            case 2857:
+                if(t.StageLockTurns==0 && !t.ImmuneDebuff) {t.Stages[0]=Math.Min(0,t.Stages[0]); t.Stages[2]=Math.Min(0,t.Stages[2]);}
+                cast.Delete(enemy>0 && b.Previous>0 && Attack(enemy)==Attack(b.Previous)?2:1);
+                if(a.Ladder.Spirit && a.Ladder.Clears<3 && environment)
                 {SetField(0,0);a.Ladder.Clears++;}
+                double deerRate=1;
                 if(p.Hp*4>=3*max)
                 {
-                    p.Stages[2]=Math.Min(1,p.Stages[2]); n=Math.Min(120,50+(p.Hp-3*max/4)*45/100);
-                    cast.Fixed(n); Damage(p,n,self:true); hit=cast.Hit();
+                    if(p.StageLockTurns==0)p.Stages[2]=Math.Min(1,p.Stages[2]);
+                    n=Math.Min(120,50+(p.Hp-3*max/4)*45/100);
+                    cast.Fixed(n); Damage(p,n,self:true);
                 }
-                else {p.Stages[2]=0;hit=cast.Hit(rate:id==2857?1.4:1+.7*lost/max); if(id==2857) cast.HealTeam(50+(3*max/4-p.Hp)*15/100);}
-                if(id==2857)Bench(!mine,Math.Min(100,hit/5));
+                else
+                {
+                    if(p.StageLockTurns==0)p.Stages[2]=0;
+                    deerRate=1.4;
+                    cast.HealTeam(50+(3*max/4-p.Hp)*15/100);
+                }
+                if(!miss)
+                {
+                    int power=PowerRoll(p,t,m,rate:deerRate);
+                    hit=ApplyPower(p,t,m,power);
+                    // 场下波及按限伤前的威力结算。R16 前台限伤200，场下仍各扣69。
+                    if(hit>0)Bench(!mine,Math.Min(100,power/5));
+                }
                 break;
             case 3022:
                 if(p.Hp<=t.Hp) cast.Fixed(80);
@@ -615,9 +699,10 @@ internal sealed partial class BattleSimulation
                 ApplyPower(p,t,m,hit);
                 Heal(p,(first?200:300)+Math.Min(300,hit)); break;
             case 3277:
-                Up(p,0);
-                if(!AdviceControl.Immune(t,5,Field) && !Element(t,8)) t.Buffs.Add(new BuffInfo(5,1,0));
+                if(!Element(t,8) && !RejectStatus(t,5)) t.Buffs.Add(new BuffInfo(5,1,0));
                 Clear(t,Positive(t)>Negative(t),true);
+                // 1月2日天梯，连续蓄力在物攻+2后不再提升。
+                if(p.Stages[0]<2)Up(p,0);
                 Summon(AdviceField.CanSummon(Field,13,catalog)?13:8,4); cast.PowerWithFixedHits(1); break;
             case 3278:
                 if(miss) break;
@@ -760,6 +845,7 @@ internal sealed partial class BattleSimulation
                 if(demon && p.StageLockTurns==0) Up(p,2);
                 if(Field==5 && morning)
                 {
+                    SalemFieldChanged(Field,0);
                     State.WeatherId=0;State.WeatherEndRound=0;
                     if(p.StageLockTurns==0) Up(p,2);
                 }
@@ -788,10 +874,6 @@ internal sealed partial class BattleSimulation
                 cast.Protect(6,true,6);Heal(p,max/2);cast.Hit(Math.Min(40,4*(enemy>0?catalog.Skill((uint)enemy)?.PpMax??0:0)));break;
             case 3992:
                 ResolveChaiKeAttack(p,t,cast,miss);break;
-            case 3998:
-                cast.Control(4);n=Math.Min(300,lost/2+80*(Negative(p)+p.Buffs.Count));Cleanse(p);cast.Fixed(n);
-                if(p.FrostDragonIceFrost) p.FrostPact++;p.FrostDragonIceFrost=true;
-                if(p.Hp<=200) {p.FrostPact+=2; cast.Refund();}break;
             default: ApplyCatalogMove(p,t,m,enemy,first,miss); break;
         }
 

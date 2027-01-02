@@ -17,7 +17,8 @@ internal sealed partial class BattleSimulation
     internal bool Unresolved { get; private set; }
     internal bool AppliedPartial { get; private set; }
     internal bool ProbeMaximum { get; set; }
-    internal bool NeedsProbe => plans.Values.Any(x=>x.Ops.Any(op=>op.Kind is Effect.UnspecifiedHit or Effect.UnspecifiedDrop));
+    internal bool NeedsProbe => plans.Values.Any(x=>x.Ops.Any(op=>op.Kind is Effect.UnspecifiedHit or Effect.UnspecifiedDrop)) ||
+        Carries(Mine,1038) && Rival.Buffs.Exists(b=>b.Id==4) || Carries(Rival,1038) && Mine.Buffs.Exists(b=>b.Id==4);
     internal string[] PartialMoves => plans.Where(x=>x.Value.Partial)
         .Select(x=>$"{catalog.Skill(x.Key.Item2)?.Name ?? "未知技能"}({x.Key.Item2})"+(x.Value.Opaque?"效果未定":"部分效果")).Distinct().ToArray();
 

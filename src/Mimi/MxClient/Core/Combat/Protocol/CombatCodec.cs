@@ -192,7 +192,7 @@ public static class CombatCodec
 			Weather = P_0.U8(),
 			SkillBgFlag = P_0.U8(),
 			IsHurt = (P_0.U8() == 1),
-			IsShaut = (P_0.U8() == 1),
+			CriticalFlag = P_0.U8(),
 			IsMiss = (P_0.U8() == 1)
 		};
 		uint num = P_0.U32();

@@ -3,14 +3,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import tempfile
 
 import numpy as np
 import torch
 from torch import nn
 
-from expand import expand, BATTLE_CONTEXT, new_context_columns
+from expand import expand, CONTEXT_KEYS, new_context_columns
 from mechanics_trial import features
 from promote import decode, read
 from team_train import TeamNet, pool, remap
@@ -59,6 +58,12 @@ def expand_state(old, new, old_state):
     columns = base_columns(len(new.ids), len(old.ids), np.array(source_slots))
     state["trunk.0.weight"] = old_state["trunk.0.weight"][:, columns].clone()
     state["trunk.0.weight"][:, new_context_columns(old.ids, new.ids)] = 0
+    if old.action_head is not None:
+        old_width=old.action_head[0].in_features
+        added=new.action_head[0].in_features-old_width
+        if added:
+            w=old_state["action_head.0.weight"]
+            state["action_head.0.weight"]=torch.cat([w[:,:-40],w.new_zeros((len(w),added)),w[:,-40:]],1)
     for layer in ("output", "head"):
         for param in ("weight", "bias"):
             name = f"{layer}.{param}"
@@ -124,7 +129,7 @@ def migrate(folder, device, previous=PARENT):
         raise ValueError("expected the panel-aware base-feature layout")
     builds = read(folder / "builds.json")
     build_keys = {key for build in builds for key in [-build["Id"], *build["Moves"]] if key != 0}
-    if build_keys != set(ids[2:]) - {BATTLE_CONTEXT}:
+    if build_keys != {key for key in ids[2:] if key not in CONTEXT_KEYS}:
         raise ValueError("loadouts and vocabulary differ")
     for name in ("parent.pt", "parent.net", "roster-upgrade.json"):
         if (folder / name).exists():
@@ -136,6 +141,13 @@ def migrate(folder, device, previous=PARENT):
     old = load_context(old_binary, checkpoint["state"]["features"])
     if old.ids != checkpoint["keys"] or not old.has_context:
         raise ValueError("the source binary and training checkpoint are incompatible")
+    # A retired move still needs a column for historical positions. Do not
+    # add its obsolete loadout back to self-play or drop a whole species.
+    roster_ids = ids
+    retained = sorted(k for k in set(old.ids) - set(ids) if 0 < k < 65536 or k in CONTEXT_KEYS)
+    if retained:
+        ids = ids + retained
+        schema.update(ids=ids, Width=184 + 6*len(ids))
     if not set(old.ids) < set(ids):
         raise ValueError(f"expected a strict vocabulary expansion, missing {sorted(set(old.ids) - set(ids))}")
     old.load_state_dict(checkpoint["state"], strict=True)
@@ -146,10 +158,13 @@ def migrate(folder, device, previous=PARENT):
         raise RuntimeError("CUDA is unavailable. Use a CUDA-enabled PyTorch environment.")
     with tempfile.TemporaryDirectory(prefix=".upgrade-", dir=folder) as temporary:
         draft = Path(temporary)
-        shutil.copyfile(folder / "schema.json", draft / "schema.json")
+        (draft / "schema.json").write_text(json.dumps(schema), encoding="utf8")
         seed = draft / "seed.net"
         expand(old_binary, seed)
-        new = load_context(seed, features(folder, ids))
+        measured = features(folder, roster_ids)
+        if retained:
+            measured = torch.cat([measured, old.features[[old.ids.index(k) for k in retained]]])
+        new = load_context(seed, measured)
         slots = expand_state(old, new, checkpoint["state"])
         sample = next(rows_for_audit(old.ids))[:1]
         sample = remap(sample.numpy(), old.ids, ids, True)
@@ -159,7 +174,7 @@ def migrate(folder, device, previous=PARENT):
         new.cpu()
         torch.save({"keys": ids, "state": new.state_dict()}, draft / "parent.pt")
         report = dict(source=str(previous), previous_tokens=len(old.ids), tokens=len(new.ids),
-                      added=sorted(set(new.ids) - set(old.ids)),
+                      added=sorted(set(new.ids) - set(old.ids)), retained_moves=retained,
                       device=torch.cuda.get_device_name() if device == "cuda" else device,
                       trainable_parameters=sum(param.numel() for param in new.parameters() if param.requires_grad),
                       source_net_sha256=hashlib.sha256(old_binary.read_bytes()).hexdigest(),

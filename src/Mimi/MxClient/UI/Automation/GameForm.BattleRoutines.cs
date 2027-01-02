@@ -55,16 +55,19 @@ public sealed partial class GameForm
             return;
         }
         int selectedSlot = 0;
+        int selectedPp = -1;
         if (selectedTarget.HasValue)
         {
             OneHpPetKey key = selectedTarget.GetValueOrDefault();
             TeamPet[] matches = _battleWatcher.TeamPetsSnapshot().Where(p => OneHpPetKey.Of(p) == key).ToArray();
-            if (matches.Length != 1 || !matches[0].Skills.Any(s => s.Id == skill))
+            TeamSkill selectedSkill = matches.Length == 1 ? matches[0].Skills.FirstOrDefault(s => s.Id == skill) : default;
+            if (skill == 0 || selectedSkill.Id != skill)
             {
                 ji8aU2Dg5W(name, "所选宠物或技能已变化，请回微操助手刷新队伍。");
                 return;
             }
             selectedSlot = matches[0].Slot;
+            selectedPp = selectedSkill.Pp;
         }
 
         using IDisposable lease = _battleWatcher.TakeRoutineBattleLease();
@@ -144,15 +147,51 @@ public sealed partial class GameForm
                     cl5atN1WIo($"spirit[{i}] idx={spirit.Index} species=0x{spirit.Id:X} skills=" + string.Join(",", spirit.SkillIds.Select(x => "0x" + x.ToString("X"))));
                 }
                 int slot = _battleWatcher.Model.MySpirits[spiritIndex].Index;
-                int ppBefore = -1;
                 bool ok;
                 switch (useSkill)
                 {
                     case 2682:
-                        ppBefore = GetRoutineSkillPp(_battleWatcher.Model, slot, useSkill);
-                        SetStatus(name + $"：诺格佩勒 槽{slot} 0x{useSkill:X}×3（压完立刻逃）");
-                        ok = _battleWatcher.InBattle && await RunBattleActionStageAsync(slot, useSkill, 3);
-                        break;
+                    {
+                        int ppBefore = GetRoutineSkillPp(routineBattle.Model, slot, useSkill);
+                        if (ppBefore < 0)
+                            ppBefore = selectedPp;
+                        if (ppBefore < 0)
+                        {
+                            SetStatus(name + "：未能确认乾明四至当前 PP，请刷新后重试");
+                            return;
+                        }
+                        int casts = Math.Min(rounds, ppBefore);
+                        SetStatus(name + $"：诺格佩勒 槽{slot} 乾明四至 ×{casts}");
+                        if (!await RunBattleActionStageAsync(slot, useSkill, casts, stopAtZero: true))
+                        {
+                            SetStatus(name + "：未确认乾明四至出招与脱战结算，请刷新背包查看");
+                            return;
+                        }
+                        int ppLeft = GetRoutineSkillPp(routineBattle.Model, slot, useSkill);
+                        if (selectedTarget is { } target && await RequestPetBagAsync(routineBattle))
+                        {
+                            TeamPet[] matches = routineBattle.TeamPetsSnapshot().Where(p => OneHpPetKey.Of(p) == target).ToArray();
+                            TeamSkill current = matches.Length == 1 ? matches[0].Skills.FirstOrDefault(s => s.Id == useSkill) : default;
+                            ppLeft = current.Id == useSkill ? current.Pp : -1;
+                        }
+                        cl5atN1WIo($"fangkong nogeperle slot={slot} ppBefore={ppBefore} ppAfter={ppLeft}");
+                        if (ppLeft == 0)
+                        {
+                            SetStatus(name + "：乾明四至剩余 0 PP");
+                            FiramkOc3j(ClientBrand.Name + " · 压防控", "诺格佩勒：乾明四至剩余 0 PP。", P_2: true);
+                        }
+                        else if (ppLeft > 0)
+                        {
+                            SetStatus($"{name}：乾明四至剩余 {ppLeft} PP");
+                            FiramkOc3j(ClientBrand.Name + " · 压防控", $"诺格佩勒：乾明四至剩余 {ppLeft} PP。\n可再次执行「诺格佩勒 · 压 0 PP」。", P_2: false);
+                        }
+                        else
+                        {
+                            SetStatus(name + "：未能核实乾明四至剩余 PP，请刷新背包查看");
+                            FiramkOc3j(ClientBrand.Name + " · 压防控", "未能核实乾明四至剩余 PP，请刷新背包查看。", P_2: false);
+                        }
+                        return;
+                    }
                     case 2433:
                         if (!await RunBattleActionStageAsync(slot, 0, 0))
                         {
@@ -175,28 +214,11 @@ public sealed partial class GameForm
                     default:
                         SetStatus(name + $"：槽{slot} 技能0x{useSkill:X}×{rounds}");
                         await j3PaqkoaPy(803648u, useSkill, slot, 0);
-                        ppBefore = GetRoutineSkillPp(_battleWatcher.Model, slot, useSkill);
                         ok = _battleWatcher.InBattle && await RunBattleActionStageAsync(slot, useSkill, rounds);
                         break;
                 }
                 SetStatus(name + (ok ? "：已压好" : "：没压成"));
                 cl5atN1WIo($"fangkong done name={name} ok={ok} acks={_battleWatcher.ActionAcks} last={_battleWatcher.LastActionCode}");
-                if (useSkill == 2682 && ok)
-                {
-                    int ppAfter = GetRoutineSkillPp(_battleWatcher.Model, slot, useSkill);
-                    int ppLeft = ppAfter < 0 ? (ppBefore < 0 ? -1 : Math.Max(0, ppBefore - rounds)) : ppAfter;
-                    cl5atN1WIo($"fangkong nogeperle slot={slot} ppBefore={ppBefore} pressed={rounds} ppAfter={ppAfter} ppLeft={ppLeft}");
-                    if (ppLeft > 0)
-                    {
-                        SetStatus($"{name}：诺格佩勒 还剩 {ppLeft} PP —— 再选「压技能 → 特殊宠物防控PP」归 0");
-                        FiramkOc3j(ClientBrand.Name + " · 压防控", $"诺格佩勒：本次压了 3 PP，技能还剩 {ppLeft} PP。\n再选「压技能 → 特殊宠物防控PP」，压到 0 PP 就行。", P_2: false);
-                    }
-                    else if (ppLeft == 0)
-                        FiramkOc3j(ClientBrand.Name + " · 压防控", "诺格佩勒：技能已 0 PP，收工。", P_2: true);
-                    else
-                        FiramkOc3j(ClientBrand.Name + " · 压防控", "诺格佩勒：已按 3 次 0x0A7A 并逃跑（读数拿不到）。\n看一眼面板：没到 0/4 就再选「压技能 → 特殊宠物防控PP」。", P_2: false);
-                    return;
-                }
                 FiramkOc3j(ClientBrand.Name + " · " + name, ok ? name + "：压好了。" : $"{name}：这次没压成（服务端拒绝码 0x{_battleWatcher.LastActionCode:X}）。\n再点一次；还不行就把日志发我。", ok);
             }
             catch (Exception ex)
@@ -247,7 +269,7 @@ public sealed partial class GameForm
 
     private static int GetRoutineSkillPp(CombatModel model, int slot, ushort skill)
     {
-        SpiritState? spirit = model.MySpirits.FirstOrDefault(s => s.Index == slot) ?? model.MyActive;
+        SpiritState? spirit = model.MySpirits.FirstOrDefault(s => s.Index == slot);
         if (spirit == null)
             return -1;
         for (int i = 0; i < 4 && i < spirit.SkillIds.Length; i++)
@@ -426,12 +448,12 @@ public sealed partial class GameForm
         return message.Replace('\n', ' ');
     }
 
-	private async Task<bool> RunBattleActionStageAsync(int slot, ushort skill, int rounds)
+	private async Task<bool> RunBattleActionStageAsync(int slot, ushort skill, int rounds, bool stopAtZero = false)
 	{
 		BattleWatcher watcher = _battleWatcher;
 		long startedAt = watcher.BattleStartedAt;
 		int activeSlot = watcher.Model.MyActive?.Index ?? 1;
-		if (activeSlot != slot)
+		if (rounds > 0 && activeSlot != slot)
 		{
 			await SendActionOnceAsync([2, (byte)activeSlot, 0, 0, 0, (byte)slot], 1297630810u);
 			long deadline = Environment.TickCount64 + 1200;
@@ -450,7 +472,8 @@ public sealed partial class GameForm
 			if (watcher != _battleWatcher || watcher.BattleStartedAt != startedAt)
 				break;
 			SpiritState? active = watcher.Model.MyActive;
-			if (active == null || active.Index != slot)
+			if (active == null || active.Index != slot || !active.SkillIds.Contains(skill)
+				|| (stopAtZero && GetRoutineSkillPp(watcher.Model, slot, skill) == 0))
 				break;
 			if (!await SendActionOnceAsync([1, (byte)slot, (byte)(skill >> 24), (byte)(skill >> 16), (byte)(skill >> 8), (byte)skill], 1297630810u))
 				break;
@@ -470,7 +493,9 @@ public sealed partial class GameForm
 			for (int poll = 0; poll < 8 && watcher.InBattle && watcher.BattleStartedAt == startedAt; poll++)
 				await Task.Delay(60);
 		}
-		return completedRounds == rounds && startedAt != 0 && watcher.SettledRoutineBattle == startedAt;
+		return watcher == _battleWatcher && watcher.BattleStartedAt == startedAt &&
+			startedAt != 0 && watcher.SettledRoutineBattle == startedAt &&
+			(completedRounds == rounds || (stopAtZero && completedRounds > 0 && GetRoutineSkillPp(watcher.Model, slot, skill) == 0));
 	}
 
 	private async Task<bool> EscapeBattleWithRetriesAsync(bool force = false, bool routineOnly = false, int? pressureReserve = null)

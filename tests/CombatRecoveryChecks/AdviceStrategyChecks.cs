@@ -643,6 +643,15 @@ internal static class AdviceStrategyChecks
             missing.MySpirits[0].OwnStats = null;
             missing.MySpirits[0].OwnPanelSpeed = null;
             missing.MySpirits[0].OwnPanelEvidence = null;
+            var saved=RecordedPanels.Capture(missing,catalog,bag,480);
+            var filled=BattleExperienceSession.FillPanels(ExperienceBoard.Capture(missing),saved);
+            Check(saved.Mine[0].FromTeamSnapshot && filled.Mine[0].PanelSpeed==386 &&
+                filled.Mine[0].Panel?.Attack==425 && missing.MySpirits[0].OwnStats==null &&
+                !saved.Line(0).Contains("88880001") && saved.Rival[0].Panel==null,
+                "录像用同队背包补缺，不改变实战状态或记录个体标识");
+            Check(RecordedPanels.Capture(missing,catalog,bag,1801).Mine[0].Panel==null &&
+                RecordedPanels.Capture(missing,catalog,[bag[1]],480).Mine[0].Panel==null,
+                "过期或阵容不全不能用于录像补缺");
             File.WriteAllLines(path, [start, RecordedPanels.Capture(missing,catalog).Line(2), line,
                 "{\"t\":\"panels\",\"v\":1,\"pets\":{}}", start.Replace(":1}",":10}")]);
             var plan = ReplayPlan.Load(path);

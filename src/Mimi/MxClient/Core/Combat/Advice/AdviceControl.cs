@@ -180,8 +180,10 @@ internal sealed record AdviceControl(string Summary, int[] AtRisk, int GuardSlot
 	internal static bool Immune(SpiritState pet, byte status, int field)
 	{
         if (pet.Id==3152 && status is 1 or 2 or 4 or 7 or 8 or 11 or 13 ||
-            pet.Id==3316 && status==8) return true;
+            status==8 && pet.SkillIds.Contains((ushort)3694)) return true;
 		if (PoisonQueenRules.InnateImmunity(pet.Id, status)) return true;
+        if (MedeaMechanics.IsMedea(pet.Id) && status is 5 or 6) return true;
+        if (status is 1 or 10 or 13 && pet.SkillIds.Contains((ushort)2646)) return true;
         if (pet.SkillIds.Contains((ushort)3001)) return true;
         if (status==10 && (pet.Id==3307 || pet.SkillIds.Contains((ushort)3669))) return true;
 		if (field == 12 || (status is 8 or 13 && pet.SkillIds.Contains((ushort)3810))) return true;

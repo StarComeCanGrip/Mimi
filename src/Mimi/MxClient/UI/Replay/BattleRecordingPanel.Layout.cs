@@ -90,13 +90,19 @@ internal sealed partial class BattleRecordingPanel : UserControl
 			}
 		};
 		groupBox.Controls.Add(_accountList);
-		_replayList.Left = 8;
-		_replayList.Top = 42;
-		_replayList.Width = 182;
-		_replayList.Height = 23;
-		_replayList.AccessibleName = "录像列表";
+		groupBox.Controls.Add(new Label { Text = "录像", Left = 8, Top = 45, Width = 32, Height = 19, Font = SmallFont });
+		_replayList.SetBounds(42, 42, 148, 23);
+		_replayList.AccessibleName = "选择要回放或导出的录像";
 		_replayList.DropDownStyle = ComboBoxStyle.DropDownList;
 		_replayList.Font = ListFont;
+		_replayList.DropDown += delegate
+		{
+			int width = _replayList.Items.Cast<string>().Select(label =>
+				DpiTextMetrics.Q4HyMEc4rjB(label, _replayList.Font, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine).Width)
+				.DefaultIfEmpty(0).Max();
+			_replayList.DropDownWidth = Math.Clamp(width + SystemInformation.VerticalScrollBarWidth + 8, _replayList.Width,
+				Math.Max(_replayList.Width, Screen.FromControl(_replayList).WorkingArea.Width));
+		};
 		_replayList.SelectedIndexChanged += delegate
 		{
 			if (!_updatingFiles)
@@ -140,7 +146,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 			}
 		};
 		groupBox.Controls.Add(_screenRecordingCheck);
-		ConfigureButton(groupBox, _deleteButton, "删除选中", 120, 66, 70, delegate
+		ConfigureButton(groupBox, _deleteButton, "删除录像", 120, 66, 70, delegate
 		{
 			string text = SelectedFile;
 			if (text != null)
@@ -148,6 +154,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 				DeleteRequested?.Invoke(text);
 			}
 		});
+		_toolTip.SetToolTip(_deleteButton, "删除选中的录像文件及其中的所有对局");
 		ConfigureButton(groupBox, _refreshButton, "刷新", 64, 94, 50, delegate
 		{
 			RefreshRequested?.Invoke();
@@ -199,7 +206,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 			if (SelectedFile is string file)
 				ExportVideoRequested?.Invoke(file, _mirrorCheck.Checked);
 		});
-		_toolTip.SetToolTip(_exportVideoButton, "从所选录像直接生成无声 MP4，支持镜像；无需播放游戏，首次使用的新素材会自动下载");
+		_toolTip.SetToolTip(_exportVideoButton, "导出所选对局的无声 MP4，支持镜像。多局录像会弹出对局列表");
 		foreach (Button button in p_.Controls.OfType<Button>())
 			button.Height = 24;
 		_displayModeGroup = Group("回放模式", 480, 170);
@@ -234,7 +241,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 		_statusLabel.Font = SmallFont;
 		_statusLabel.AutoEllipsis = true;
 		_statusLabel.ForeColor = Color.FromArgb(68, 68, 68);
-		_statusLabel.Text = "选择录制并开始回放，接受奶龙回放NPC邀请后播放。\n请先结束当前对局或匹配。";
+		_statusLabel.Text = "选择录像后可回放或导出。多局录像会列出对局供选择。";
 		groupBox2.Controls.Add(_statusLabel);
 		_progressLabel.Left = 8;
 		_progressLabel.Top = 64;

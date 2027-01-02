@@ -8,14 +8,43 @@ import numpy as np
 
 # Reserved feature columns in ZeroSearch.Network. Never a playable skill.
 BATTLE_CONTEXT = 1 << 16
+TEAM_EFFECT = BATTLE_CONTEXT + 1
+STATUS_CONTEXT = TEAM_EFFECT + 1
+PROTECTION = STATUS_CONTEXT + 1
+MARK_BASE = PROTECTION
+TALENT_BASE = BATTLE_CONTEXT + 256
+SLOT_BASE = TALENT_BASE + (1 << 16)
+SLOT_KIND_BASE = SLOT_BASE + 12
+TARGET_BASE = SLOT_KIND_BASE + 256
+CONTROL_CONTEXT = TARGET_BASE + 26
+CONTROL_WINDOW = TARGET_BASE + 27
+SKILL_EFFECT_BASE = TARGET_BASE + 28
+SKILL_EFFECT_COLUMNS = 32
+ENDGAME_KEY = SKILL_EFFECT_BASE + SKILL_EFFECT_COLUMNS
+OUTCOME_BASE = ENDGAME_KEY + 1
+OUTCOME_COLUMNS = 48
+WINDOW_BASE = OUTCOME_BASE + OUTCOME_COLUMNS
+TEAM_OUTCOMES = range(OUTCOME_BASE, WINDOW_BASE + 4)
+
+def action_columns(ids):
+    lookup = {key:i for i,key in enumerate(ids)}
+    if not all(SKILL_EFFECT_BASE+i in lookup for i in range(SKILL_EFFECT_COLUMNS)):
+        raise ValueError("ZER8 requires all skill effect columns")
+    blocks=[(SKILL_EFFECT_BASE,SKILL_EFFECT_COLUMNS//4)]
+    if any(k in lookup for k in TEAM_OUTCOMES):
+        if not all(k in lookup for k in TEAM_OUTCOMES):
+            raise ValueError("partial team observations")
+        blocks.append((OUTCOME_BASE,OUTCOME_COLUMNS//4))
+    return [24+lookup[base+slot*stride+j//3]+(j%3)*len(ids)
+            for slot in range(4) for base,stride in blocks for j in range(3*stride)]
+SLOT_TALENT_BASE = SLOT_KIND_BASE + 512
+CONTEXT_KEYS = range(BATTLE_CONTEXT, SLOT_TALENT_BASE + 2*(1 << 16))
 
 
 def new_context_columns(source, target):
-    if BATTLE_CONTEXT in source or BATTLE_CONTEXT not in target:
-        return []
     count = len(target)
-    slot = target.index(BATTLE_CONTEXT)
-    return [4 + side * (90 + 3 * count) + 20 + group * count + slot
+    return [4 + side * (90 + 3 * count) + 20 + group * count + index
+            for index, key in enumerate(target) if key in CONTEXT_KEYS and key not in source
             for side in range(2) for group in range(3)]
 
 
@@ -29,7 +58,7 @@ def expand(source, target):
     assert width == 4 + 2 * (90 + 3 * m)
     with source.open("rb") as f:
         magic, size, n = struct.unpack("<iii", f.read(12))
-        assert 0x5A455231 <= magic <= 0x5A455237 and size == 4 + 2 * (90 + 3*n)
+        assert 0x5A455231 <= magic <= 0x5A45523A and size == 4 + 2 * (90 + 3*n)
         keys = np.fromfile(f, "<i4", n).tolist()
         assert schema["panels"] and set(keys) <= set(labels)
         h, = struct.unpack("<i", f.read(4))
@@ -50,7 +79,15 @@ def expand(source, target):
             bias = np.fromfile(f,"<f4",n+1)
             query = np.fromfile(f,"<f4",8*33 if magic>=0x5A455234 else 0)
             attention = np.fromfile(f,"<f4",2*8*16+16*16+1 if magic>=0x5A455236 else 0)
-            skill_attention = np.fromfile(f,"<f4",2*8*16+32*16 if magic==0x5A455237 else 0)
+            skill_attention = np.fromfile(f,"<f4",2*8*16+32*16 if magic>=0x5A455237 else 0)
+            action = np.empty(0,dtype="<f4")
+            if magic>=0x5A455238:
+                old=len(action_columns(keys))//4
+                extra=len(action_columns(labels))//4-old
+                local=np.fromfile(f,"<f4",16*(40+old)).reshape(16,-1)
+                tail=np.fromfile(f,"<f4",32+{0x5A455239:2160,0x5A45523A:7808}.get(magic,0))
+                widened=np.concatenate([local[:,:old],np.zeros((16,extra),dtype="<f4"),local[:,old:]],axis=1)
+                action=np.concatenate([widened.ravel(),tail])
         test = np.fromfile(f, "<f4", size)
         if team:
             context = np.fromfile(f,"<f4",192).reshape(12,16)
@@ -90,7 +127,7 @@ def expand(source, target):
         mapping = np.array([0]+[labels.index(k)+1 for k in keys])
         for col in [0,8,10,12,14]:
             context[:,col] = mapping[context[:,col].astype(int)]
-        parts.extend([table[slots],gain[slots],shared,head[rows],bias[rows],query,attention,skill_attention,x,context])
+        parts.extend([table[slots],gain[slots],shared,head[rows],bias[rows],query,attention,skill_attention,action,x,context])
     else:
         parts.append(x)
     blob = b"".join(a.tobytes() for a in [*parts,expected[rows]])

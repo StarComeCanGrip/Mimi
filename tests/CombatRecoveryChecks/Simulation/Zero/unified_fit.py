@@ -172,7 +172,7 @@ def upgrade_attention(model,skill_attention):
 def verify_preset_coverage(previous, expanded):
     # Match the same species, talent and skill-set identity as ZeroFullRoster.
     def identities(rows):
-        return {(p["Id"],p["Talent"],tuple(sorted(p["Moves"]))) for p in rows}
+        return {(p["Id"],p["Talent"],tuple(p["Moves"])) for p in rows}
     lost = identities(previous)-identities(expanded)
     if lost:
         raise ValueError(f"attention expansion lost existing loadouts: {sorted(lost)}")
@@ -210,8 +210,16 @@ def verify_expanded_attention(folder, previous, version):
         raise ValueError("incomplete historical prediction audit")
 
 
+def mix_history_policy(target, logits, fraction):
+    """Blend search visits with the parent's legal-action distribution on replay only."""
+    illegal=target<0
+    policy=logits.masked_fill(illegal,-torch.inf).softmax(1)
+    return torch.where(illegal,target,torch.lerp(target,policy,fraction))
+
+
 def train(folder,previous=None,value_penalty=0.0,replay=None,distill=False,value_scale=1.0,outcome_credit=False,
-          attention_forks=False,calibrate_value=False,skill_attention=False,reply_weight=0.0,ema=False,replay_forks=False,anchor_value=0.0):
+          attention_forks=False,calibrate_value=False,skill_attention=False,reply_weight=0.0,ema=False,replay_forks=False,
+          anchor_value=0.0,anchor_policy=0.0):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=False
     ordinary=read(folder/"play/starts.json").get("ordinaryOnly",False)
@@ -264,6 +272,8 @@ def train(folder,previous=None,value_penalty=0.0,replay=None,distill=False,value
         raise ValueError("reply supervision needs skill attention and a weight in [0,1] without distillation")
     if not 0<=anchor_value<=1 or (anchor_value and not reply_weight):
         raise ValueError("value anchoring requires reply supervision and a fraction in [0,1]")
+    if not 0<=anchor_policy<=1 or (anchor_policy and not anchor_value):
+        raise ValueError("policy anchoring requires anchored replay and a fraction in [0,1]")
     if replay_forks and not (replay and attention_forks):
         raise ValueError("extra paired outcomes require replay and attention forks")
     if ema and not attention_forks:
@@ -278,7 +288,7 @@ def train(folder,previous=None,value_penalty=0.0,replay=None,distill=False,value
             raise ValueError("invalid paired reply supervision")
         stats.update(reply_rows=rows,reply_weight=reply_weight,reply_training_loss=[])
     if attention_forks:
-        from fork_targets import read_forks
+        from fork_targets import read_forks, outcome_loss
         x,actions,adv,stats["forks"]=read_forks(folder,data,net.ids)
         stats["architecture"]="ZER7" if skill_attention else "ZER6"
         upgrade_attention(net,skill_attention)
@@ -369,7 +379,16 @@ def train(folder,previous=None,value_penalty=0.0,replay=None,distill=False,value
         # estimate. New games always keep their actual terminal rewards.
         with torch.no_grad():
             for chunk in memory.split(1024):
-                chunk[:,-1].lerp_(net(chunk)[:,-1].tanh(),anchor_value)
+                prediction=net(chunk)
+                chunk[:,-1].lerp_(prediction[:,-1].tanh(),anchor_value)
+                if anchor_policy:
+                    target=chunk[:,net.width+192:-1]
+                    target.copy_(mix_history_policy(target,prediction[:,:-1],anchor_policy))
+            if anchor_policy:
+                mass=memory[:,net.width+192:-1].clamp_min(0).sum(1)
+                if not torch.allclose(mass,torch.ones_like(mass),atol=1.e-5):
+                    raise ValueError("invalid probability mass in anchored replay")
+                stats.update(anchor_policy=anchor_policy)
         stats.update(anchor_value=anchor_value, replay_per_fresh=4)
     stats["parent"],prior=audit(net,valid)
     print(stats,flush=True)
@@ -431,7 +450,10 @@ def train(folder,previous=None,value_penalty=0.0,replay=None,distill=False,value
                     subset=torch.randint(len(x),(32,),generator=rng,device="cuda")
                     diff=delta(model,x[subset],actions[subset])-reference[subset]
                     gap=adv[subset]
-                    loss=loss+.1*(F.softplus(-gap.sign()*diff)*gap.abs()).mean()
+                    if stats["forks"]["uncertainty"]:
+                        loss=loss+.1*outcome_loss(diff,gap)
+                    else:
+                        loss=loss+.1*(F.softplus(-gap.sign()*diff)*gap.abs()).mean()
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
                 opt.step()
@@ -507,6 +529,7 @@ if __name__=="__main__":
     parser.add_argument("--reply-weight",type=float,default=0.,help="Train skill attention on simultaneous opposing search distributions")
     parser.add_argument("--ema",action="store_true",help="Evaluate an exponential moving average of all learned parameters")
     parser.add_argument("--anchor-value",type=float,default=0.,help="For ZER7 retention runs, mix incumbent values into 4 replay rows per new example and use the trunk learning rate")
+    parser.add_argument("--anchor-policy",type=float,default=0.,help="Also blend the parent legal policy into replay targets. Fresh self-play is unchanged.")
     parser.add_argument("--replay-forks",action="store_true",help="Reuse verified paired outcomes from the same self-play parent")
     args=parser.parse_args()
     train(**vars(args))

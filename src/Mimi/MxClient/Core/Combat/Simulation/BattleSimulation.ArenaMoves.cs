@@ -33,15 +33,13 @@ internal sealed partial class BattleSimulation
                 if(Field is not (0 or 21 or 100)){SetField(0,0);c.Delete(2);}else c.Refund();
                 v.Protect=4;break;
             case 1750:
-                if(p.Hp<=max/4)
+                bool lockAll=p.Hp*4<max;
+                if(lockAll)
                 {
                     foreach(var q in State.MySpirits.Concat(State.RivalSpirits))
-                    {
                         if(q.StageLockTurns==0)Array.Clear(q.Stages);
-                        Fx(q).Ladder.Locked=true;q.StageLockTurns=255;
-                    }
                 }
-                foreach(var q in team){Fx(q).Ladder.Bless=p.Closeness;Fx(q).Ladder.BlessLeft=5;}
+                StartBlessing(p,mine,State.Round+1,lockAll);
                 break;
             case 1751:
                 if(miss)break;
@@ -58,20 +56,27 @@ internal sealed partial class BattleSimulation
                 if(n==9){c.Refund(4);p.Stages[0]=1;}else c.HealTeam(bonus);
                 break;
             case 3387:
-                v.Controls=4;CallField(p,4,6);
+                // 星河只免控制，和震引明光的全异常免疫分别计时。
+                var star=p.GetOrCreateGuard(3387);
+                star.Scope="ControlOnly";
+                star.SetDuration(4);
+                CallField(p,4,6);
                 b.Visit.Light=Math.Min(3,b.Visit.Light+1);v.Jade=b.Visit.Light;
                 Heal(p,50+80*v.Jade);
                 if(v.Jade>=2)v.HalfDrop=4;
                 if(v.Jade==3){c.Refund(2);n=Math.Min(150,50+p.Hp/5);Heal(p,n);c.Fixed(n);}
                 break;
             case 3384:
-                c.Control();n=b.Visit.Light;c.Delete(1+n/2);
+                c.Control();
+                // 删 PP 和回血看出手时的明光。18:18 R6、17 满层被神霄苍雷消耗后，
+                // 回执只剩血脉固伤，不再按消耗前的三层追加两段。
+                n=Math.Clamp(b.Visit.Light,0,3);
+                c.Delete(1+n/2);
                 ClearAbnormal(p);InvertBad(p);Heal(p,40+20*n);
                 // 波及与追加固伤取同一次威力掷值，各段独立结算目标减免和限伤。
                 hit=miss?0:PowerRoll(p,t,m);
                 if(ApplyPower(p,t,m,hit)==0)hit=0;
                 SplashHighest(t,hit*(Field==4?5:3)/10);
-                // 血脉结算时可能已经清空明光，回PP仍取起手层数。
                 int segments=(b.Visit.Light+1)/2;
                 for(int i=0;i<segments && !t.Died;i++)c.Fixed(hit*3/10);
                 if(n==3)foreach(var x in p.SkillIds)if(x>0 && Refundable(x) && PpOf(p,x)<catalog.Skill(x)?.PpMax)
@@ -101,8 +106,17 @@ internal sealed partial class BattleSimulation
                 bool dark=DarkTeam(p);
                 if(first)Up(p,2,dark?2:1);
                 else if(p.StageLockTurns==0)for(int i=0;i<7;i++)p.Stages[i]=Math.Abs(p.Stages[i]);
+                v.VerdictPower=0;
                 hit=c.Hit(first && dark?20:0,rate:!first && dark?2:1);
-                if(hit>0){c.Fixed(hit*3/10);c.Refund();}
+                // 20:15 R19/20：贪吃本性把威力段封顶到200，追加仍为66、75。
+                // 暂按限伤前、鏖斗主动增幅前的威力段计算，和潘多拉转伤使用同一口径。
+                if(hit>0)
+                {
+                    int basis=v.VerdictPower>0?v.VerdictPower:hit;
+                    if(Talent(p,76) && v.VerdictPower>0)basis=(int)Math.Round(basis/LionPowerRate(p));
+                    c.Fixed(basis*3/10);
+                    c.Refund();
+                }
                 break;
             case 3225:
                 n=a.White/2;a.White-=n;Slot(t,Fx(t).LastActive,-1-n);
@@ -118,42 +132,39 @@ internal sealed partial class BattleSimulation
                 if(n>=2){if(t.StageLockTurns==0)Invert(t);t.StageLockTurns=3;}
                 c.Hit();break;
             case 3228:
-                if(miss)break;
-                Slot(t,Fx(t).LastActive,-3);
-                if(!first)
-                {
-                    n=PpOf(t,enemy);
-                    if(n>0 && enemy!=3228)Fx(t).RepeatMove=enemy;
-                    else
-                    {
-                        c.Fixed(Math.Min(200,a.Fighting+100*Empty(t)));
-                        int best=-1;
-                        for(int i=0;i<4;i++)if(p.SkillIds[i]!=id && p.SkillIds[i]>0 &&
-                            (best<0 || p.KnownPpAt(i)<p.KnownPpAt(best)))best=i;
-                        if(best>=0)Slot(p,p.SkillIds[best],2);
-                    }
-                    if(Attack(enemy))bonus=Math.Min(50,10*n);
-                    else foreach(var q in team)if(Math.Abs(q.Index-p.Index)==1)Heal(q,Math.Min(50,10*n));
-                }
-                if(a.White>=5){a.White-=2;Fx(t).Locked=first?3:2;Fx(t).RepeatMove=0;}
-                c.Hit(bonus);
-                if(!Ready(p,3228))
-                {
-                    Damage(p,9999,self:true);
-                    foreach(var q in team)if(q.Died && Fx(q).Ladder.Ghost && Math.Abs(q.Index-p.Index)==1 && a.White>0)
-                    {q.Hp=(ushort)Math.Min(q.MaxHp,50*a.White);Fx(q).FaintedAt=0;Fx(q).Ladder.Ghost=false;}
-                }
+                if(!miss)LionCoercion(p,t,m,enemy,first);
+                break;
+            case 3230:
+                if(!miss)LionAssault(p,t,c);
                 break;
             case 3913:
                 if(miss)break;
                 if(follow){c.Hit();Slot(p,Fx(p).LastActive,1);break;}
                 Curse(t);
-                n=team.Where(q=>!q.Died && Math.Abs(q.Index-p.Index)==1).Sum(q=>q.MaxHp-q.Hp);
-                hit=Math.Min(150,c.Hit(Math.Min(110,n/10))*3/10);
-                if(team.Exists(q=>Math.Abs(q.Index-p.Index)==1 && q.Hp>1))
-                {c.Fixed(hit);SpendAdjacent(p,40);Bench(!mine,40);c.Repeat(1);}
+                var partners=team.Where(q=>!q.Died && Math.Abs(q.Index-p.Index)==1).ToArray();
+                n=partners.Sum(q=>q.MaxHp-q.Hp);
+                bool canPay=partners.Any(q=>q.Hp>1);
+                // 13:06 R15 本段224、回复135对应减免前360。先计入厄影的魔攻，
+                // 魔能与40威力留给下一次主动威力技能。
+                bool fallenShadow=team.Exists(q=>q!=p && q.Died && Fx(q).Ladder.Shadow);
+                if(fallenShadow)Up(p,2);
+                // 飞龙激濑等单段限伤不降低欢愉藏锋的回复基数。
+                int bladeRoll=PowerRoll(p,t,m,Math.Min(110,n/10));
+                ApplyPower(p,t,m,bladeRoll);
+                int bladeBase=AfterTeamCover(t,bladeRoll);
+                hit=Math.Min(150,bladeBase*3/10);
+                if(canPay)
+                {
+                    c.Fixed(hit);
+                    // 1月1日 R3 两名相邻队友各消耗40，敌方五只后排各掉80。
+                    // 按实际参与消耗的队友逐次波及，不能合并成一段。
+                    foreach(var q in partners)
+                        if(SpendTeammate(p,q,40)>0)
+                            Bench(!mine,40);
+                    c.Repeat(1);
+                }
                 else {Heal(p,hit);c.Repeat(2);}
-                if(team.Exists(q=>q!=p && q.Died && Fx(q).Ladder.Shadow)){Up(p,2);Mana(p);v.Pending=40;}
+                if(fallenShadow){Mana(p);v.Pending=40;}
                 break;
             case 2412:
                 DragonGuard(p,t,first);break;
@@ -193,7 +204,10 @@ internal sealed partial class BattleSimulation
                 c.Control();Slot(t,enemy,-3);
                 bool strong=PowerRelation(p,t,m,18,Field)>0;
                 if(!strong && !t.ImmuneDebuff)Up(t,3,-1);
-                hit=c.Hit();if(strong)Heal(p,Math.Min(150,hit*3/10));
+                // 18:18 R39 萌少限伤361，光风仍按减免前威力取满150、增疗至195。
+                hit=PowerRoll(p,t,m);
+                ApplyPower(p,t,m,hit);
+                if(strong)Heal(p,Math.Min(150,hit*3/10));
                 v.Pending=Kinds(p)<=2?1:2;break;
             case 3941:
                 if(miss)break;

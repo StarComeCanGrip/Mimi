@@ -80,6 +80,13 @@ internal static class DawnWheelChecks
         { RecordedAccuracy = true }).Play(2103, 1097);
         check(mist.Mine.Hp[0] == 1300 && mist.Mine.Shield == 120 && mist.Field == 22,
             "云涛晓雾落空仍回复40%最大精力、获得120护盾并召唤曙光");
+        var shieldFirst=Game([dawn],[neutral with {Skills=[551,2365]}],
+            new("云涛续段时点",[]){ReplayFirst=true,RecordedAccuracy=true});
+        shieldFirst.Play(2103,551);
+        shieldFirst.State.MyActive!.Shield=0;
+        var covered=shieldFirst.Play(2106,2365);
+        check(covered.Mine.Shield<120 && covered.Actions.Any(x=>x.Contains("盾-")),
+            "凯瑞尔先手后刷新云涛护盾，后手掠魂先扣盾，回合末不重复刷新");
 
         var awakening = Game([dawn], [neutral], field: 3, setup: state =>
         {

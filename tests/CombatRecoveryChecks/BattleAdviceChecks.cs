@@ -447,6 +447,8 @@ internal static class BattleAdviceChecks
             if (mark is "雾灵" or "雾灵（推算）") spirit.TalentDisplayMarks["veil_fog"]=new("veil_fog","雾灵",null,true,"雾灵");
             else if (mark is "仗剑" or "仗剑（推算）") spirit.TalentDisplayMarks["veil_blade"]=new("veil_blade","仗剑",null,true,"仗剑");
             else if (mark.StartsWith("狡黠")) spirit.TalentDisplayMarks["field-resource/sly"]=new("sly_layers","狡黠",null,true,mark);
+            else if (mark.StartsWith("怒火值", StringComparison.Ordinal))
+                spirit.TalentDisplayMarks["yak/self"]=new("yak_rage","怒火",null,true,mark);
             else if (mark.StartsWith("共鸣") || mark.StartsWith("狩猎") || mark.StartsWith("青蚨"))
             {
                 var key=mark[..2] switch {"共鸣"=>"crane_resonance","狩猎"=>"crane_hunt",_=>"coins"};
@@ -735,13 +737,20 @@ internal static class BattleAdviceChecks
         session.Observe(idle, false, true);
         Check(session.Matches(game) && !session.Matches(next), "只绑定本场，忽略上一场延迟刷新");
         session.Observe(next, true, true);
-        Check(!session.Enabled && !session.Linked, "漏掉结算也不跨局联动");
-        session.Arm();
+        Check(session.Enabled && session.Matches(next) && !session.Matches(game), "漏掉结算时只接管最新一局");
+        session.Observe(idle, true, true);
+        Check(session.Enabled && !session.Linked, "空闲时保留开关，解除对局绑定");
         session.Observe(game, true, true);
         game.State.Finished = 1;
         session.Observe(game, true, true);
+        session.Observe(game, true, true);
+        Check(session.Enabled && !session.Linked, "重复结算后保持联动但不能点选");
         session.Observe(next, true, true);
-        Check(!session.Enabled && !session.Linked, "结算后下一场需重新开启");
+        session.Observe(game, false, true);
+        Check(session.Enabled && session.Matches(next), "结算后自动联动下一场，旧结算刷新不影响新局");
+        session.Stop();
+        session.Observe(next, true, true);
+        Check(!session.Enabled && !session.Linked, "手动停止后不再接管");
     }
 
     private static void CheckAutoMatch()
@@ -871,7 +880,7 @@ internal static class BattleAdviceChecks
         foreach (var button in buttons) button.PerformClick();
         Check(events.SequenceEqual(["execute", "link", "match", "duel", "train"]), "每个按钮仅执行对应回调一次");
         panel.SetAutomation(true, false);
-        Check(buttons[1].Text == "停止联动" && buttons[1].Enabled, "单局联动可停止");
+        Check(buttons[1].Text == "停止联动" && buttons[1].Enabled, "持续联动可停止");
         panel.SetAutomation(true, true);
         Check(buttons[2].Text == "停止挂机" && !buttons[1].Enabled, "连续匹配时只保留一个停止按钮");
         panel.SetAutomation(false, false);

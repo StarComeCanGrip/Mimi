@@ -46,6 +46,41 @@ internal static class RockRuinChecks
         check(locked.Rival.Stages.Take(7).All(x => x == 1) && locked.Rival.Hp[0] < 2000,
             "焚天强袭的非强制清强化无法穿透锁强，仍造成伤害");
 
+        SimPet updated = new(2949, 500, [2690,2674,2675,1102],350,1000,33,Panel:new(300,300,300,300));
+        check(catalog.Skill(2675)!.Speed==9 && catalog.Skill(2674)!.Speed==10,
+            "折锐摧矜先手9，庸惟虚灭先手10");
+        var expire=Game([updated,idle],[idle],s=>s.WeatherEndRound=4,field:1);
+        var spent=expire.Play(2674,551);
+        check(spent.Field==0 && spent.Rival.Pp[0]==36 && spent.Rival.Pp[1]==3,
+            "庸惟先手清掉剩余三回合后群删2，非火技能当回合额耗1");
+        check(expire.Play(-2,551).Rival.Pp[0]==35,"庸惟额耗随施放者换下解除");
+        var last=Game([updated with {Hp=1000}],[idle],field:1,first:false).Play(2674,551);
+        check(last.Mine.Stages[0]==-1 && last.Mine.Shield==80 && last.Rival.Pp[0]==36 &&
+              last.Rival.Pp[1]==5 && last.Rival.Hp[0]<1600,
+            "庸惟后手先降攻，两段各按2000上限的10%结算，读取最近技能速度");
+        var ashMiss=Game([updated],[fireTarget],s=>s.MyActive!.RuinQi=8,miss:true).Play(2675,551);
+        check(ashMiss.Mine.Stages[2]==1 && ashMiss.Mine.Stages[0]==-1 &&
+              ashMiss.Rival.Pp[0]==38 && ashMiss.Rival.Hp[0]==2000,
+            "八层墟之气折锐落空仅丢威力，删PP、强化及烧伤失败分支仍生效");
+        var six=Game([updated],[fireTarget],miss:true).Play(2675,551);
+        var debuffed=Game([updated],[fireTarget],s=>s.MyActive!.Stages[1]=-2,miss:true).Play(2675,551);
+        check(six.Rival.Hp[0]<2000 && debuffed.Rival.Hp[0]<six.Rival.Hp[0] && debuffed.Mine.Stages[1]==0,
+            "六层折锐必中，负面按等级提高威力并净化");
+        var refill=Game([updated with {Pp=[0,12,10,1]}],[fireTarget]).Play(2675,551);
+        check(refill.Mine.Pp[0]==1,"墟血脉未打出克制时允许回复煌明天照");
+        var striker=idle with {Skills=[1540],Panel=new(1500,350,350,350)};
+        var depleted=Game([updated with {Hp=1000,Skills=[551,2690,2675,1102]}],
+            [striker],s=>{s.Round=4;s.MyActive!.RuinQi=0;},first:false).Play(551,1540);
+        check(depleted.Mine.Hp[0]<750,"快照明确记录墟之气耗尽，不再按首发六层限伤");
+        var shieldBreak=Game([updated with {Hp=1000,Shield=10,Skills=[551,2690,2675,1102]}],
+            [striker,idle],first:false).Play(551,1540);
+        check(shieldBreak.Mine.Shield==0 && shieldBreak.Mine.Hp[0]==754 &&
+            shieldBreak.Rival.Hp[0]==1920 && shieldBreak.Rival.Hp[1]==1920,
+            $"首发6层火王先扣盾再限伤，掉250回4，破盾反击场上和场下各80 {shieldBreak.Mine.Hp[0]} {string.Join(',',shieldBreak.Rival.Hp)}");
+        check(BattleMatchup.WeatherMultiplier(1,2)==1.4 && BattleMatchup.WeatherMultiplier(1,19)==1.2 &&
+            BattleMatchup.WeatherMultiplier(1,3)==.6 && BattleMatchup.WeatherMultiplier(1,21)==.8 &&
+            BattleMatchup.FieldAccuracy(1,4,90)==85,"暴晒火水及神系威力倍率、电系命中率");
+
         var clean = Game([rock], [idle], s => s.MyActive!.Stages[2] = -1).Play(2810, 551);
         check(clean.Mine.Hp[0] == 800 && clean.Mine.Stages[2] == 0 && clean.Field == 18,
             "敲金击石净化成功并召陨石后回复60%最大精力");

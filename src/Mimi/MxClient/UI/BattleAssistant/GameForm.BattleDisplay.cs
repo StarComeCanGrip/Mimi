@@ -103,7 +103,8 @@ public sealed partial class GameForm
 			}, plan: providers.LocalSearch ? null : providers.PlanAsync);
         var board = AdviceBoard.Capture(snapshot.State, catalog, local, forecast);
         if (providers.LocalSearch && catalog != null)
-            board = board with { Simulation = new LocalBattleInput(snapshot.State, catalog) };
+            board = board with { Simulation = new LocalBattleInput(snapshot.State, catalog)
+                { DecisionOpenedAtMs = snapshot.DecisionOpenedAtMs } };
         return _adviceSession.UpdateForDisplay(board,
 			snapshot.PreviewOnly, _adviceLink.Linked);
 	}
@@ -301,6 +302,8 @@ public sealed partial class GameForm
 				rivalSpeed += " · 当前满速估 " + BattlePetSpeeds.Effective(enemy, maximum);
 			_myBattleReportSummary = FormatBattlePetSummary("我方", myCard, mySpeed);
 			_rivalBattleReportSummary = FormatBattlePetSummary("对方", rivalCard, rivalSpeed);
+            if(inBattle && state.RivalActive is {} activeRival)
+                _rivalBattleReportSummary += "\n"+RivalPanelEvidence.Describe(activeRival,state.RivalEvidence,state.MyActive?.OwnStats==null);
 			_ownTimeWheel = myCard?.TimeWheel;
 			_rivalTimeWheel = rivalCard?.TimeWheel;
 			_petCardRenderer.Cards = (_showOwnTeam ? _ownPetCards : rivalCards);

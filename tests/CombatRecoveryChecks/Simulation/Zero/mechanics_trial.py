@@ -8,7 +8,7 @@ import torch
 from torch import nn
 from team_train import TeamNet, remap, read, descriptors
 from promote import decode
-from expand import BATTLE_CONTEXT
+from expand import CONTEXT_KEYS
 
 ROOT = Path("artifacts/ZeroTrial/continuous")
 NEW = {2150,2811,3087,2179}
@@ -38,22 +38,19 @@ def batches():
 
 def prepare(folder,report):
     data = read(report)
-    builds = {(-p["Id"],*p["Moves"]):p["Talent"] for t in data["validation"] for p in t}
-    for p in data["mine"]:
-        p=p["Pet"]
-        builds[(-p["Id"],*p["Moves"])]=p["Talent"]
-    for p in read("src/Mimi/MxClient/Core/Combat/Simulation/Zero/TrainingMoves.json"):
-        builds.setdefault((-p[0],*p[2:]),max(p[1],0))
+    builds = {}
+    for p in [p for t in data["validation"] for p in t]+[m["Pet"] for m in data["mine"]]:
+        builds.setdefault((-p["Id"],*p["Moves"]),set()).add(p["Talent"])
+    pools = {p["Id"]:{max(t,0) for t in p["Talents"]}
+             for p in read("src/Mimi/MxClient/Core/Combat/Simulation/Zero/TrainingMoves.json")}
     observed = set()
     for _,_,_,rows in batches():
         observed.update(rows)
     requested = observed | {(-p["Id"],*p["Moves"]) for t in data["validation"] for p in t}
     mapped = []
     for row in sorted(requested):
-        talent = builds.get(row)
-        if talent is None:
-            talent = next((v for b,v in builds.items() if row[0]==b[0] and v>0),0)
-        mapped.append(dict(Id=-row[0],Moves=list(row[1:]),Talent=talent))
+        for talent in sorted(builds.get(row,pools.get(-row[0],{0}))):
+            mapped.append(dict(Id=-row[0],Moves=list(row[1:]),Talent=talent))
     (folder/"builds.json").write_text(json.dumps(mapped))
     print("loadouts",len(mapped),"skills",len({i for t in requested for i in t[1:]}))
 
@@ -118,7 +115,7 @@ def features(folder,keys):
     base[:,13:23]=0
     effects=np.zeros((len(keys),168),np.float32)
     for i,k in enumerate(keys[2:],2):
-        if k == BATTLE_CONTEXT:
+        if k in CONTEXT_KEYS:
             continue
         effects[i]=np.mean(measured[k],axis=0)
     return torch.cat([base,torch.from_numpy(effects).clamp(-2,2)],1)

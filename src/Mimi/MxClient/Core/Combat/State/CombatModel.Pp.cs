@@ -145,6 +145,13 @@ public sealed partial class CombatModel
 		int cost = active ? InferSkillPpCost(pet, attack, firstBlockOfNewRound) : 0;
 		if (cost == 0 && !mine && active && rivalHadExtraCost.HasValue)
 			cost = InferRivalPpCost(pet, attack, firstBlockOfNewRound, rivalHadExtraCost.Value);
+		// 极矩先手新挂电子时，后手技能已在选招时支付普通消耗。
+		// 本轮没有技能栏回报才推算，后续权威 PP 仍覆盖估值。
+		if (cost == 0 && !mine && active && rivalHadExtraCost == false && !pet.Died &&
+			pet.ExtraPp && !firstBlockOfNewRound && result.Blocks.Any(block =>
+				block.Value is AttackResInfo { SkillType:1, SkillId:3651, IsMiss:false } matrix &&
+				matrix.OffenseId == MyUin && Find(MySpirits,matrix.OffenseIndex)?.Id == 3300))
+			cost = 1;
 
 		bool includePreview = _pendingPpUse == (pet, slot, result.Round);
 		if ((mine || cost > 0) && result.Round != 0 && _ppLedger.HasReport(mine, attack.OffenseIndex, slot, result.Round))

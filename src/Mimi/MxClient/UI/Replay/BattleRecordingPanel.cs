@@ -205,6 +205,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 		_seekButton.Enabled = _playing && !_exportingVideo;
 		_targetRound.Enabled = _playing && !_exportingVideo;
 		_replayList.Enabled = !busy;
+		_toolTip.SetToolTip(_replayList, _replayList.SelectedItem?.ToString() ?? "展开列表选择录像");
 		_mirrorCheck.Enabled = !busy;
 		_importButton.Enabled = currentAccount && !busy;
 		_displayModeGroup.Enabled = !busy;
@@ -279,7 +280,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 					_files.Add(files[i].Item2);
 				}
 				_replayList.Items.AddRange(labels);
-				_replayList.SelectedIndex = ((selectedFile == null) ? (-1) : _files.IndexOf(selectedFile));
+				_replayList.SelectedIndex = _files.FindIndex(file => StringComparer.OrdinalIgnoreCase.Equals(file, selectedFile));
 			}
 			finally
 			{
@@ -290,7 +291,7 @@ internal sealed partial class BattleRecordingPanel : UserControl
 		}
 		else if (preferredFile != null)
 		{
-			_replayList.SelectedIndex = _files.IndexOf(preferredFile);
+			_replayList.SelectedIndex = _files.FindIndex(file => StringComparer.OrdinalIgnoreCase.Equals(file, preferredFile));
 		}
 	}
 

@@ -8,10 +8,18 @@ internal static class LadderChecks
         CheckFlowers(catalog,check);
         CheckMist(catalog,check);
         CheckFieldAndChains(catalog,check);
+        DragonArmorChecks.Run(catalog,check);
         MilkAndTorrentChecks.Run(catalog,check);
         MoonFluxChecks.Run(catalog,check);
         RockRuinChecks.Run(catalog,check);
+        HickoryChecks.Run(catalog,check);
+        YakChecks.Run(catalog,check);
+        SalemDispelChecks.Run(catalog,check);
+        LionChecks.Run(catalog,check);
+        Stone2456Checks.Run(catalog,check);
+        Replay203905Checks.Run(catalog,check);
         DawnWheelChecks.Run(catalog,check);
+        CheckRecoveryPotion(catalog,check);
         var snow=new SimPet(2368,100,[1748,1749,1750,1097],310,700);
         var idle=snow with {Hp=700};
         BattleSimulation Game(SimPet pet,SimPet? enemy=null)
@@ -27,12 +35,27 @@ internal static class LadderChecks
         board.SimHistory=new(null,true,1,1,3008,false){Round=4,CounterAfterDamage=true};
         var reversed=new BattleSimulation(catalog,board,new("倒疗",[])).Play(3817,2570);
         check(reversed.Rival.Hp[0]<350,"首段受伤回血遇倒疗只触发一次");
+        var switching=BattleLab.Load(new([],
+            [new(3172,1800,[3270,3268,3269,3267],250,3000),idle],
+            [new(2544,3000,[2022,2023,2024,1097],400)]),catalog);
+        switching.MySpirits[1].Closeness=100;
+        var reverseExit=new BattleSimulation(catalog,switching,new("倒疗后换下",[])
+            {RecordedAccuracy=true,ReplayFirst=false});
+        var leave=reverseExit.Play(-2,2023);
+        var healed=reverseExit.Play(1748,1097);
+        check(leave.Mine.Active==2 && healed.Mine.Hp[0]>leave.Mine.Hp[0],
+            "先手倒疗只持续当回合，换下后次回合的场下治疗正常生效");
         var hope=Game(snow).Play(1748,1097);
         var haze=BattleLab.Load(new([], [snow],[idle],Weather:8,WeatherLeft:4),catalog);
         haze.MyActive!.Closeness=100;
         check(new BattleSimulation(catalog,haze,new("瘴气",[])).Play(1748,1097).Mine.Hp[0]==380,
             "瘴气环境将非毒系普通治疗减半");
-        check(AdviceField.PowerReduction(16,catalog.Spirit(3262),2)==.5,"芬芳环境保护神草系");
+        check(AdviceField.PowerReduction(16,catalog.Spirit(3262),2)==.7 &&
+            AdviceField.PowerReduction(16,catalog.Spirit(3262),1)==.7 &&
+            AdviceField.PowerReduction(16,catalog.Spirit(3109),2)==.5 &&
+            AdviceField.PowerReduction(16,catalog.Spirit(3109),1)==.5 &&
+            AdviceField.PowerReduction(16,catalog.Spirit(3262),3)==1,
+            "芬芳对草系减免50%威力、神草系30%，不减固定伤害");
         check(hope.Mine.Hp.SequenceEqual([660,240]),"希望之光按实际亲密值分开计算前排与后排");
         foreach(var (pet,guard,turns) in new (SimPet,int,int)[]
         {
@@ -124,6 +147,7 @@ internal static class LadderChecks
         check(30+10*BattleSimulation.DeerReduction(false,1)/100+345*BattleSimulation.DeerReduction(false,2)/100==170,
             "主动加30，自伤10、受击345后应有170灵气");
         CheckDeerMarker(catalog,check);
+        CheckDeerPower(catalog,check);
         var angel=new SimPet(3220,328,[3383,3384,3385,3387],355,656,Talent:92);
         var thunder=Game(angel with {Hp=500});
         var caster=thunder.State.MyActive!;
@@ -146,6 +170,8 @@ internal static class LadderChecks
         var grass=new SimPet(2419,720,[1755,1756,1757,1758],349,720);
         var marks=Game(angel,grass with {Skills=[1755,1097,1757,1758]});
         marks.Play(3387,1097);
+        check(marks.State.MyActive!.Guards.Any(g=>g.SkillId==3387 && g.Turns==4 && g.Scope=="ControlOnly")
+            && !AdviceControl.Immune(marks.State.MyActive,3,4),"星河逐电独立四回合免控，不免烧伤");
         marks.Play(3387,1097);
         int beforeHit=marks.State.RivalActive!.Hp;
         var third=marks.Play(3387,1757);
@@ -232,6 +258,14 @@ internal static class LadderChecks
             return game.Play(232,3912).Rival.Hp[0];
         }
         check(PandaHp(false)<1200 && PandaHp(true)==PandaHp(false),"魔能初现被动减半两倍暴击威力，不需要先开防控");
+        var neighbor=new SimPet(3171,170,[551],320,700);
+        var torrentBoard=BattleLab.Load(new([], [neighbor,panda,neighbor with {Hp=700}],[plain]),catalog);
+        torrentBoard.MyActiveIndex=2;
+        torrentBoard.RivalActive!.Stages[2]=1;
+        var openingWhirlpool=new BattleSimulation(catalog,torrentBoard,new("首次缚影",[]){ReplayFirst=true});
+        var afterWhirlpool=openingWhirlpool.Play(3912,1097);
+        check(afterWhirlpool.Mine.Hp[0]==620 && afterWhirlpool.Mine.Hp[2]==620,
+            "首次缚影漩涡先回满相邻队友，再各消耗血脉与技能两笔40精力");
         var wet=Game(new SimPet(1,500,[1097],400));
         check(BattlePetSpeeds.FieldPanel(wet.State.MyActive!,400,9,catalog)==280 &&
             BattlePetSpeeds.FieldPanel(wet.State.RivalActive!,400,9,catalog)==400,"沃土只降低草水冰系速度");
@@ -271,7 +305,9 @@ internal static class LadderChecks
         check(mine==320 && rival==320 && both==256,"迷雾双方主动各80%混乱，独立抽样");
         var immune=game.Play(3642,232);
         check(!immune.Mine.Confused && immune.Rival.Confused,"迷雾下游灵免疫，另一方独立判定");
-        check(!Game(ordinary,0).Play(-2,1097).Mine.Confused,"换宠不触发主动技能混乱");
+        var switched=Game(ordinary,0).Play(-2,1097);
+        check(switched.Mine.Active==2 && switched.Mine.Confused && !Game(ordinary,19).Play(-2,1097).Mine.Confused,
+            "迷雾下主动换入者参与混乱抽样，仍有未触发分支");
     }
 
     private static void CheckDeerMarker(CombatCatalog catalog,Action<bool,string> check)
@@ -288,8 +324,19 @@ internal static class LadderChecks
         var marked=sim.Play(232,1097);
         raw.Shield=0;
         var unmarked=new BattleSimulation(catalog,board,first).Play(232,1097);
-        check(marked.Rival.Hp[0]==unmarked.Rival.Hp[0] && marked.Rival.Shield==0 &&
-            sim.Fork().State.RivalActive!.DeerMarker>=3,"灵气标记不参与吸伤，分支保留灵气");
+        check(marked.Rival.Hp[0]-unmarked.Rival.Hp[0] is 2 or 3 && marked.Rival.Shield==0 &&
+            sim.Fork().State.RivalActive!.DeerMarker>=3,"三点灵气标记先于首段20%减伤，不再次当普通盾吸伤");
+        foreach(var (rawHit,hitIndex,expected) in new[]{
+            (10,1,2),(93,1,43),(103,1,48),(115,1,54),(117,1,55),(120,1,57),
+            (90,1,42),(90,2,58),(24,2,12),(24,3,14),(9999,3,7994)})
+        {
+            int loss=BattleSimulation.DeerHit(rawHit,6,true,hitIndex,out int saved);
+            var range=BattleSimulation.DeerSavedRange(loss,BattleSimulation.DeerReduction(true,hitIndex));
+            check(loss==expected && saved>=range.Min && saved<=range.Max,
+                $"203905 通灵后第{hitIndex}段，原额{rawHit}扣6点标记后实扣{expected}，反推灵气范围一致");
+        }
+        check(BattleSimulation.DeerHit(2,6,true,1,out int tiny)==1 && tiny==0,
+            "原额小于标记时至少受1点伤害，灵气不倒扣");
         raw.Shield=100;
         var shield=new BattleSimulation(catalog,board,first).Play(232,1097);
         check(shield.Rival.Hp[0]+shield.Rival.Shield==unmarked.Rival.Hp[0]+100,
@@ -301,6 +348,126 @@ internal static class LadderChecks
             "通灵保命受到采撷减疗时，24加399回复到423也算触发");
         packet.AttackAffects.RemoveAt(0);
         check(!SimEvent.DeerRecovery(packet,raw,2,board.MyActive),"普通回血到423不误认成通灵");
+        var recitative=new AttackResInfo{OffenseId=1,OffenseIndex=1,SkillId=3814};
+        recitative.AttackAffects.Add(new(){Id=2,Index=1,HpVar=new(1,0,392)});
+        recitative.AttackAffects.Add(new(){Id=2,Index=1,HpVar=new(1,49,441)});
+        raw.MaxHp=655;
+        check(SimEvent.DeerRecovery(recitative,raw,2),"223359 R26 宣叙减疗后通灵只回49");
+        recitative.AttackAffects.RemoveAt(0);
+        check(!SimEvent.DeerRecovery(recitative,raw,2),"没有保命段时不将49回复误判为通灵");
+    }
+
+    private static void CheckRecoveryPotion(CombatCatalog catalog,Action<bool,string> check)
+    {
+        SimPet pet=new(3144,500,[3195,3196,3197,3204],350,650,Pp:[1,2,1,1],Shield:10);
+        SimPet bench=new(2941,100,[],200,500);
+        BattleSimulation.Turn Cast(int draw,bool lucky=false,SimPet? user=null)
+        {
+            var s=BattleLab.Load(new([], [user??pet,bench,bench with {Hp=0}], [bench]),catalog);
+            s.MyActive!.Stages[0]=-1;
+            s.MyActive.Buffs.Add(new BuffInfo(3,1,0));
+            if(lucky)s.MyActive.GetOrCreateGuard(3195).SetDuration(4);
+            var sim=new BattleSimulation(catalog,s,new("回复药剂",[])){SkillRoll=draw};
+            return sim.Play(3196,0);
+        }
+        var normal=Cast(159999);
+        check(normal.Mine.Hp is [650,200,0] && normal.Mine.Shield==130 && normal.Mine.Stages[0]==0 &&
+            normal.Mine.Guards.Contains(6) && normal.Field==4 && normal.FieldLeft==6,$"药剂净化回血，溢出一半叠盾，存活队友回100，六回合雷暴与防控 {normal}");
+        check(Cast(159999,user:pet with {Hp=100}).Mine.Shield==10 &&
+            Cast(159999,user:pet with {Shield=600}).Mine.Shield==650,"药剂不溢出保留旧盾，叠加不超过精力上限");
+        int full=catalog.Skill(3196)!.PpMax;
+        foreach(bool lucky in new[]{false,true})
+        {
+            var turns=Enumerable.Range(0,20).Select(i=>Cast(i*421,lucky)).ToArray();
+            int scale=lucky?2:1;
+            check(turns.Count(q=>q.Mine.Pp[0]==3)==7*scale && turns.Count(q=>q.Mine.Pp[1]==full)==4*scale &&
+                turns.Count(q=>q.Mine.Hp[0]==0)==2*scale,$"药剂35/20/10独立概率与幸运翻倍 {lucky}");
+        }
+        for(int mask=0;mask<8;mask++)
+        {
+            var q=Cast(((mask&1)==0?19:0)+((mask&2)==0?380:0)+((mask&4)==0?7600:0));
+            check(q.Mine.Pp[0]==((mask&1)==0?1:3) && q.Mine.Pp[1]==((mask&2)!=0?full:q.Mine.Pp[0]) &&
+                q.Mine.Hp[0]==((mask&4)==0?650:0),$"药剂三个事件可独立或同时生效 {mask} {q}");
+        }
+    }
+
+    private static void CheckDeerPower(CombatCatalog catalog,Action<bool,string> check)
+    {
+        SimPet deer=new(3018,320,[2855,2856,2857,2858],262,655,36,Panel:new(300,300,480,300),Pp:[3,3,8,3]);
+        SimPet crane=new(3266,669,[3497],310,669,Panel:new(300,300,300,250));
+        SimPet reserve=new(2368,700,[1097],300);
+        var first=new SimLine("云举瑶鹿",[],Roll:.5){ReplayFirst=true,RecordedAccuracy=true,RivalFollowOnly=true};
+        BattleSimulation Start(SimPet user,SimPet target,bool spirit=false,bool guarded=false,int field=0,int clears=0)
+        {
+            var state=BattleLab.Load(new([],[user],[target,reserve],Weather:field,WeatherLeft:5),catalog);
+            state.MyActive!.TalentDisplayMarks["field-resource/deer"]=new("jade_deer","灵气",null,true,"灵气650");
+            if(guarded)state.RivalActive!.GetOrCreateGuard(3497).SetDuration(6);
+            if(spirit)
+            {
+                state.Round=(uint)(1+clears);
+                state.WeatherEndRound+=state.Round;
+                state.SimHistory=new(null,false,1,1,232,false){Round=1,DeerRestored=true};
+                for(uint round=2;round<=state.Round;round++)
+                    state.SimHistory=new(state.SimHistory,true,1,1,2857,false){Round=round,FieldBefore=8};
+            }
+            return new(catalog,state,first);
+        }
+        var open=Start(deer,crane).Play(2857,0);
+        var capped=Start(deer,crane,guarded:true).Play(2857,0);
+        check(capped.Rival.Hp[0]>open.Rival.Hp[0] && capped.Rival.Hp[1]==open.Rival.Hp[1] &&
+            capped.Rival.Hp[1]<reserve.Hp-(crane.Hp-capped.Rival.Hp[0])/5,
+            "华采若英的波及按前台限伤前的威力结算");
+        var spiritual=Start(deer,crane,spirit:true,guarded:true).Play(2857,0);
+        check(capped.Mine.Hp[0]==deer.Hp+(crane.Hp-capped.Rival.Hp[0])*650/1000 &&
+            spiritual.Mine.Hp[0]==open.Mine.Hp[0] && spiritual.Mine.Hp[0]>capped.Mine.Hp[0],
+            "灵珏御光通灵后按减免前威力回血，通灵前按结算威力回血");
+        check(Start(deer,crane,spirit:true,field:22).Play(2857,0).Field==22 &&
+            Start(deer,crane,spirit:true,field:8).Play(2857,0).Field==0 &&
+            Start(deer,crane,spirit:true,field:8,clears:3).Play(2857,0).Field==8,
+            "通灵华采若英只清环境，且重建盘面保留已用次数");
+
+        SimPet dummy=reserve with {Hp=3000,MaxHp=3000,Skills=[247]};
+        var seas=Start(deer with {Hp=655},dummy,spirit:true);
+        seas.State.MyActive!.GetOrCreateGuard(2855).SetDuration(2);
+        seas.State.MyActive.ImmuneDebuff=true;
+        var cast=seas.Play(2858,247);
+        bool keptDebuffProtection=seas.State.MyActive.ImmuneDebuff;
+        var recast=seas.Play(2858,247);
+        check(cast.Mine.Stages[2]==1 && cast.Mine.Guards.Contains(3) && recast.Mine.Guards.Contains(2) &&
+            keptDebuffProtection && !seas.State.MyActive.ImmuneDebuff &&
+            cast.Mine.Pp is [4,4,9,3] && recast.Mine.Pp is [5,5,10,3],
+            "高血极横四海保留一级魔攻，连续使用按原防控倒计时并回全槽");
+        check(Start(deer with {Hp=655},dummy).Play(2857,0).Mine.Stages[2]==0,
+            "高血华采若英只压过高魔攻，不升零级魔攻");
+        BattleSimulation.Turn CrossSea(ushort hp,int stage,bool miss,bool locked=false)
+        {
+            var state=BattleLab.Load(new([], [deer with {Hp=hp,MaxHp=1000,Talent=0}],
+                [dummy with {Skills=[]}]),catalog);
+            state.MyActive!.Stages[2]=stage;
+            if(locked)state.MyActive.StageLockTurns=1;
+            state.RivalActive!.FieldStatusKnown=true;
+            state.RivalActive.ImmuneStatus=32768;
+            return new BattleSimulation(catalog,state,new("极横结算顺序",[],MissMine:miss?[1]:null)
+                {ReplayFirst=true}).Play(2858,0);
+        }
+        var boundary=CrossSea(750,-2,true);
+        var lockedSea=CrossSea(750,0,false,true);
+        check(lockedSea.Mine.Stages[2]==0 && lockedSea.Mine.Hp[0]==700 &&
+            lockedSea.RivalLoss>50 && lockedSea.RivalLoss<CrossSea(750,0,false).RivalLoss,
+            "极横受锁强时仍结算自伤与固伤，威力按原魔攻，不能升至一级");
+        check(CrossSea(749,-1,false,true).Mine.Stages[2]==-1 &&
+            CrossSea(750,2,true,true).Mine.Stages[2]==2,
+            "锁强期间高血和低血极横都不能改写原有魔攻等级");
+        check(boundary.Mine.Hp[0]==700 && boundary.Mine.Stages[2]==1 && boundary.RivalLoss==50 &&
+            boundary.Mine.Pp is [4,4,9,2],"极横恰好75%，威力未命中仍自伤、固伤和回复其他PP，自伤后强制置+1");
+        check(CrossSea(750,4,false).RivalLoss==CrossSea(750,-2,false).RivalLoss &&
+            CrossSea(750,4,false).RivalLoss>50,"高血极横先按同一等级结算威力，原魔攻不参与");
+        var below=CrossSea(749,4,true);
+        check(below.Mine.Hp[0]==749 && below.Mine.Stages[2]==0 && below.RivalLoss==0 &&
+            CrossSea(400,-2,false).RivalLoss>CrossSea(749,4,false).RivalLoss,
+            "低血极横强制归零魔攻，按已损比例增伤，不追加双方固伤");
+        check(Start(deer,dummy).Play(2856,0).Field==6 && Start(deer,dummy,field:21).Play(2856,0).Field==21,
+            "远举云中无场可召疾风，锁场阻止召唤");
     }
 
     private static void CheckFieldAndChains(CombatCatalog catalog,Action<bool,string> check)
@@ -353,6 +520,26 @@ internal static class LadderChecks
             "霞姿月韵首回合解除睡眠回复全技能2PP");
         var light=BattleLab.Load(new([],[new(3220,500,[3383,3384,232],360,800,Pp:[1,2,3],Panel:new(2500,300,300,300))],
             [dummy,dummy,dummy],Weather:4,WeatherLeft:6),catalog);
+        int? angelHit=null;
+        for(int stacks=0;stacks<=3;stacks++)
+        {
+            var board=BattleLab.Load(new([],[new(3220,500,[3383,3384,232],360,800,Pp:[0,3,3],Panel:new(420,320,320,320))],
+                [dummy,dummy with {Hp=4000},dummy]),catalog);
+            board.MyActive!.Buffs.Add(new BuffInfo(5,1,0));
+            board.MyActive.Stages[0]=-1;
+            board.RivalActive!.Stages[1]=stacks-1;
+            board.RivalActive.TalentDisplayMarks["bright_light"]=new("bright_light","明光",stacks.ToString());
+            int raw=0,pp=board.RivalActive.KnownPpAt(1)!.Value;
+            var shot=new BattleSimulation(catalog,board,first with {ObservePower=(mine,id,value)=>raw=value});
+            var turn=shot.Play(3384,1097);
+            angelHit??=raw;
+            check(raw>0 && raw==angelHit && turn.Rival.Stages[1]==stacks-1 &&
+                turn.Rival.Hp[0]==5000-raw-(stacks+1)/2*(raw*3/10) && turn.Rival.Hp[2]==5000-raw*3/10 &&
+                turn.Rival.Hp[1]==4000 && turn.Rival.Pp[1]==pp-1-stacks/2 &&
+                turn.Mine.Stages[0]==1 && shot.State.MyActive!.Buffs.Count==0 &&
+                turn.Mine.Hp[0]==540+20*stacks && turn.Mine.Pp[1]==(stacks==3?4:2),
+                $"电戟明光{stacks}层的净化、倒置、删回PP、物防视为-1、非雷暴波及及逐段取整 {turn}");
+        }
         light.RivalActive!.TalentDisplayMarks["bright_light"]=new("bright_light","明光","3",false,"3");
         int bolt=0;
         var thunder=new BattleSimulation(catalog,light,first with {ObservePower=(mine,id,hit)=>bolt=hit}).Play(3384,1097);
@@ -363,7 +550,7 @@ internal static class LadderChecks
         light.MyActive.TalentLevel=1;
         var consumed=new BattleSimulation(catalog,light,first with {ObservePower=(mine,id,hit)=>bolt=hit}).Play(3384,1097);
         check(consumed.Rival.Hp[0]==5000-bolt-Math.Min(150,bolt/4) && consumed.Mine.Pp[1]==3,
-            "明光被血脉消耗后不重复追加两段，仍按起手层数回PP");
+            "明光被血脉消耗后不重复追加两段，回PP取起手层数");
         var cappedTarget=light.RivalActive!;
         cappedTarget.TalentId=46;cappedTarget.TalentLevel=1;
         cappedTarget.TalentDisplayMarks["bright_light"]=new("bright_light","明光","1",false,"1");
@@ -376,6 +563,13 @@ internal static class LadderChecks
         var open=blades.Play(3913,1097);
         check(open.Mine.Hp[1]==1 && open.Rival.Hp[1]==4960 && blades.Play(1097,1097).Mine.Pp[2]==3 &&
             blades.Play(1097,1097).Mine.Pp[2]==2,"欢愉藏锋消耗不致死，只带出一次并回当回合技能PP");
+        var paired=BattleLab.Load(new([],[dummy,panda,dummy with {Hp=20}],
+            [dummy,dummy,dummy with {Hp=60}]),catalog);
+        paired.MyActiveIndex=2;
+        var doubleSplash=new BattleSimulation(catalog,paired,first).Play(3913,1097);
+        check(doubleSplash.Mine.Hp[0]==4960 && doubleSplash.Mine.Hp[2]==1 &&
+            doubleSplash.Rival.Hp[1]==4920 && doubleSplash.Rival.Hp[2]==1,
+            "欢愉藏锋两名相邻队友各触发40波及，残血消耗和波及均不致死");
         var isolated=Duel(panda,dummy);
         isolated.Play(3913,1097);
         check(isolated.Play(1097,1097).Mine.Pp[2]==3 && isolated.Play(1097,1097).Mine.Pp[2]==3 &&
@@ -393,6 +587,49 @@ internal static class LadderChecks
         check(song.Field==24 && song.Mine.Stages[2]==1 && song.Mine.Pp[1]==3 &&
             song.Rival.Stages.Count(x=>x>0)==3 && song.Rival.Stages[3]==0 &&
             nightmare.State.MySpirits[1].Stages.All(x=>x>=0),"魇梦先转负面、扣厄影魔攻，再按负面项数赋予强化并净化");
+        var randomBoosts=new BattleSimulation(catalog,party,first){SkillRoll=159999};
+        var otherSong=randomBoosts.Play(3914,1097);
+        check(otherSong.Rival.Stages.Count(x=>x>0)==3 && otherSong.Rival.Stages[3]==0 &&
+            otherSong.Rival.Stages[1]==0 && otherSong.Rival.Stages[6]==1,
+            "魇梦可抽中闪避而不加物防，不得固定按数组顺序赋予正强");
+        var fullBoosts=new BattleSimulation(catalog,party,first);
+        var target=fullBoosts.State.RivalActive!;
+        for(int i=0;i<7;i++)if(i!=3)target.Stages[i]=1;
+        var fullSong=fullBoosts.Play(3914,1097);
+        check(fullSong.Rival.Stages[3]==0 && fullSong.Rival.Stages.Count(x=>x==1)==6,
+            "魇梦哀歌其余六项均有正强时也不会给对手加魔抗");
+        var missing=new BattleSimulation(catalog,party,first){SkillRoll=0};
+        missing.State.RivalActive!.Stages[0]=2;
+        missing.State.RivalActive.Stages[1]=1;
+        var filled=missing.Play(3914,1097);
+        check(filled.Rival.Stages[0]==2 && filled.Rival.Stages[1]==1 && filled.Rival.Stages[3]==0 &&
+            filled.Rival.Stages.Count(x=>x>0)==5 && filled.Rival.Pp[0]==2 &&
+            filled.Mine.Pp[0]==4 && filled.Mine.Pp[1]==3 && filled.Mine.Pp[2]==4,
+            "魇梦优先补缺，不重复强化已有项，先群删后额外群删并回自身PP");
+        var twins=BattleLab.Load(new([],[dummy,panda with { Talent=127 },dummy,dummy],[dummy]),catalog);
+        twins.MyActiveIndex=2;
+        twins.MyActive!.PandoraShadowUnlocked=true;
+        twins.MySpirits[0].Stages[5]=-2;
+        twins.MySpirits[2].Stages[5]=-1;
+        twins.MySpirits[3].PandoraShadow=true;
+        int powerLoss=0;
+        var duo=new BattleSimulation(catalog,twins,first with
+            {ObservePower=(mine,id,n)=>{if(mine && id==3914)powerLoss=n;}});
+        var chorus=duo.Play(3914,1097);
+        check(chorus.Rival.Stages.Count(x=>x>0)==3 && chorus.Rival.Stages[3]==0 &&
+            chorus.Mine.Stages[2]==1 && duo.State.MySpirits[3].Stages[2]==-1 &&
+            duo.State.MySpirits[0].Stages[5]==0 && duo.State.MySpirits[2].Stages[5]==0 &&
+            chorus.Rival.Hp[0]==5000-48-powerLoss,
+            "魇梦两名队友同项负面分别计项，非相邻厄影也降魔攻，按强化后魔攻追加固伤并只净化相邻");
+        var calm=BattleLab.Load(new([],[panda with {Talent=127},dummy,dummy],[dummy]),catalog);
+        calm.MySpirits[2].PandoraShadow=true;
+        calm.MyActive!.Stages[2]=2;
+        var quiet=new BattleSimulation(catalog,calm,first);
+        var noField=quiet.Play(3914,1097);
+        check(noField.Field!=24 && quiet.State.MySpirits[1].Stages[6]==-1 &&
+            quiet.State.MySpirits[2].Stages[2]==0 && noField.Mine.Stages[2]==2 &&
+            noField.Rival.Stages.All(x=>x==0) && noField.Rival.Pp[0]==3,
+            "魇梦魔攻已达两级不消耗厄影魔攻，邻宠无负面仅降闪避，不立即触发乐园");
     }
 
     private static void CheckFlowers(CombatCatalog catalog,Action<bool,string> check)
@@ -400,23 +637,142 @@ internal static class LadderChecks
         SimPet flower=new(3262,2000,[232,3490,3491,3493],330,2000,99,Panel:new(310,310,440,310));
         SimPet foe=new(3361,4000,[232,1097],320,5000,Panel:new(320,320,320,320));
         var line=new SimLine("辛西娅花蕾",[]){ReplayFirst=false};
+        var switchIn=new BattleSimulation(catalog,BattleLab.Load(new([],
+            [foe,flower with {Hp=500},flower with {Species=3109,Talent=0,Hp=500}],[foe],
+            Weather:16,WeatherLeft:5),catalog),line);
+        check(switchIn.Play(-2,1097).Mine.Hp[1]==700 && switchIn.Play(-3,1097).Mine.Hp[2]==800,
+            "芬芳主动换入分别给神草和草系回复10%、15%，后排不触发");
+        var fragrant=new BattleSimulation(catalog,BattleLab.Load(new([],
+            [flower with {Hp=300,Skills=[3489,3491,3492,1097]}],[foe,foe]),catalog),line with {ReplayFirst=true});
+        var opening=fragrant.Play(3489,1097);
+        check(opening.Mine.Hp[0]==1500,"瑰姿沐兰首回合回复50%后芬芳再回10%");
+        var ppTarget=fragrant.Play(3492,232);
+        check(ppTarget.Rival.Pp[0]==opening.Rival.Pp[0]-4 && ppTarget.Rival.Pp[1]==opening.Rival.Pp[1],
+            "含英游仙只额外扣本回合选中技能3PP");
+        var fullBud=new BattleSimulation(catalog,BattleLab.Load(new([],[flower],[foe,foe]),catalog),line);
+        for(int i=0;i<5;i++)fullBud.Play(232,1097);
+        check(fullBud.State.RivalSpirits[1].Hp==4100,"滋养满三次仍给场下回复20，连续五次共100");
+        var prior=BattleLab.Load(new([],[flower with {Hp=200,Skills=[232,3489,3492,3490],Pp=[10,0,5,1]}],
+            [foe,foe,foe,foe,foe]),catalog);
+        foreach(int target in new[]{1,1,1,2,3})
+            SimEvent.Append(prior,true,1,232,target:target,round:++prior.Round);
+        prior.RivalSpirits[1].Hp=0;
+        prior.RivalActiveIndex=3;
+        int dealt=0;
+        var restored=new BattleSimulation(catalog,prior,line with {ReplayFirst=true,
+            ObservePower=(mine,id,n)=>{if(mine && id==3492)dealt=n;}});
+        check(restored.LadderMarks(restored.State.MyActive!,restored.State.RivalActive!)==(2/6f,-1f),
+            "采撷后阵亡不抹掉历史滋养，存活目标仍已采，全局累计两次");
+        var drain=restored.Play(3492,1097);
+        check(drain.Mine.Hp[0]==332 && drain.Mine.Pp[1]==2 && drain.Rival.Hp[2]==4000-120-dealt,
+            $"含英已采目标固伤封顶120，回132并补瑰姿2PP {drain.Mine.Hp[0]} {drain.Mine.Pp[1]} {drain.Rival.Hp[2]} {dealt}");
+        foreach(int target in new[]{4,5})
+            SimEvent.Append(prior,true,1,232,target:target,round:++prior.Round);
+        prior.RivalActiveIndex=5;
+        prior.MyActive!.Hp=2000;
+        prior.MyActive.SetKnownPp(1,2);
+        var threshold=new BattleSimulation(catalog,prior,line with {ReplayFirst=true});
+        threshold.Play(3489,1097);
+        threshold.State.WeatherId=0;
+        threshold.State.MyActive!.Hp=1401;
+        var edge=threshold.Fork();
+        edge.State.MyActive!.Hp=1400;
+        check(threshold.Play(232,1097).Field!=16 && edge.Play(232,1097).Field==16,
+            "瑰姿已采四次仍以70%为上限，含等号");
+        var petals=flower with {Skills=[3491,3492,1097,232]};
+        var caster=foe with {Skills=[3493,1097,232]};
+        var replacement=BattleLab.Load(new([],[petals,foe with {Hp=0}],[caster]),catalog);
+        replacement.Round=4;
+        replacement.MySpirits[1].ControlledFaintRound=4;
+        var guardOrder=new BattleSimulation(catalog,replacement,new("控死后补位",[]));
+        guardOrder.Play(1097,232);
+        check(guardOrder.FirstSide=="Mine","补位方15速变化防控可以先于普通低先手技能");
+        var normalOrder=new BattleSimulation(catalog,replacement,new("控死后普通技能",[]));
+        normalOrder.Play(3491,232);
+        check(normalOrder.FirstSide=="Rival","非15速变化招保留控死补位惩罚");
+        var race=BattleLab.Load(new([],[caster with {Speed=293}],[petals]),catalog);
+        race.Round=1;
+        race.RivalActive!.OwnPanelSpeed=null;
+        var firstRace=new SimEvent(null,true,1,1,232,false){Round=1,Reading=DuelReading.Capture(race)};
+        race.SimHistory=new SimEvent(firstRace,false,1,1,232,false){Round=1};
+        var capped=new BattleSimulation(catalog,race,new("同速上界",[]));
+        check(capped.PanelOf(capped.State.RivalActive!).Speed<=293,"已观测的同先手竞速给辛西娅估速设置上界");
+        race.RivalActive.OwnPanelSpeed=330;
+        var known=new BattleSimulation(catalog,race,new("面板优先",[]));
+        check(known.PanelOf(known.State.RivalActive!).Speed==330,"已知实测速度不应用竞速估算");
+        int segments=0;
+        var chain=new BattleSimulation(catalog,BattleLab.Load(new([],[petals with {Skills=[3491,3492,1097,3489]}],[caster]),catalog),
+            new("翠芽面板先手",[]){ObservePower=(mine,id,_)=>{if(mine && id==3491)segments++;}});
+        chain.Play(3491,232);
+        chain.Play(3491,232);
+        check(segments==2,"重复主动翠芽取消旧段，当回合只打一次");
+        chain.Play(3492,3493);
+        check(chain.FirstSide=="Mine" && segments==3,"翠芽续段按9对10抢先，保留末段");
+        var end=chain.Play(1097,1097);
+        check(segments==4 && end.Mine.Stages[2]==1 && end.Field==16 && end.FieldLeft==6,
+            "重开的翠芽第三段召芬芳六回合并将魔攻置1");
+        var dream=new BattleSimulation(catalog,BattleLab.Load(new([],[petals],[caster],Weather:7,WeatherLeft:6),catalog),
+            new("梦境下翠芽",[]));
+        dream.Play(3491,1097);
+        dream.Play(3492,3493);
+        check(dream.FirstSide=="Mine","梦境不反转翠芽的面板必先");
+        var locked=BattleLab.Load(new([],[petals],[foe,foe]),catalog);
+        var clears=new BattleSimulation(catalog,locked,line);
+        for(int i=0;i<3;i++)clears.Play(232,1097);
+        clears.Play(3491,-2);
+        clears.Play(1097,1097);
+        clears.State.WeatherId=21;
+        clears.State.WeatherEndRound=clears.State.Round+5;
+        check(clears.Play(1097,1097).Field==0,"翠芽末段遇已采撷目标清除天气环境锁定");
+        var stone=new SimPet(2456,2000,[1840,232],189,Panel:new(450,400,300,350));
+        var rockBoard=BattleLab.Load(new([],[stone],[foe]),catalog);
+        var ownRock=new BattleSimulation(catalog,rockBoard,new("金石误指",[])
+            {RecordedAccuracy=true,MineSelfTarget=true,ReplayFirst=true}).Play(1840,1097);
+        check(ownRock.Mine.Hp[0]<2000 && ownRock.Mine.Stages[1]==-1 && ownRock.Mine.ControlLeft>0 &&
+            ownRock.Rival.Hp[0]==4000 && ownRock.Rival.Stages[1]==0 && ownRock.Mine.Pp[1]==24,
+            $"金石误指时自身承受恐惧、降防、删PP和威力伤害 {ownRock}");
+        var sproutHits=new System.Collections.Generic.List<int>();
         BattleSimulation Grow(ushort talent,bool crit=false)
         {
             var state=BattleLab.Load(new([], [flower with {Talent=talent},foe],[foe,foe]),catalog);
-            var sim=new BattleSimulation(catalog,state,line with {CriticalMine=crit?[5]:null,CriticalRival=crit?[5]:null});
+            var sim=new BattleSimulation(catalog,state,line with {CriticalMine=crit?[5]:null,CriticalRival=crit?[5]:null,
+                ObservePower=(mine,id,n)=>{if(mine && id==3491)sproutHits.Add(n);}});
             for(int i=0;i<3;i++)sim.Play(232,1097);
             check(sim.State.RivalSpirits[1].Hp==4060,"场下三次滋养各回复20点");
+            check(sim.FlowerTarget(sim.State.RivalSpirits[1])==(1f,1f,0f) &&
+                  sim.FlowerTarget(sim.State.RivalActive!)==(1f,0f,0f),"滋养按对方位置编码，满三层和零层分离");
             var before=sim.State.MyActive!.KnownPpAt(0);
             sim.Play(232,-2);
             check(sim.State.MyActive!.KnownPpAt(0)==before,"满三次滋养后采撷，返还主动消耗");
+            check(sim.FlowerTarget(sim.State.RivalActive!)==(0f,0f,1f),"被采撷后清除滋养并保留已采状态");
             return sim;
         }
         var life=Grow(99);
         check(life.State.RivalSpirits.All(q=>q.StageLockTurns==255),"生息锁定敌方全体强化");
+        var bloom=life.Fork();
+        bloom.State.WeatherId=16;
+        bloom.State.WeatherEndRound=bloom.State.Round+5;
+        bloom.Play(3491,1097);
+        var secondHit=bloom.Play(3490,1097);
+        check(sproutHits is [var direct,var repeat] && direct>repeat && Math.Abs(direct*2-repeat*3)<=6 &&
+            secondHit.Mine.Stages[2]==0,
+            $"生息芬芳下翠芽主动招虚拟魔攻+1，续段用真实等级，两段都计已采威力 {string.Join('/',sproutHits)}");
+        int PierceDamage(int afterCast,ushort afterRound)
+        {
+            var turn=BattleLab.Load(new([],[flower with {Skills=[3492,3491,3489,1097]}],[foe with {Hp=afterRound}]),catalog);
+            turn.Round=1;
+            turn.RivalActive!.Stages[3]=2;
+            SimEvent.Append(turn,true,1,3492,round:1,receipt:new(FlowerHpLeft:afterCast));
+            return afterRound-new BattleSimulation(catalog,turn,line).Play(3491,1097).Rival.Hp[0];
+        }
+        check(PierceDamage(2500,2000)>PierceDamage(2499,3000),
+            "含英用技能结算时的半血线判穿透，不受同回合续段或回血干扰");
         var exit=life.Fork();
         exit.Play(-2,1097);
         check(exit.State.RivalSpirits.All(q=>q.StageLockTurns==0),"辛西娅离场解除全队临时锁强");
+        int done=life.State.RivalActive!.Hp;
         life.Play(232,-1);
+        check(life.State.RivalSpirits[1].Hp==done,"已经采撷的目标回到后排不再收到滋养回血");
         check(life.State.RivalSpirits.All(q=>q.StageLockTurns==0),"被采撷目标换下解除临时锁强");
         var harvest=Grow(100);
         int pp=harvest.State.RivalActive!.KnownPpAt(0)!.Value;

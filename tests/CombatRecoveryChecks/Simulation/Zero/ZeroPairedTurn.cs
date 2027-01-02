@@ -51,7 +51,7 @@ internal sealed partial class ZeroTrial
             if(before!=after)break;
             common.Add((before,reply));
             Apply(original,before,reply,draws);
-            if(Done(original.Sim.State,out _) || common.Count>=190 || original.Sim.SimulatedTurns>=150)
+            if(Done(original.Sim.State,out _) || common.Count>=LadderSteps || original.Sim.SimulatedTurns>=LadderRounds)
                 throw new InvalidDataException("no differing choice");
         }
         var state=original.Sim.State;
@@ -71,7 +71,7 @@ internal sealed partial class ZeroTrial
             var env=new Random(seed);
             foreach(var (a,b) in common)Apply(actual,a,b,env);
             if(trial!=0)env=new Random(unchecked(seed+trial*7919));
-            for(int step=common.Count;step<190 && actual.Sim.SimulatedTurns<150;step++)
+            for(int step=common.Count;step<LadderSteps && actual.Sim.SimulatedTurns<LadderRounds;step++)
             {
                 int key=Key(step,trial);
                 int a=step==common.Count?forced:Decide(probe,actual,continueOld,true,key);

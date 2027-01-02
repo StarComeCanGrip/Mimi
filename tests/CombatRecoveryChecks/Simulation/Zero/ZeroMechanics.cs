@@ -7,7 +7,7 @@ internal sealed partial class ZeroTrial
     // never extra search visits or a second implementation of skill rules.
     private void Mechanics(string folder)
     {
-        var builds=JsonSerializer.Deserialize<LeaguePet[]>(File.ReadAllText(Path.Combine(folder,"builds.json")))!;
+        var builds=ReadTrainingLoadouts(folder);
         var template=BagLeague.Defaults().Where(p=>new uint[]{3048,2941,3229,2378,3174,3109}.Contains(p.Id))
             .DistinctBy(p=>p.Id).OrderBy(p=>p.Id==3048?0:1).ToArray();
         var runner=new BagTrainer(catalog);
@@ -71,7 +71,7 @@ internal sealed partial class ZeroTrial
                         t.Buffs.Count/4f,sim.LegalActions(true).Length==1?1:0
                     ]);
                 }
-                result.Add(new{pet=build.Id,move=id,name=skill.Name,probes});
+                result.Add(new{pet=build.Id,talent=build.Talent,moves=build.Moves,move=id,name=skill.Name,probes});
             }
         }
         File.WriteAllText(Path.Combine(folder,"probes.json"),JsonSerializer.Serialize(result,Options));

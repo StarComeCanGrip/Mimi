@@ -77,12 +77,51 @@ internal static class BattleExperienceChecks
         Check(loss is { Winner: "Rival", Outcome: "Loss" } && session.Finish(17, 1) == null, "败局向对方学习，重复结算只能提取一次");
         Check(loss.Steps.Length == 4 && loss.Steps[0].Actions is [{ Side: "Mine", Skill: 3998 }, { Side: "Rival", Miss: true }], "顺序和未命中");
         Check(loss.Steps[0].Before.Mine[0].Slot1?.Pp == 5 && loss.Steps[0].After.Mine[0].Slot1?.Pp == 4, "应保存选招前而非预扣后的 PP");
-        Check(loss.Steps[0].Before.Mine[0].FrostPact == 6 && loss.Steps[0].After.Mine[0].IceFrost, "标记快照不能被后续回合改写");
+        Check(loss.Steps[0].Before.Mine[0] is {EntryTier:6,FrostPact:0,IceFrost:false} &&
+            loss.Steps[0].After.Mine[0].IceFrost, "首发霜契按6层入场后耗尽，冰霜快照不能被后续回合改写");
         Check(loss.Steps[1].Actions is [{ Side: "Rival", Kind: "Switch", SwitchTo: 2 }] && loss.Steps[1].After.Rival[1].Active, "换宠去重");
         Check(loss.Steps[2].Actions is [{ Kind: "Effect", Critical: true }] && loss.Steps[3].Actions is [{ Skill: 4000 }], "同回合多段、换宠回显和无关角色");
         Check(loss.Steps[0].Actions[0].Decision is { Source: DecisionSource.Native, Matches: true, Recommendation.FromAI: true },
             "原生同招不算联动，晚到推荐不能改写");
         Check(loss.Steps.SelectMany(step => step.Actions).Skip(1).All(action => action.Decision == null), "无提交不猜来源");
+        // One report with critical/non-critical actions in both directions.
+        // Decode a synthetic attack header, including a nonstandard indicator.
+        var chains=Start()!;
+        var casts=new FightResult { Round=3, CombatResInfo=new CombatResultInfo() };
+        void Cast(bool mine,uint move,byte indicator,bool miss=false,byte type=1)
+        {
+            var packet=new byte[41];
+            packet[20]=1;
+            packet[21]=indicator;
+            packet[22]=(byte)(miss?1:0);
+            var attack=CombatCodec.ReadAttackResInfo(new CombatReader(packet));
+            attack.OffenseId=mine?model.MyUin:model.RivalUin;
+            attack.OffenseIndex=mine?(byte)1:(byte)2;
+            attack.DefenseId=mine?model.RivalUin:model.MyUin;
+            attack.DefenseIndex=mine?(byte)2:(byte)1;
+            attack.SkillId=move;
+            attack.SkillType=type;
+            if(!miss)attack.AttackAffects.Add(new AttackAffect {Id=attack.DefenseId,Index=attack.DefenseIndex,HpVar=new(2,-80,320)});
+            casts.Blocks.Add(new(0,FightBlockKind.Attack,attack));
+        }
+        Cast(false,3424,1);
+        Cast(false,3425,0);
+        Cast(true,2638,0);
+        Cast(true,2640,1);
+        Cast(true,2640,2,true);
+        chains.Settled(chains.Before(state),state,casts,rules.Continuations,
+            new Dictionary<int,int?> { [2]=2, [4]=2, [5]=null });
+        var chainLog=chains.Finish(17,2)!;
+        var actionsWithChains=JsonSerializer.Deserialize<BattleExperience>(JsonSerializer.Serialize(chainLog))!.Steps.Single().Actions;
+        Check(actionsWithChains is [
+            {Critical:true,Continuation:null},
+            {Kind:"Continuation",Critical:false,CriticalFlag:0,Continuation:{Order:2,Phase:2,TargetSlot:1,Critical:false}},
+            {Critical:false,Continuation:null},
+            {Kind:"Continuation",Critical:true,CriticalFlag:1,TargetDamageHits:2,Continuation:{Order:4,TargetSlot:2,Critical:true,Hurt:true}},
+            {Kind:"Continuation",Miss:true,Critical:false,CriticalFlag:2,Continuation:{Order:5,Critical:null,Phase:null}}],
+            "双方连段独立保存出手顺序、目标、暴击和未命中，保留未知标志，不从主技能或合并伤害推断");
+        Check(JsonSerializer.Deserialize<ExperienceAction>("""{"Side":"Rival","Index":2,"Kind":"Continuation","Type":1,"Skill":3425,"Critical":true}""")
+            is {Critical:true,CriticalFlag:null,Continuation:null},"旧续段仍读取原始暴击结论，不补造段次和标志");
         var sample = Start()!;
         var decisions = sample.Decisions;
         var skill = new ExperienceAction("Mine", 1, "Skill", 1, 3998);
@@ -150,15 +189,34 @@ internal static class BattleExperienceChecks
         CombatRound.Settle(model,rules,broadcast,forced,null,null);
         Check(state.SimHistory is {Mine:true,Target:2,Move:3998} && state.SimHistory.Previous==expelled,
             "显式通知后重复换宠帧不污染下一招目标");
+        // Exercise the settlement readout itself, without supplying phases.
+        var recorded = rules.Experience = Start()!;
+        casts = new FightResult { Round=3, CombatResInfo=new CombatResultInfo { CanCombat=1 } };
+        Cast(true,1693,0);
+        Check(CombatRound.Settle(model,rules,broadcast,casts,null,null),"连段首回合结算");
+        casts = new FightResult { Round=4, CombatResInfo=new CombatResultInfo { CanCombat=1 } };
+        Cast(true,3998,0);
+        Cast(true,1693,1,type:5);
+        Check(CombatRound.Settle(model,rules,broadcast,casts,null,null),"连段次回合结算");
+        var recordedChain = recorded.Finish(17,3)!;
         var directory = Directory.CreateTempSubdirectory("MimiExperience-");
         try
         {
             var store = new BattleExperienceStore(directory.FullName);
             store.Enqueue(loss);
             store.Enqueue(win);
+            store.Enqueue(recordedChain);
             Check(store.Drain(TimeSpan.FromSeconds(5)), "未能排空写入队列");
             var files = directory.GetFiles();
-            Check(files.Length == 2 && files.All(file => file.Extension == ".json"), "每局一个完整文件，无残留临时文件");
+            Check(files.Length == 3 && files.All(file => file.Extension == ".json"), "每局一个完整文件，无残留临时文件");
+            var saved = JsonSerializer.Deserialize<BattleExperience>(
+                File.ReadAllText(files.Single(file => file.Name.Contains("Escape")).FullName))!;
+            Check(saved.Steps is [
+                { Actions: [{ Skill:1693, Critical:false, Continuation:null }] },
+                { Actions: [{ Skill:3998, Critical:false, Continuation:null },
+                    { Skill:1693, Kind:"Effect", Critical:true, CriticalFlag:1,
+                      Continuation:{ Phase:2, Order:2, Critical:true, TargetSlot:2 } }] }],
+                "实际结算并写入文件后，自动带出的第二段独立记录暴击");
             string json = File.ReadAllText(files.Single(file => file.Name.Contains("Loss")).FullName);
             Check(!new[] { "987654321", "876543210", "765432109", "SECRET", "Uin", "NickName", "OffenseId", "Cookie", "FlagsRaw" }
                 .Any(value => json.Contains(value, StringComparison.OrdinalIgnoreCase)), "经验文件含身份或原始字段");

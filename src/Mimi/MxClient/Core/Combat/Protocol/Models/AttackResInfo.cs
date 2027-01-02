@@ -39,7 +39,14 @@ public sealed class AttackResInfo
 
 	public bool IsHurt { get; set; }
 
-	public bool IsShaut { get; set; }
+	// Keep the per-cast indicator for replay diagnostics, even if a future
+	// report uses a value other than 0 or 1. Gameplay still requires 1.
+	internal byte? CriticalFlag { get; set; }
+	public bool IsShaut
+	{
+		get => CriticalFlag == 1;
+		set => CriticalFlag = value ? (byte)1 : (byte)0;
+	}
 
 	public bool IsMiss { get; set; }
 

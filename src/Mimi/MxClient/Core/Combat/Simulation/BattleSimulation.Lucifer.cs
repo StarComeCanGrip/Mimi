@@ -91,7 +91,7 @@ internal sealed partial class BattleSimulation
         if(p.StageLockTurns==0)Up(p,2);
     }
 
-    private int PowerRelation(SpiritState p,SpiritState target,CombatSkill move,int property,int field,int newMark=0)
+    private int PowerRelation(SpiritState p,SpiritState target,CombatSkill move,int property,int field,int newMark=0,bool? actorCharmed=null)
     {
         if(Has(target,1460) || ladder && Fx(target).Ladder.Visit.Forest>0)return 0;
         if(ladder && !AttrChart.IsGod(move.Property) &&
@@ -103,8 +103,9 @@ internal sealed partial class BattleSimulation
             b.Star && !b.Fallen && Has(target,3669) && Element(p,16)))return 1;
         if(move.Id==3672 && field==5 && a.Fallen)property=16;
         int changed=JanNormalDefendingType(target);
-        int relation=changed!=0 ? BattleMatchup.Relation(property,changed,null,field,false) :
-            BattleMatchup.Relation(property,catalog.Spirit(target.Id),field,false);
+        int relation=changed!=0 ? BattleMatchup.Relation(property,changed,
+            catalog.Spirit(target.Id)?.Features is [_,var secondary,..]?secondary:null,field,false) :
+            BattleMatchup.Relation(property,catalog.Spirit(target.Id),field,p.Id==Salem && Talent(p,118));
         relation=JanNormalPowerRelation(p,target,move,relation,property,field);
         relation=JanStoneRelation(p,target,(int)move.Id,relation);
         if(active && a.Fallen && Has(p,3669) && Element(target,18))relation=1;
@@ -117,7 +118,7 @@ internal sealed partial class BattleSimulation
             relation=PrismRelation(p,target,relation,property);
             if(Fx(p).Ladder.Visit.Full && relation<0)relation=1;
         }
-        return WuRelation(p,move,a.Lured?Math.Min(-1,relation):relation);
+        return SalemRelation(p,target,WuRelation(p,move,a.Lured?Math.Min(-1,relation):relation),actorCharmed);
     }
 
     private int SlyDamage(SpiritState t,int amount,int relation)

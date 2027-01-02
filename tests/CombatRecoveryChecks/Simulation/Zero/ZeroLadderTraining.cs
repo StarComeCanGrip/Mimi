@@ -27,7 +27,7 @@ internal sealed partial class ZeroTrial
             var parent=ReadExternal(Path.GetDirectoryName(prior)!,Path.GetFileNameWithoutExtension(prior));
             if(!parent.Panels)throw new InvalidDataException("通用训练需要包含面板的模型");
             keys=parent.Keys.ToHashSet();
-            keys.Add(BattleContextKey);
+            keys.UnionWith(ContextKeys([]));
         }
         else
         {
@@ -45,6 +45,7 @@ internal sealed partial class ZeroTrial
             foreach(var p in original.MySpirits.Concat(original.RivalSpirits))
             {
                 keys.Add(-(int)p.Id);
+                if(universal && split=="schema")keys.UnionWith(ContextKeys([p.TalentLevel>0?p.TalentId:(ushort)0]));
                 foreach(int id in p.SkillIds)if(id>0)keys.Add(id);
             }
             for(int a=1;a<=6;a++)
@@ -66,7 +67,7 @@ internal sealed partial class ZeroTrial
             }
         }
         Vocabulary(keys.Where(x=>x!=0 && x!=int.MinValue).Order().Prepend(0).Prepend(int.MinValue).ToArray(),true);
-        Console.WriteLine($"{edition} species={ids.Count(x=>x<0)-1} skills={ids.Count(x=>x>0)} width={Width} {split}={starts.Count}");
+        Console.WriteLine($"{edition} species={ids.Count(x=>x<0)-1} skills={ids.Count(x=>x is >0 and <=ushort.MaxValue)} width={Width} {split}={starts.Count}");
         if(split=="schema")
         {
             File.WriteAllText(schema,JsonSerializer.Serialize(new{ids,Width,panels=true,sources=paths.Select(Path.GetFileName)}));

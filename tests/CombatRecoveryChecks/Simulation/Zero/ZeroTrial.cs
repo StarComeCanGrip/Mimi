@@ -59,9 +59,57 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
     {
         Directory.CreateDirectory(Dir);
         var app=new ZeroTrial(catalog);
-        if(args is ["gpu-forks",var forkDir,var repeatsText,var visitsText])
+        if(args is ["control-audit",var auditFolder,var auditA,var auditB,var mode] && mode is "four" or "normal")
         {
-            app.GpuForks(forkDir,int.Parse(repeatsText),int.Parse(visitsText));
+            app.CounterArena("",Path.Combine(auditFolder,"held"),auditFolder,auditA,auditB,0,policyOnly:true,controlAudit:mode);
+            return;
+        }
+        if(args is ["policy-starts",var startsDir,var startsSeed,var pairs])
+        {
+            app.GpuSelfPlay(startsDir,int.Parse(startsSeed),int.Parse(pairs),false,0,policyOnly:true,startsOnly:true);
+            return;
+        }
+        if(args is ["policy-play" or "policy-team-play" or "policy-league-play",var policyFolder,var policySeed,var policyGames,..var temperature] && temperature.Length<=1)
+        {
+            app.GpuSelfPlay(policyFolder,int.Parse(policySeed),int.Parse(policyGames),false,0,policyOnly:true,
+                temperature:double.Parse(temperature.FirstOrDefault()??"1",System.Globalization.CultureInfo.InvariantCulture),
+                sharedTypes:args[0]!="policy-play",league:args[0]=="policy-league-play");
+            return;
+        }
+        if(args is ["policy-arena",var policyArena,var challenger,var defender])
+        {
+            app.CounterArena("",Path.Combine(policyArena,"held"),policyArena,challenger,defender,0,policyOnly:true);
+            return;
+        }
+        if(args is ["adaptive-arena",var arenaNet,var arenaStarts,var arenaOut,var arenaCount,var arenaVisits,var arenaSeed,..var baseline] && baseline.Length<=1)
+        {
+            app.AdaptiveArena(arenaNet,arenaStarts,arenaOut,int.Parse(arenaCount),int.Parse(arenaVisits),int.Parse(arenaSeed),
+                int.Parse(baseline.FirstOrDefault()??arenaVisits));
+            return;
+        }
+        if(args is ["opening-arena",var openingModel,var cases,var checks,var trials,var offsetText,var openingCount])
+        {
+            app.OpeningArena(openingModel,cases,checks,trials,int.Parse(offsetText),int.Parse(openingCount));
+            return;
+        }
+        if(args is ["opening-checks" or "mixed-checks",var modelFile,var startsFile,var outputPath])
+        {
+            app.OpeningChecks(modelFile,startsFile,outputPath,args[0]=="mixed-checks");
+            return;
+        }
+        if(args is ["dragon-mirror",var modelPath,var mirrorFile,var mirrorMode,var mirrorCount,var mirrorVisits,..var buildFilter] && buildFilter.Length<=1)
+        {
+            app.DragonMirror(modelPath,mirrorFile,mirrorMode,int.Parse(mirrorCount),int.Parse(mirrorVisits),buildFilter.FirstOrDefault());
+            return;
+        }
+        if(args is ["gpu-forks" or "gpu-outcomes",var forkDir,var repeatsText,var visitsText])
+        {
+            app.GpuForks(forkDir,int.Parse(repeatsText),int.Parse(visitsText),args[0]=="gpu-outcomes");
+            return;
+        }
+        if(args is ["team-forks",var scenarios,var forkModel,var forkOutput,var repeatCount])
+        {
+            app.TeamForks(scenarios,forkModel,forkOutput,int.Parse(repeatCount));
             return;
         }
         if(args is ["branch-play",var matchId,var stepIndex,var networkFile,var branchCount,var branchBudget,var reportFile])
@@ -69,10 +117,10 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
             app.BranchPlay(matchId,int.Parse(stepIndex),networkFile,int.Parse(branchCount),int.Parse(branchBudget),reportFile);
             return;
         }
-        if(args is ["gpu-self-play" or "gpu-loadout-play",var runFolder,var seedText,var gamesText,..var playBudget] && playBudget.Length<=1)
+        if(args is ["gpu-self-play" or "gpu-loadout-play" or "gpu-adaptive-play",var runFolder,var seedText,var gamesText,..var playBudget] && playBudget.Length<=1)
         {
-            app.GpuSelfPlay(runFolder,int.Parse(seedText),int.Parse(gamesText),args[0]=="gpu-loadout-play",
-                playBudget.Length==0?64:int.Parse(playBudget[0]));
+            app.GpuSelfPlay(runFolder,int.Parse(seedText),int.Parse(gamesText),args[0]!="gpu-self-play",
+                playBudget.Length==0?64:int.Parse(playBudget[0]),adaptive:args[0]=="gpu-adaptive-play");
             return;
         }
         if(args is ["all-cycle",var dirCycle,var cycleText])
@@ -96,6 +144,13 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
             app.CounterPlay("",nextDir,Path.Combine(nextDir,"play"),1,offset,true,true);
             return;
         }
+        if(args is ["battle-rng-arena",var rngFolder,var rngA,var rngB,var rngRepeatsText])
+        {
+            int rngRepeats=int.Parse(rngRepeatsText);
+            if(rngRepeats is <2 or >64)throw new ArgumentOutOfRangeException(nameof(rngRepeatsText));
+            app.CounterArena("",Path.Combine(rngFolder,"held"),rngFolder,rngA,rngB,randomRepeats:rngRepeats);
+            return;
+        }
         if(args is ["all-arena" or "cpu-arena" or "reply-arena",var experiment,var one,var two,..var budgetArgs] && budgetArgs.Length<=1)
         {
             int visits=budgetArgs.Length==0?64:int.Parse(budgetArgs[0]);
@@ -103,6 +158,13 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
             return;
         }
         if(args is ["all-roster",var allDir]){app.AllRoster(allDir);return;}
+        if(args is ["last-pp-check",var directory,var checkpoint])
+        {
+            app.LastPpCheck(directory,checkpoint);
+            return;
+        }
+        if(args is ["audit-entry",var filePath,var entry, var move])
+        {app.AuditEntry(filePath,int.Parse(entry),int.Parse(move));return;}
         if(args is ["all-play",var runDir,var gamesDir,var startOffset])
         {
             app.CounterPlay("",runDir,gamesDir,1,int.Parse(startOffset),true);
@@ -160,6 +222,16 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
             app.CheckLinkedReplay(replay);
             return;
         }
+        if(args is ["depth-probe",var depthFolder,var depthModel,var depthReplay,var depthOut])
+        {
+            app.MeasureDepth(depthFolder,depthModel,depthReplay,depthOut);
+            return;
+        }
+        if(args is ["single-search-time",var timingFolder,var timingModel,var timingReplay,var timingVisits])
+        {
+            app.MeasureSingleSearch(timingFolder,timingModel,timingReplay,int.Parse(timingVisits));
+            return;
+        }
         if(args is ["latency",var expectedName,..var logs])
         {
             app.MeasureRecommendations(expectedName,logs);
@@ -167,6 +239,14 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
         }
         if(args is ["pool",..var poolArgs]){app.PoolGames(poolArgs);return;}
         if(args is ["pool-context",..var contextArgs]){app.PoolGames(contextArgs,true);return;}
+        if(args is ["model-startup",var expectedModel])
+        {
+            if(SelectedName!=expectedModel || !LiveModelName.Contains(expectedModel,StringComparison.Ordinal) ||
+                LiveModelName.Contains("灿灿号 · 灿灿号",StringComparison.Ordinal))
+                throw new InvalidDataException($"启动模型不符，读到 {LiveModelName}");
+            Console.WriteLine(LiveModelName);
+            return;
+        }
         if(args is ["model-check",var expected])
         {
             if(SelectedName!=expected)throw new InvalidDataException($"模型未恢复，读到 {SelectedName}");
@@ -225,6 +305,11 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
         if(args is ["audit-files",..var files] && files.Length>0)
         {
             app.AuditDay(default,files,true);
+            return;
+        }
+        if(args is ["audit-out",var auditDay,var auditPath])
+        {
+            app.AuditDay(DateOnly.ParseExact(auditDay,"yyyyMMdd"),[],output:auditPath);
             return;
         }
         if(args is ["audit-day",var day,..var paths])
@@ -335,7 +420,8 @@ internal sealed partial class ZeroTrial(CombatCatalog source) : ZeroSearch(sourc
             if(replacing && board.AllowedSwitches.Length==1) single++;
             var sw=Stopwatch.StartNew();
             var a=provider.DecideAsync(board,default).GetAwaiter().GetResult();
-            if(a is not {Searched:true,LocalFallback:false,SearchNodes:DefaultVisits,PartialMoves.Length:0} ||
+            if(a is not {Searched:true,LocalFallback:false,PartialMoves.Length:0} ||
+                a.SearchNodes!=(FastEnabled?FastVisits:DefaultVisits) ||
                 !a.Reason.StartsWith(provider.Description,StringComparison.Ordinal) ||
                 !board.StillLegal(board,a) || AdviceActionGate.Resolve(s,a.Slot) is not {} action ||
                 action.Replacement!=replacing || !unseen && a.Reason.Contains("训练外"))

@@ -6,6 +6,33 @@ namespace MxClient.Core.Combat;
 internal sealed partial class BattleSimulation
 {
     private int Dragons(SpiritState p)=>Team(p==Mine).Count(x=>Element(x,15));
+    private int RecordedMartialPriority(SpiritState pet,SimEvent? cast)
+    {
+        if(cast==null || catalog.Skill((uint)cast.Move) is not {} move)return 0;
+        int priority=VeilRules.UnboundPriority(pet,move,true,cast.FieldBefore);
+        if(move.Id==2939)priority+=Dragons(pet)>=3?20:Dragons(pet);
+        return priority;
+    }
+    private static int MartialFollowTurns(int delta)=>Math.Clamp((delta+1)/2,0,2);
+
+    private static SimEvent? PreviousMartialCast(SimEvent cast)
+    {
+        for(var e=cast.Previous;e!=null && e.Round+1>=cast.Round;e=e.Previous)
+        {
+            if(e.Mine!=cast.Mine || e.Actor!=cast.Actor || e.Follow)continue;
+            if(e.Move<0)return null;
+            if(e.Move>0 && e.Round+1==cast.Round)return e;
+        }
+        return null;
+    }
+
+    private static bool DragonTookDamageBefore(SimEvent cast)
+    {
+        for(var e=cast.Previous;e!=null && e.Round==cast.Round;e=e.Previous)
+            if(e.Mine!=cast.Mine && e.Target==cast.Actor && (e.TargetLoss>0 || e.DirectHit>0))return true;
+        return false;
+    }
+
     private bool GuardianMove(SpiritState p,SpiritState t,CombatSkill m,int enemy,bool first,bool miss,bool follow)
     {
         int id=(int)m.Id,n,hit,bonus=0,max=p.MaxHp,lost=max-p.Hp;
@@ -44,6 +71,20 @@ internal sealed partial class BattleSimulation
                     if(catalog.Skill((uint)old)?.DamageType==recent.DamageType)c.Refund();
                 }
                 c.Hit(bonus);break;
+            case 1540:
+                if(!miss)
+                {
+                    Up(p,0);
+                    Up(p,4);
+                    c.Hit();
+                }
+                break;
+            case 1586:
+                c.Protect(4,true);
+                Heal(p,max/2);
+                v.DragonArmorRound=State.Round+1;
+                v.DragonReflectSpent=false;
+                break;
             case 2939:
                 Cleanse(p);Heal(p,max*(10+Dragons(p))/20);CallField(p,10,6);
                 v.DragonSoul=Math.Min(5,v.DragonSoul+3);v.DragonBuff=6;v.ResetPair=first;
@@ -69,20 +110,29 @@ internal sealed partial class BattleSimulation
                 break;
             case 2942:
                 c.Delete();foreach(int x in new[]{2939,2940,2941,2965})Slot(p,x,1);
-                if(Fx(p).Hurt)bonus=Math.Min(100,Fx(p).Total/5);
+                if(v.DragonIncoming>0)bonus=Math.Min(100,v.DragonIncoming/5);
                 else a.DragonPower=Math.Min(40,a.DragonPower+15);
                 n=StageTotal(p);
                 double rate=1;
                 if(n>Math.Max(0,p.Stages[0]))
                 {
-                    Clear(p,true,true);
-                    if(p.Hp*2<=max)rate=1.5;
-                    else
+                    if(Clear(p,true,true))
                     {
-                        Shield(p,Damage(p,p.Hp-max/2,self:true),ShieldMode.Stack,150);c.Fixed(Math.Min(150,40+30*n));
+                        if(p.Hp*2<=max)rate=1.5;
+                        else
+                        {
+                            int removed=p.Hp-max/2;
+                            p.Hp=(ushort)(max/2);
+                            DragonShield(p,removed);
+                            c.Fixed(Math.Min(150,40+30*n));
+                        }
                     }
                 }
-                else if(p.Stages[0]<2)Up(p,0);
+                else if(p.Stages[0]<2)
+                {
+                    Up(p,0);
+                    p.Stages[0]=Math.Min(2,p.Stages[0]);
+                }
                 c.Hit(bonus+a.DragonPower,rate:rate);break;
             case 1326:
                 if(miss)break;

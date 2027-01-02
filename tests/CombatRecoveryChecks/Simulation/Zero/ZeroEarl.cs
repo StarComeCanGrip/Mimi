@@ -87,7 +87,7 @@ internal sealed partial class ZeroTrial
                 if(answer?.FromCodex!=true)throw new InvalidDataException("未展示模型建议");
             }
             else answer=provider.DecideAsync(board,default).GetAwaiter().GetResult();
-            if(answer is not {Searched:true,LocalFallback:false,SearchNodes:4096}||
+            if(answer is not {Searched:true,LocalFallback:false}||answer.SearchNodes!=(FastEnabled?FastVisits:DefaultVisits)||
                 !board.StillLegal(board,answer)||AdviceActionGate.Resolve(state,answer.Slot)==null)
                 throw new InvalidDataException(answer?.Reason??"无可执行动作");
             return answer;

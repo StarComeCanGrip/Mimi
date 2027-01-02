@@ -177,7 +177,8 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			!outgoing.Any(hit => hit.Max >= enemyHealth || hit.MissingDamage && mine.OrpheusEchoEndRound > state.Round);
 		string? nextTurn = null;
 		bool crystalSetup = !mine.Died && rival.Id == 3300 && rival.CrystalExcited == true &&
-			BloodRules.HasAwakenedTalent(rival, 105) && state.Round == 0 &&
+			BloodRules.HasAwakenedTalent(rival, 105) &&
+			!mine.TalentDisplayMarks.Values.Any(mark => mark.Key == "crystal_electron") &&
 			Array.IndexOf(rival.SkillIds, (ushort)3651) is >= 0 and var matrix && rival.KnownPpAt(matrix) > 0 &&
 			Array.IndexOf(rival.SkillIds, (ushort)1768) is >= 0 and var mountain && rival.KnownPpAt(mountain) > 0;
 		bool leaveSetup = false;
@@ -185,14 +186,13 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 		{
 			var boosted = rival.Copy();
 			boosted.Stages[0] = Math.Max(1, boosted.Stages[0]);
-			// At opening this is the first opportunity to assign an enemy electron.
 			boosted.Stages[1] = Math.Min(6, boosted.Stages[1] + 1);
 			boosted.Stages[3] = Math.Min(6, boosted.Stages[3] + 1);
 			var marked = mine.Copy();
 			marked.TalentDisplayMarks["timed-target/crystal_electron"] =
 				new TalentDisplayMark("crystal_electron", "电子", "1", false, "电子1层");
 			int nextWorst = Hits(boosted, marked, false).Where(hit => rival.SkillIds[hit.Slot - 1] == 1768).Max(hit => (int?)hit.Max) ?? 0;
-			nextTurn = $"若本轮必中极矩首次挂电子，下轮强化泰山对当前宠最高约{nextWorst}，另有场下波及。比较本轮换入免控、清强或有及时减伤的接手；8速前仍防极矩与麻醉。" +
+			nextTurn = $"若本轮极矩成功挂电子，下轮强化泰山对当前宠最高约{nextWorst}，另有场下波及。比较本轮换入免控、清强或有及时减伤的接手；8速前仍防极矩与麻醉。" +
 				(mine.Id == 3446 ? "招魂对非幽鬼恶魔的大段仅减40，浴火不清单项+1，健康史妹是条件接手之一。" : "");
 			leaveSetup = !forced && danger == null && field != 7 && forcedFirst == null &&
 				!incoming.Any(hit => EnemyFirst(hit.Priority, swapSpeed) && hit.Max >= health) &&
@@ -313,7 +313,19 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 			var defense = own ? state.RivalGuardianStats : state.MyGuardianStats;
             var sourceStats = BattlePanelEstimate.From(source,attacker,offense);
             var targetStats = BattlePanelEstimate.From(target,defender,defense);
+            if(state.RivalEvidence is {} evidence)
+            {
+                if(own)targetStats=evidence.Apply(target,targetStats);
+                else sourceStats=evidence.Apply(source,sourceStats);
+            }
 			var team = own ? state.RivalSpirits : state.MySpirits;
+			int chargeReduction=0;
+			if(target.Id==3300 && Protected(target,3650))
+			{
+				int attributes=team.Where(p=>p.Index!=target.Index)
+					.Sum(p=>catalog.Spirit(p.Id)?.Features.Count(type=>type is 4 or 17)??0);
+				chargeReduction=BattleMatchup.ChargeReduction(attributes);
+			}
 			for (int index = 0; index < 4; index++)
 			{
 				bool follow = source.Eagle?.Continuing(state.Round) == true;
@@ -449,7 +461,12 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 					}
 					if (source.ContractPower > 0) effects += $"契约增威+{source.ContractPower:0.#}";
 					if (aria || recitative) power *= BloodRules.SalemSongMultiplier(source.Chorus);
-					double multiplier = Math.Pow(2, relation);
+					if(chargeReduction>0)
+					{
+						power=Math.Max(1,power-chargeReduction);
+						effects+=$"·电荷减{chargeReduction}威力";
+					}
+					double multiplier = BattleMatchup.DamageMultiplier(relation);
                     double chainRate=VeilRules.ChainPowerRate((int)skill.Id,prisonActive);
                     if(chainRate!=1)
                     {
@@ -569,7 +586,7 @@ internal sealed record BattleForecast(string Outgoing, string Incoming, string R
 						if (skill.Id==3819)
 						{
 							highFactor*=1.15;
-							if (marks!=0 && prisonActive && relation<0) highFactor/=Math.Pow(2,relation);
+							if (marks!=0 && prisonActive && relation<0) highFactor/=BattleMatchup.DamageMultiplier(relation);
 						}
 						if (BattleDamageCalculator.Power(source.Level,highPower,attack,defend,highStage,lowDefense,highFactor) is {} upper)
 							damage=new(damage.Min,Math.Max(damage.Max,upper.Max));

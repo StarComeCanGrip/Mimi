@@ -5,12 +5,23 @@ namespace MxClient.Core.Combat;
 
 internal static class BattleMatchup
 {
+	internal static int ChargeReduction(int reserveAttributes) =>
+		reserveAttributes>0 ? Math.Min(60,30+10*reserveAttributes) : 0;
+
+	// 属性表的 +2 是双重克制。只转换伤害倍率，不改变克制判定或抵抗档位。
+	internal static double DamageMultiplier(int relation) => relation switch
+	{
+		>= 2 => 3d, 1 => 2d, 0 => 1d, -1 => .5d, _ => Math.Pow(2, relation)
+	};
+
 	internal static int? PerHitCap(SpiritState target) => FixedDamageForecast.Protected(target,3907) ? 200 : target.MaxHp > 0 && target.Guards.Any(guard =>
 		guard.Active && guard.SkillId == 3991 && (!guard.CountdownUnknown || guard.MinimumTurns > 0))
 		? target.MaxHp * 35 / 100 : null;
 
 	internal static int Relation(int element, int? primary, int? secondary, int field, bool aria)
 	{
+		if (aria && field == 20 && (AttrChart.IsGod(primary ?? 0) || AttrChart.IsGod(secondary ?? 0)))
+			return 1;
 		// God skills use their chart once, including against dual types.
 		if (AttrChart.IsGod(element))
 		{
@@ -22,8 +33,10 @@ internal static class BattleMatchup
 
 		int Against(int? defense)
 		{
-			if (defense is not > 0 || AttrChart.IsGod(defense.Value)) return 0;
+			if (defense is not > 0) return 0;
 			int relation = AttrChart.Of(element, defense.Value);
+			// 神系保留属性表中的抵抗，星云不能把抵抗反转成普通技能的克制。
+			if (AttrChart.IsGod(defense.Value)) return Math.Min(0, relation);
 			return field == 20 ? -relation : relation;
 		}
 	}

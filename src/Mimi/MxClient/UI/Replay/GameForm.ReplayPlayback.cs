@@ -33,22 +33,20 @@ public sealed partial class GameForm
 			SetStatus("回放助手：请等对局、匹配或例程结束后再回放");
 			return;
 		}
-		if (_replayCancellation != null)
+		if (_replayCancellation != null || _fastVideoCancellation != null)
+			return;
+		var battle = await ChooseReplayBattleAsync(file);
+		if (battle == null || watcher != _battleWatcher || watcher.InBattle || watcher.MatchRequestAt != 0 || IsRoutineRunning())
 			return;
 		ReplayPlan plan;
-		int start;
+		const int start = 0;
 		try
 		{
-			(plan, start) = ReplayPlan.LoadFirstBattle(file);
+			plan = ReplayPlan.LoadBattle(battle, CancellationToken.None);
 		}
 		catch (Exception ex)
 		{
 			SetStatus("回放助手：读取失败（" + ex.Message + "）");
-			return;
-		}
-		if (start < 0)
-		{
-			SetStatus("回放助手：这份录制里没有开战帧，无法回放");
 			return;
 		}
 		int displayMode = ApplicationStartup.GetConfig().CombatModeData;
@@ -70,7 +68,8 @@ public sealed partial class GameForm
 			SetStatus("回放助手：显示模式设置失败（" + ex.Message + "）");
 			return;
 		}
-		if (watcher != _battleWatcher || watcher.InBattle || watcher.MatchRequestAt != 0 || IsRoutineRunning())
+		if (watcher != _battleWatcher || watcher.InBattle || watcher.MatchRequestAt != 0 || IsRoutineRunning()
+			|| _replayCancellation != null || _fastVideoCancellation != null || !IsSelectedReplayCurrent(file))
 			return;
 
 		using var session = new CancellationTokenSource();

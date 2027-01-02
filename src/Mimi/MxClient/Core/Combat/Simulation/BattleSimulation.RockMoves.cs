@@ -49,7 +49,7 @@ internal sealed partial class BattleSimulation
     {
         int rel=BattleMatchup.Relation(13,catalog.Spirit(t.Id),Field,false);
         var roll=BattleDamageCalculator.Power(p.Level,70,p.MaxHp,Stat(t,1),
-            p.Stages[0],t.Stages[1],Math.Pow(2,rel));
+            p.Stages[0],t.Stages[1],BattleMatchup.DamageMultiplier(rel));
         if(roll is {} r)Damage(t,BattleDamageCalculator.ResolvePower(r,DamageRoll(p),false,100),element:13);
     }
 

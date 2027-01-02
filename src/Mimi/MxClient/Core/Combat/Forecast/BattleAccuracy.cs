@@ -19,14 +19,26 @@ internal static class BattleAccuracy
 	{
         _ when move.DamageType==3 && FixedDamageForecast.Protected(source,3069) => HitRule.Guaranteed,
         3309 or 3310 or 3298 or 3694 or 3697 or 3698 or 3194 => HitRule.Guaranteed,
-        1948 => HitRule.Normal,
+        3890 or 3891 or 3893 or 3913 => HitRule.Guaranteed,
+        3135 => HitRule.Conditional, // 乘物游心逐段读取天机洞破 A 标记。
+        1948 or 3892 => HitRule.Normal,
         3695 => HitRule.Conditional,
         3696 => When(source.Hp<target.Hp),
-        1457 or 3653 => HitRule.Guaranteed,
+        1402 or 1405 or 1406 or 1457 or 1493 or 1714 or 1849 or 2452 or 3653 => HitRule.Guaranteed,
+        1321 or 1522 or 1645 or 2454 => HitRule.Normal,
+        1786 or 1851 or 2453 => HitRule.GuaranteedEffects,
         3655 => HitRule.Normal,
         3654 => When(catalog!=null && DragonflyRules.EmptyChange(source,catalog) ||
             !afterCost && !continuation && EmptiesOnUse(source,3654,source.Id==3305 && BloodRules.HasAwakenedTalent(source,106)?2:1)),
-        1177 or 1954 or 2026 or 2322 or 2483 => HitRule.GuaranteedEffects,
+        1177 or 1954 or 2026 or 2322 or 2483 or 3423 => HitRule.GuaranteedEffects,
+        3424 => HitRule.Guaranteed,
+        2646 or 2647 => HitRule.Guaranteed,
+        2648 => state!=null && MedeaFallenAtLeastAsMany(state,source) ? HitRule.Guaranteed : HitRule.GuaranteedEffects,
+        2649 => source.Hp<=target.Hp || source.MedeaMarks>=6 ||
+            source.MedeaMarks>0 && state!=null && MedeaMechanics.Backlash(source,
+                state.MySpirits.Count(q=>q.Died)+state.RivalSpirits.Count(q=>q.Died))
+            ? HitRule.Guaranteed : HitRule.GuaranteedEffects,
+        3425 => first==true ? HitRule.Guaranteed : HitRule.GuaranteedEffects,
         2321 or 2481 or 2484 => HitRule.Guaranteed,
         2323 => source.Hp*2<source.MaxHp || field is not (0 or 21 or 100) ? HitRule.Guaranteed : HitRule.Normal,
         2482 => HitRule.Normal,
@@ -57,13 +69,16 @@ internal static class BattleAccuracy
         3670 => HitRule.Normal,
         3671 or 3672 => LuciferRules.Accuracy((int)move.Id,LuciferRules.Fallen(source),source.SkillIds.Contains((ushort)3669)),
         444 or 1562 or 1665 or 1680 or 1994 or 2947 or 2984 or 1033 or 1438 or 1540 or 1768 or 2798 or 3464 or 3652 or 3992 or 3996 => HitRule.Normal,
-		195 or 1666 or 2106 or 2448 or 1401 or 1761 or 2209 or 2344 or 2398 or 2799 => HitRule.GuaranteedEffects,
+		195 or 1666 or 2106 or 2448 or 1401 or 1761 or 2209 or 2344 or 2398 or 2799 or 2858 => HitRule.GuaranteedEffects,
 		1305 or 1313 or 1400 or 1440 or 1448 or 1991 or 1992 or 1993 or 2447 or 3413 or 1762 or 1763 or 2345 or 2796 or 2797 => HitRule.Guaranteed,
 		2591 => When(source.Hp < target.Hp),
 		2592 => field == 18 ? HitRule.GuaranteedEffects : HitRule.Guaranteed,
 		3456 => When(HasStages(source) || HasStages(target)),
 		3747 => When(AdviceField.HasEmpty(source) || AdviceField.HasEmpty(target) ||
             !afterCost && !continuation && EmptiesOnUse(source,3747)),
+        3810 or 3811 or 3812 or 3814 or 3909 => HitRule.Guaranteed,
+        3615 or 3618 or 3619 => HitRule.Guaranteed,
+        3616 => HitRule.Normal,
 		3813 => When(!continuation),
 		1952 or 1953 or 1955 or 3817 or 3008 or 2399 or 3907 or 1112 => HitRule.Guaranteed,
 		3908 => HitRule.Conditional,
@@ -89,6 +104,12 @@ internal static class BattleAccuracy
 		3737 => When(source.Shield > 0),
 		_ => FromForum(move, source.Id)
 	};
+
+    private static bool MedeaFallenAtLeastAsMany(BattleState state, SpiritState source)
+    {
+        bool mine=state.MySpirits.Contains(source);
+        return state.SpiritsOf(mine).Count(p=>p.Died)>=state.SpiritsOf(!mine).Count(p=>p.Died);
+    }
 
 	private static HitRule FromForum(CombatSkill move, uint species)
 	{

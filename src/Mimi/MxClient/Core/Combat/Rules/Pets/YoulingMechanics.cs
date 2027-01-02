@@ -1080,7 +1080,8 @@ public sealed class YoulingMechanics
 						hashSet.Add(pet);
 						youlingCandidateState2.voDK0hsNSO8 |= 3;
 					}
-					if (hpVar.HpV > 0 && hashSet.Contains(pet) && value2.IycK09SvOrm == 1 && value2.lleK0kfls1a > 6 && (hpVar.HpV == value2.lleK0kfls1a / 2 || hpVar.HpV == (value2.lleK0kfls1a + 1) / 2))
+					// 已确认的血脉保留 1 点后，实际回复会被增减疗修正。未知血脉仍需半血证据。
+					if (hpVar.HpV > 0 && hpVar.HpLeft > 1 && hashSet.Contains(pet) && value2.IycK09SvOrm == 1 && value2.lleK0kfls1a > 6 && (youlingCandidateState2.qt1K0tZkrta == 2 || hpVar.HpV == value2.lleK0kfls1a / 2 || hpVar.HpV == (value2.lleK0kfls1a + 1) / 2))
 					{
 						youlingCandidateState2.voDK0hsNSO8 = 2;
 						youlingCandidateState2.JRjK0Qfxnob = true;

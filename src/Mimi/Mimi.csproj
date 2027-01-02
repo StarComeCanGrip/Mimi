@@ -30,7 +30,6 @@
     <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/TrainingMoves.json" LogicalName="Mimi.Zero.Moves" />
     <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/bag_fit.py" LogicalName="Mimi.Zero.BagFit" />
     <EmbeddedResource Include="MxClient/Core/Combat/Simulation/Zero/league38.json" LogicalName="Mimi.Zero.Live.json" />
-    <Content Include="MxClient/Core/Combat/Simulation/Zero/league38.net" TargetPath="模型/系别版 · 38宠.net" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="MxClient/Core/Combat/Simulation/Zero/Models/*.net" TargetPath="模型/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../docs/使用说明.txt" LogicalName="Mimi.HelpText" />
     <EmbeddedResource Include="MxClient/UI/Controls/MatchButtons.ps1" LogicalName="Mimi.MatchButtons.ps1" />

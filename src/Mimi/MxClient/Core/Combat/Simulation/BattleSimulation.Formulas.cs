@@ -8,14 +8,14 @@ internal sealed partial class BattleSimulation
 {
     // Conditional formulae from the detailed species sheets. These augment the
     // basic catalog. Keep the coverage note for unmodeled passives and marks.
-    private static bool HasFormula(int id) => id is 195 or 1440 or 1665 or 1666 or 1680
-        or 2590 or 2603 or 2648 or 2947 or 2984
+    private static bool HasFormula(int id) => id is 1440 or 1666 or 1680
+        or 2590 or 2947
         or 3453 or 3867 or 3984;
 
     private void FormulaMove(SpiritState p,SpiritState t,CombatSkill move,int enemy,bool first,bool miss)
     {
         int id=(int)move.Id;
-        if(miss && id is not (195 or 1666 or 2603)) return;
+        if(miss && id!=1666) return;
         bool mine=p==Mine;
         var team=Team(mine);
         var rivals=Team(!mine);
@@ -28,9 +28,7 @@ internal sealed partial class BattleSimulation
         var cast=new MoveEffects(this,p,t,move,miss);
         switch(id)
         {
-            case 195: Summon(18,6); cast.Repeat(4); Pulse(p,t,id); break;
             case 1440: cast.Repeat(2);Pulse(p,t,id);break;
-            case 1665: Up(p,2); cast.Repeat(2);Pulse(p,t,id);break;
             case 1666:
                 cast.Fixed(lost*4/5+50*p.Stages.Count(x=>x<0));
                 for(int i=0;i<7;i++) p.Stages[i]=Math.Max(0,p.Stages[i]);
@@ -64,24 +62,6 @@ internal sealed partial class BattleSimulation
                 Guard(p,move.Id,a.FailedWeather?6:5,false);Summon(18,5);
                 a.SongTurns=0;
                 break;
-            case 2603:
-                if(RejectStatus(t,8)) cast.Delete(); else Stop(t,8);
-                if(Field==18 || !AdviceField.CanSummon(Field,18,catalog)) cast.Delete();else Summon(18,5);
-                bool force=p.Pps.Sum(x=>(int)x)>t.Pps.Sum(x=>(int)x);
-                if((force || !t.ImmuneDebuff) && t.StageLockTurns==0) {Up(t,1,-1);Up(t,3,-1);}
-                int highest=Enumerable.Range(0,4).MaxBy(x=>p.KnownPpAt(x)??0);
-                if(force) Change(p,highest,-2);
-                else
-                {
-                    cast.Refund();
-                    if(2*p.Pps.Sum(x=>(int)x)<p.SkillIds.Sum(x=>catalog.Skill(x)?.PpMax??0)) Change(p,highest,1);
-                }
-                break;
-            case 2648:
-                cast.Delete(Math.Min(2,(allies+enemies+3)/4));
-                cast.Fixed(lost*35/100); cast.Fixed(a.LastHit*4/10+25*Empty(p));
-                foreach(var q in team.Where(q=>q!=p)) Heal(q,Math.Min(max/2,Stat(p,2)*(2+allies)/10));
-                break;
             case 2830:
                 cast.Repeat(2);Pulse(p,t,id);
                 if(RejectStatus(t,7)) {if(p.Stages[0]<3) Up(p,0);a.Flight+=2;} else b.Confused=1;
@@ -100,11 +80,6 @@ internal sealed partial class BattleSimulation
                     a.Dodge=true;
                 }
                 break;
-            case 2984:
-                count=1;
-                if(!RejectStatus(t,2)) b.Paralyzed=true;
-                else if(!Clear(t,Items(p)==0,true)) count++;
-                cast.Fixed(80+(t.MaxHp-t.Hp)/10);cast.Delete(count);break;
             case 3453:
                 b.Extra=3;t.ExtraPp=true;
                 foreach(var q in team) Heal(q,max*15/100);
@@ -167,9 +142,6 @@ internal sealed partial class BattleSimulation
         void Hit(int amount)=>Damage(t,amount,element:catalog.Skill((uint)id)!.Property);
         switch(id)
         {
-            case 195:
-                if(!Element(t,9) && !Element(t,13) && !Element(t,17)) Hit((int)(p.MaxHp*(.15+.1*line.Roll)));
-                break;
             case 1305:
                 int element=catalog.Spirit(t.Id)!.Features.FirstOrDefault();
                 Hit(element is 4 or 9?25:element is 3 or 10?100:75);
@@ -179,10 +151,6 @@ internal sealed partial class BattleSimulation
             case 1440: case 1448:
                 Hit(FixedDamageForecast.FrenzyHit(Stat(p,0),p.Stages[0],
                     id==1448 && line.MineDraws!=null?LeagueRoll(mine,16)/15d:line.Roll));break;
-            case 1665:
-                Hit((15*Stat(p,2)*Math.Max(0,p.Stages.Max())-10*p.MaxHp*Math.Min(0,t.Stages.Min()))/100);
-                if(Team(mine).Any(q=>q!=p && Element(q,6))) OtherPp(t,0,-1);
-                break;
             case 2830:
                 Hit(Math.Min(140,20*(Team(mine).Count(q=>q!=p && (Element(q,10)||Element(q,18)))+a.Flight)));
                 if(a.RepeatLeft==0) OtherPp(p,id,1);
@@ -192,7 +160,7 @@ internal sealed partial class BattleSimulation
                 Cleanse(p);
                 int power=50+10*Team(!mine).Sum(q=>(q.XiaoyuHat?1:0)+(q.XiaoyuClothes?1:0)+(q.XiaoyuShoes?1:0));
                 var range=BattleDamageCalculator.Power(p.Level,power,Stat(p,2),Stat(t,3),p.Stages[2],t.Stages[3],
-                    Math.Pow(2,BattleMatchup.Relation(6,catalog.Spirit(t.Id),Field,false)));
+                    BattleMatchup.DamageMultiplier(BattleMatchup.Relation(6,catalog.Spirit(t.Id),Field,false)));
                 if(range is {} r) {n=BattleDamageCalculator.ResolvePower(r,DamageRoll(p),false,100);Hit(n);Heal(p,n);}
                 if(a.RepeatLeft==0) {a.WindDodge=true;a.HatInvert=t.XiaoyuHat && t.XiaoyuClothes && t.XiaoyuShoes;}
                 break;

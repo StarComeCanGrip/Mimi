@@ -48,7 +48,18 @@ def validate(folder, a, b, visits):
     if (len(scores) != 2*len(read(starts)["starts"]) or not set(scores) <= {0,1,2,3} or
             data["totals"] != [scores.count(i) for i in range(4)]):
         raise ValueError("incomplete paired games")
+    if (data.get("pairedRandom") and data["challengerHash"] == data["defenderHash"]
+            and not data.get("compareReplies", False)):
+        verify_mirror(scores)
     return data
+
+
+def verify_mirror(scores):
+    """Identical weights must reproduce the same game from opposite seats."""
+    reverse = (1, 0, 2, 3)
+    for i in range(0, len(scores), 2):
+        if reverse[scores[i]] != scores[i+1]:
+            raise ValueError(f"non-symmetric same-model replay at pair {i//2}")
 
 
 def arena(folder, a, b, visits=64):
@@ -82,6 +93,8 @@ def main():
     shutil.copyfile(args.defender, folder/"defender.net")
     data = arena(folder, "challenger", "defender", args.visits)
     if args.reference:
+        if ref.get("pairedRandom") != data.get("pairedRandom"):
+            raise ValueError("cannot replay a reference from a different RNG protocol")
         changes = [i for i,(a,b) in enumerate(zip(data["scores"],ref["scores"],strict=True)) if a!=b]
         if changes:
             raise ValueError(f"results differ at games {changes}")

@@ -1065,6 +1065,7 @@ public sealed partial class CombatModel
 		State.LastRivalSkillId = 0u;
 		State.LastMineSkill = null;
         State.SimHistory = null;
+        State.RivalEvidence = null;
 		State.RivalHistory = default;
 		State.RivalTurnAction = new RivalTurnAction(1u, RivalActionKind.None);
 		State.WeatherId = 0;

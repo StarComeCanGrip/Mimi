@@ -89,7 +89,7 @@ internal sealed partial class MicroOperationAssistantForm : ClientSurfaceForm
         {
             bool refreshed = _refresh != null && await _refresh();
             if (IsDisposed || Disposing) return;
-            LoadTeam(refreshed ? "队伍已刷新。" : "暂时无法刷新，可继续使用当前队伍。");
+            LoadTeam(refreshed ? "队伍已刷新。" : "暂时无法刷新，执行前会重新确认队伍。");
         }
         catch (Exception error)
         {

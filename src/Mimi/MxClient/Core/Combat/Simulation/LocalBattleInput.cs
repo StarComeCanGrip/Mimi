@@ -9,6 +9,7 @@ namespace MxClient.Core.Combat;
 // All operations on a pushed CUDA context (including disposal) stay on that worker thread.
 internal sealed record LocalBattleInput(BattleState State,CombatCatalog Catalog)
 {
+    internal long? DecisionOpenedAtMs { get; init; }
     internal static Task<BattleAdvice?> DecideAsync(AdviceBoard board,CancellationToken token,bool zero=false)
     {
         token.ThrowIfCancellationRequested();
@@ -65,13 +66,13 @@ internal sealed record LocalBattleInput(BattleState State,CombatCatalog Catalog)
             var incomplete=sim.PartialMoves;
             try
             {
-                var choice=new ZeroSearch(Catalog).Recommend(sim,allowed,token);
+                var choice=new ZeroSearch(Catalog).Recommend(sim,allowed,token,DecisionOpenedAtMs);
                 token.ThrowIfCancellationRequested();
                 int selected=Slot(choice.Move);
                 if(!board.SearchLegal(board,selected))throw new AdviceFailure("灿灿号行动未通过复核");
                 string warning=incomplete.Length==0?"":" · 含未定效果 "+string.Join("、",incomplete);
                 return new(selected,choice.Reason+estimates+warning)
-                    {Searched=true,SearchNodes=ZeroSearch.DefaultVisits,PartialMoves=incomplete};
+                    {Searched=true,SearchNodes=choice.Visits,PartialMoves=incomplete};
             }
             catch(System.IO.InvalidDataException e)
             {

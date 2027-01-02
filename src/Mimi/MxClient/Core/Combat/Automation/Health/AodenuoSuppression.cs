@@ -117,7 +117,7 @@ public static class AodenuoSuppression
 			return RoutineGate.Block("未读到全部队友的有效精力，未执行压防控，请刷新背包。");
 		}
 		TeamPet teamPet = team.SingleOrDefault((TeamPet p) => OneHpPetKey.Of(p) == CS_0024_003C_003E8__locals2.EOU0z1Zubkw);
-		if ((object)teamPet == null || !NeedsIsolation(teamPet) || Pp(teamPet) < 0)
+		if (teamPet == null || teamPet.Species != Species || !NeedsIsolation(teamPet) || Pp(teamPet) < 0)
 		{
 			return RoutineGate.Block("奥德诺实例或【震引明光】已变化，请手动配置技能并刷新后重试。");
 		}
@@ -159,6 +159,13 @@ public static class AodenuoSuppression
 			}
 		}
 		return false;
+	}
+
+	// 专用入口须跳过排在奥德诺前面的伊莱娜和诺格佩勒。
+	public static TeamPet? SelectedAodenuoTarget(IEnumerable<TeamPet> team)
+	{
+		return team.OrderBy((TeamPet p) => p.Slot)
+			.FirstOrDefault((TeamPet p) => p.Species == Species && NeedsIsolation(p));
 	}
 
 	public static bool UsedOnce(TeamPet before, TeamPet after)

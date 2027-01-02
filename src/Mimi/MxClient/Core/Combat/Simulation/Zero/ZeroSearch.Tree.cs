@@ -83,19 +83,26 @@ internal partial class ZeroSearch
         private readonly List<int> A=[],B=[];
         public readonly BattleSimulation Sim;
         public RandomTurn? LastRandom {get;private set;}
-        private readonly bool needsSkillRoll;
         public sealed record RandomTurn(int NaturalTurn,int MineDraw,int RivalDraw,bool MineWinsTie,int RefundCase,
             int? ExpelRoll=null,int? SkillRoll=null,BattleSimulation.PowerRolls? PowerDraw=null);
-        public Frame(ZeroSearch app,BattleState s)
+        private readonly int? pairedSeed;
+        public int DecisionKey => Sim.State.MyActive!.Died || Sim.State.RivalActive!.Died
+            ? unchecked(1000000+Sim.SimulatedTurns*64+Sim.State.MyActiveIndex*8+Sim.State.RivalActiveIndex)
+            : Sim.SimulatedTurns;
+        public Frame(ZeroSearch app,BattleState s,int? pairedSeed=null)
         {
+            this.pairedSeed=pairedSeed;
             Sim=app.Create(s,new("live",[],MineDraws:A,RivalDraws:B));
-            needsSkillRoll=s.Weather.ActiveId==VioletRules.Mist || s.MySpirits.Concat(s.RivalSpirits).Any(p=>p.TalentId==53 ||
-                BattleSimulation.HasDragonflyStorage(p) || p.Id==3443 || p.SkillIds.Contains((ushort)3654) ||
-                p.SkillIds.Any(id=>id is 1459 or 3196 or 3197 or 3204 or 3268 or 363 or 550 or 591 or 2355 or 2357 or 2397 or 3642 ||
-                    id>0 && app.catalog.Skill(id)?.Property==4));
         }
         public void Roll(int round,Random rng,bool searching=false)
         {
+            // Arena only. Replacement steps never call Roll. Keep a fixed draw count
+            // even if only one game in the pair enters mist mid-battle.
+            if (pairedSeed is int seed)
+            {
+                if(searching || round!=A.Count)throw new InvalidOperationException("Invalid paired arena turn");
+                Sim.BeginPairedTurn(seed,round);
+            }
             while(A.Count<=round){A.Add(0);B.Add(0);}
             A[round]=rng.Next(4);
             B[round]=rng.Next(4);
@@ -105,7 +112,8 @@ internal partial class ZeroSearch
             int draw=rng.Next(256*outcomes);
             Sim.RefundCase=draw/outcomes;
             Sim.ExpelRoll=draw%outcomes;
-            if(needsSkillRoll || Sim.State.Weather.ActiveId==VioletRules.Mist)Sim.SkillRoll=rng.Next(400*400);
+            // 控制可来自连段、被动和转移，不能只按开局的技能白名单决定是否抽样。
+            Sim.SkillRoll=rng.Next(400*400);
             // Self-play and the human arena sample the full interval. In the tree
             // use Simpson weights 1:4:1 to retain its mean and variance without
             // creating a different child for every floating-point sample.
@@ -166,7 +174,7 @@ internal partial class ZeroSearch
     protected const int SearchDepth=12;
     protected Node Search(Frame frame,BattleSimulation actual,int round,int[]? legal,Network? net,
         int visits,Random rng,Stopwatch? clock=null,int milliseconds=14900,CancellationToken cancellation=default,
-        bool allowUnknown=false,bool selfPlay=false)
+        bool allowUnknown=false,bool selfPlay=false,AdaptiveTree? adaptive=null)
     {
         var sim=frame.Sim;
         var root=Expand(actual,net,legal);
@@ -175,7 +183,7 @@ internal partial class ZeroSearch
             ExploreRoot(root.A,rng);
             ExploreRoot(root.B,rng);
         }
-        for(int i=0;i<visits;i++)
+        for(int i=0;adaptive?.Continue(root) ?? (i<visits);i++)
         {
             cancellation.ThrowIfCancellationRequested();
             if(i>=Math.Max(root.A.Length,root.B.Length) && clock?.ElapsedMilliseconds>=milliseconds) break;
@@ -187,8 +195,8 @@ internal partial class ZeroSearch
         double Visit(Node node,int step,int depth)
         {
             // Both players select independently, before either action is revealed.
-            var a=Pick(node.A,node.Visits,rng);
-            var b=Pick(node.B,node.Visits,rng);
+            var (a,b)=adaptive?.Select(node,depth,rng) ?? (Pick(node.A,node.Visits,rng),Pick(node.B,node.Visits,rng));
+            adaptive?.ObserveDepth(depth+1);
             long chance=frame.Play(a.Move,b.Move,ref step,rng,catalog,allowUnknown,searching:true);
             double result;
             // Never expand a speculative future or treat a missing move as a pass.
@@ -209,8 +217,9 @@ internal partial class ZeroSearch
                     node.Next.Add(key,child);
                     result=child.Estimate;
                 }
-                else result=depth>=SearchDepth-1?child.Estimate:Visit(child,step,depth+1);
+                else result=depth>=(adaptive?.DepthLimit??SearchDepth)-1?child.Estimate:Visit(child,step,depth+1);
             }
+            if(depth==0)adaptive?.Record(root,a,b,result);
             a.Sum+=result; b.Sum-=result;
             a.Visits++; b.Visits++; node.Visits++;
             return result;

@@ -65,7 +65,7 @@ internal static class TwoPlyBattleSearch
         void Expand(BattleSimulation after,int cell)
         {
             int start=matrices.Count;
-            if(after.Unresolved || after.State.MySpirits.All(q=>q.Died) || after.State.RivalSpirits.All(q=>q.Died))
+            if(after.Unresolved || BattleResultRules.Resolve(after.State,out _,out _))
             {
                 matrices.Add(new double[,]{{after.Score()-baseline}});
                 labels.Add(after.Unresolved?"效果未定，分支止于施放":"已结束"); leaves++;

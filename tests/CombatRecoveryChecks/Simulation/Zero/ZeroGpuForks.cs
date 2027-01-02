@@ -11,7 +11,7 @@ internal sealed partial class ZeroTrial
 
     // Take one decision per completed training game. Condition both alternatives
     // on the same simultaneous reply. Neither player sees the other's future moves.
-    private void GpuForks(string dir,int repeats,int visits)
+    private void GpuForks(string dir,int repeats,int visits,bool uncertainty=false)
     {
         if(repeats is <2 or >64 || visits is <1 or >256)throw new ArgumentOutOfRangeException();
         var model=ReadExternal(dir,"parent");
@@ -34,13 +34,27 @@ internal sealed partial class ZeroTrial
             var steps=record.GetProperty("steps").Deserialize<int[][]>()!;
             var rng=new Random(unchecked(game.seed*37+130009));
             int count=record.GetProperty("choices").GetArrayLength();
-            // Cover openings, early decisions and later positions without species filters.
-            int row=(game.i%3) switch {0=>rng.Next(Math.Min(2,count)),1=>rng.Next(Math.Min(20,count)),_=>rng.Next(count)};
+            // Offline only. Reservoir sampling over the whole trajectory gives
+            // uncertain decisions more trials without using the game's winner.
+            int row=uncertainty ? -1 : (game.i%3) switch {0=>rng.Next(Math.Min(2,count)),1=>rng.Next(Math.Min(20,count)),_=>rng.Next(count)};
             var data=new float[stride];
             using(var input=File.OpenRead(Path.Combine(path,$"turns-{game.i:D4}.bin.gz")))
             using(var gzip=new GZipStream(input,CompressionMode.Decompress))
-                for(int j=0;j<=row;j++)gzip.ReadExactly(MemoryMarshal.AsBytes(data.AsSpan()));
-            var initial=MixedStart(game.a,game.b,game.seed);
+            {
+                var sample=new float[stride];
+                double total=0;
+                for(int j=0;j<(uncertainty?count:row+1);j++)
+                {
+                    gzip.ReadExactly(MemoryMarshal.AsBytes(sample.AsSpan()));
+                    if(!uncertainty){if(j==row)data=sample;continue;}
+                    double weight=1;
+                    foreach(float p in sample.AsSpan(size,Actions))if(p>0)weight-=p*p;
+                    weight=Math.Max(0,weight)+1d/meta.GetProperty("visits").GetInt32();
+                    total+=weight;
+                    if(rng.NextDouble()*total<weight){row=j;sample.CopyTo(data,0);}
+                }
+            }
+            var initial=RestoreGpuStart(game);
             var replay=new Frame(this,initial);
             var draws=new Random(game.seed);
             int index=0,turn=0;
@@ -59,7 +73,12 @@ internal sealed partial class ZeroTrial
                         throw new InvalidDataException($"fork diverged from training row {game.i}/{row}");
                     var arms=PolicyArms(state,mine,legal,new float[Actions]);
                     var chosen=arms.Single(x=>x.Move==steps[step][mine?0:1]);
-                    var other=arms.Where(x=>x.Move!=chosen.Move).MaxBy(x=>data[size+x.Key])!;
+                    var alternatives=arms.Where(x=>x.Move!=chosen.Move).ToArray();
+                    // A zero-visit switch or skill can still win. Sample all legal
+                    // alternatives, with more evidence for frequently visited moves.
+                    var other=uncertainty ? alternatives.MinBy(x=>-Math.Log(1-rng.NextDouble())/
+                        (data[size+x.Key]+1d/meta.GetProperty("visits").GetInt32()))! :
+                        alternatives.MaxBy(x=>data[size+x.Key])!;
                     if(data[size+chosen.Key]<0 || data[size+other.Key]<0 || other.Key==chosen.Key)
                         throw new InvalidDataException("invalid fork actions");
                     forks.Add(new(game,steps[..step],row,mine,steps[step][mine?1:0],
@@ -77,7 +96,7 @@ internal sealed partial class ZeroTrial
             var fork=forks[lane/(2*repeats)];
             int index=lane%(2*repeats),seed=unchecked(fork.Seed+7919*(index/2));
             var g=fork.Game;
-            var initial=MixedStart(g.a,g.b,g.seed);
+            var initial=RestoreGpuStart(g);
             var live=new Frame(this,initial);
             var probe=new Frame(this,initial);
             var draws=new Random(g.seed);
@@ -85,7 +104,7 @@ internal sealed partial class ZeroTrial
             foreach(var pair in fork.Prefix)live.Play(pair[0],pair[1],ref turn,draws,catalog);
             var env=new Random(seed);
             var leaf=new Leaf();
-            for(int step=fork.Prefix.Length;step<190 && turn<150;step++)
+            for(int step=fork.Prefix.Length;step<LadderSteps && turn<LadderRounds;step++)
             {
                 int a,b;
                 if(step==fork.Prefix.Length)
@@ -118,7 +137,7 @@ internal sealed partial class ZeroTrial
         var cuda=BatchArena(network,network,this,checked(forks.Count*2*repeats),Play);
         if(parent!=Hash(network) || source!=Hash(starts))throw new InvalidDataException("fork inputs changed");
         using var dest=new FileStream(output,FileMode.CreateNew);
-        JsonSerializer.Serialize(dest,new {parent,source,repeats,visits,cuda,
+        JsonSerializer.Serialize(dest,new {parent,source,repeats,visits,cuda,uncertainty,
             cases=forks.Select(x=>new {x.Game.i,x.Row,x.Mine,step=x.Prefix.Length,x.Reply,x.Keys,x.Moves,x.Seed,x.Outcomes})},Options);
     }
 }

@@ -52,7 +52,7 @@ internal sealed class TrollMirror
         var skills = Moves.Select(id => catalog.Skill(id)!).ToArray();
         pp = skills.Select(m => m.PpMax).ToArray();
         power = skills.Select(m => m.PowerValue).ToArray();
-        ghost = Math.Pow(2, BattleMatchup.Relation(skills[Shadow].Property, catalog.Spirit(3446), 0, false));
+        ghost = BattleMatchup.DamageMultiplier(BattleMatchup.Relation(skills[Shadow].Property, catalog.Spirit(3446), 0, false));
         if (!skills.Select(m => m.Speed).SequenceEqual(Priority) || ghost != 2) throw new InvalidOperationException("巨魔数据已变更");
     }
     private Position Initial(Scenario s)

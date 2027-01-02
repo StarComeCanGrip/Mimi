@@ -1,7 +1,9 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Threading.Tasks;
 using MxClient.Core;
+using MxClient.Core.Combat;
 using MxClient.Startup;
 using MxClient.UI.Controls;
 using MxClient.UI.Theming;
@@ -11,11 +13,18 @@ namespace MxClient.UI;
 public sealed partial class GameForm
 {
     private OutlinedActionButton? _themeButton;
+    private OutlinedActionButton? _aodenuoButton;
 
     private Rectangle GetThemeButtonBounds()
     {
         var next = ShowTitleMusicControls ? GetTitleMusicButtonBounds() : GetMergeButtonBounds();
         return new Rectangle(next.Left - 58, next.Top, 52, next.Height);
+    }
+
+    private Rectangle GetAodenuoButtonBounds()
+    {
+        var theme = GetThemeButtonBounds();
+        return new Rectangle(theme.Left - 78, theme.Top, 74, theme.Height);
     }
 
     private void CreateThemeSelector()
@@ -42,6 +51,33 @@ public sealed partial class GameForm
         button.Click += (_, _) => menu.Show(button, new Point(0, button.Height));
         button.Disposed += (_, _) => menu.Dispose();
         Controls.Add(button);
+
+        var aodenuo = new OutlinedActionButton
+        {
+            Text = "奥德诺卡PP",
+            AccessibleName = "一键卡奥德诺PP和压血",
+            Font = _mergeWindowButton.Font
+        };
+        _aodenuoButton = aodenuo;
+        aodenuo.Click += (_, _) => ObserveUiTask(RunAodenuoQuickRoutineAsync());
+        Controls.Add(aodenuo);
+    }
+
+    private async Task RunAodenuoQuickRoutineAsync()
+    {
+        string message = await ExecuteBattleRoutineAsync(
+            "奥德诺卡PP和压血",
+            (fight, ct) =>
+            {
+                // 例程已刷新背包，此时再选目标，避免使用上次的队伍缓存。
+                TeamPet? target = AodenuoSuppression.SelectedAodenuoTarget(JJbV0t7Qwi());
+                if (target == null)
+                    throw new InvalidOperationException("队伍中没有携带【震引明光】的钧霆奥德诺。");
+                return RunAodenuoSuppressionAsync(fight, OneHpPetKey.Of(target), ct);
+            },
+            355,
+            toolbarPressure: true);
+        if (!IsDisposed && !Disposing) SetStatus(message);
     }
 
     private void SelectBuiltInTheme(BuiltInTheme? theme)

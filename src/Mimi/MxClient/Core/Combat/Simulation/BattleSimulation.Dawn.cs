@@ -29,6 +29,7 @@ internal sealed partial class BattleSimulation
                 v.DawnWeatherFailed=!CallField(p,22,6);
                 Guard(p,2103,5,false);
                 v.DawnMistTurns=5;
+                Fx(p).WindDodge=true;
                 Shield(p,120,ShieldMode.Replace);
                 break;
             case 2104:
@@ -96,14 +97,15 @@ internal sealed partial class BattleSimulation
         if(p.Died || a.Visit.DawnMistTurns<=0)return;
         // The cast already grants the first shield. Fixed damage starts one round later.
         bool initial=a.Visit.DawnMistTurns--==5;
+        if(!initial)Shield(p,120,ShieldMode.Replace);
         if(a.DawnAwakened)
         {
-            Heal(p,p.MaxHp/5);
+            // 223359 R44–45，630 上限实回 157，觉醒期间仍刷新盾。
+            Heal(p,p.MaxHp/4);
             OtherPp(p,0,1);
         }
         else if(!initial)
         {
-            Shield(p,120,ShieldMode.Replace);
             if(t.Died)return;
             int amount=DawnFixed(t,a.Visit.DawnWeatherFailed?15:10);
             Damage(t,amount,element:18);

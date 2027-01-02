@@ -62,20 +62,19 @@ internal static class FrostDragonRules
 		pet.FrostDragonFirstEntryGranted = true;
 		// 登场增益按消耗前的霜契算，首发的六层不能在第二次登场时再结算一次。
 		pet.FrostDragonEntryTier = Math.Min(OverflowThreshold, pet.FrostPact);
-		if (!pet.FrostDragonIceFrost)
-			pet.FrostPact = Math.Max(0, pet.FrostPact - OverflowThreshold);
+		pet.FrostPact -= pet.FrostDragonEntryTier;
+		if (pet.FrostDragonIceFrost) AddPact(pet, pet.FrostDragonEntryTier / 2);
 		pet.FrostDragonIceFrost = false;
 		ResetCombo(pet);
 		pet.FrostDragonRecordedPower = 0;
 		pet.FrostDragonBonusPending = false;
 	}
 
-	internal static void ChargeBench(IReadOnlyList<SpiritState> team, SpiritState attacker, CombatCatalog catalog)
+	internal static void ChargeBench(IReadOnlyList<SpiritState> team, SpiritState attacker)
 	{
-		int iceTeammates = team.Count(pet => pet.Hp > 0 && pet.Id != Species && catalog.Spirit(pet.Id)?.Element == IceElement);
 		foreach (var dragon in team)
 			if (dragon.Id == Species && dragon.Hp > 0 && dragon.Index != attacker.Index)
-				AddPact(dragon, (iceTeammates + 1) / 2);
+				AddPact(dragon, 2);
 	}
 
 	internal static void ApplySkill(BattleState state, AttackResInfo attack, SpiritState dragon, bool mine,

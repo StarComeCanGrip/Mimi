@@ -7,20 +7,157 @@ import unittest
 import numpy as np
 import torch
 
-from expand import expand, BATTLE_CONTEXT, new_context_columns
+from expand import expand, BATTLE_CONTEXT, TEAM_EFFECT, TALENT_BASE, PROTECTION, STATUS_CONTEXT, CONTROL_CONTEXT, CONTROL_WINDOW, MARK_BASE, new_context_columns
 from promote import decode
 from team_train import TeamNet, remap
 
 
 class ContextTests(unittest.TestCase):
+    def test_action_residual_is_slot_aligned_and_round_trips(self):
+        from expand import SKILL_EFFECT_BASE, action_columns
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            keys=[-2**31,0,-2378,1438,1761]+list(reversed(range(SKILL_EFFECT_BASE,SKILL_EFFECT_BASE+32)))
+            n=len(keys)
+            width=184+6*n
+            path=root/'base.net'
+            path.write_bytes(np.array([0x5a455231,width,n,*keys,8],'<i4').tobytes()+
+                             bytes(4*(8*(width+1)+(n+1)*9+width+n+1)))
+            model=TeamNet(path,allies=True)
+            model.enable_attention()
+            model.enable_skill_attention()
+            x=torch.zeros(3,width+192)
+            t=x[:,width:].reshape(3,12,16)
+            t[:,3,:3]=torch.tensor([3,1,1])
+            t[:,3,8:12]=torch.tensor([4,3,5,6])
+            t[:,0,:3]=torch.tensor([3,1,0])
+            t[:,0,8:12]=torch.tensor([5,3,4,6])
+            cols=action_columns(keys)
+            x[0,cols[0]]=1
+            x[0,cols[1]]=0.25
+            x[1,cols[24]]=1
+            x[1,cols[25]]=0.75
+            before=model(x).detach()
+            model.enable_action_head()
+            self.assertTrue(torch.equal(before,model(x)))
+            with torch.no_grad():
+                layer,_,out=model.action_head
+                layer.weight.zero_()
+                layer.bias.zero_()
+                layer.weight[0,1]=1
+                out.weight[0,0]=1
+            target=before.clone()
+            target[0,3]+=.25
+            target[1,4]+=.75
+            torch.testing.assert_close(model(x),target)
+            picked,features=model(x,return_latent=True,latent_choice=torch.tensor([3,4,2]))
+            torch.testing.assert_close(picked,target)
+            torch.testing.assert_close(features[:,-16],torch.tensor([.25,.75,0.]))
+            out,plain,pets = model(x,return_latent=True,return_opponents=True)
+            torch.testing.assert_close(out,target)
+            torch.testing.assert_close(plain,features[:,:-16])
+            torch.testing.assert_close(pets[:,:,16:],t[:,6:,1:3])
+            other,unused=model(x,return_latent=True,latent_choice=torch.tensor([4,2,3]))
+            torch.testing.assert_close(other,target)
+            self.assertFalse(unused[:,-16:].any())
+            with self.assertRaises(ValueError):
+                model(x,latent_choice=torch.tensor([3,4,2]))
+            model(x).sum().backward()
+            self.assertGreater(float(layer.weight.grad.abs().sum()),0)
+            net=root/'v8.net'
+            model.write(net,x[:1])
+            torch.testing.assert_close(TeamNet(net)(x),target)
+            _,predict=decode(net.read_bytes())
+            np.testing.assert_allclose(predict(x[:,:width].numpy(),x[:,width:].numpy()),target.numpy(),atol=1e-5)
+            (root/'schema.json').write_text(json.dumps(dict(ids=keys+[2447],Width=width+6,panels=True)))
+            expand(net,root/'expanded.net')
+            self.assertIsNotNone(TeamNet(root/'expanded.net').action_head)
+            from expand import TEAM_OUTCOMES
+            wide=keys+list(reversed(TEAM_OUTCOMES))
+            size=184+6*len(wide)
+            (root/'schema.json').write_text(json.dumps(dict(ids=wide,Width=size,panels=True)))
+            expand(net,root/'team.net')
+            team=TeamNet(root/'team.net')
+            sample=torch.zeros(3,size+192)
+            sample[:,size:]=x[:,width:]
+            idx=action_columns(wide)
+            self.assertEqual(len(idx),4*60)
+            sample[0,idx[0]]=1
+            sample[0,idx[1]]=.25
+            sample[1,idx[60]]=1
+            sample[1,idx[61]]=.75
+            sample[1,idx[60+24+26]]=.4
+            torch.testing.assert_close(team(sample)[:,:5],target[:,:5])
+            with torch.no_grad():
+                team.action_head[0].weight[0,24+26]=1
+            updated=team(sample).detach()
+            self.assertAlmostEqual(float(updated[1,4]-target[1,4]),.4,places=5)
+            team.write(root/'scored.net',sample[1:2])
+            _,scored=decode((root/'scored.net').read_bytes())
+            np.testing.assert_allclose(scored(sample[:,:size].numpy(),sample[:,size:].numpy()),updated.numpy(),atol=1e-5)
+            state=torch.get_rng_state()
+            model.enable_hybrid()
+            self.assertTrue(torch.equal(state,torch.get_rng_state()))
+            self.assertTrue(torch.equal(model(x),target))
+            with torch.no_grad():
+                model.hybrid.readout.normal_(0,.05)
+            t[0,7,:3]=torch.tensor([3,.6,1])
+            t[2].zero_()
+            y=model(x)
+            self.assertTrue(torch.isfinite(y).all())
+            torch.testing.assert_close(y[2],before[2])
+            torch.testing.assert_close(y[0,4],before[0,4])
+            torch.testing.assert_close(y[1,3],before[1,3])
+            y.sum().backward()
+            for p in model.hybrid.parameters():
+                self.assertGreater(p.grad.abs().sum().item(),0.)
+            net=root/'v9.net'
+            model.write(net,x[:1])
+            torch.testing.assert_close(TeamNet(net)(x),y)
+            _,predict=decode(net.read_bytes())
+            np.testing.assert_allclose(predict(x[:,:width].numpy(),x[:,width:].numpy()),y.detach().numpy(),atol=1e-5)
+            expand(net,root/'expanded9.net')
+            self.assertIsNotNone(TeamNet(root/'expanded9.net').hybrid)
+            wide=TeamNet(root/'v8.net')
+            prior=wide(x).detach()
+            wide.enable_hybrid(32)
+            self.assertEqual(sum(p.numel() for p in wide.hybrid.parameters()),7808)
+            self.assertTrue(torch.equal(wide(x),prior))
+            with torch.no_grad():
+                wide.hybrid.readout.normal_(0,.05)
+            scores=wide(x)
+            self.assertTrue(torch.equal(scores[:,-1],prior[:,-1]))
+            self.assertFalse(torch.equal(scores[:,:-1],prior[:,:-1]))
+            scores.sum().backward()
+            for p in wide.hybrid.parameters():
+                self.assertGreater(p.grad.abs().sum().item(),0.)
+            net=root/'v10.net'
+            wide.write(net,x[:1])
+            torch.testing.assert_close(TeamNet(net)(x),scores)
+            _,predict=decode(net.read_bytes())
+            np.testing.assert_allclose(predict(x[:,:width].numpy(),x[:,width:].numpy()),scores.detach().numpy(),atol=1e-5)
+            expand(net,root/'expanded10.net')
+            self.assertEqual(TeamNet(root/'expanded10.net').hybrid.width,32)
+
+    def test_history_policy_keeps_illegal_slots_and_normalizes_legal_choices(self):
+        from unified_fit import mix_history_policy
+        visits=torch.tensor([[1.,0.,-1.],[-.1,1.,-1.]])
+        logits=torch.tensor([[0.,0.,1000.],[1000.,-500.,777.]])
+        expected=torch.tensor([[.75,.25,-1.],[-.1,1.,-1.]])
+        actual=mix_history_policy(visits,logits,.5)
+        torch.testing.assert_close(actual,expected)
+        torch.testing.assert_close(actual.clamp_min(0).sum(1),torch.ones(2))
+        torch.testing.assert_close(mix_history_policy(visits,logits,0.),visits)
+        torch.testing.assert_close(visits[0],torch.tensor([1.,0.,-1.]))
+
     def test_preset_expansion_preserves_both_talents_and_all_moves(self):
         from unified_fit import verify_preset_coverage
         bare = dict(Id=3299, Talent=0, Moves=[3647,3648,3649,1916])
         skin = dict(bare, Talent=52)
         swapped = dict(bare, Moves=[1916,3647,3648,3649])
         alt = dict(bare, Moves=[3647,3648,3649,3297])
-        verify_preset_coverage([bare,skin],[skin,swapped,alt])
-        for bad in ([skin,alt], [swapped,alt], [skin,dict(bare,Id=3300)]):
+        verify_preset_coverage([bare,skin],[bare,skin,swapped,alt])
+        for bad in ([skin,alt], [skin,swapped,alt], [swapped,alt], [skin,dict(bare,Id=3300)]):
             with self.assertRaisesRegex(ValueError,"lost existing loadouts"):
                 verify_preset_coverage([bare,skin],bad)
 
@@ -190,12 +327,29 @@ class ContextTests(unittest.TestCase):
             cols = new_context_columns(ids,extended)
             self.assertEqual(len(cols),6)
             self.assertEqual(new_context_columns(extended,extended),[])
+            team = extended + [TEAM_EFFECT]
+            self.assertEqual(new_context_columns(extended,team),
+                             [4 + side*(90+3*len(team)) + 20 + (block+1)*len(team) - 1
+                              for side in range(2) for block in range(3)])
+            self.assertEqual(len(new_context_columns(ids,team)),12)
             mapped = remap(data,ids,extended,True)
             mapped[:,cols] = 1
             logits = updated(mapped)
             np.testing.assert_allclose(logits[:,[0,1,3,4,5,8]].detach().numpy(),use,atol=1e-5)
             logits.sum().backward()
             self.assertGreater(updated.trunk[0].weight.grad[:,cols].abs().sum().item(),0)
+            merged = team + [STATUS_CONTEXT,PROTECTION,CONTROL_CONTEXT,CONTROL_WINDOW,MARK_BASE+1,MARK_BASE+5,MARK_BASE+17,TALENT_BASE,TALENT_BASE+118,TALENT_BASE+119]
+            (root/"schema.json").write_text(json.dumps(dict(ids=merged,Width=184+6*len(merged),panels=True)))
+            expand(root/"v5.net",root/"merged.net")
+            shared = TeamNet(root/"merged.net")
+            cols = new_context_columns(ids,merged)
+            self.assertEqual(len(cols),72)
+            mapped = remap(data,ids,merged,True)
+            mapped[:,cols] = 1
+            logits = shared(mapped)
+            np.testing.assert_allclose(logits[:,[0,1,3,4,5,-1]].detach().numpy(),use,atol=1e-5)
+            logits.sum().backward()
+            self.assertGreater(shared.trunk[0].weight.grad[:,cols[-12:]].abs().sum().item(),0)
 
 
 if __name__=="__main__":

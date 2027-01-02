@@ -25,6 +25,16 @@ internal static class SupplyChecks
             check(game.FirstSide=="Mine" && (turn.Field==18)==(pp==1) && turn.Rival.Pp[0]==pp-1,
                 "毫素先手能读取对方已选中并扣空的末PP，后手出招不再重复扣费");
         }
+        var sea=Start([artist],[plain with {Hp=3000,MaxHp=3000}]);
+        sea.Play(3746,247);
+        sea.Play(3746,247);
+        check(sea.State.MyActive!.Guards.Any(g=>g.SkillId==3746 && g.Turns==2),
+            "砚海重复攻击旧目标不能刷新防控或暂停倒数");
+        var marked=BattleLab.Load(new([],[artist with {Pp=[3,12,12,7]},musician],[plain]),catalog);
+        marked.MyActive!.TalentDisplayMarks["timed-target/crystal_electron"]=new("crystal_electron","电子","1",false,"电子1层·剩1回合");
+        var charged=new BattleSimulation(catalog,marked,new("电子额耗",[]));
+        charged.Play(3748,247);
+        check(charged.State.MySpirits[1].KnownPpAt(0)==0,"电子额耗在出招前已扣，雕龙三层降到两层");
         var correct=Start([artist,musician,giant],[plain],true);
         var original=correct.Fork();
         correct.Play(3748,247);
@@ -75,10 +85,11 @@ internal static class SupplyChecks
         double beforeSixth=sixth.Score();
         sixth.Play(3651,247);
         check(sixth.State.RivalActive!.Died && sixth.Score()>beforeSixth,"第六回合击杀同样有收益");
-        var stable=Start([plain,plain],[plain with {Pp=[0,0,0,0]}]);
-        stable.Play(-2,0);
+        // Both sides must retain PP. A team with zero PP has already lost.
+        var stable=Start([plain,plain],[plain,plain]);
+        stable.Play(-2,-2);
         double stableScore=stable.Score();
-        for(int round=2;round<=6;round++) stable.Play(round%2==0?-1:-2,0);
+        for(int round=2;round<=6;round++) stable.Play(round%2==0?-1:-2,round%2==0?-1:-2);
         check(stable.Score()==stableScore,"连续六回合等价换位不累积额外扣分");
         var mirror=Start([plain with {Hp=1,MaxHp=700},plain],[plain,crystal]);
         mirror.Play(247,-2);

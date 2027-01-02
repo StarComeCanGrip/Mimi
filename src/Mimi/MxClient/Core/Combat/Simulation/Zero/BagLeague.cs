@@ -131,6 +131,9 @@ internal sealed class BagLeague
         }
     }
     internal int Element(LeaguePet pet)=>catalog.Spirit(pet.Id)?.Element??0;
+    // 普通开局探测不会触发寒冰裂地的解冻分支，不能把探测上下界当成自博弈伤害。
+    internal static string? TrainingGap(LeaguePet pet)=>pet.Moves.Contains((ushort)1038)
+        ?"寒冰裂地(1038)冰冻目标伤害待实测":null;
     private bool Modeled(LeaguePet pet,ushort id)
     {
         if(BattleSimulation.HasDedicatedRule(id) || pet.Id==2348 && id==1680)return true;
@@ -152,6 +155,7 @@ internal sealed class BagLeague
         if(bans.Contains(p.Id))return $"{species.Name} 已禁赛";
         if(!types.Contains(species.Element))return $"{species.Name} 的主属性{AttrChart.Name(species.Element)}系未开放";
         if(p.Moves.Length!=4 || p.Moves.Distinct().Count()!=4)return $"{species.Name} 需要四个不同技能";
+        if(TrainingGap(p) is string gap)return gap;
         foreach(ushort id in p.Moves)
         {
             var m=catalog.Skill(id);
@@ -173,11 +177,64 @@ internal sealed class BagLeague
         }
         return null;
     }
-    internal static LeaguePet[] Defaults()
+    // 一个物种共用血脉和技能池。实战模板保留格位，只有新增组合按技能首次出现顺序排位。
+    private sealed record SpeciesPool(uint Id,int[] Talents,ushort[][] Presets)
+    {
+        internal IEnumerable<ushort[]> Moves(bool combine)
+        {
+            foreach(var preset in Presets)yield return preset;
+            if(!combine || Presets.Length==1)yield break;
+            var skills=Presets.SelectMany(m=>m).Distinct().ToArray();
+            var known=Presets.Select(m=>string.Join(",",m.Order())).ToHashSet();
+            for(int a=0;a<skills.Length-3;a++)
+            for(int b=a+1;b<skills.Length-2;b++)
+            for(int c=b+1;c<skills.Length-1;c++)
+            for(int d=c+1;d<skills.Length;d++)
+            {
+                ushort[] moves=[skills[a],skills[b],skills[c],skills[d]];
+                if(!known.Contains(string.Join(",",moves.Order())))yield return moves;
+            }
+        }
+    }
+    private static readonly Lazy<SpeciesPool[]> Pools=new(()=>
     {
         using var file=typeof(BagLeague).Assembly.GetManifestResourceStream("Mimi.Zero.Moves")!;
-        return JsonSerializer.Deserialize<int[][]>(file)!.Select(row=>new LeaguePet((uint)row[0],
-            row[1]<0?TalentCatalog.Known((uint)row[0]):(ushort)row[1],row[2..].Select(x=>(ushort)x).ToArray())).ToArray();
+        var pools=JsonSerializer.Deserialize<SpeciesPool[]>(file)!;
+        var seen=new HashSet<uint>();
+        foreach(var p in pools)
+            if(p.Id==0 || !seen.Add(p.Id) || p.Talents.Length==0 || p.Presets.Length==0 ||
+               p.Presets.Any(m=>m.Length!=4 || m.Contains((ushort)0) || m.Distinct().Count()!=4))
+                throw new InvalidDataException($"物种或配招配置无效 #{p.Id}");
+        return pools;
+    });
+    internal static LeaguePet[] Defaults(bool combine=false)
+    {
+        return (from p in Pools.Value
+                from talent in p.Talents.Select(t=>t==-1?TalentCatalog.Known(p.Id):checked((ushort)t)).Distinct()
+                from moves in p.Moves(combine)
+                select new LeaguePet(p.Id,talent,[..moves])).ToArray();
+    }
+
+    // 只在生成新训练阵容时替换旧缓存及历史配招，保留回放、实战背包和既有对测阵容。
+    internal static IEnumerable<LeaguePet> TrainingLoadouts(IEnumerable<LeaguePet> source)
+    {
+        bool emittedMonarch=false;
+        var rescue=new HashSet<uint>();
+        foreach(var pet in source)
+        {
+            // 保留真实录像和不带复活的配招。复活套按实战槽序，避免混搭出缺少神圣庇护的组合。
+            if(pet.Id is 2297 or 2717 && pet.Moves.Contains((ushort)1369))
+            {
+                if(rescue.Add(pet.Id))
+                    foreach(var preset in Defaults().Where(x=>x.Id==pet.Id && x.Moves.Contains((ushort)1369)))
+                        yield return preset;
+                continue;
+            }
+            if(pet.Id!=2374){yield return pet;continue;}
+            if(emittedMonarch)continue;
+            emittedMonarch=true;
+            yield return Defaults().Single(p=>p.Id==2374);
+        }
     }
 
     internal static IEnumerable<LeaguePet> CompleteObserved(LeaguePet observed, IEnumerable<LeaguePet> presets)
@@ -212,7 +269,7 @@ internal sealed class BagLeague
         // Each species is drawn independently of our own roster. Replays supply
         // move sets only. No old policy, team weights or win labels enter the draw.
         var presets=Defaults();
-        var options=presets.Concat(history.SelectMany(t=>t).SelectMany(p=>CompleteObserved(p,presets))).Concat(mine).Where(p=>Issue(p)==null)
+        var options=TrainingLoadouts(Defaults(combine:true).Concat(history.SelectMany(t=>t).SelectMany(p=>CompleteObserved(p,presets))).Concat(mine)).Where(p=>Issue(p)==null)
             .GroupBy(p=>p.Id).Select(g=>g.DistinctBy(p=>(p.Talent,string.Join(",",p.Moves))).ToArray()).ToArray();
         var random=new Random(seed);
         string Key(LeaguePet[] team)=>string.Join(",",team.Select(x=>x.Id).Order());

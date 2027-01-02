@@ -112,6 +112,8 @@ internal sealed partial class BattleSimulation
         var move=catalog.Skill((uint)id)!;
         var pet=Lead(mine);
         ref var fx=ref Fx(pet);
+        // 18:30 R20/R22：知己知彼的次段没有主动指令，排在构图及其续段之后。
+        if(id==399 && fx.Ladder.Visit.SecondStrike)return 0;
         int priority=Has(pet,3653) && move.DamageType==3 ? move.Speed-1+AdviceField.MistPriority(move,Field) :
             Mark(mine,id) switch {1=>move.Speed+1,2=>move.Speed-1,
                 _=>VeilRules.UnboundPriority(pet,move,true,Field)};
@@ -122,7 +124,10 @@ internal sealed partial class BattleSimulation
         priority+=JadePriority(pet,id);
         priority=WuInitiative(pet,Lead(!mine),id,priority);
         priority+=JanStonePriority(pet,id);
+        if(move.PowerValue>0 && fx.Salem.Priority) priority++;
+        if(fx.Oath.Quick && Attack(id))priority+=2;
         priority=JanNormalInitiative(pet,Lead(!mine),id,priority);
+        priority=SalemPriority(Lead(!mine),id,priority);
         return BindRules.Priority(priority,fx.BoundTurns>0 && id!=3666);
     }
     private MirrorStock Stock(SpiritState p,bool maximum)
@@ -159,7 +164,7 @@ internal sealed partial class BattleSimulation
         }
         VeilRules.SetMarks(p,d.Marks);
         if (p.SkillIds.Contains((ushort)3907))
-            p.TalentDisplayMarks["satiety/self"]=new TalentDisplayMark("satiety","饱食度",null,true,$"饱食度{d.Sat}/10");
+            WriteDispelSatiety(p,d.Sat);
     }
     private void SharedMove(bool mine,SpiritState p,SpiritState target,CombatSkill move,int enemy,bool first,bool miss)
     {
@@ -168,22 +173,24 @@ internal sealed partial class BattleSimulation
         int mark=Mark(mine,id);
         int slot=Array.IndexOf(p.SkillIds,(ushort)id);
         bool glutton=p.SkillIds.Contains((ushort)3907);
-        bool triple=VioletRules.TripleImmune(target,Field);
+        bool triple=WuAbnormalImmune(target) || VioletRules.TripleImmune(target,Field);
         if (target.Id==3300 && !Fx(target).HadShield && target.Shield>0 && !line.NewShieldImmediate &&
             !target.FieldStatusKnown && !target.Guards.Any(g=>g.Active) && Field!=12)
         { triple=false; if (id==2399) log?.Add("按新盾尚未免控推演"); }
         var locked=Team(!mine).FirstOrDefault(q=>!q.Died && q!=target && Fx(q).Duel.Marked);
-        int stat=move.DamageType==1?0:2;
+        bool medeaConversion=Has(target,2646);
+        int stat=(medeaConversion?MedeaPhysicalDefense(target):move.DamageType==1)?0:2;
         bool clear=id==1112 && glutton && !a.Repeat && Field is not (0 or 21 or 100) && !BloodRules.IsEnvironment(Field,catalog);
         int weather=Field==13 || clear?Math.Max(1,State.WeatherLeft):0;
         int after=clear?0:!miss && id is 3817 or 3907 or 3908 && AdviceField.CanSummon(Field,13,catalog)?13:Field;
         int relation=PowerRelation(p,target,move,move.Property,after,mark);
         var action=new DuelAction {
             Id=id,Level=p.Level,Slot=slot,Reply=enemy<=0?-1:Array.IndexOf(target.SkillIds,(ushort)enemy),
-            Max=Stock(p,true),EnemyPp=Stock(target,true),MaxHp=p.MaxHp,EnemyMax=target.MaxHp,
+            Max=Stock(p,true),EnemyPp=Stock(target,true),MaxHp=p.MaxHp,EnemyMax=target.MaxHp,HealLimit=SalemHealLimit(p),
             TeamGap=Team(!mine).Count(q=>!q.Died)-Team(mine).Count(q=>!q.Died),
             Offense=Stat(p,stat),Defense=Stat(target,stat+1)+(Fx(target).SeaDefense?50:0),Power=move.PowerValue+p.PowerBonus,
-            Relation=Math.Pow(2,relation)*
+            ConvertedPhysical=medeaConversion ? stat==0 : null,
+            Relation=BattleMatchup.DamageMultiplier(relation)*
                 AdviceField.PowerReduction(after,catalog.Spirit(target.Id),move.DamageType,relation),
             Rate=Fx(p).TurnRate,Roll=line.Roll,Crit=2,RecordedCritical=Fx(p).Critical,
             PowerRoll=!miss && move.DamageType is 1 or 2 ? DamageRoll(p):null,
@@ -197,6 +204,8 @@ internal sealed partial class BattleSimulation
             BlockWeather=!AdviceField.CanSummon(Field,13,catalog),FixedReverse=Fx(p).Reverse || Fx(p).RevealReverse>0,
             LockedOut=locked!=null,Drain=locked==null?0:Math.Min(200,locked.Hp/4)
         };
+        action.Relation*=FarewellMultiplier(p,target);
+        YakPower(p,target,move.Property,ref action.Defense,ref action.Relation);
         if(Fx(p).Sketch && Fx(target).Painted) action.Relation*=1.2;
         if(Has(target,2022) && !AttrChart.IsGod(move.Property) &&
             BattleMatchup.Relation(move.Property,catalog.Spirit(target.Id),after,false)>0)action.Relation*=.7;
@@ -232,7 +241,18 @@ internal sealed partial class BattleSimulation
         action.EagleHealCut=EagleHealingCut(p);
         if(line.RecordedAccuracy && id==3818)
             log?.Add($"{(mine?"我":"敌")}烙轨链 囚界余{a.Guard} 标记{a.Marks} 威力{action.Power+(action.Prison && a.Guard>0?VeilRules.MechanicalBonus:0)} 物攻{action.Offense}({a.Attack:+0;-0;0}) 物防{action.Defense}({(action.BlockReset?b.Defense:Math.Min(0,b.Defense)):+0;-0;0}) 属性等级{relation} 威力倍率{action.Relation:0.###} 回放校准×{VeilRules.ChainPowerRate(id,!a.Repeat && action.Prison && a.Guard>0):0.##} 暴击{(action.RecordedCritical || (a.Marks&VeilRules.Blade)!=0 && !first)} 威力保留{action.PowerPercent}%");
-        action.Resolve(ref a,ref b,ref weather);
+        if(line.AuditPowerScale is {} scale)action.Relation*=mine?scale.Mine:scale.Rival;
+        if(p==target)
+        {
+            action.Resolve(ref a,ref a,ref weather);
+            b=a;
+        }
+        else action.Resolve(ref a,ref b,ref weather);
+        if(measuring!=null && ReadingFor(p).Move==move.Id)
+        {
+            ReadingFor(p).Power=action.Power+(action.Prison && a.Guard>0?VeilRules.MechanicalBonus:0);
+            ReadingFor(target).PowerHit+=action.Damage;
+        }
         TrackDragonflyPowerDamage(p,target,action.Damage);
         if(action.Damage>0)line.ObservePower?.Invoke(mine,move.Id,action.Damage);
         if(rosterTarget)
@@ -253,9 +273,10 @@ internal sealed partial class BattleSimulation
         }
         if (id==3908 && locked!=null && !b.Marked) locked.Hp-=(ushort)action.Drain;
         if(clear)SetField(0,0);
-        if (action.Summoned) Summon(13,weather-1);
+        if (action.Summoned) Summon(13,id is 3907 or 3908 ? weather : weather-1);
         if (action.Cleansed) { p.Buffs.Clear(); Fx(p).BoundTurns=Fx(p).Confused=0; Fx(p).Paralyzed=false; }
         if (id is 3907 or 3817 && !miss) Guard(p,move.Id,a.Guard,id==3817);
+        if (id==3907 && !miss) Fx(p).Dispel.GreedyRound=State.Round+1;
         if (action.Stopped) Stop(target,8);
         if (id==2399 && !miss && !triple) log?.Add("下轮起禁锢2");
         if(action.AppliedCounter)
@@ -295,9 +316,10 @@ internal sealed partial class BattleSimulation
             fx.Duel.Cover=false;
             if (p.Died && FixedDamageForecast.Protected(p,3907))
                 foreach (var q in Team(mine).Where(q=>!q.Died)) Heal(q,p.MaxHp*(20+2*fx.Duel.Sat)/100);
-            static bool Tick(GuardState g)
+            bool Tick(GuardState g)
             {
-                if(g.Turns<=0 || g.SkillId is not (1952 or 1955 or 3463 or 3817 or 3907 or 3309 or 3694)) return false;
+                if(g.Turns<=0 || g.SkillId is not (1952 or 1955 or 3463 or 3817 or 3907 or DispelBelch or 3309)) return false;
+                if(g.SkillId==3907 && Fx(p).Dispel.GreedyRound==State.Round+1) return false;
                 g.Turns--;
                 return g.Turns==0;
             }

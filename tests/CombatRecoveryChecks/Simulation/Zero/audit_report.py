@@ -4,6 +4,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from audit_summary import compare
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/ZeroTrial/audit-files")
 
@@ -69,6 +70,11 @@ for x in data:
         continue
     t["valid"] += 1
     t["valid_rep"] += l["replace"]
+    if not l["replace"]:
+        bounds = compare(x, 2)
+        t["sampled_power"] += "power_tolerance" in bounds
+        t["raw_hp_outside"] += "raw_hp_outside" in bounds
+        t["hp_outside"] += "hp" in bounds["differences"]
     sim = r["mid"]["after"]
     real, pred = pets(observed), pets(sim)
     if real.keys() != pred.keys():
@@ -169,6 +175,10 @@ summary = [
     "",
     f"共 {len(count)} 场 {len(data)} 步。可复算 {valid} 步，包括 {total['valid_rep']} 步补位。"
     f"中值分支的全部检查项一致 {total['same']} 步，其中正常行动 {total['same_turn']} 步。",
+    "",
+    f"按全队各阵位检查精力，容许 2 点取整差。正常行动中原区间外 {total['raw_hp_outside']} 步，"
+    f"其中加入威力浮动端点诊断后仍超出 {total['hp_outside']} 步。共 {total['sampled_power']} 步有额外采样。"
+    "各阵位分别落入区间不代表能同时复现，阵亡和护盾仍单独核对。",
     "",
     f"中值阵亡名单一致 {valid-total['dead']}/{valid}。另有 {total['dead']-total['unexplained']} 步在诊断分支重现阵亡名单，"
     f"还有 {total['unexplained']} 步未对上。诊断分支只比较阵亡阵位，不代表其他结果相同。",

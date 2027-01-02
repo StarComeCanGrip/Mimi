@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
@@ -38,10 +39,16 @@ public sealed class ReplayFeed
 	internal static ReplayFeed LoadFile(string file, CancellationToken cancellation)
 	{
 		cancellation.ThrowIfCancellationRequested();
+		return LoadLines(file, File.ReadLines(file), cancellation);
+	}
+
+	internal static ReplayFeed LoadLines(string file, IEnumerable<string> lines, CancellationToken cancellation)
+	{
+		cancellation.ThrowIfCancellationRequested();
 		var items = new List<Item>();
 		var feed = new ReplayFeed(file, items);
 		byte[]? opening = null;
-		foreach (string line in File.ReadLines(file))
+		foreach (string line in lines)
 		{
 			cancellation.ThrowIfCancellationRequested();
 			if (string.IsNullOrWhiteSpace(line))
@@ -59,7 +66,7 @@ public sealed class ReplayFeed
 					}
 					continue;
 				}
-				if (!entry.TryGetProperty("dir", out var direction) || direction.GetString() != "r"
+				if (!entry.TryGetProperty("dir", out var direction) || !string.Equals(direction.GetString(), "r", StringComparison.OrdinalIgnoreCase)
 					|| !entry.TryGetProperty("hex", out var hex))
 					continue;
 
@@ -80,7 +87,10 @@ public sealed class ReplayFeed
 			}
 		}
 		cancellation.ThrowIfCancellationRequested();
-		items.Sort((left, right) => left.Ts.CompareTo(right.Ts));
+		// Preserve the recording order when several frames arrived in the same millisecond.
+		var ordered = items.OrderBy(item => item.Ts).ToArray();
+		items.Clear();
+		items.AddRange(ordered);
 		return feed;
 	}
 

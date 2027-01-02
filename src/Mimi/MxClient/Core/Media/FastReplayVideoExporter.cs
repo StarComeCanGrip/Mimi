@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using MxClient.Core.Replay;
 
 namespace MxClient.Core.Media;
 
@@ -12,19 +13,29 @@ public static class FastReplayVideoExporter
 {
     private static readonly SemaphoreSlim ExportLock = new(1, 1);
 
-    public static async Task ExportAsync(string recording, string destination, bool mirror,
-        CancellationToken cancellation, IProgress<string>? progress = null)
+    public static Task ExportAsync(string recording, string destination, bool mirror,
+        CancellationToken cancellation, IProgress<string>? progress = null) =>
+        RunExportAsync(destination, cancellation, progress,
+            () => NativeReplayPlanBuilder.Build(recording, GameData.DefaultDataDirectory, mirror, cancellation));
+
+    internal static Task ExportBattleAsync(ReplayRecording.Battle battle, string destination, bool mirror,
+        CancellationToken cancellation, IProgress<string>? progress) =>
+        RunExportAsync(destination, cancellation, progress,
+            () => NativeReplayPlanBuilder.BuildBattle(battle, GameData.DefaultDataDirectory, mirror, cancellation));
+
+    private static async Task RunExportAsync(string destination, CancellationToken cancellation,
+        IProgress<string>? progress, Func<string> buildPlan)
     {
         if (!await ExportLock.WaitAsync(0, cancellation).ConfigureAwait(false)) throw new IOException("已有视频正在导出");
         try
         {
-            await ExportCoreAsync(recording, destination, mirror, cancellation, progress).ConfigureAwait(false);
+            await ExportCoreAsync(destination, cancellation, progress, buildPlan).ConfigureAwait(false);
         }
         finally { ExportLock.Release(); }
     }
 
-    private static async Task ExportCoreAsync(string recording, string destination, bool mirror,
-        CancellationToken cancellation, IProgress<string>? progress)
+    private static async Task ExportCoreAsync(string destination, CancellationToken cancellation,
+        IProgress<string>? progress, Func<string> buildPlan)
     {
         string work = Path.Combine(Path.GetTempPath(), "MimiReplayVideo", Guid.NewGuid().ToString("N"));
         try
@@ -35,8 +46,7 @@ public static class FastReplayVideoExporter
                 throw new IOException("视频导出组件不完整，请使用完整程序目录");
             Directory.CreateDirectory(work);
             progress?.Report("正在读取选中的录像");
-            string plan = await Task.Run(() => NativeReplayPlanBuilder.Build(recording,
-                GameData.DefaultDataDirectory, mirror, cancellation), cancellation).ConfigureAwait(false);
+            string plan = await Task.Run(buildPlan, cancellation).ConfigureAwait(false);
             string planPath = Path.Combine(work, "plan.json");
             await File.WriteAllTextAsync(planPath, plan, cancellation).ConfigureAwait(false);
             string temporary = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(destination))!,

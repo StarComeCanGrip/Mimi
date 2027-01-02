@@ -28,7 +28,7 @@ def read(path):
 def decode(blob):
     stream = io.BytesIO(blob)
     magic, width, size = struct.unpack("<iii", stream.read(12))
-    check(0x5A455231 <= magic <= 0x5A455237 and 3 <= size <= 4096 and width == 184+6*size, "bad panel model")
+    check(0x5A455231 <= magic <= 0x5A45523A and 3 <= size <= 4096 and width == 184+6*size, "bad panel model")
     ids = np.frombuffer(stream.read(size*4), "<i4").tolist()
     check(ids[:2] == [-2147483648, 0] and len(set(ids)) == size, "bad vocabulary")
     hidden, = struct.unpack("<i", stream.read(4))
@@ -43,7 +43,7 @@ def decode(blob):
         layers.append((w,b))
         n = m
 
-    skill_attention = magic == 0x5A455237
+    skill_attention = magic >= 0x5A455237
     attention = magic >= 0x5A455236
     allies = magic == 0x5A455235 or attention
     matchup = magic == 0x5A455234 or allies
@@ -65,6 +65,16 @@ def decode(blob):
             same_side = side[:,None]==side
         if skill_attention:
             skill_q, skill_k, skill_v = take(8,16),take(8,16),take(32,16)
+        if magic>=0x5A455238:
+            from expand import action_columns
+            effect_index=action_columns(ids)
+            local,local_bias,score=take(16,40+len(effect_index)//4),take(16),take(16)
+        if magic>=0x5A455239:
+            dim=32 if magic==0x5A45523A else 16
+            roles,readout=take(4,16),take(2 if dim==32 else 3,dim)
+            q9,k9,v9,o9=[take(dim,d) for d in (dim,16,16,dim)]
+            up,down=take(2*dim,dim),take(dim,2*dim)
+            project=take(dim,16) if dim==32 else None
 
     def predict(x, context=None):
         original = x
@@ -128,6 +138,41 @@ def decode(blob):
             if matchup:
                 correction[:,:-1] += (mixed@query.T+bq)@embedding.T
             x = x + (scale*correction).reshape(x.shape)
+            if magic>=0x5A455238:
+                effects=original.reshape(-1,width)[:,effect_index].reshape(-1,4,len(effect_index)//4)
+                tokens=(t[:,0,:,8::2]*t[:,0,:,2:3]).sum(1).astype(int)
+                codes=np.pad(embedding,((1,0),(0,0)))[tokens]
+                data=np.concatenate([effects,codes,np.repeat(mixed[:,None,:],4,axis=1)],2)
+                hidden_move=np.maximum(0,data@local.T+local_bias)
+                delta=hidden_move@score
+                usable=(tokens>2)&(effects[:,:,0]>0)
+                if magic>=0x5A455239:
+                    def norm(a):
+                        return a/np.sqrt(np.mean(a*a,axis=-1,keepdims=True)+1e-5)
+                    def heads(a):
+                        return a.reshape(*a.shape[:2],dim//8,8).swapaxes(1,2)
+                    role=side*2+t.reshape(-1,12,16)[:,:,2].astype(int)
+                    memory=(z.reshape(-1,12,16)+roles[role])*valid[:,:,None]
+                    actions=np.concatenate([hidden_move*usable[:,:,None],memory[:,:6]],1)
+                    if project is not None:
+                        actions=actions@project.T
+                    m=norm(memory)
+                    logits=(heads(norm(actions)@q9.T)@heads(m@k9.T).swapaxes(-1,-2))*(8**-.5)
+                    logits=np.where(valid[:,None,None,:],logits,np.finfo(logits.dtype).min)
+                    w=np.exp(logits-logits.max(-1,keepdims=True))
+                    context=(w/w.sum(-1,keepdims=True)@heads(m@v9.T)).swapaxes(1,2).reshape(-1,10,dim)
+                    h=actions+context@o9.T
+                    h=norm(h+np.maximum(0,norm(h)@up.T)@down.T)
+                    delta+=h[:,:4]@readout[0]
+                    own=token[:,0,:,0]
+                    lead=t[:,0,:,2]!=0
+                    b,p=np.where((own>2)&~lead)
+                    y=x.reshape(-1,size+1)
+                    np.add.at(y,(b,own[b,p]-1),h[b,4+p]@readout[1])
+                    if dim==16:
+                        y[:,-1]+=((h[:,4:]@readout[2])*lead*(own!=0)).sum(1)
+                batch,slot=np.where(usable)
+                np.add.at(x.reshape(-1,size+1),(batch,tokens[batch,slot]-1),delta[batch,slot])
         return x
 
     x = np.frombuffer(stream.read(width*4), "<f4")

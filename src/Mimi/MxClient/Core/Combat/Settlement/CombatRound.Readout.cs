@@ -17,7 +17,13 @@ public static partial class CombatRound
 		private void ProjectCasts(IReadOnlyList<BattleEvent> events, bool partialReport)
 		{
 			foreach (var cast in events.OfType<SkillCastEvent>())
-				projected.Add(cast.Order, ProjectCast(cast));
+			{
+				var readout = ProjectCast(cast);
+				projected.Add(cast.Order, readout);
+				if (rules.Experience != null && readout.ImplicitContinuation && !readout.IsImplicitExpiry)
+					(ContinuationPhases ??= [])[cast.Order] =
+						!readout.ContinuationPhaseUnknown && readout.ImplicitPhase > 0 ? readout.ImplicitPhase : null;
+			}
 			broadcast.bBUgD1qyvou(result, model.State, projected.Values, partialReport, rules.Continuations);
 		}
 

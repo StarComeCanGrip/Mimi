@@ -33,12 +33,26 @@ internal static class JanStoneChecks
         var meteor=ruby.Play(3260,1097);
         check(sun.Field==1 && meteor.Field==18,"Ruby's baton and score convert sunlight into meteor weather");
 
+        var rubyGuard=Game(new(3170,2000,[3259,3260,3261,1448],300,2000,69),
+            back:idle,opponent:new(2862,2000,[2638,2640,2195,2639],372,Talent:31));
+        var reduced=rubyGuard.Play(3259,2638);
+        check(reduced.Mine.Stages[1]==-1 && reduced.Mine.Hp[1]==2500 && !rubyGuard.State.MyActive!.ImmuneDebuff,
+            "号令回响后电浆雨能降防，后排不受波及");
+        var renewed=rubyGuard.Play(3259,2640);
+        check(renewed.Mine.Stages[1]==0 && renewed.Mine.Stages[0]==0,"再次开号令回响先净化负面");
+
         var armor=Game(new(3205,180,[3363,3143,3364,3365],300,1000,57));
         var guard=armor.Play(3363,1097);
         check(guard.Field==18 && guard.Mine.Shield>0 && guard.Mine.Hp[0]>180,
             "Armadillo's armor raises a shield and restores HP at the low-health threshold");
 
         SimPet lizard=new(3299,400,[3647,3648,3649,3297],300,1000,52);
+        var lowShot=Game(lizard);
+        var highShot=lowShot.Fork();
+        lowShot.SkillRoll=400*15;
+        highShot.SkillRoll=15;
+        check(highShot.Play(3649,551).RivalLoss-lowShot.Play(3649,551).RivalLoss==15,
+            "射石饮羽取己方独立的10至25点随机值，双方不共用同一掷值");
         var hunter=Game(lizard,opponent:idle with {Shield=120});
         hunter.Play(3647,1097);
         var strike=hunter.Play(3649,1097);
@@ -49,7 +63,7 @@ internal static class JanStoneChecks
         SimPet dummy = new(2378,5000,[23,1442,247,1305],200,5127,Panel:new(350,350,350,350));
         var empty = Game(arrowUser,opponent:dummy);
         empty.Play(3647,23);
-        check(empty.Play(3649,23).Mine.Shield==0,"没有承伤的狩猎本能不能凭空获得80盾");
+        check(empty.Play(3649,23).Mine.Shield==80,"狩猎本能没有承伤时仍有80点记录下限");
         var absorbed = Game(arrowUser with {Shield=100},opponent:dummy with {Shield=500});
         var blocked = absorbed.Play(3647,1442);
         check(blocked.Mine.Shield==0 && blocked.Mine.Stages[4]==-1 && blocked.Mine.Hp[0]>400,
@@ -87,11 +101,21 @@ internal static class JanStoneChecks
 
         var expiry = Game(arrowUser,opponent:dummy);
         expiry.Play(3647,1442);
-        for(int i=0;i<5;i++)expiry.Play(1916,23);
+        for(int i=0;i<6;i++)expiry.Play(1916,23);
         expiry.State.RivalActive!.Shield=500;
         var afterGuard = expiry.Play(3649,23);
-        check(afterGuard.Mine.Shield==0 && afterGuard.Rival.Shield==0 && !expiry.State.MyActive!.ImmuneDebuff,
-            "防控结束清空读数，坚硬皮肤解锁的破盾保留");
+        check(afterGuard.Mine.Shield==120 && afterGuard.Rival.Shield==0 &&
+            !expiry.State.MyActive!.Guards.Any(g=>g.SkillId==3647 && g.Active),
+            "防控结束保留狩猎本能记录和坚硬皮肤解锁的破盾");
+
+        var mirror = Game(arrowUser,opponent:arrowUser with {Hp=1000,Skills=[3647,3648,3649,23]});
+        check(mirror.Play(3649,23).Mine.Shield==40,
+            "没有用过狩猎本能时，射石饮羽的基础汲取受对方坚硬皮肤减半");
+        var reflectedBoard=BattleLab.Load(new([],[arrowUser],[arrowUser with {Hp=1000}]),catalog);
+        var reflectedShot=new BattleSimulation(catalog,reflectedBoard,new("穿林箭反弹",[]){ReplayFirst=false});
+        var reflectedTurn=reflectedShot.Play(3649,3648);
+        check(reflectedTurn.Mine.Shield==0 && reflectedTurn.Rival.Hp[0]==1000,
+            "射石饮羽被先手穿林箭反弹时无法汲取护盾");
 
         var resist = Game(arrowUser,s=>{
             s.MyActive!.Stages[3]=-2;
@@ -100,9 +124,9 @@ internal static class JanStoneChecks
             s.RivalActive.ImmuneStatus=32768;
         },opponent:dummy);
         var shot = resist.Play(3649,1305);
-        check(shot.Mine.Stages[3]==-2 && shot.Rival.Stages[0]==-2 && shot.Rival.Stages[2]==-2 &&
+        check(shot.Mine.Stages[3]==0 && shot.Rival.Stages[0]==-2 && shot.Rival.Stages[2]==-2 &&
             shot.Rival.Pp[3]==4 && shot.Rival.Pp[0]==39 && shot.Mine.Dodge,
-            "射石饮羽免负面分支保留自身负面，免恐和高先手叠加删PP");
+            "射石饮羽免负面分支净化自身负面，免恐和高先手叠加删PP");
         var missed = new BattleSimulation(catalog,BattleLab.Load(new([],[arrowUser],[dummy]),catalog),
             new("miss",[],MissMine:[1]){ReplayFirst=true});
         var none = missed.Play(3649,23);

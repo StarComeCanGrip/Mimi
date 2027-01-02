@@ -49,24 +49,30 @@ internal sealed partial class BattleSimulation
             foreach(var roll in line.FollowRolls)
                 if(roll.Turn==turn && roll.Mine==mine && roll.Skill==3655)
                 {crit=roll.Critical;miss=roll.Miss;break;}
-        if(miss || Fx(t).WindDodge || Fx(t).Dodge || Fx(t).HuntDodge)
+        if(ConsumeBlade(p,3655) || miss || Fx(t).WindDodge || Fx(t).Dodge || Fx(t).HuntDodge)
         {
             log?.Add("星瀚浮漩续段未中");
             return;
         }
         log?.Add("星瀚浮漩续段");
         bool previous=f.Critical,follow=f.Ladder.Visit.Follow;
-        f.Critical=crit && !Carries(p,3910) && Fx(t).Ladder.Visit.NoCrit==0;
+        f.Critical=crit && !WuSuppressChanceCritical() && !Carries(p,3910) && Fx(t).Ladder.Visit.NoCrit==0;
         f.Ladder.Visit.Follow=true;
         Power(p,t,catalog.Skill(3655)!);
         f.Critical=previous;
         f.Ladder.Visit.Follow=follow;
         if(Negative(t)==0)return;
-        foreach(var q in Team(!mine))
+        LockTeamStages(!mine);
+    }
+
+    // 星瀚浮漩与虚空遁隐共用全队锁强及提前换下的延续规则。
+    private void LockTeamStages(bool mine,int ticks=4)
+    {
+        foreach(var q in Team(mine))
         {
-            if(q.Died || q.StageLockTurns>3 || Fx(q).StarLock<0)continue;
-            q.StageLockTurns=3;
-            Fx(q).StarLock=4; // skip the end-of-cast decrement, including for reserves
+            if(q.Died || q.StageLockTurns>Math.Min(ticks,3) || Fx(q).StarLock<0)continue;
+            q.StageLockTurns=Math.Min(ticks,3);
+            Fx(q).StarLock=ticks;
         }
     }
 
@@ -88,7 +94,7 @@ internal sealed partial class BattleSimulation
                     if(q.StageLockTurns==1)q.StageLockTurns=0;
                     Fx(q).StarLock=0;
                 }
-        if(!Carries(old,3655))return;
+        if(!Carries(old,3655) && !Carries(old,1862))return;
         foreach(var q in Team(!mine))
             if(Fx(q).StarLock>0 && q.StageLockTurns is >0 and <=3)
             {

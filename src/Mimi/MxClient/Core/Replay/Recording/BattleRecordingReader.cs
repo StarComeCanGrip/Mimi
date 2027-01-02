@@ -63,7 +63,7 @@ internal static class BattleRecordingReader
 			=> (round, player, slot, kind, value, miss, critical, stateSequence) = (Round, Player, Slot, Kind, Value, Miss, Critical, StateSequence);
 	}
 
-	private record struct Frame
+	internal record struct Frame
 	{
 		public uint Account { get; set; }
 		public int? OffsetMs { get; set; }
@@ -293,7 +293,7 @@ internal static class BattleRecordingReader
 			&& (allModes ? opening.CombatType is 3 or 17 or 21 or 23 : opening.CombatType == 17)
 			&& opening.RivalInfo.Id != account && RecordPolicy.IsPlayer(opening.CombatType, opening.RivalInfo.Id);
 
-	private static StartResponse? DecodeOpening(Frame frame)
+	internal static StartResponse? DecodeOpening(Frame frame)
 	{
 		try
 		{
@@ -306,16 +306,23 @@ internal static class BattleRecordingReader
 		}
 	}
 
-	private static Frame? ReadFrame(string line, string command)
+	internal static Frame? ReadFrame(string line, string command)
 	{
-		if (!line.Contains(command, StringComparison.OrdinalIgnoreCase))
+		ReadOnlySpan<char> commandDigits = command.AsSpan(2).TrimStart('0');
+		if (!line.AsSpan().Contains(commandDigits, StringComparison.OrdinalIgnoreCase))
 			return null;
 		try
 		{
 			using JsonDocument document = JsonDocument.Parse(line);
 			JsonElement root = document.RootElement;
-			if (root.ValueKind != JsonValueKind.Object || !HasStringValue(root, "dir", "r") || !HasStringValue(root, "cmd", command) ||
+			if (root.ValueKind != JsonValueKind.Object || !HasStringValue(root, "dir", "r") ||
+				!root.TryGetProperty("cmd", out JsonElement cmd) || cmd.ValueKind != JsonValueKind.String ||
 				!root.TryGetProperty("hex", out JsonElement hex) || hex.ValueKind != JsonValueKind.String)
+				return null;
+			ReadOnlySpan<char> digits = cmd.GetString().AsSpan();
+			if (digits.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
+				digits = digits[2..];
+			if (!digits.TrimStart('0').Equals(commandDigits, StringComparison.OrdinalIgnoreCase))
 				return null;
 			uint account = 0;
 			if (root.TryGetProperty("uin", out JsonElement uin) && (uin.ValueKind != JsonValueKind.Number || !uin.TryGetUInt32(out account)))
@@ -329,7 +336,7 @@ internal static class BattleRecordingReader
 		}
 	}
 
-	private static DateTimeOffset? ReadStartedAt(string? line)
+	internal static DateTimeOffset? ReadStartedAt(string? line)
 	{
 		if (line == null)
 			return null;
@@ -346,7 +353,7 @@ internal static class BattleRecordingReader
 		}
 	}
 
-	private static DateTimeOffset? OpenedAt(DateTimeOffset? started, int? offset)
+	internal static DateTimeOffset? OpenedAt(DateTimeOffset? started, int? offset)
 	{
 		if (!started.HasValue || !offset.HasValue)
 			return null;

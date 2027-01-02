@@ -3544,7 +3544,9 @@ public sealed partial class BattleWatcher : IDisposable
 				if (OwnBattlePanelEvidence.UpdatePanels(jSnywPdjHxo, pets))
 				{
 					dKpywoERfBn.DecisionRevision++;
-					BattleRecorder.RecordPanels(jSnywPdjHxo.State, Catalog);
+					var panels=RecordedPanels.Capture(jSnywPdjHxo.State,Catalog,pets.ToArray(),0);
+					dKpywoERfBn.Experience?.RecordPanels(panels);
+					BattleRecorder.RecordPanels(jSnywPdjHxo.State, Catalog,panels);
 				}
 				s2uywdLHTYm = true;
 			}
@@ -4995,10 +4997,24 @@ public sealed partial class BattleWatcher : IDisposable
 					dKpywoERfBn.Experience = BattleExperienceSession.Start(jSnywPdjHxo.State,
 						_hookActive && P_2 && !_socketTap.ReplayActive, CurrentBattleByRoutine,
 						ApplicationStartup.GetConfig()?.AutoExtractBattleExperience == true);
+					RecordedPanels? openingPanels=null;
+					if (!_socketTap.ReplayActive && P_2 && _hookActive && (dKpywoERfBn.Experience!=null || RecordFrames))
+					{
+						try
+						{
+							int? age=teamObservation==null?null:(int)(DateTimeOffset.UtcNow-teamObservation.arWyUVLqDnu()).TotalSeconds;
+							openingPanels=RecordedPanels.Capture(jSnywPdjHxo.State,Catalog,teamObservation?.ohvyUWYJm97(),age);
+							dKpywoERfBn.Experience?.RecordPanels(openingPanels);
+						}
+						catch(Exception error)
+						{
+							Log?.Invoke($"录像开局面板暂缺，继续记录对局 {error.GetType().Name}");
+						}
+					}
 					if (RecordFrames && _hookActive && P_2 && (RecordFilter?.Invoke(startResponse.CombatType, startResponse.RivalInfo.Id) ?? RecordPolicy.IsPlayer(startResponse.CombatType, startResponse.RivalInfo.Id)))
 					{
 						BattleRecorder.Start($"b{startResponse.CombatType}-{startResponse.RivalInfo.Id:X}", startResponse.MyInfo.Id, RecordPolicy.IsPlayer(startResponse.CombatType, startResponse.RivalInfo.Id));
-						if (!_socketTap.ReplayActive) BattleRecorder.RecordPanels(jSnywPdjHxo.State, Catalog);
+						if (openingPanels!=null) BattleRecorder.RecordPanels(jSnywPdjHxo.State, Catalog,openingPanels);
 					}
 					if (CurrentBattleByRoutine)
 					{

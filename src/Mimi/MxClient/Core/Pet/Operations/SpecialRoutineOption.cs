@@ -7,7 +7,7 @@ internal sealed record SpecialRoutineOption(SpecialRoutineKind Kind, string Name
     internal static readonly SpecialRoutineOption[] All =
     [
         new(SpecialRoutineKind.NogeOne, "诺格佩勒 · 压 1 PP", 2962, 2682, "暂换萤光业焰，执行后还原技能，并核对乾明四至为 1 PP。需要时自动调整首位，结束后还原队伍。"),
-        new(SpecialRoutineKind.NogeZero, "诺格佩勒 · 压 0 PP", 2962, 2682, "执行原来的乾明四至压 PP 流程，每次施放 3 次；若仍有剩余 PP，结束时会提示。"),
+        new(SpecialRoutineKind.NogeZero, "诺格佩勒 · 压 0 PP", 2962, 2682, "按当前 PP 施放乾明四至，每场最多 3 次；结束时核对剩余 PP。"),
         new(SpecialRoutineKind.Aodenuo, "钧霆奥德诺 · 防控 PP", 3220, 3383, "执行原来的震引明光专用流程，临时隔离队友，完成后恢复队伍。"),
         new(SpecialRoutineKind.Elena, "圣湮伊莱娜 · 防控 PP", 2810, 2433, "执行原来的壁立长云三场流程，只操作这里选择的伊莱娜。")
     ];

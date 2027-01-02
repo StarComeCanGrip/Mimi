@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 public sealed class GameForm
 {
+    private const uint ControlPressureNpc = 1;
     /* Extracted methods */
 
     public static async Task Check()
@@ -25,6 +26,39 @@ public sealed class GameForm
         await Scenario(true, "busy-off", start + "scene-restore, vip-restore, busy-off, session-dispose, lease-dispose", escapes: true);
         await Scenario(true, "callback", start + cleanup, escapes: true);
         await Scenario(true, "run", start + cleanup, messageContains: "fault:run");
+        await CheckNoge("full PP", 4, 1, 1, 3, false, "剩余 1 PP");
+        await CheckNoge("last PP", 1, 1, 0, 1, true, "剩余 0 PP");
+        await CheckNoge("early depletion", 3, 2, 0, 2, true, "剩余 0 PP");
+        await CheckNoge("bag overrides battle", 1, 1, 2, 1, false, "剩余 2 PP");
+        await CheckNoge("unknown after", 1, 1, -1, 1, false, "未能核实");
+        await CheckNoge("PP unknown at start", -1, 1, -1, 0, null, "未能确认");
+        await CheckNoge("opening PP from bag", -1, 1, 0, 1, true, "剩余 0 PP", bagBefore: 1);
+        await CheckCommon("current battle PP caps count", 1, false, false, 1, true);
+        await CheckCommon("depleted before casting", 0, false, false, 0, false);
+        await CheckCommon("same-species substitute", 4, true, false, 0, false);
+        await CheckCommon("skill replaced", 4, false, true, 0, false);
+    }
+
+    private static async Task CheckNoge(string name, int openingPp, int ppCost, int bagPp, int casts, bool? success, string expected,
+        int? bagBefore = null)
+    {
+        var form = new GameForm("") { openingPp = openingPp, ppCost = ppCost, bagPp = bagPp, bagBefore = bagBefore };
+        await form.RunBattleRoutineAsync("压防控", 1, 2682, new OneHpPetKey(2962, 101));
+        string message = form.notice ?? form.status;
+        if (form.casts != casts || form.success != success || !message.Contains(expected) || form.IsRoutineRunning() || form.leaseHeld)
+            throw new Exception($"Noge {name}: casts={form.casts}, success={form.success}, message={message}");
+        Console.WriteLine($"Noge {name}: casts={form.casts}, message={message.Replace('\n', ' ')}");
+    }
+
+    private static async Task CheckCommon(string name, int openingPp, bool replaced, bool changedSkill, int casts, bool success)
+    {
+        var form = new GameForm("") { openingPp = openingPp, catchTime = replaced ? 202u : 101u };
+        await form.j3PaqkoaPy(1, 2682, 2, 0);
+        if (changedSkill) form._battleWatcher.Model.MySpirits[0].SkillIds[0] = 2684;
+        bool result = await form.RunMicroActionStageAsync(form._battleWatcher, 2, 2962, 101, 2682, 3);
+        if (form.casts != casts || result != success || form._battleWatcher.InBattle)
+            throw new Exception($"Common {name}: casts={form.casts}, success={result}, message={form.status}");
+        Console.WriteLine($"Common {name}: casts={form.casts}, message={form.status}");
     }
 
     private static async Task Scenario(bool execute, string fault, string expected, bool escapes = false, string? messageContains = null)
@@ -63,6 +97,16 @@ public sealed class GameForm
     private bool busy;
     private bool leaseHeld;
     private bool sessionOpen;
+    private int? openingPp;
+    private int ppCost = 1;
+    private int bagPp = 4;
+    private int? bagBefore;
+    private bool bagRefreshed;
+    private uint catchTime = 101;
+    private int casts;
+    private string status = "";
+    private string? notice;
+    private bool? success;
     private bool j32whrlev0;
     private bool x65wXKKFis;
     private bool LSQwRFaOjk;
@@ -97,13 +141,25 @@ public sealed class GameForm
     private bool SupportsSpecialSkillPressure(TeamPet[] team) => true;
     private Task<bool> ClearStuckBattleIfAnyAsync(string name) => Task.FromResult(true);
     private Task<bool> EnsureNotInTheaterAsync(CancellationToken token) => Task.FromResult(true);
-    private void SetStatus(string message) { }
+    private void SetStatus(string message) => status = message;
     private void cl5atN1WIo(string message) { }
     private void ji8aU2Dg5W(string title, string message) { }
-    private void FiramkOc3j(string title, string message, bool P_2) => Step("callback");
+    private void FiramkOc3j(string title, string message, bool P_2)
+    {
+        notice = message;
+        success = P_2;
+        Step("callback");
+    }
     private Task j3PaqkoaPy(uint encounter, ushort skill, int slot, int mode)
     {
         Step("battle-start");
+        if (openingPp is int pp)
+        {
+            _battleWatcher.InBattle = true;
+            _battleWatcher.BattleStartedAt++;
+            _battleWatcher.Model.MySpirits.Clear();
+            _battleWatcher.Model.MySpirits.Add(new SpiritState(2, 2962, 2682, pp));
+        }
         return Task.CompletedTask;
     }
     private Task<bool> JumpToAsync(ushort scene, CancellationToken token)
@@ -115,26 +171,49 @@ public sealed class GameForm
     private Task RestoreRoutineFallbackSceneAsync(string name, BattleWatcher battle, int ticket, ushort scene) =>
         JumpToAsync(scene, CancellationToken.None);
     private string GetRoutineStartFailureMessage(BattleWatcher battle) => "fixture stopped";
-    private int GetRoutineSkillPp(CombatModel model, int slot, ushort skill) => 0;
-    private Task<bool> RunBattleActionStageAsync(int slot, ushort skill, int rounds) => Task.FromResult(true);
+    private Task<bool> SendActionOnceAsync(byte[] action, uint serial)
+    {
+        if (action[0] == 4)
+        {
+            _battleWatcher.InBattle = false;
+            _battleWatcher.SettledRoutineBattle = _battleWatcher.BattleStartedAt;
+            return Task.FromResult(true);
+        }
+        if (_battleWatcher.Model.MyActive is not { } pet) return Task.FromResult(false);
+        int pp = pet.Pp >= 0 ? pet.Pp : bagBefore.GetValueOrDefault();
+        if (pp <= 0) return Task.FromResult(false);
+        casts++;
+        pet.Pp = Math.Max(0, pp - ppCost);
+        return Task.FromResult(true);
+    }
+    private Task<bool> RoutineEscapeIfSilentAsync(string name) => Task.FromResult(false);
     private bool CanEscapeRoutineBattle(out string reason)
     {
         reason = "";
-        return fault == "escape";
+        return fault == "escape" || _battleWatcher.InBattle;
     }
     private Task<bool> RoutineEscapeOrSkipAsync(string name)
     {
         Step("escape");
+        _battleWatcher.InBattle = false;
         return Task.FromResult(true);
     }
     private Task<int> cyVV5XPiMs(BattleWatcher battle) => Task.FromResult(0);
     private void ahqVYRokSN(uint account) { }
-    private Task<bool> RequestPetBagAsync(BattleWatcher battle) => Task.FromResult(true);
+    private Task<bool> RequestPetBagAsync(BattleWatcher battle)
+    {
+        bagRefreshed = true;
+        return Task.FromResult(true);
+    }
 
     private sealed class BattleWatcher(GameForm form)
     {
         public bool CanInject => true;
-        public bool InBattle => false;
+        public bool InBattle { get; set; }
+        public long BattleStartedAt { get; set; }
+        public long SettledRoutineBattle { get; set; }
+        public bool CurrentBattleByRoutine => true;
+        public byte CurrentCombatType => 1;
         public bool ServerBattleStuck => false;
         public uint MyUin => 1;
         public int Room => 1;
@@ -144,7 +223,8 @@ public sealed class GameForm
         public int ActionAcks => 0;
         public ushort Scene { get; set; } = 144;
         public CombatModel Model { get; } = new();
-        public TeamPet[] TeamPetsSnapshot() => [];
+        public TeamPet[] TeamPetsSnapshot() => form.openingPp.HasValue
+            ? [new(2, 2962, form.catchTime, [new(2682, form.bagRefreshed ? form.bagPp : form.bagBefore ?? form.bagPp)])] : [];
         public IDisposable TakeRoutineBattleLease()
         {
             form.Step("lease");
@@ -197,21 +277,28 @@ public sealed class GameForm
         }
     }
 
-    private sealed class CombatModel { public List<SpiritState> MySpirits { get; } = new(); }
-    private sealed class SpiritState
+    private sealed class CombatModel
     {
-        public int Index => 1;
-        public uint Id => 1;
-        public ushort[] SkillIds => [];
+        public List<SpiritState> MySpirits { get; } = new();
+        public SpiritState? MyActive => MySpirits.FirstOrDefault();
     }
-    private sealed class TeamPet
+    private sealed class SpiritState(int index, uint species, ushort skill, int pp)
     {
-        public int Slot => 1;
-        public (ushort Id, int Pp)[] Skills => [];
+        public int Index => index;
+        public uint Id => species;
+        public ushort[] SkillIds { get; } = [skill];
+        public int Pp { get; set; } = pp;
+        public byte? KnownPpAt(int index) => Pp >= 0 ? (byte)Pp : null;
     }
-    private readonly record struct OneHpPetKey(uint Species)
+    private static class RoutineAutoEscape
     {
-        public static OneHpPetKey Of(TeamPet pet) => default;
+        public static bool MayEscape(bool routine, byte type) => routine;
+    }
+    private sealed record TeamPet(int Slot, int Species, uint CatchTime, TeamSkill[] Skills);
+    private readonly record struct TeamSkill(ushort Id, int Pp);
+    private readonly record struct OneHpPetKey(int Species, uint CatchTime)
+    {
+        public static OneHpPetKey Of(TeamPet pet) => new(pet.Species, pet.CatchTime);
     }
     private readonly record struct RoutineGate(bool Blocked, string Reason);
     private static class RoutineGuard { public static RoutineGate CheckTeam(TeamPet[] team) => new(false, ""); }

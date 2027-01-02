@@ -26,7 +26,7 @@ internal sealed partial class BattleSimulation
         Talent(p,81) ? Math.Max(0,3-Fx(p).Jade.Expulsions)/3f : 0;
 
     // Rebuild only observations. Entry shields and HP are already in the snapshot.
-    private void RestoreJadeWu(SimEvent e)
+    private void RestoreJade(SimEvent e)
     {
         var actor=BattleState.Find(Team(e.Mine),e.Actor);
         var target=BattleState.Find(Team(!e.Mine),e.Target);
@@ -39,11 +39,18 @@ internal sealed partial class BattleSimulation
         {
             if(actor.Id==JadeQueen)
             {
-                if(!e.ForcedExit && Talent(actor,81))f.Jade.Expulsions=Math.Min(3,f.Jade.Expulsions+1);
+                // 实战换宠回执常常不携带接替宠物的100点护盾。
+                // 从皇后离场事件恢复血脉赠盾，避免下一回合把护盾当成0。
+                if(!e.ForcedExit && Talent(actor,81) &&
+                    Team(e.Mine).Sum(q=>Fx(q).Jade.Expulsions)<3)
+                {
+                    f.Jade.Expulsions=Math.Min(3,f.Jade.Expulsions+1);
+                    if(BattleState.Find(Team(e.Mine),-e.Move) is {Died:false} next)
+                        Shield(next,Math.Min(200,100+50*JadeAllies(e.Mine,actor)));
+                }
                 f.Jade.RecordedDamage=0;
                 f.Jade.ChainThrough=f.Jade.RecordThrough=0;
             }
-            if(actor.Id==3316)f.Wu=default;
             return;
         }
         if(e.Missed)return;
@@ -53,11 +60,6 @@ internal sealed partial class BattleSimulation
             f.Jade.RecordThrough=e.Round+5;
         }
         if(actor.Id==JadeQueen && e.Move==JadeChain)f.Jade.ChainThrough=e.Round+1;
-        if(actor.Id==3316)
-        {
-            if(e.Move==3696)f.Wu.Uses++;
-            if(e.Move==3697)f.Wu.HealThrough=e.Round+2;
-        }
     }
 
     private static bool JadeImmune(SpiritState p, int status) =>
@@ -188,6 +190,7 @@ internal sealed partial class BattleSimulation
         ref var jade = ref Fx(p).Jade;
         if (jade.ChainThrough == 0 || State.Round > jade.ChainThrough ||
             State.Round + 2 == jade.ChainThrough) return;
+        ConsumeBlade(p,JadeChain);
         int loss = Math.Max(p.MaxHp - p.Hp, target.MaxHp - target.Hp);
         Damage(target, Math.Min(120, loss / 5), element: 5);
         if (first) jade.CounterRound = State.Round + 1;

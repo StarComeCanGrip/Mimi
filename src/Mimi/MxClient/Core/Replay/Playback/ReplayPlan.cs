@@ -46,9 +46,19 @@ public sealed class ReplayPlan
 
 	public static ReplayPlan Load(string file) => LoadFile(file, CancellationToken.None);
 
-	internal static ReplayPlan LoadFile(string file, CancellationToken cancellation)
+	internal static ReplayPlan LoadFile(string file, CancellationToken cancellation) =>
+		LoadFeed(ReplayFeed.LoadFile(file, cancellation), cancellation);
+
+	internal static ReplayPlan LoadBattle(ReplayRecording.Battle battle, CancellationToken cancellation)
 	{
-		var feed = ReplayFeed.LoadFile(file, cancellation);
+		var plan = LoadFeed(ReplayFeed.LoadLines(battle.Path, battle.ReadLines(cancellation), cancellation), cancellation);
+		if (plan.FirstStart() != 0)
+			throw new System.IO.InvalidDataException("所选对局缺少开场数据");
+		return plan;
+	}
+
+	private static ReplayPlan LoadFeed(ReplayFeed feed, CancellationToken cancellation)
+	{
 		var steps = new List<Step>(feed.Count);
 		var plan = new ReplayPlan(steps);
 		foreach (var item in feed.ItemsForDump())

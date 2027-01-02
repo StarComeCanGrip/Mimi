@@ -226,6 +226,13 @@ internal static class FixedDamageForecast
 		bool follow = skill.Id == 3464 && source.Eagle?.Continuing(state.Round) == true;
 		var clawBase=power;
 		power = follow ? default : Mitigate(power, false);
+		var beforeEarthCap=power;
+		if(skill.Property==9 && target.CrystalExcited==true && BloodRules.HasAwakenedTalent(target,105))
+		{
+			power=new(BattleDamageCalculator.CapAfterShield(power.Min,target.AbsorbingShield,120),
+				BattleDamageCalculator.CapAfterShield(power.Max,target.AbsorbingShield,120));
+			notes+="·激发态土系威力段穿盾后限120";
+		}
 		total = new(total.Min + power.Min, total.Max + power.Max);
 		void Add(int low, int? high = null, string label = "固")
 		{
@@ -308,7 +315,7 @@ internal static class FixedDamageForecast
 				Add(999,label:"束缚斩杀固");
 				break;
 			case 1768:
-				var splash = new Range(power.Min * 3 / 10, power.Max * 3 / 10);
+				var splash = new Range(beforeEarthCap.Min * 3 / 10, beforeEarthCap.Max * 3 / 10);
 				Add(splash.Min, splash.Max);
 				if (field == 9) notes += "·沃土改回自身20%，不波及";
 				else if (splash.Max > 0 && target.Index == (own ? state.RivalActiveIndex : state.MyActiveIndex))
@@ -316,6 +323,7 @@ internal static class FixedDamageForecast
 					var team = own ? state.RivalSpirits : state.MySpirits;
 					var bench = team.Where(pet => pet.Index != target.Index && pet.Hp > 1).ToArray();
 					int Loss(int amount) => bench.Sum(pet => Math.Min(pet.Hp - 1, amount));
+					if(electron)splash=new(beforeEarthCap.Min*24/100,beforeEarthCap.Max*24/100);
 					if (bench.Length > 0)
 						notes += $"·命中另波及{(own ? "敌" : "我")}后排{bench.Length}只合计约{Loss(splash.Min)}～{Loss(splash.Max)}（留1血）";
 				}
@@ -387,7 +395,7 @@ internal static class FixedDamageForecast
 				bool physical = model.Stats.Atk > model.Stats.Ma;
 				var sketchHit = BattleDamageCalculator.Power(source.Level, 80 + 15 * energy.Value,
 					offense[physical?0:2], defenseStats[physical?1:3],
-					restraint: Math.Pow(2, BattleMatchup.Relation(model.Element, defender, field, false)));
+					restraint: BattleMatchup.DamageMultiplier(BattleMatchup.Relation(model.Element, defender, field, false)));
 				if (sketchHit is { } hit) Add(Math.Min(200, hit.Min), Math.Min(200, hit.Max), "写生固"); else Missing();
 				break;
 			case 3908:

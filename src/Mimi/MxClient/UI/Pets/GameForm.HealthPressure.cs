@@ -349,31 +349,38 @@ public sealed partial class GameForm
         var roster = new OneHpRecoverySession(this, fight, originalTeam);
         string? failure = null;
         TeamPet? usedBefore = null;
-        bool skipped = false;
+        bool ppEmpty = false;
+        ushort? settledHp = null;
         try
         {
             try
             {
                 if (await roster.ResumeRosterRecoveryAsync(ct))
                     return ("已恢复上次压血任务的原阵容，请重新点击压防控。", false);
-                TeamPet target = (await roster.ReadRoutineRosterAsync(ct)).Single(p => OneHpPetKey.Of(p) == goal);
-                skipped = AodenuoSuppression.Pp(target) == 0;
-                if (!skipped)
+                TeamPet[] refreshed = await roster.ReadRoutineRosterAsync(ct);
+                if (!AodenuoSuppression.TeammatesUnchanged(originalTeam, refreshed, goal))
+                    throw new InvalidOperationException("背包已变化，请刷新后重试。");
+                TeamPet target = refreshed.Single(p => OneHpPetKey.Of(p) == goal);
+                ppEmpty = AodenuoSuppression.Pp(target) == 0;
+                if (!ppEmpty || target.BagHp > 0)
                 {
-                    Dictionary<uint, int> stock = await fight.ReadPressureInventoryAsync(ct);
-                    if (stock.GetValueOrDefault(16842754u) < 1)
+                    int potions = ppEmpty ? 0 : (await fight.ReadPressureInventoryAsync(ct)).GetValueOrDefault(16842754u);
+                    if (!ppEmpty && potions < 1)
                         throw new InvalidOperationException("需要一瓶小瓶HP药剂供奥德诺归零后复活，请先补充药剂。");
                     if (target.BagHp > 0)
                     {
                         SetStatus("奥德诺压防控 · 暂存其他原队友，查找仓库替补…");
                         HashSet<OneHpPetKey> originalKeys = originalTeam.Select(OneHpPetKey.Of).ToHashSet();
-                        ArchivePet[] warehouse = await roster.ReadRoutineWarehouseAsync(ct);
-                        fight.SetExpectedRoutineRoster(await roster.SetRoutineRosterAsync([goal], ct));
-                        TeamPet? reserve = null;
-                        foreach (ArchivePet candidate in warehouse.Where(p => p.Instance.GetValueOrDefault() != 0 && p.Species != 0 &&
+                        ArchivePet[] warehouse = await roster.ReadRoutineWarehouseAsync(ct, reserveOnly: true);
+                        var candidates = warehouse.Where(p => p.Instance.GetValueOrDefault() != 0 && p.Species != 0 &&
                             p.Level >= 20 && p.Level <= 100 && !originalKeys.Contains(new OneHpPetKey((int)p.Species, p.Instance.Value)))
                             .OrderBy(p => p.Hp > 0 ? 0 : p.Hp.HasValue ? 2 : 1)
-                            .ThenByDescending(p => p.Hp.GetValueOrDefault()).ThenByDescending(p => p.Level).Take(12))
+                            .ThenByDescending(p => p.Hp.GetValueOrDefault()).ThenByDescending(p => p.Level).Take(12).ToArray();
+                        if (candidates.Length == 0)
+                            throw new InvalidOperationException("仓库没有20级以上的可借替补，未移动原队友。");
+                        fight.SetExpectedRoutineRoster(await roster.SetRoutineRosterAsync([goal], ct));
+                        TeamPet? reserve = null;
+                        foreach (ArchivePet candidate in candidates)
                         {
                             var key = new OneHpPetKey((int)candidate.Species, candidate.Instance.Value);
                             roster.RegisterRecoveryPet(key);
@@ -383,10 +390,12 @@ public sealed partial class GameForm
                                 continue;
                             if (helper.BagHp == 0)
                             {
-                                if (stock.GetValueOrDefault(16842754u) < 2)
+                                if (potions < 2)
                                     continue;
                                 await roster.ReviveRoutinePetAsync(key, ct);
                                 helper = (await roster.ReadRoutineRosterAsync(ct)).Single(p => OneHpPetKey.Of(p) == key);
+                                if (helper.BagHp is not > 0 || helper.BagMaxHp is not > 0 || helper.BagHp > helper.BagMaxHp)
+                                    throw new InvalidOperationException("替补复活后精力异常，已停止。");
                             }
                             reserve = helper;
                             break;
@@ -413,6 +422,9 @@ public sealed partial class GameForm
                                 stalled = 0;
                         }
                     }
+                }
+                if (!ppEmpty)
+                {
                     fight.SetExpectedRoutineRoster(await roster.SetRoutineRosterAsync([goal], ct));
                     target = (await roster.ReadRoutineRosterAsync(ct)).Single(p => OneHpPetKey.Of(p) == goal);
                     if (target.BagHp != 0)
@@ -420,8 +432,9 @@ public sealed partial class GameForm
                     SetStatus("奥德诺压防控 · 仅给奥德诺补一瓶30血药…");
                     await roster.ReviveRoutinePetAsync(goal, ct);
                     usedBefore = (await roster.ReadRoutineRosterAsync(ct)).Single(p => OneHpPetKey.Of(p) == goal);
-                    if (usedBefore.BagHp != Math.Min(30, (int)usedBefore.BagMaxHp.Value))
-                        throw new InvalidOperationException("奥德诺补药后的精力不符，已停止。");
+                    if (usedBefore.BagMaxHp is not > 0 || usedBefore.BagHp != Math.Min(30, (int)usedBefore.BagMaxHp.Value) ||
+                        AodenuoSuppression.Pp(usedBefore) <= 0)
+                        throw new InvalidOperationException("奥德诺补药后的精力或震引明光PP不符，已停止。");
                     SetStatus("奥德诺压防控 · 单独使用震引明光…");
                     await fight.StartRoutineBattleAsync(ControlPressureNpc, ct);
                     await fight.UseRoutineSkillAsync(1, goal.Species, 3383, ct);
@@ -429,6 +442,7 @@ public sealed partial class GameForm
                     target = (await roster.ReadRoutineRosterAsync(ct)).Single(p => OneHpPetKey.Of(p) == goal);
                     if (!AodenuoSuppression.UsedOnce(usedBefore, target))
                         throw new InvalidOperationException("未确认震引明光实际消耗1PP，未标记压防控成功。");
+                    settledHp = target.BagHp;
                 }
             }
             catch (OperationCanceledException)
@@ -468,12 +482,16 @@ public sealed partial class GameForm
             if (failure != null)
                 return (failure, false);
             TeamPet finalTarget = finalTeam.Single(p => OneHpPetKey.Of(p) == goal);
-            if (skipped && AodenuoSuppression.Pp(finalTarget) != 0)
-                return ("震引明光的PP发生额外变化，请检查背包，未标记成功。", false);
-            if (skipped)
-                return ("震引明光已经0PP，未压血或用药；其他队友精力保持原值。", true);
+            if (ppEmpty)
+            {
+                if (AodenuoSuppression.Pp(finalTarget) != 0 || finalTarget.BagHp != 0)
+                    return ("恢复后震引明光PP或奥德诺精力未归零，请检查背包。", false);
+                return ("已核对震引明光0PP、奥德诺0血，未用药，原队伍顺序和其他队友精力保持不变。", true);
+            }
+            if (!settledHp.HasValue || finalTarget.BagHp != settledHp)
+                return ("恢复后奥德诺精力与退战结算不符，请检查背包。", false);
             if (usedBefore != null && AodenuoSuppression.UsedOnce(usedBefore, finalTarget))
-                return ($"震引明光已使用1次，剩{AodenuoSuppression.Pp(finalTarget)}PP；原背包宠物和顺序已恢复，其他队友精力保持原值。", true);
+                return ($"震引明光已使用1次，剩{AodenuoSuppression.Pp(finalTarget)}PP，奥德诺剩{settledHp}血；原背包宠物和顺序已恢复，其他队友精力保持原值。", true);
             return ("恢复后未确认奥德诺技能PP，请检查背包。", false);
         }
         catch (Exception ex)

@@ -39,7 +39,7 @@ internal struct DuelPet
 
 internal struct DuelAction
 {
-    public int Id, Slot, Reply, MaxHp, EnemyMax, Offense, Defense, Level, Power, PierceSlot, Drain, TeamGap;
+    public int Id, Slot, Reply, MaxHp, EnemyMax, Offense, Defense, Level, Power, PierceSlot, Drain, TeamGap, HealLimit;
     public MirrorStock Max, EnemyPp;
     public double Relation, Roll, Crit, Rate;
     internal double? PowerRoll;
@@ -53,6 +53,7 @@ internal struct DuelAction
     public bool AppliedCounter, Stopped, Cleansed, FixedReverse, Summoned, FreshLock;
     public int Mark, Refund, DropMask, Damage, Fixed, Wave;
     internal Func<int,bool,(int Damage,int Hp,int Shield)>? TargetDamage;
+    internal bool? ConvertedPhysical;
     public bool StageLock, Boss, ExternalVeil;
     public bool NoBench {get;set;}
 
@@ -73,7 +74,7 @@ internal struct DuelAction
         int heal=(int)(amount*percent*Rate*(DarkHeal?.65:1)*(EagleHealCut?.75:1)*(LightHealCut?.6:1)/100+1e-8);
         if (HalfHeal) heal/=2;
         if (p.Reverse>0 || FixedReverse) Hit(ref p,heal,Glutton && p.Guard>0,Prison && p.Guard>0);
-        else p.Hp=Math.Min(MaxHp,p.Hp+heal);
+        else p.Hp=Math.Min(HealLimit>0?HealLimit:MaxHp,p.Hp+heal);
     }
 
     private int Deal(ref DuelPet t,int amount,bool power=false)
@@ -111,8 +112,8 @@ internal struct DuelAction
             switch (Id)
             {
                 case 3907:
-                    if (!t.Marked && !LockedOut) { t.Marked=true; p.DodgeStage=Math.Min(6,p.DodgeStage+1); FreshLock=true; }
                     p.Clean(); Cleansed=true;
+                    if (!t.Marked && !LockedOut) { t.Marked=true; p.DodgeStage=Math.Min(6,p.DodgeStage+1); FreshLock=true; }
                     Heal(ref p,MaxHp*40/100);
                     p.Guard=6;
                     break;
@@ -155,7 +156,7 @@ internal struct DuelAction
             }
             if (strength>0 && p.Hp>0)
             {
-                bool physical=Id is not (3907 or 2399);
+                bool physical=ConvertedPhysical ?? Id is not (3907 or 2399);
                 if (devil && Cunning) strength*=1.25;
                 // SharedMove already resolved resistance before applying field and guard reductions.
                 double scale=!ExternalVeil && active && empowered && p.Marks==3 && Relation<1 && !Lured ? 1 : Relation;

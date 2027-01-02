@@ -27,10 +27,22 @@ internal sealed partial class BattleSimulation
     }
     private int SplashOne(SpiritState q,int amount,SpiritState active)
     {
-        if(Talent(active,127) && Fx(active).Ladder.Awake){Heal(q,amount);return 0;}
+        if(Has(active,2602))return 0;
+        if(Talent(active,127) && Fx(active).Ladder.Awake)
+        {
+            // Converted splash recovers the original damage amount. It still
+            // respects heal denial and reversal, but does not receive heal buffs.
+            if(!q.Died && amount>0 && !HealingBlocked(q))
+            {
+                if(Fx(q).RevealReverse>0)Damage(q,amount,self:true);
+                else ApplyHealing(q,amount,convertedDamage:false);
+            }
+            return 0;
+        }
         int delta=Math.Min(q.Hp-1,amount);
         if(delta<=0)return 0;
         q.Hp-=(ushort)delta;
+        if(OathBearer(active))Fx(active).Oath.Berserk=true;
         ref var a=ref Fx(q).Ladder;
         if(Talent(q,33) && a.Splash<4){a.Ash=Math.Min(10,a.Ash+1);a.Splash++;}
         return delta;
@@ -44,6 +56,14 @@ internal sealed partial class BattleSimulation
         }
     }
     private void White(SpiritState p)=>Fx(p).Ladder.White=Math.Min(5,Fx(p).Ladder.White+2);
+    private void LionTarget(SpiritState p,SpiritState t)
+    {
+        ref var a=ref Fx(p).Ladder;
+        if((a.Visited & 1<<t.Index)!=0)return;
+        // 20:15 R9/R10 首次攻击牦牛、潘多拉后分别提示 1、2。击杀与游魂仍为 +2。
+        a.White=Math.Min(5,a.White+1);
+        a.Visited|=1<<t.Index;
+    }
     private void Mana(SpiritState p)
     {
         p.Demon=Fx(p).Ladder.Energy=Math.Min(4,Fx(p).Ladder.Energy+1);
@@ -61,6 +81,8 @@ internal sealed partial class BattleSimulation
         int delta=Math.Min(amount,q.Hp-1);
         if(delta<=0)return 0;
         q.Hp-=(ushort)delta;
+        if(measuring!=null && q.Index is >=1 and <=6)
+            ReadingFor(p).AllyCost[q.Index-1]+=delta;
         if(Talent(p,127) && Fx(p).Ladder.Awake && Math.Abs(q.Index-p.Index)==1 &&
             q.Hp*2<=q.MaxHp && !Fx(q).Ladder.Shadow)
         {
@@ -77,10 +99,11 @@ internal sealed partial class BattleSimulation
     }
     private int PrismRelation(SpiritState p,SpiritState t,int rel,int property)
     {
-        if(property==18 && Fx(p).Ladder.Refractions>0)
+        if(property==18 && !Fx(p).Ladder.Visit.Follow && Fx(p).Ladder.Refractions>0)
             foreach(var q in Team(p==Mine))if(q!=p && Fx(q).Ladder.Seen)
                 foreach(int x in catalog.Spirit(q.Id)!.Features)
-                    if(!AttrChart.IsGod(x) && BattleMatchup.Relation(x,catalog.Spirit(t.Id),0,false)>0)return 1;
+                    // 折射只继承克制面。恶魔克制萌，不能再被潘多拉的恶魔副属性抵消。
+                    if(!AttrChart.IsGod(x) && catalog.Spirit(t.Id)!.Features.Any(y=>AttrChart.Of(x,y)>0))return 1;
         return rel;
     }
     private bool IsGodPet(SpiritState p)=>catalog.Spirit(p.Id)?.Features.Any(x=>AttrChart.IsGod(x))==true;
@@ -126,6 +149,14 @@ internal sealed partial class BattleSimulation
         if(Carries(p,3913) && v.Pending==40){v.Bonus+=40;v.Pending=0;}
         if(Talent(p,127))
         {
+            // 18:18 R20、R40 双方首次缚影漩涡，相邻队友不论原先满血还是
+            // 残血，结束时均为上限减80。先回满，再结算血脉及技能的两笔消耗。
+            if(!a.Awake && m.Id==3912)
+            {
+                foreach(var q in Team(p==Mine))
+                    if(!q.Died && Math.Abs(q.Index-p.Index)==1)Heal(q,q.MaxHp);
+                p.PandoraShadowUnlocked=a.Awake=true;
+            }
             v.Bonus+=SpendAdjacent(p,40);
             if(a.Energy>0)
             {
@@ -149,19 +180,26 @@ internal sealed partial class BattleSimulation
         RememberThunder(p,t,(int)m.Id,t.Died);
         if(Talent(p,76))
         {
-            if((a.Visited & 1<<t.Index)==0){White(p);a.Visited|=1<<t.Index;}
-            if(t.Died)White(p);
+            if(v.PowerCast)
+            {
+                LionTarget(p,t);
+                if(m.DamageType==1)v.LionPhysical=false;
+            }
             if(!HealingBlocked(p) && !p.Died)p.Hp=(ushort)Math.Min(p.MaxHp,p.Hp+a.White);
+            if(t.Died)White(p);
         }
         if(Talent(p,127) && !a.Awake)
         {
             p.PandoraShadowUnlocked=a.Awake=true;
-            foreach(var q in Team(p==Mine))if(!q.Died && Math.Abs(p.Index-q.Index)==1)Heal(q,q.MaxHp);
+            foreach(var q in Team(p==Mine))
+                if(!q.Died && Math.Abs(p.Index-q.Index)==1 && (v.PandoraFullBeforeTorrent & (1<<q.Index))==0)
+                    Heal(q,q.MaxHp);
+            v.PandoraFullBeforeTorrent=0;
         }
         if(Talent(p,132))
         {
             if(m.Property==18 && a.Refractions>0)Clear(t,true);
-            if(v.Extra){if(m.Property==18)Damage(t,15*Attributes(p));else Up(p,2);v.Extra=false;}
+            if(v.Extra){if(m.Property!=18)Up(p,2);v.Extra=false;}
             if(!p.Died && !HealingBlocked(p))p.Hp=(ushort)Math.Min(p.MaxHp,p.Hp+a.Glow);
         }
         if(v.PowerCast)foreach(var q in Team(p==Mine))if(q!=p && !q.Died && Talent(q,132))
@@ -178,6 +216,7 @@ internal sealed partial class BattleSimulation
     {
         ref var a=ref Fx(p).Ladder;
         ref var v=ref a.Visit;
+        if(a.FlowerLockPending){a.FlowerLock=true;a.FlowerLockPending=false;}
         if(a.Locked || a.FlowerLock){p.StageLockTurns=255;Fx(p).LockAtStart=0;}
 
         if(v.Harden>0)v.Harden--;
@@ -220,29 +259,42 @@ internal sealed partial class BattleSimulation
         if(a.Visit.Fast && Attack(id))n++;
         if(a.Visit.MoonFast && Attack(id))n++;
         if(id==2106)n+=DawnPriority(p,id);
-        return n+(id==3225?a.White/2:0);
+        return n+(id==3225?a.White/2:0)-(a.Visit.LionSlow?1:0);
     }
     private int LadderStage(SpiritState p,int index,int count)
     {
         ref var a=ref Fx(p).Ladder;
-        if(a.Locked || a.FlowerLock || a.Visit.MilkLocked)return 0;
+        if(a.Locked || a.FlowerLock || a.Visit.MilkLocked || a.Visit.GrassLockThrough>State.Round)return 0;
         if(p!=Mine && p!=Rival)return count;
         var t=p==Mine?Rival:Mine;
         ref var b=ref Fx(t).Ladder.Visit;
         if(a.Visit.Doubled && count>0 || b.Doubled && count<0)count*=2;
         if(count>0 && a.Rewound)count/=2;
         if(count<0 && a.Visit.HalfDrop>0)count/=2;
-        if(a.Visit.Empower && a.Visit.ChangeCast && count>0)count*=2;
+        if(a.Visit.Empower && a.Visit.ChangeCast && !a.Visit.Follow && count>0)count*=2;
         if(index==2 && count>0 && Carries(p,3642) && (a.Visit.ChangeCast || a.Visit.PowerCast))
             count=Math.Clamp((p.SkillIds.All(x=>Attack(x))?3:2)-p.Stages[2],0,count);
-        if(Has(t,3997))count=Math.Clamp(p.Stages[index]+count,-2,2)-p.Stages[index];
+        if(Has(t,3997) && b.IceTier>0)
+        {
+            int limit=b.IceTier>=12?1:b.IceTier>=6?2:3;
+            if(count>0)count=Math.Clamp(limit-p.Stages[index],0,count);
+            else count=Math.Clamp(-limit-p.Stages[index],count,0);
+        }
         if(count>0 && Carries(p,3997))Ice(p,Math.Min(6-p.Stages[index],count));
         if(count!=0)a.Visit.StageChange=true;
         if(count>0 && p.Stages[index]<6)a.Visit.Raised=true;
-        if(count>0 && !b.Changed && b.Mode==2 && p.Stages[index]<6)
-        {b.Changed=true;t.Stages[2]=Math.Min(6,t.Stages[2]+1);}
+        if(count>0 && b.Mode==2 && p.Stages[index]<6)SoulStageRise(t);
         if(count<0 && p.Stages[index]>-6)SoulStageDrop(p);
         return count;
+    }
+    private void SoulStageRise(SpiritState p)
+    {
+        ref var a=ref Fx(p).Ladder;
+        if(a.Visit.Changed)return;
+        a.Visit.Changed=true;
+        // 游灵的被动魔攻不受游灵惊魂的出招上限影响，锁强仍生效。
+        if(!p.Died && p.StageLockTurns==0 && !a.Locked && !a.FlowerLock && !a.Visit.MilkLocked)
+            p.Stages[2]=Math.Min(6,p.Stages[2]+1);
     }
     private void SoulStageDrop(SpiritState p)
     {

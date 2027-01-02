@@ -1323,7 +1323,7 @@ public sealed class TimedTargetMechanics
 				if (spiritState2 != null)
 				{
 					string text2 = (yohDjHuNt9AuPB1mp5wn.XrruNkoUMZ8() ? "换下失效" : $"剩{yohDjHuNt9AuPB1mp5wn.Until - KaeHYDryk5q}回合");
-					spiritState2.TalentDisplayMarks["timed-target/crystal_electron"] = new TalentDisplayMark("crystal_electron", "电子1层·" + text2 + "\n使用技能额外消耗1PP，受到电或机械系宠物的伤害提升25%。", "1", HoverOnly: false, "电子1层·" + text2)
+					spiritState2.TalentDisplayMarks["timed-target/crystal_electron"] = new TalentDisplayMark("crystal_electron", "电子1层·" + text2 + "\n获得电子当回合不额外扣PP，从下一回合起主动使用技能额外消耗1PP。受到电或机械系宠物的伤害提升25%。", "1", HoverOnly: false, "电子1层·" + text2)
 					{
 						Origin = MarkOrigin.Enemy
 					};

@@ -3940,6 +3940,10 @@ public sealed class ContinuationMechanics
 		MkigC6aFiMM.TryGetValue(ReadoutKey(action, order), out var readout) &&
 		readout.km7E5zTbBof() && !readout.SvfELgK1kOL() && readout.edbE5Abmb2v() > 0;
 
+	internal int? ConfirmedPhase(uint round, AttackResInfo action, int order) =>
+		round == Qk1gC4l4I8c && IsConfirmedContinuation(action, order)
+			? MkigC6aFiMM[ReadoutKey(action, order)].edbE5Abmb2v() : null;
+
 	internal bool KX8gwRO20Jt(AttackResInfo action, int order) =>
 		MkigC6aFiMM.TryGetValue(ReadoutKey(action, order), out var readout) &&
 		readout.edbE5Abmb2v() == 1 && !readout.km7E5zTbBof() &&

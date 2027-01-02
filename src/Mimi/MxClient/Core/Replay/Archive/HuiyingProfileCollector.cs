@@ -125,6 +125,7 @@ internal sealed class HuiyingProfileCollector
 						break;
 					}
 				}
+				routineOverlap = true;
 				cZJyps1lt0y++;
 				fVnypTaVnwQ++;
 				HuMypj2yZPK();
@@ -715,313 +716,83 @@ internal sealed class HuiyingProfileCollector
 		}
 	}
 
-	private void Y1TypvrTY9t(uint P_0, byte[] P_1, CombatCatalog? catalog)
+	// 普通仓库与扩展仓库分别返回。压血只借单只替补，不把单份列表发布为完整档案。
+	private ArchivePet[]? routineOrdinary;
+	private bool routineOverlap;
+
+	internal ArchivePet[]? OrdinaryReserves(uint account, long cycle)
 	{
-		int num = 3;
-		bool flag = default(bool);
-		bool flag2 = default(bool);
-		bool flag3 = default(bool);
-		while (cZJyps1lt0y > 0)
+		lock (ygTyph1AsKm)
 		{
-			cZJyps1lt0y--;
-			while (true)
-			{
-				int? num2 = null;
-				num = 10;
-				while (true)
-				{
-					switch (num)
-					{
-					case 991:
-						break;
-					case 0:
-						goto end_IL_0009;
-					case 3:
-						goto end_IL_003a;
-					case 1:
-						return;
-					default:
-						goto end_IL_0046;
-					case 10:
-						try
-						{
-							CombatReader combatReader = new CombatReader(P_1);
-							while (true)
-							{
-								IL_01f7:
-								if (CombatCodec.ReadReturnCode(combatReader).Code == 0)
-								{
-									int num3 = 21;
-									while (true)
-									{
-										IL_01e0:
-										num2 = combatReader.U16();
-										while (true)
-										{
-											combatReader.U16();
-											while (true)
-											{
-												IL_0281:
-												combatReader.U16();
-												num3 = 31;
-												while (true)
-												{
-													IL_0244:
-													int num4 = combatReader.U16();
-													if (num4 <= 10000)
-													{
-														while (combatReader.Remaining == num4 * 16)
-														{
-															List<ArchivePet> list = new List<ArchivePet>(num4);
-															while (true)
-															{
-																int num5 = 0;
-																while (true)
-																{
-																	IL_02c5:
-																	if (num5 < num4)
-																	{
-																		uint num6 = combatReader.U32();
-																		uint value = combatReader.U32();
-																		combatReader.U32();
-																		while (true)
-																		{
-																			IL_015a:
-																			int num7 = combatReader.U8();
-																			while (true)
-																			{
-																				IL_01be:
-																				combatReader.Skip(3);
-																				while (true)
-																				{
-																					IL_0271:
-																					if (num6 > 100000)
-																					{
-																						num3 = 10;
-																						while (true)
-																						{
-																							switch (num3)
-																							{
-																							case 1:
-																							case 6:
-																							case 7:
-																								return;
-																							case 1020:
-																								break;
-																							case 11:
-																								goto end_IL_0078;
-																							case 5:
-																								goto IL_0124;
-																							case 24:
-																								goto IL_0134;
-																							case 40:
-																								goto IL_013c;
-																							case 16:
-																								goto IL_015a;
-																							case 4:
-																								goto end_IL_011c;
-																							case 8:
-																								goto IL_01be;
-																							case 20:
-																								goto IL_01ca;
-																							case 22:
-																								goto end_IL_0171;
-																							case 21:
-																								goto IL_01e0;
-																							case 27:
-																								goto IL_01ee;
-																							case 30:
-																								goto IL_01f7;
-																							case 23:
-																								goto IL_0212;
-																							default:
-																								goto IL_0217;
-																							case 18:
-																							case 28:
-																								goto end_IL_0262;
-																							case 19:
-																								goto IL_0235;
-																							case 31:
-																								goto IL_0244;
-																							case 10:
-																								goto IL_0251;
-																							case 29:
-																								goto IL_0262;
-																							case 9:
-																								goto IL_0271;
-																							case 2:
-																								goto IL_0281;
-																							case 0:
-																								goto end_IL_01f7;
-																							case 25:
-																								goto IL_02a8;
-																							case 15:
-																								goto IL_02b5;
-																							case 26:
-																								goto IL_02c5;
-																							case 13:
-																								goto IL_02d0;
-																							case 17:
-																								goto IL_02db;
-																							case 32:
-																								goto IL_02f6;
-																							case 3:
-																								goto IL_0301;
-																							case 14:
-																								goto IL_0316;
-																							}
-																							continue;
-																							end_IL_0078:
-																							break;
-																						}
-																						break;
-																					}
-																					if (num6 != 0)
-																					{
-																						goto IL_0134;
-																					}
-																					goto IL_0251;
-																					IL_02d0:
-																					flag = false;
-																					num3 = 27;
-																					goto IL_01ee;
-																					IL_0316:
-																					if (flag2)
-																					{
-																						throw new CombatDecodeException("仓库宠物数据无效");
-																					}
-																					list.Add(new ArchivePet(num6, Name(catalog, num6), num7, 0, value));
-																					goto IL_01ca;
-																					IL_01ee:
-																					flag2 = flag;
-																					goto IL_0316;
-																					IL_0134:
-																					flag3 = false;
-																					goto IL_0217;
-																					IL_0251:
-																					flag3 = true;
-																					goto IL_0217;
-																					IL_0217:
-																					flag2 = flag3;
-																					goto IL_0235;
-																					IL_0235:
-																					if (!flag2)
-																					{
-																						num3 = 40;
-																						goto IL_013c;
-																					}
-																					goto IL_0316;
-																					IL_01ca:
-																					num5++;
-																					goto IL_02c5;
-																					IL_013c:
-																					if (num7 < 1)
-																					{
-																						goto IL_0212;
-																					}
-																					goto IL_02b5;
-																					IL_02b5:
-																					if (num7 > 100)
-																					{
-																						goto IL_0212;
-																					}
-																					goto IL_02d0;
-																					IL_0212:
-																					flag = true;
-																					goto IL_01ee;
-																				}
-																				break;
-																			}
-																			break;
-																		}
-																		break;
-																	}
-																	goto IL_02a8;
-																	IL_0301:
-																	o6gyppBEUKA = true;
-																	goto IL_02f6;
-																	IL_02f6:
-																	HuMypj2yZPK();
-																	return;
-																	IL_02a8:
-																	if (!KEMypkuxn2r)
-																	{
-																		if (UJ3ypAUu1I7 <= fVnypTaVnwQ)
-																		{
-																			goto IL_02db;
-																		}
-																		goto IL_0301;
-																	}
-																	goto IL_0124;
-																	IL_0124:
-																	O13ypZ2ZaEb();
-																	return;
-																	IL_02db:
-																	kBAypfu57HR = list.ToArray();
-																	FG6ypU8T3wf(P_0);
-																	return;
-																}
-																continue;
-																end_IL_011c:
-																break;
-															}
-															goto end_IL_0244;
-															end_IL_0262:
-															break;
-															IL_0262:;
-														}
-													}
-													throw new CombatDecodeException("仓库列表长度不符");
-													end_IL_0244:
-													break;
-												}
-												break;
-											}
-											continue;
-											end_IL_0171:
-											break;
-										}
-										break;
-									}
-								}
-								HuMypj2yZPK();
-								break;
-								end_IL_01f7:
-								break;
-							}
-							O13ypZ2ZaEb();
-							return;
-						}
-						catch (CombatDecodeException)
-						{
-							if (!num2.HasValue)
-							{
-								o6gyppBEUKA = true;
-							}
-							HuMypj2yZPK();
-							O13ypZ2ZaEb();
-							return;
-						}
-					}
-					continue;
-					end_IL_0009:
-					break;
-				}
-				continue;
-				end_IL_003a:
-				break;
-			}
-			continue;
-			end_IL_0046:
-			break;
+			if (cycle == 0 || account == 0 || account != RT0ypXcuGie || cycle != EHCyp1pGAGI ||
+				routineOverlap || o6gyppBEUKA || cZJyps1lt0y != 0)
+				return null;
+			return routineOrdinary;
 		}
-		o6gyppBEUKA = true;
-		HuMypj2yZPK();
+	}
+
+	internal void EndReserveRead(uint account, long cycle, ArchiveSnapshot? previous)
+	{
+		lock (ygTyph1AsKm)
+		{
+			// 普通列表已完整到达时，扩展缺尾或解析失败不应永久占用压血请求。
+			// 丢弃这一批的扩展缓存，不创建、不覆盖完整仓库快照。
+			if (OrdinaryReserves(account, cycle) != null)
+				QlhypBjbcQV();
+			else
+				i9AypINnZVt(account, cycle, previous);
+		}
+	}
+
+	private void Y1TypvrTY9t(uint account, byte[] body, CombatCatalog? catalog)
+	{
+		if (cZJyps1lt0y <= 0)
+		{
+			o6gyppBEUKA = true;
+			HuMypj2yZPK();
+			return;
+		}
+		cZJyps1lt0y--;
+		try
+		{
+			var reader = new CombatReader(body);
+			if (CombatCodec.ReadReturnCode(reader).Code != 0)
+				throw new CombatDecodeException("普通仓库读取失败");
+			reader.Skip(6);
+			int count = reader.U16();
+			if (count > 10000 || reader.Remaining != count * 16)
+				throw new CombatDecodeException("普通仓库列表长度不符");
+			var pets = new ArchivePet[count];
+			for (int i = 0; i < count; i++)
+			{
+				uint species = reader.U32();
+				uint instance = reader.U32();
+				reader.Skip(4);
+				int level = reader.U8();
+				reader.Skip(3);
+				if (species is 0 or > 100000 || level is < 1 or > 100)
+					throw new CombatDecodeException("仓库宠物数据无效");
+				pets[i] = new ArchivePet(species, Name(catalog, species), level, 0, instance);
+			}
+			if (!routineOverlap) routineOrdinary = pets;
+			if (!KEMypkuxn2r)
+			{
+				kBAypfu57HR = pets;
+				FG6ypU8T3wf(account);
+			}
+		}
+		catch (CombatDecodeException)
+		{
+			HuMypj2yZPK();
+		}
+		O13ypZ2ZaEb();
 	}
 
 	private void QlhypBjbcQV()
 	{
 		EHCyp1pGAGI++;
+		routineOrdinary = null;
+		routineOverlap = false;
 		cxAyp9CGLEF = (KEMypkuxn2r = (o6gyppBEUKA = false));
 		cZJyps1lt0y = (fVnypTaVnwQ = (UJ3ypAUu1I7 = 0));
 		kBAypfu57HR = null;

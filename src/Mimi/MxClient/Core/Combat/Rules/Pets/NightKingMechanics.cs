@@ -196,6 +196,20 @@ public sealed class NightKingMechanics
 
 	public const uint Star = 2713u;
 
+	// 223359 R53 漆骨取第二段固伤后的精力，不把第三段斩杀本身算作判定依据。
+	internal static int? ThresholdHp(uint skill, HpVar[]? hits)
+	{
+		if (hits == null) return null;
+		int? first = null;
+		foreach (var hit in hits)
+		{
+			if (hit.HpV > 0 || hit.HpV == 0 && hit.HitTimes == 0) continue;
+			if (first.HasValue || skill != Bone) return hit.HpLeft;
+			first = hit.HpLeft;
+		}
+		return first;
+	}
+
 	public const ushort Talent = 35;
 
 	private readonly Dictionary<Pet, NightKingCandidateState> y3WHgZEq6Hs;
@@ -543,8 +557,14 @@ public sealed class NightKingMechanics
 				if (value3.taDuHcs6H5w.Add(JsonSerializer.Serialize(new { item3.Id, item3.Index, item3.IsPp, item3.HpVar })) && (item3.HpVar.HitTimes != 0 || (!item3.IsPp && item3.HpVar.HpV != 0)) && item3.HpVar.HpV < 0)
 				{
 					value3.HbGuH61QIcn = true;
-					value3.iouuHMIrlbH.Add(item3.HpVar.HpLeft);
+					if (item2.SkillId != Bone) value3.iouuHMIrlbH.Add(item3.HpVar.HpLeft);
 				}
+			}
+			if (item2.SkillId == Bone && ThresholdHp(Bone, ExperienceAction.HpChanges(item2,
+				value3.BjwuHKshQU3.w1yugkAWQ7W(), value3.BjwuHKshQU3.WOVugTgF6tY())) is int left)
+			{
+				value3.HbGuH61QIcn = true;
+				value3.iouuHMIrlbH.Add(left);
 			}
 			if (!value3.HbGuH61QIcn || value3.pTguHoY4g0k)
 			{

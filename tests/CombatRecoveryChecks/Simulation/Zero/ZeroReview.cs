@@ -42,8 +42,16 @@ internal sealed partial class ZeroTrial
             if(choice.visits!=DefaultVisits || !legal.Contains(choice.move))throw new InvalidDataException("决策未完成");
             // Read this step's actual commands only after the recommendation is locked.
             var step=log.Steps[i];
-            string Describe(ExperienceAction a)=>a.Skill is uint id?catalog.Skill(id)?.Name??id.ToString():
-                a.SwitchTo is int j?"换"+j+"号":"其他";
+            string Describe(ExperienceAction a)
+            {
+                if(a.Skill is not uint id)return a.SwitchTo is int j?"换"+j+"号":"其他";
+                var name=catalog.Skill(id)?.Name??id.ToString();
+                if(a.Kind!="Continuation" && a.Continuation==null)return name;
+                string phase=a.Continuation?.Phase is int n?$"第{n}段":"续段";
+                string result=a.Miss?"未命中":a.CriticalFlag is >1?"暴击标志未知":
+                    a.Critical?"暴击":"未标暴击";
+                return $"{name}（{phase}，{result}）";
+            }
             var played=step.Actions.Where(a=>a.Side=="Mine").Select(Describe).ToArray();
             var opponent=step.Actions.Where(a=>a.Side=="Rival").Select(Describe).ToArray();
             string actor=catalog.Spirit(s.MyActive.Id)!.Name,rival=catalog.Spirit(s.RivalActive!.Id)!.Name;

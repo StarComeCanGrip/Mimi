@@ -26,15 +26,30 @@ internal sealed partial class BattleSimulation
             if(power)b.Chain=Math.Min(6,1+b.Chain);
             if(m.DamageType==2)Damage(p,p.MaxHp/5,self:true,nonlethal:true);
         }
-        if(power && QiUser(p) && a.Qi>0 && b.Embedded<(Talent(p,78)?2:1))
+        if(power && QiUser(p) && m.Id!=3270)ApplyQiStrike(p,t,m);
+    }
+    private int QiExtraTurns(bool mine)=>
+        GangQiPolicy.QiYunLength(Team(!mine).Sum(q=>Fx(q).Ladder.Embedded))-1;
+
+    private void ApplyQiStrike(SpiritState p,SpiritState t,CombatSkill m)
+    {
+        ref var a=ref Fx(p).Ladder;
+        ref var b=ref Fx(t).Ladder;
+        // 同属性直接打入，不消耗此前该攻击者对这个目标的奇数次进度。
+        int bit=1<<p.Index;
+        if(catalog.Spirit(t.Id)?.Features.Take(2).Any(attr=>GangQiPolicy.SameElement(m.Property,attr))!=true)
         {
-            int prop=m.Property;
-            bool match=Element(t,prop) || Element(t,prop switch{2=>19,3=>21,5=>20,_=>prop});
-            if(match || ++b.QiHits>=2)
-            {
-                b.QiHits=0;a.Qi--;b.Embedded++;b.Pierced=Talent(p,79);
-            }
+            b.QiHits^=bit;
+            if((b.QiHits&bit)!=0)return;
         }
+        if(!GangQiPolicy.CanApply(a.Qi,b.Embedded,GangQiPolicy.CapForTalent(p.TalentId)))return;
+        a.Qi--;b.Embedded++;b.Pierced=Talent(p,79);
+    }
+    private void RecoverQi(SpiritState p,SpiritState t)
+    {
+        ref var a=ref Fx(p).Ladder;
+        ref var b=ref Fx(t).Ladder;
+        a.Qi=Math.Min(6,a.Qi+b.Embedded);b.Embedded=0;
     }
     private void EndChain(SpiritState p,SpiritState t,CombatSkill m)
     {
@@ -53,19 +68,50 @@ internal sealed partial class BattleSimulation
         if(v.Turtle>0)Damage(t,p.Shield);
         if(Talent(p,44))
         {
-            if(v.ChangeCast)v.DragonSoul=Math.Min(5,v.DragonSoul+(1+Math.Abs(m.Speed-10))/2);
-            else if(Dragons(p)>=4 || p.Hp*2<=p.MaxHp)
+            if(m.DamageType==3)v.DragonSoul=Math.Min(5,v.DragonSoul+DragonSoulGain(Fx(p).LastMartialPriority));
+            else if(v.PowerCast)
             {
-                if(Field==10)SetField(10,FieldTime+1);
-                else if(BloodRules.IsEnvironment(Field,catalog))SetField(10,FieldTime);
+                DragonPowerCast(p);
+                v.DragonHalfPower=false;
             }
         }
         if(QiUser(p) && b.Embedded>0 && v.PowerCast)
         {
             v.LateImmune=true;
             if(Talent(p,78) && b.Embedded>=2)Heal(p,40);
-            if(t.Died){a.Qi=Math.Min(6,a.Qi+b.Embedded);b.Embedded=0;}
+            if(t.Died)RecoverQi(p,t);
         }
+    }
+
+    private static int DragonSoulGain(int priority)=>(1+Math.Abs(priority-10))/2;
+
+    private static void DragonShield(SpiritState p,int amount)=>Shield(p,amount,ShieldMode.Stack,150);
+
+    private void DragonPowerCast(SpiritState p)
+    {
+        ref var v=ref Fx(p).Ladder.Visit;
+        if(!Talent(p,44) || !v.PowerCast || v.Follow || v.DragonPowerStarted)return;
+        v.DragonPowerStarted=true;
+        v.DragonHalfPower=p.Hp*2<=p.MaxHp;
+        if(Dragons(p)>=4)ExtendDragonField();
+        if(v.DragonHalfPower)ExtendDragonField();
+    }
+
+    private void DragonPowerExtra(SpiritState p,SpiritState t,CombatSkill m,int power)
+    {
+        ref var v=ref Fx(p).Ladder.Visit;
+        if(!v.DragonHalfPower || v.Follow)return;
+        v.DragonHalfPower=false;
+        int extra=BattleDamageCalculator.FixedFromPower(power,30,150);
+        Damage(t,extra,element:m.Property);
+        if(!p.Died)DragonShield(p,extra);
+    }
+
+    private void ExtendDragonField()
+    {
+        if(Field==10)SetField(10,FieldTime+1);
+        else if(Field is 0 or 100)SetField(10,1);
+        else if(BloodRules.IsEnvironment(Field,catalog))SetField(10,FieldTime);
     }
 
     private bool ChainMove(SpiritState p,SpiritState t,CombatSkill m,int enemy,bool first,bool miss,bool follow)
@@ -120,15 +166,17 @@ internal sealed partial class BattleSimulation
                 if(!follow)
                 {
                     if(Element(t,6))c.Control();
-                    else if(ArenaRoll(p,50) || !c.Control())c.Control(4);
+                    else if(ArenaRoll(p,50,RollKind.Control) || !c.Control())c.Control(4);
                     GrantImmunity(p,m.Id,4);v.QiLow=p.Hp*2<=max;
-                    v.QiHeal=Math.Max(40,lost/4);Heal(p,v.QiHeal);
+                    v.QiBase=Math.Max(40,lost/4);
+                    v.QiHeal=Heal(p,v.QiBase);
                     if(v.QiLow)c.Refund(2);else Slot(p,LowestMove(p,true),2);
-                    c.Repeat(Math.Min(4,7-a.Qi));
+                    c.Repeat(QiExtraTurns(p==Mine));
+                    if(QiUser(p))ApplyQiStrike(p,t,m);
                 }
                 else
                 {
-                    c.Fixed(v.QiHeal);Heal(p,v.QiHeal);
+                    c.Fixed(v.QiHeal);Heal(p,v.QiBase);
                     if(v.QiLow)foreach(var q in foes)if(!q.Died && Fx(q).Ladder.Embedded>0)
                     {n=20*(6-a.Qi);if(q==t)c.Fixed(n);else q.Hp-=(ushort)Math.Min(q.Hp,n);Heal(p,n);}
                 }
@@ -139,11 +187,15 @@ internal sealed partial class BattleSimulation
                 if(excess>0){for(int i=0;i<b.Embedded;i++)c.Fixed(excess/2+35*b.Embedded);}else Slot(t,enemy,-1);
                 if(Empty(t)>0){v.Fast=true;Heal(p,10);}break;
             case 3270:
-                if(miss)break;
+                if(miss){if(QiUser(p))ApplyQiStrike(p,t,m);break;}
                 bonus=Math.Min(200,(10+35*b.Embedded)*foes.Count(q=>Fx(q).Ladder.Embedded>0));
                 c.Delete();c.Refund();if(b.Embedded>0)CallField(p,11,4);
                 n=Bad(p);Cleanse(p);if(n>0)Heal(p,50*(n+1));
-                hit=c.Hit(bonus);c.Fixed(Math.Min(200,hit*15/100+35*b.Embedded));
+                // 飞霰首段先结算，刚打入的寸劲从追加固伤生效。
+                int rainbow=PowerRoll(p,t,m,bonus);
+                ApplyPower(p,t,m,rainbow);
+                if(QiUser(p))ApplyQiStrike(p,t,m);
+                c.Fixed(Math.Min(200,rainbow*15/100+35*b.Embedded));
                 if(a.LastQiPp-PpOf(p,id)>=2){c.Delete();Heal(p,10);}
                 a.LastQiPp=PpOf(p,id);break;
             case 3598:

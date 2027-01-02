@@ -69,7 +69,7 @@ internal sealed class BagTrainer(CombatCatalog source):ZeroSearch(source)
         var env=new Random(seed);
         var moves=new Random(seed^713);
         int turn=0;
-        for(int step=0;step<190 && turn<150;step++)
+        for(int step=0;step<LadderSteps && turn<LadderRounds;step++)
         {
             int key=unchecked(seed*397+step*7919);
             Node Decide(BagTrainer engine,Network? model,int k)=>engine.Search(probe,actual.Sim,turn,null,model,visits,new Random(k),
@@ -134,9 +134,9 @@ internal sealed class BagTrainer(CombatCatalog source):ZeroSearch(source)
         var team=mine.Select(m=>m.Pet).ToArray();
         var pool=league.Opponents(team,history,cfg.Seed,cfg.Games,cfg.Tests);
         progress($"从零训练 · 对手池 {pool.Species} 种 · 留出 {pool.Test.Length} 组验证");
-        var keys=pool.Train.Concat(pool.Test).SelectMany(t=>t).Concat(team)
-            .SelectMany(p=>p.Moves.Select(id=>(int)id).Append(-(int)p.Id)).Distinct().Order();
-        Vocabulary([int.MinValue,0,..keys,BattleContextKey],true);
+        var pets=pool.Train.Concat(pool.Test).SelectMany(t=>t).Concat(team);
+        var keys=pets.SelectMany(p=>p.Moves.Select(id=>(int)id).Append(-(int)p.Id)).Distinct().Order();
+        Vocabulary([int.MinValue,0,..keys,..ContextKeys(pets.Select(p=>p.Talent))],true);
         var student=Network.FromScratch(Width,Actions,cfg.Seed);
         int done=0,attempts=0,total=0;
         string backend="CPU";

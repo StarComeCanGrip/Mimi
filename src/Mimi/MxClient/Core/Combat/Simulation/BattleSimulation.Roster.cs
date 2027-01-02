@@ -16,13 +16,15 @@ internal sealed partial class BattleSimulation
         for(int i=0;i<4;i++) if(p.SkillIds[i]!=0 && p.KnownPpAt(i)==0) count++;
         return count;
     }
-    private int Speed(SpiritState p) => BattlePetSpeeds.FieldPanel(p,Fx(p).Panel.Speed,Field,catalog)+JanStoneSpeedBonus(p,p==Mine?Rival:Mine);
+    private int Speed(SpiritState p) => BattlePetSpeeds.FieldPanel(p,Fx(p).Panel.Speed+(HickoryGuarded(p)?100:0),Field,catalog)+JanStoneSpeedBonus(p,p==Mine?Rival:Mine);
     private int SpeedGap(SpiritState p,SpiritState t) =>
         Math.Max(0,BattlePetSpeeds.Effective(t,Speed(t)).Low-BattlePetSpeeds.Effective(p,Speed(p)).Low);
     private void Up(SpiritState p,int i,int count=1)
     {
+        if(Fx(p).Wu.LockRound>=WuRound && p.StageLockTurns>0)return;
         if(Fx(p).JanStone.LockStarted>0)return;
         if(Fx(p).StarLock!=0 && p.StageLockTurns>0)return;
+        if(count<0 && Fx(p).Hickory.ReverseDrops) count=-count;
         if(ladder)count=LadderStage(p,i,count);
         int stage=Math.Clamp(p.Stages[i]+count,-6,6);
         if (count<0 && stage<0 && Fx(p).FallenTreatment) TransferFallenStage(p,p==Mine?Rival:Mine,i,stage);
@@ -34,11 +36,18 @@ internal sealed partial class BattleSimulation
     {
         for(int i=0;i<7;i++) if(p.Stages[i]>0) p.Stages[i]=-p.Stages[i];
     }
-    private static bool Clear(SpiritState p,bool force=false,bool both=false)
+    private bool Clear(SpiritState p,bool force=false,bool both=false)
     {
         if(p.StageLockTurns>0 || !force && p.ImmuneDebuff) return false;
-        bool any=false;
-        for(int i=0;i<7;i++) if(p.Stages[i]>0 || both && p.Stages[i]<0) {p.Stages[i]=0;any=true;}
+        bool any=false,dropped=false;
+        for(int i=0;i<7;i++) if(p.Stages[i]>0 || both && p.Stages[i]<0)
+        {
+            dropped|=p.Stages[i]>0;
+            p.Stages[i]=0;
+            any=true;
+        }
+        // 224629 R34 掠魂清掉魔攻、魔防各两级，游灵只降低对手一次魔防。
+        if(dropped && ladder && (p==Mine || p==Rival))SoulStageDrop(p);
         return any;
     }
     private void Cleanse(SpiritState p,SpiritState? transfer=null)
@@ -51,9 +60,9 @@ internal sealed partial class BattleSimulation
         if(transfer!=null)
         {
             if(Fx(p).BoundTurns>0) Bind(transfer);
-            foreach(var b in p.Buffs) if(b.Id!=13 && !RejectStatus(transfer,b.Id))
+            foreach(var b in p.Buffs) if(b.Id!=13 && !RejectStatus(transfer,b.Id,Fx(p).DeepSleep))
             {
-                if(HardControl.IsHard(b.Id)) Stop(transfer,b.Id);
+                if(HardControl.IsHard(b.Id)) Stop(transfer,b.Id,Fx(p).DeepSleep);
                 else transfer.Buffs.Add(b);
             }
         }
@@ -62,6 +71,7 @@ internal sealed partial class BattleSimulation
     private void ClearAbnormal(SpiritState p)
     {
         p.Buffs.Clear();
+        Fx(p).DeepSleep=false;
         Fx(p).ControlLeft=Fx(p).BoundTurns=Fx(p).Confused=0;
         Fx(p).Paralyzed=false;
     }
@@ -139,12 +149,18 @@ internal sealed partial class BattleSimulation
             }
         }
     }
-    private bool RejectStatus(SpiritState target,byte status)
+    private bool RejectStatus(SpiritState target,byte status,bool deepSleep=false)
     {
-        if(JadeImmune(target,status) || WuStatusImmune(target,status) || JanImmune(target,status))return true;
+        if(status==4 && Element(target,6))return true;
+        if(Has(target,2711))return true;
+        if(SalemImmune(target,status) || JadeImmune(target,status) || WuStatusImmune(target,status) || JanImmune(target,status))return true;
         if(ladder && Fx(target).Ladder.Visit.CatchStatus)
         {
-            if(Fx(target).Ladder.StoredStatus==0)Fx(target).Ladder.StoredStatus=status;
+            if(Fx(target).Ladder.StoredStatus==0)
+            {
+                Fx(target).Ladder.StoredStatus=status;
+                Fx(target).Ladder.StoredDeepSleep=status==1 && deepSleep;
+            }
             return true;
         }
         if(ladder && (MoonConvert(target,status) || LadderImmune(target,status)))return true;
@@ -225,7 +241,7 @@ internal sealed partial class BattleSimulation
         if(Has(t,3070)) amount-=SuoRules.BranchReduction(t,catalog);
         if(power && State.Claws.Protects(t==Mine)) amount-=50;
         if(power && Has(t,3276)) amount-=FixedDamageForecast.ClawReduction(p,t,catalog);
-        if(power && (Has(t,1604) || Fx(t).Ladder.IceCover!=0)) amount=amount*85/100;
+        if(power)amount=AfterTeamCover(t,amount);
         if(!power && Has(t,3653)) amount-=DragonflyRules.FixedReduction;
         if(!power && Has(t,3997)) amount-=70;
         if(!power && Has(t,3910)) amount-=PandoraFixedReduction(t);
@@ -320,10 +336,10 @@ internal sealed partial class BattleSimulation
             }
             return sum;
         }
-        bool a=Team(true).Exists(static p=>!p.Died),b=Team(false).Exists(static p=>!p.Died);
         // Among forced wins prefer closing the game now over spending another
         // turn for the same result. Free replacements do not increment turn.
-        if(!a || !b) return a==b?0:a?100000-Math.Max(0,turn-1):-100000;
+        if(BattleResultRules.Resolve(State,out int outcome,out _))
+            return outcome==0?0:outcome>0?100000-Math.Max(0,turn-1):-100000;
         return Side(true)-Side(false)-Exposure(true)+Exposure(false)+openingDenial;
     }
     private static bool Ready(SpiritState p,ushort id) => Array.IndexOf(p.SkillIds,id) is >=0 and var i && p.KnownPpAt(i)>0;
@@ -339,7 +355,11 @@ internal sealed partial class BattleSimulation
     private void SnowFollow(SpiritState p,SpiritState t)
     {
         ref var f=ref Fx(p);
-        if(f.SnowHitsLeft>0 && SnowHit(p,t))f.SnowHitsLeft--;
+        if(f.SnowHitsLeft>0 && !p.Died && !t.Died)
+        {
+            ConsumeBlade(p,614);
+            if(SnowHit(p,t))f.SnowHitsLeft--;
+        }
     }
     private void EndAction(bool mine,SpiritState p,SpiritState t,CombatSkill m,bool first,bool miss)
     {
@@ -360,26 +380,32 @@ internal sealed partial class BattleSimulation
         if(f.Storm>0 && m.Id!=3413 && !t.Died)
         {
             f.Storm--;
+            ConsumeBlade(p,3413);
             if(f.Marks>=2) f.Marks=Math.Min(20,f.Marks+1);
             bool activeCrit=f.Critical;
             f.Critical=false;
             if(line.FollowRolls!=null)
                 foreach(var roll in line.FollowRolls)
                     if(roll.Turn==turn && roll.Mine==mine && roll.Skill==3413)
-                    {f.Critical=roll.Critical && !Carries(p,3910) && Fx(t).Ladder.Visit.NoCrit==0;break;}
+                    {f.Critical=roll.Critical && !WuSuppressChanceCritical() && !Carries(p,3910) && Fx(t).Ladder.Visit.NoCrit==0;break;}
             Power(p,t,catalog.Skill(3413)!,Math.Min(60,f.PreviousLoss/4));
             f.Critical=activeCrit;
             if(first) foreach(var q in Team(mine).Where(q=>q!=p)) Heal(q,Math.Min(150,50*f.Marks));
             else Bench(!mine,Math.Clamp(f.Total/2,50,150));
         }
-        if(f.Frenzy>0 && m.Id!=1448 && !t.Died) Pulse(p,t,1448);
+        if(f.Frenzy>0 && m.Id!=1448 && !t.Died)
+        {
+            ConsumeBlade(p,1448);
+            Pulse(p,t,1448);
+        }
         if(m.Id!=614)SnowFollow(p,t);
         if(f.RepeatLeft>0 && !LadderMove(f.RepeatId) && !JanStoneRepeat(f.RepeatId) && m.Id!=f.RepeatId && !t.Died)
         {
             f.RepeatLeft--;
+            ConsumeBlade(p,f.RepeatId);
             switch(f.RepeatId)
             {
-                case 195 or 1305 or 1330 or 1440 or 1665 or 2830 or 2947 or 3984:
+                case 1305 or 1330 or 1440 or 2830 or 2947 or 3984:
                     Pulse(p,t,f.RepeatId); break;
                 case 2797: Requiem(mine,p,t);break;
                 case 2326: Power(p,t,catalog.Skill(2326)!,rate:Field>0?2:1); if(Field==0) Damage(t,Stat(p,0)*3/10); break;
@@ -392,13 +418,13 @@ internal sealed partial class BattleSimulation
     }
 
     internal static bool HasDedicatedRule(int id) => JanRule(id) || LadderMove(id) || Supported(id) || Shared(id) || Sequences.ContainsKey((uint)id) || id is
-        101 or 241 or 363 or 432 or 437 or 499 or 550 or 591 or 1140 or 1207 or 1290 or 1343 or 1459 or 1460 or
+        101 or 241 or 363 or 432 or 437 or 499 or 550 or 591 or 1140 or 1207 or 1290 or 1343 or 1405 or 1406 or 1459 or 1460 or
         1330 or 1812 or 1813 or 1814 or 1843 or 2120 or 2121 or 2122 or 2123 or 2144 or 2145 or 2146 or 2249 or 2250 or 2251 or
         500 or 1177 or 1447 or 1547 or 1575 or 1588 or 1648 or 1679 or 1681 or 2155 or
         1674 or 2311 or 2314 or 2315 or 2317 or 2355 or 2356 or 2357 or 2373 or 2374 or 2828 or 2829 or 2830 or 2831 or 2909 or 2910 or 2911 or
         1448 or 1732 or 1733 or 1734 or
         444 or 478 or 1284 or 1313 or 1369 or 1400 or 1562 or 1735 or 2591 or 2796 or 2797 or 2798 or 2799 or 3744 or 3746 or 3747 or 3748
-        or 86 or 456 or 614 or 1132 or 1310 or 1442 or 1455 or 1457 or 1486
+        or 86 or 456 or 614 or 1038 or 1132 or 1310 or 1442 or 1455 or 1457 or 1486
         or 1565 or 1566 or 1605 or 1606 or 1608 or 1764 or 1844 or 1991 or 1992 or 1993 or 1994 or 2022 or 2023 or 2024
         or 2026 or 2132 or 2321 or 2322 or 2323 or 2324 or 2325 or 2326 or 2380 or 2447 or 2448 or 2481 or 2482 or 2483 or 2484 or 2635 or 2636 or 2637
         or 2807 or 2855 or 2856 or 2857 or 2858 or 3022 or 3069 or 3070 or 3071 or 3072

@@ -38,7 +38,7 @@ internal sealed partial class ZeroTrial
             var probe=new Frame(this,start);
             var leaf=new Leaf{Engine=this};
             scores[lane]=3;
-            for(int k=0;k<190 && turns[lane]<150;k++)
+            for(int k=0;k<LadderSteps && turns[lane]<LadderRounds;k++)
             {
                 Node root;
                 if(visits==0)

@@ -19,6 +19,47 @@ internal sealed partial class BattleSimulation
         int slot=Array.IndexOf(p.SkillIds,(ushort)id);
         switch(id)
         {
+            case 1094:
+                if(!t.ImmuneDebuff && t.StageLockTurns==0)
+                    for(int i=0;i<5;i++)t.Stages[i]=Math.Min(0,t.Stages[i]);
+                Heal(p,c.Hit()/2);
+                break;
+            case 1665:
+                if(!follow)
+                {
+                    a.Visit.BlizzardHit=false;
+                    if(State.CombatType!=2)c.Repeat(2);
+                }
+                if(miss)break;
+                // 20:39 R44 石王速度 -3，冰龙 608 精力，盾 732→552。
+                // 暂按强化前读取等级，每级分别取整，待非零正强化样本复核。
+                n=Stat(p,2)*15/100*Best(p)+max/10*Math.Max(0,-t.Stages.Min());
+                if(!a.Visit.BlizzardHit){Up(p,2);a.Visit.BlizzardHit=true;}
+                c.Fixed(State.CombatType==2?200:n);
+                if(Team(mine).Any(q=>q!=p && Element(q,6)))c.Delete();
+                break;
+            case 2365:
+                bool hurt=Fx(p).EnemyHit;
+                bonus=Math.Min(75,(hurt?max-p.Hp:t.MaxHp-t.Hp)*15/100);
+                Clear(p,true,true);
+                Fx(p).Critical=true;
+                // 224629 R31、34、37：暴击后分别为86、182、172，游灵三威力招再乘1.30，
+                // 实扣111、236、223。治疗按增伤前的一半，再计滋养，分别显示49、104、86。
+                int rolled=miss?0:PowerRoll(p,t,m,bonus);
+                int boosted=rolled*SoulPowerPercent(p)/100;
+                hit=ApplyPower(p,t,m,boosted);
+                Heal(p,Math.Min(rolled,hit)/2);
+                if(line.RecordedAccuracy && log!=null)
+                    log.Add($"掠魂 威力{m.PowerValue+bonus} 暴击后{rolled} 游灵增伤后{boosted} 结算{hit}");
+                if(hurt)Change(p,slot,1);
+                else if(!t.Died)Fx(t).Mark=true;
+                // 224629 R37 游灵惊魂不可常规回复，排除本技能与不可回的格子后，等PP取靠左。
+                int refill=0;
+                foreach(int candidate in p.SkillIds)
+                    if(candidate>0 && candidate!=id && Refundable(candidate) &&
+                        (refill==0 || PpOf(p,candidate)<PpOf(p,refill)))refill=candidate;
+                Slot(p,refill,1);
+                break;
             case 1451:
                 Heal(t,Stat(p,2)/4+25+Sample(mine,26,id));
                 Bench(!mine,t.Hp*3/10+25*Math.Max(0,p.Stages[2]));break;
@@ -26,7 +67,11 @@ internal sealed partial class BattleSimulation
                 if(follow){c.Fixed(80);break;}
                 Bind(t);c.Delete();
                 n=ResetExceptMagic(p);
+                // 13:06 R54 首段穿盾仅扣85精力，未触发群伤、额外群删和续段。
+                int beforeShield=t.Shield;
                 hit=c.Fixed(DerivedFixed(p,t,Math.Min(160,100+20*n),0));
+                hit=Math.Max(0,hit-Math.Max(0,beforeShield-t.Shield));
+                line.ObserveSoulHit?.Invoke(mine,hit);
                 if(hit<200)
                 {
                     Up(p,2);Up(p,3);a.Visit.Evade=enemy;a.Visit.EvadeLeft=3;
@@ -37,8 +82,14 @@ internal sealed partial class BattleSimulation
                 }
                 break;
             case 3640:
-                a.Visit.NoDrop=1;p.ImmuneDebuff=true;c.Control(11);
-                if(!CallField(p,24,4))Fx(t).Extra=4;
+                a.Visit.DreamGuard=true;p.ImmuneDebuff=true;c.Control(11);
+                if(!CallField(p,24,4))
+                {
+                    // 20:39 R20 状态立即可见，已选的极横四海没有额耗，R21～24 各扣一次。
+                    if(b.Visit.DreamCost==0)b.Visit.DreamCostAfter=State.Round+1;
+                    b.Visit.DreamCost=4;
+                    t.ExtraPp=true;
+                }
                 if(p.Stages[2]<2)Up(p,2);
                 if(!Fx(p).Hurt)Up(p,3);
                 c.Hit();
@@ -178,33 +229,39 @@ internal sealed partial class BattleSimulation
                 }
                 break;
             case 2674:
-                if(weather || env)SetField(Field,FieldTime-2);
+                if(p.AbsorbingShield==0 && Fx(t).LastActive>0)Shield(p,10*(catalog.Skill((uint)Fx(t).LastActive)?.Speed??0));
+                // 先结算先后手修正，再按剩余场地和此时的负面等级分支。
+                if(weather || env)SetField(Field,FieldTime-(first?3:2));
+                if(!first && !p.ImmuneDebuff && p.StageLockTurns==0 && p.Stages[0]>-2)Up(p,0,-1);
                 n=FieldTime;
                 if(n>0 && Field!=21)
                 {
+                    for(int i=0;i<Math.Min(2,n);i++)c.Fixed(t.MaxHp*Math.Min(12,8+2*Negative(p))/100);
                     Slot(t,enemy,-Math.Min(4,2+n*2/5));
-                    for(int i=0;i<Math.Min(2,n);i++)c.Fixed(Math.Min(120,t.MaxHp*Math.Min(12,8+2*Negative(p))/100));
-                    if(first)SetField(Field,n-1);
                 }
                 else
                 {
-                    c.Delete(2);c.Fixed(Math.Min(110,(t.MaxHp-t.Hp)/5));
-                    for(int i=0;i<effects.Length;i++)effects[i].Ladder.FireCost=4;
+                    c.Fixed(Math.Min(110,(t.MaxHp-t.Hp)/5));c.Delete(2);
+                    a.FireCost=b.FireCost=4;
                 }
-                if(!first && !p.ImmuneDebuff && p.Stages[0]>-2)Up(p,0,-1);
-                if(p.Shield==0 && Fx(t).LastActive>0)Shield(p,10*(catalog.Skill((uint)Fx(t).LastActive)?.Speed??0));
                 c.Hit();break;
             case 2675:
-                c.Delete();bonus=15*(1+Negative(p));CleanNegative(p);
-                if(p.Stages[2]<3)Up(p,2);
-                if(!RejectStatus(t,3) && !Element(t,2))
-                {
-                    if(!t.Buffs.Exists(x=>x.Id==3))t.Buffs.Add(new BuffInfo(3,1,0));
-                    if(t.Buffs.Exists(x=>x.Id==8))c.Fixed(999);
-                }
-                else if(!p.ImmuneDebuff)Up(p,0,-1);
+                c.Delete();
                 if(a.Ash>0)Weaken(t,1,100-Math.Min(40,5*a.Ash));
+                n=Negative(p);
+                if(n>0){bonus=15*(1+n);CleanNegative(p);}
+                if(p.Stages[2]<3 && p.StageLockTurns==0)Up(p,2);
+                bool feared=t.Buffs.Exists(x=>x.Id==8);
                 c.Hit(bonus);
+                if(!t.Died && !p.Died)
+                {
+                    if(!Element(t,2) && !t.Buffs.Exists(x=>x.Id==3) && !RejectStatus(t,3))
+                    {
+                        t.Buffs.Add(new BuffInfo(3,1,0));
+                        if(feared)c.Fixed(999);
+                    }
+                    else if(!p.ImmuneDebuff && p.StageLockTurns==0)Up(p,0,-1);
+                }
                 if(first){n=Math.Min(80,(t.MaxHp-t.Hp)/5);c.Fixed(n);Heal(p,n);c.HealTeam(n);}
                 else c.Refund();
                 break;

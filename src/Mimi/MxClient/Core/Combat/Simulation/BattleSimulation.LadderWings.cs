@@ -18,16 +18,73 @@ internal sealed partial class BattleSimulation
         int changes=p.SkillIds.Count(x=>x!=0 && !Attack(x));
         switch(id)
         {
+            case 958:
+                if(!miss){c.Hit();if(!p.Died && p.StageLockTurns==0)Up(p,2,2);}
+                break;
+            case 1379:
+                ClearAbnormal(p);
+                Heal(p,max/2);
+                Guard(p,m.Id,4,true);
+                if(p.StageLockTurns==0)
+                {
+                    // 五项中不放回抽两项，20 种有序组合等概率。
+                    int pair=SkillRoll is int roll?(mine?roll:roll/400)%20:Sample(mine,20,id);
+                    int one=pair/4,two=pair%4;
+                    Up(p,one,2);
+                    Up(p,two>=one?two+1:two,2);
+                }
+                break;
+            case 1464:
+                if(!miss && !t.ImmuneDebuff && t.StageLockTurns==0)Up(t,1,-1);
+                c.Hit();
+                c.Fixed(Math.Min(State.CombatType==2?200:int.MaxValue,(t.MaxHp-t.Hp)*3/10));
+                break;
+            case 1516:
+                if(!follow)
+                {
+                    if(p.StageLockTurns==0)Up(p,0);
+                    c.Repeat(1);
+                    c.Hit();
+                }
+                else if(!miss)
+                {
+                    // 09:55 R3、R5 械龙减伤后为390、549，按同一次减伤前暴击的30%回195、205。
+                    int raw=PowerRoll(p,t,m);
+                    ApplyPower(p,t,m,raw);
+                    Heal(p,raw*3/10);
+                }
+                break;
+            case 1524:
+                // 当前本地面板回复30%，旧论坛为50%。限伤在护盾结算后逐段生效。
+                c.Protect(4,true);
+                Heal(p,max*3/10);
+                break;
+            case 1834:
+                if(p.StageLockTurns==0)InvertBad(p);
+                n=Math.Min(6,Positive(p));
+                if(n>0){c.Fixed(40*n);SetField(21,n);}
+                c.Hit();
+                break;
+            case 2811:
+                if(miss)break;
+                if(!c.Control(2))c.Delete();
+                bool hurt=Fx(p).Hurt;
+                if(hurt){Slot(t,enemy,-3);c.Refund();}
+                else if(!t.ImmuneDebuff && t.StageLockTurns==0){Up(t,1,-1);Up(t,3,-1);}
+                c.Hit();
+                if(!hurt)c.Fixed(Math.Min(100,(t.MaxHp-t.Hp)/5));
+                break;
             case 1208:ClearAbnormal(p);Heal(p,max);break;
             case 1181:
                 if(miss || !c.Control())Up(p,0,2);
                 if(!miss && !t.ImmuneDebuff && t.StageLockTurns==0)Up(t,1,-1);
                 break;
             case 1714:
-                c.Protect(4,true);Heal(p,max*2/5);c.Refund();b.Doom=3;break;
+                c.Protect(4,true);Heal(p,max*2/5);c.Refund();
+                v.DoomRound=State.Round+3;break;
             case 1715:
                 if(t.Buffs.Exists(x=>x.Id==8)){c.Fixed(999);break;}
-                if(!c.Control()){Up(p,2);c.Fixed(t.Hp*3/10);}
+                if(!c.Control()){Up(p,2);c.Fixed(State.CombatType==2?200:t.Hp*3/10);}
                 c.Hit();break;
             case 1410:
                 Slot(t,Fx(t).LastActive,-5);Heal(p,50+(max-p.Hp)*35/100);break;
@@ -97,8 +154,8 @@ internal sealed partial class BattleSimulation
                 bonus=Math.Min(50,10*team.Sum(Martial));
                 if(follow){c.Hit(bonus);break;}
                 if(Martial(p)>=2)c.Refund();
-                int delta=(catalog.Skill((uint)Math.Max(0,prior))?.Speed??0)-m.Speed;
-                if(delta>0)c.Repeat(Math.Min(2,(delta+1)/2));else c.Delete(Math.Min(2,-delta));
+                int delta=Fx(p).PreviousMartialPriority-Fx(p).LastMartialPriority;
+                if(delta>0)c.Repeat(MartialFollowTurns(delta));else c.Delete(Math.Min(2,-delta));
                 c.Hit(bonus);
                 if(delta<=0){n=Math.Min(120,(t.MaxHp-t.Hp)/5);c.Fixed(n);Heal(p,n);}
                 break;
@@ -122,17 +179,6 @@ internal sealed partial class BattleSimulation
                 if(Attack(prior)){Clear(t);Fx(t).BlockHealing=first;}
                 c.Hit();
                 if(prior>0 && !Attack(prior)){c.Fixed(50*changes);b.BlindChanges=2;}
-                break;
-            case 1842:
-                double gap=Boosted(p,4)-Boosted(t,4);
-                c.Fixed(40+(int)(Math.Abs(gap)/2));if(gap<0)c.Fixed(60);b.RockCost=3;
-                if(Has(p,1838))
-                {
-                    n=Positive(t);
-                    for(int i=0;i<7;i++)t.Stages[i]=Math.Min(0,t.Stages[i]);
-                    c.Delete(Math.Min(3,n));
-                }
-                if(Has(p,1839))c.Fixed(Math.Min(180,30*StageTotal(p)));
                 break;
             default:return false;
         }

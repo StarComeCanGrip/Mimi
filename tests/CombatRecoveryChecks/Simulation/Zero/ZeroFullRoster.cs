@@ -3,7 +3,14 @@ using MxClient.Core.Combat;
 
 internal sealed partial class ZeroTrial
 {
-    private BattleState MixedStart(LeaguePet[] left,LeaguePet[] right,int seed)
+    private static LeaguePet[] ReadTrainingLoadouts(string folder)
+    {
+        var builds=JsonSerializer.Deserialize<LeaguePet[]>(File.ReadAllText(Path.Combine(folder,"builds.json")))
+            ?? throw new InvalidDataException("训练配招为空");
+        return BagLeague.TrainingLoadouts(builds).ToArray();
+    }
+
+    private BattleState MixedStart(LeaguePet[] left,LeaguePet[] right,int seed,bool lightSnowBelow20=false)
     {
         var state=new CombatModel().State;
         state.CombatType=17;
@@ -24,24 +31,27 @@ internal sealed partial class ZeroTrial
         }
         foreach(var pet in left)Add(state.MySpirits,pet);
         foreach(var pet in right)Add(state.RivalSpirits,pet);
-        return RandomBuilds(new(17,0,state,[]),seed,out _).State;
+        var initial=RandomBuilds(new(17,0,state,[]),seed,out _).State;
+        if(lightSnowBelow20)ApplyLightSnowOpening(initial);
+        return initial;
+    }
+
+    // Derive HP from the final panel. No change to species frequency, PP or lock threshold.
+    internal static void ApplyLightSnowOpening(BattleState state)
+    {
+        foreach(var pet in state.MySpirits.Concat(state.RivalSpirits))
+            if(pet.Id==2368 && !pet.Died && pet.MaxHp>5)
+                pet.Hp=(ushort)Math.Min((int)pet.Hp,(pet.MaxHp-1)/5);
     }
 
     private void AllRoster(string dir)
     {
         Directory.CreateDirectory(dir);
-        var all=BagLeague.Defaults().ToList();
-        // Dedicated simulator fixtures, including a sibling with the same move rules.
+        var all=BagLeague.Defaults(combine:true).ToList();
+        // Three-slot fixture and incomplete candidates kept outside the shared four-skill pool.
         all.AddRange(new LeaguePet[]{
-            new(2377,0,[1762,1438,1763,1761]),new(2377,0,[1762,1763,1761,1764]),
-            new(2179,1,[1460,437,1459,1442]),new(1400,0,[241,232,247,0]),
-            new(2528,0,[1992,1993,500,1994]),
-            new(3406,75,[3907,3908,2399,1112]),new(3300,105,[3652,3651,1768,3650]),
-            new(3446,126,[3994,3995,3996,3993]),new(3338,114,[3748,3746,3747,3744]),
-            new(3423,TalentCatalog.Known(3423),[3938,3939,3940,3941]),
-            new(3244,95,[3452,3454,3455,3456]),new(3147,66,[3208,3209,1540,1429]),
-            new(3004,0,[2796,2797,2798,2799]),new(2792,0,[2397,2398,2399,1284]),
-            new(2665,0,[2379,2380,1455,614]),new(3409,128,[3917,3916,3919,3915])
+            new(1400,0,[241,232,247,0]),new(2427,5,[1805,1806,1807,1808]),
+            new(3244,95,[3452,3454,3455,3456]),new(3147,66,[3208,3209,1540,1429])
         });
         var logs=Path.Combine(dir,"observed.json");
         if(!File.Exists(logs) && Directory.Exists(BattleExperienceStore.Root))
@@ -58,7 +68,7 @@ internal sealed partial class ZeroTrial
                     var moves=p.Moves().Select(m=>m.Id).ToArray();
                     if(p.Species==0 || moves.Length>4 || moves.Distinct().Count()!=moves.Length || moves.Length<3)continue;
                     Array.Resize(ref moves,4);
-                    observed.Add(new(p.Species,p.TalentId,moves));
+                    observed.Add(new(p.Species,p.TalentLevel>0?p.TalentId:(ushort)0,moves));
                 }
             }
             Save("observed",observed.DistinctBy(p=>(p.Id,p.Talent,string.Join(",",p.Moves))));
@@ -67,19 +77,22 @@ internal sealed partial class ZeroTrial
         var builds=new List<LeaguePet>();
         var rejected=new List<object>();
         var test=all.First(p=>p.Id==3048);
-        foreach(var p in all.DistinctBy(p=>(p.Id,p.Talent,string.Join(",",p.Moves.Order()))))
+        foreach(var p in BagLeague.TrainingLoadouts(all).DistinctBy(p=>(p.Id,p.Talent,string.Join(",",p.Moves))))
         {
             if(p.Moves.Length!=4 || p.Moves.Where(m=>m>0).Distinct().Count()<3 ||
                p.Moves.Any(m=>m!=0 && catalog.Skill(m)?.PpMax is not (>0 and <=255)) || catalog.Spirit(p.Id)==null)
                 throw new InvalidDataException($"invalid move set for {p.Id}");
             var sim=new BattleSimulation(catalog,MixedStart([p],[test],91),new("audit",[]));
-            if(sim.PartialMoves.Length!=0)
-                rejected.Add(new{p.Id,name=catalog.Spirit(p.Id)!.Name,p.Moves,missing=sim.PartialMoves});
+            string[] missing=BagLeague.TrainingGap(p) is string gap?[..sim.PartialMoves,gap]:sim.PartialMoves;
+            if(missing.Length!=0)
+                rejected.Add(new{p.Id,name=catalog.Spirit(p.Id)!.Name,p.Talent,p.Moves,missing});
             else builds.Add(p);
         }
         var roster=builds.Select(p=>p.Id).Distinct().Order().ToArray();
         var labels=new[]{int.MinValue,0}.Concat(builds.SelectMany(p=>p.Moves.Where(m=>m!=0)
-            .Select(id=>(int)id).Append(-(int)p.Id)).Distinct().Order()).Append(BattleContextKey).ToArray();
+            .Select(id=>(int)id).Append(-(int)p.Id)).Distinct().Order()).Concat(ContextKeys(builds.Select(p=>p.Talent)))
+            .Concat(Enumerable.Range(SkillEffectBase,SkillEffectColumns)).Append(EndgameKey)
+            .Concat(Enumerable.Range(OutcomeBase,OutcomeColumns+4)).ToArray();
         void Save(string name,object value)=>File.WriteAllText(Path.Combine(dir,name+".json"),JsonSerializer.Serialize(value,Options));
         Save("roster",roster.Select(id=>new {id,name=catalog.Spirit(id)!.Name}));
         Save("rejected",rejected);

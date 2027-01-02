@@ -30,12 +30,18 @@ internal sealed record SimLine(string Name, int[][] Turns, double Roll = 0.5,
     int[]? MineDrops = null, int[]? RivalDrops = null,
     byte? ExpelChoice = null,
     // 已结算录像复核专用。主动招和带出招独立判定，固伤不再另乘暴击倍率。
-    int[]? CriticalMine = null, int[]? CriticalRival = null)
+    int[]? CriticalMine = null, int[]? CriticalRival = null, int? OathFailurePower = null)
 {
     // Offline diagnostics only. Excludes fixed damage, healing, recoil and residual status ticks.
     [System.Text.Json.Serialization.JsonIgnore]
     internal bool? ReplayFirst {get;init;}
     internal bool RecordedAccuracy {get;init;}
+    // 回放基线不猜解除时机，另跑有实际后手指令的秒解分支。
+    internal bool AuditInstantThaw {get;init;}
+    internal bool MinePlannerRecoil {get;init;}
+    internal bool RivalPlannerRecoil {get;init;}
+    internal bool MineSelfTarget {get;init;}
+    internal bool RivalSelfTarget {get;init;}
     internal bool MineFollowOnly {get;init;}
     internal bool RivalFollowOnly {get;init;}
     internal readonly record struct FollowRoll(int Turn,bool Mine,uint Skill,bool Critical,bool Miss);
@@ -43,4 +49,8 @@ internal sealed record SimLine(string Name, int[][] Turns, double Roll = 0.5,
     internal readonly record struct ChaiKeRoll(int Turn,bool Mine,ChaiKeExpression Expression);
     internal ChaiKeRoll[]? ChaiKeRolls {get;init;}
     internal Action<bool,uint,int>? ObservePower { get; init; }
+    // 华光首段是按魔攻、魔防结算的固伤，独立于威力伤害日志。
+    internal Action<bool,int>? ObserveSoulHit { get; init; }
+    // Offline replay sensitivity only. Do not widen the draw shared with fixed damage.
+    internal BattleSimulation.PowerRolls? AuditPowerScale { get; init; }
 }

@@ -35,6 +35,60 @@ internal sealed partial class ZeroTrial
         }
     }
 
+    // Compare serial fixed-budget searches, excluding file I/O and CUDA setup.
+    private void MeasureSingleSearch(string folder,string modelFile,string replayFile,int visits)
+    {
+        if(visits is <1 or >4096)throw new ArgumentOutOfRangeException(nameof(visits));
+        var (keys,net,panels)=ReadExternal(folder,modelFile);
+        Vocabulary(keys,panels);
+        var log=ReadReplay(replayFile);
+        var packed=PackNetwork(Path.Combine(folder,modelFile+".net"),this);
+        int stride=1+Width+TeamWidth,outputs=Actions+1;
+        var rows=new float[stride*2];
+        var predictions=new float[outputs*2];
+        using var cuda=new CudaSearch("ZeroBatchSearch.cu");
+        cuda.LoadNetworks(packed,rows.Length);
+        var records=new List<object>();
+        for(int i=0;i<log.Steps.Length;i++)
+        {
+            var start=Restore(0,log,i);
+            if(start.Legal.Length<2 || Done(start.State,out _))continue;
+            var sim=Create(start.State,new("live",[]));
+            if(!sim.LegalActions(true).SequenceEqual(start.Legal))continue;
+            int seed=unchecked((int)start.State.Round*7919);
+            (int move,double ms) Measure(bool gpu)
+            {
+                var clock=Stopwatch.StartNew();
+                var frame=new Frame(this,start.State);
+                var rng=new Random(seed);
+                if(!gpu)
+                {
+                    var root=Search(frame,sim,0,null,net,visits,rng,allowUnknown:true);
+                    return (Choose(root.A),clock.Elapsed.TotalMilliseconds);
+                }
+                var leaf=new Leaf();
+                foreach(var req in SearchCuda(leaf,frame,sim,true,visits,rng,allowPartial:true))
+                {
+                    req.EncodeRow(rows.AsSpan(0,stride),true,0);
+                    req.EncodeRow(rows.AsSpan(stride),false,0);
+                    cuda.PredictBatch(rows,predictions,2,stride,outputs);
+                    req.Finish(predictions.AsSpan(0,outputs),predictions.AsSpan(outputs));
+                }
+                return (leaf.Move,clock.Elapsed.TotalMilliseconds);
+            }
+            if(records.Count==0){Measure(false);Measure(true);}
+            bool first=records.Count%2==0;
+            var a=Measure(first);
+            var b=Measure(!first);
+            var (cpu,gpu)=first?(b,a):(a,b);
+            records.Add(new{step=i,round=start.State.Round+1,cpuMs=cpu.ms,gpuMs=gpu.ms,cpuMove=cpu.move,gpuMove=gpu.move});
+            Console.WriteLine($"{i} CPU {cpu.ms:F2} GPU {gpu.ms:F2}");
+        }
+        if(records.Count==0)throw new InvalidDataException("No comparable states");
+        File.WriteAllText(Path.Combine(folder,$"{modelFile}-single-{visits}.json"),
+            JsonSerializer.Serialize(new{modelFile,visits,records}));
+    }
+
     // Time the same provider the client invokes, without performing any action.
     private void MeasureRecommendations(string expectedName,string[] files)
     {
@@ -70,7 +124,8 @@ internal sealed partial class ZeroTrial
                 long request=Stopwatch.GetTimestamp();
                 var answer=provider.DecideAsync(board,default).GetAwaiter().GetResult();
                 long end=Stopwatch.GetTimestamp();
-                if(answer is not {Searched:true,LocalFallback:false,SearchNodes:DefaultVisits} ||
+                if(answer is not {Searched:true,LocalFallback:false} ||
+                    (FastEnabled ? answer.SearchNodes!=FastVisits : answer.SearchNodes is <DefaultVisits or >DefaultVisits*AdaptiveTree.MaxFactor) ||
                     SelectedName!=expectedName || !answer.Reason.StartsWith(provider.Description,StringComparison.Ordinal) ||
                     !board.StillLegal(board,answer) || AdviceActionGate.Resolve(s,answer.Slot) is not {} action ||
                     action.Replacement!=replacement)

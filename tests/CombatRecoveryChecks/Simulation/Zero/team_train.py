@@ -12,7 +12,7 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 from promote import decode, read, predictions
-from expand import BATTLE_CONTEXT
+from expand import CONTEXT_KEYS, action_columns
 
 ROOT = Path("artifacts/ZeroTrial")
 DATA = Path("content/protocol/combat/data")
@@ -25,7 +25,7 @@ def descriptors(ids):
     # Description tags are features only. The simulator owns the actual rules.
     rows = np.zeros((len(ids), 48), np.float32)
     for key, row in zip(ids[2:], rows[2:]):
-        if key == BATTLE_CONTEXT:
+        if key in CONTEXT_KEYS:
             continue
         if key < 0:
             pet = pets[-key]
@@ -74,7 +74,7 @@ def remap(data, source, ids, context):
     return torch.from_numpy(out)
 
 
-def pool(name, ids):
+def pool(name, ids, *, validation_only=False):
     path = ROOT/"continuous"/name
     meta = read(path.with_suffix(".json"))
     keys = meta["vocabulary"]
@@ -87,8 +87,49 @@ def pool(name, ids):
         raise ValueError("bad policy or outcome")
     # Hold out whole games, never individual turns.
     cut = sum(g["Samples"] for g in meta["stats"][:int(.9*len(meta["stats"]))])
+    if validation_only:
+        return remap(data[cut:],keys,ids,True)
     rows = remap(data,keys,ids,True)
     return rows[:cut],rows[cut:]
+
+
+class ActionTransformer(nn.Module):
+    """ZER9 uses two heads. The 32-wide successor has four policy-only heads."""
+    def __init__(self, width=16):
+        super().__init__()
+        if width not in (16,32):
+            raise ValueError("unsupported action width")
+        self.width=width
+        # Binary order shared with the CPU and CUDA evaluators. No slot embeddings.
+        self.role=nn.Parameter(torch.randn(4,16)*.05)
+        self.readout=nn.Parameter(torch.zeros(3 if width==16 else 2,width))
+        self.q,self.k,self.v,self.o=[nn.Linear(n,width,bias=False) for n in (width,16,16,width)]
+        self.up=nn.Linear(width,2*width,bias=False)
+        self.down=nn.Linear(2*width,width,bias=False)
+        self.project=nn.Identity() if width==16 else nn.Linear(16,width,bias=False)
+
+    @staticmethod
+    def norm(x):
+        return x*torch.rsqrt(x.square().mean(-1,keepdim=True)+1e-5)
+
+    def forward(self,t,z,local):
+        def heads(x):
+            return x.unflatten(-1,(self.width//8,8)).transpose(1,2)
+        rows=t.flatten(1,2)
+        valid=rows[:,:,0]!=0
+        role=2*(torch.arange(12,device=z.device)//6)+rows[:,:,2].long()
+        memory=(z.flatten(1,2)+self.role[role])*valid.unsqueeze(-1)
+        actions=self.project(torch.cat([local,memory[:,:6]],1))
+        m=self.norm(memory)
+        q=heads(self.q(self.norm(actions)))
+        scores=(q@heads(self.k(m)).transpose(-1,-2))*(8**-.5)
+        # Empty rows have zero values, even if both teams are empty.
+        weights=scores.masked_fill(~valid[:,None,None,:],torch.finfo(scores.dtype).min).softmax(-1)
+        context=(weights@heads(self.v(m))).transpose(1,2).flatten(2)
+        h=actions+self.o(context)
+        h=self.norm(h+self.down(F.relu(self.up(self.norm(h)))))
+        pets=h[:,4:]@self.readout[1:].T
+        return h[:,:4]@self.readout[0],pets
 
 
 class TeamNet(nn.Module):
@@ -99,6 +140,8 @@ class TeamNet(nn.Module):
             magic,self.width,n = struct.unpack("<iii",f.read(12))
             self.attention = False
             self.skill_attention = False
+            self.action_head = None
+            self.hybrid = None
             self.has_context = magic >= 0x5a455233
             self.allies = allies or magic >= 0x5a455235
             self.matchups = self.allies or matchups or magic==0x5a455234
@@ -145,10 +188,18 @@ class TeamNet(nn.Module):
                         self.enable_attention()
                         for param in (self.attn_q.weight,self.attn_k.weight,self.attn_v.weight,self.same_side_bias):
                             load(param)
-                    if magic==0x5a455237:
+                    if magic>=0x5a455237:
                         self.enable_skill_attention()
                         for layer in (self.skill_q,self.skill_k,self.skill_v):
                             load(layer.weight)
+                    if magic>=0x5a455238:
+                        self.enable_action_head()
+                        for param in self.action_head.parameters():
+                            load(param)
+                    if magic>=0x5a455239:
+                        self.enable_hybrid(32 if magic==0x5a45523a else 16)
+                        for param in self.hybrid.parameters():
+                            load(param)
                 else:
                     nn.init.zeros_(self.head.weight)
                     nn.init.zeros_(self.head.bias)
@@ -178,10 +229,48 @@ class TeamNet(nn.Module):
         nn.init.zeros_(self.skill_v.weight)
         self.skill_attention = True
 
+    def enable_action_head(self):
+        if self.action_head is not None:
+            return
+        if not self.skill_attention:
+            raise ValueError("ZER8 requires a ZER7 parent")
+        device=self.head.weight.device
+        self.register_buffer("effect_index",torch.tensor(action_columns(self.ids),device=device),persistent=False)
+        # Preserve the paired control's RNG state and its initial policy exactly.
+        with torch.random.fork_rng(devices=[]):
+            head=nn.Sequential(nn.Linear(40+self.effect_index.numel()//4,16),nn.ReLU(),nn.Linear(16,1,bias=False))
+            nn.init.zeros_(head[-1].weight)
+        self.action_head=head.to(self.head.weight)
+
+    def enable_hybrid(self,width=16):
+        if self.hybrid is not None and self.hybrid.width!=width:
+            raise ValueError("cannot silently replace an existing action branch")
+        if self.hybrid is None:
+            self.enable_action_head()
+            with torch.random.fork_rng(devices=[]):
+                self.hybrid=ActionTransformer(width).to(self.head.weight)
+
+    def action_delta(self,base,t,mixed):
+        # Four rows of [measured effects, 8 skill embedding, 32 global context].
+        effects=base.index_select(1,self.effect_index).reshape(-1,4,self.effect_index.numel()//4)
+        tokens=(t[:,0,:,8::2]*t[:,0,:,2:3]).sum(1).long()
+        emb=F.embedding(tokens,F.pad(self.tables(),(0,0,1,0)))
+        features=torch.cat([effects,emb,mixed[:,None,:].expand(-1,4,-1)],2)
+        hidden=self.action_head[1](self.action_head[0](features))
+        delta=self.action_head[2](hidden).squeeze(-1)
+        valid=(tokens>2)&(effects[:,:,0]>0)
+        return (tokens-1).clamp_min(0),delta*valid,hidden*valid.unsqueeze(-1),valid
+
     def tables(self):
         return self.identity+self.shared(self.features)
 
-    def forward(self,x,*,return_skill_weights=False):
+    def forward(self,x,*,return_skill_weights=False,return_latent=False,latent_choice=None,return_opponents=False):
+        if return_opponents and not return_latent:
+            raise ValueError("opponent tokens are for auxiliary training only")
+        if latent_choice is not None and (not return_latent or self.action_head is None):
+            raise ValueError("action labels are only valid for ZER8 auxiliary training")
+        if return_latent and (return_skill_weights or x.size(1)<self.width+192):
+            raise ValueError("auxiliary prediction requires team inputs")
         if return_skill_weights and (not self.skill_attention or x.size(1)<self.width+192):
             raise ValueError("reply prediction requires skill attention and team inputs")
         base = x[:,:self.width]
@@ -242,12 +331,38 @@ class TeamNet(nn.Module):
         if self.matchups:
             correction = correction+F.pad(self.query(mixed)@self.tables().T,(0,1))
         result = out+strength[:,None]*correction
+        if self.action_head is not None:
+            keys,delta,local,usable=self.action_delta(base,t,mixed)
+            if self.hybrid is not None:
+                moves,pets=self.hybrid(t,z,local)
+                delta=delta+moves*usable
+                own=index[:,0,:,0]
+                lead=active[:,0,:,0]!=0
+                reserve=(own>2)&~lead
+                result=result.scatter_add(1,(own-1).clamp_min(0),pets[:,:,0]*reserve)
+                if pets.size(2)>1:
+                    value=(pets[:,:,1]*lead*(own!=0)).sum(1,keepdim=True)
+                    result=torch.cat([result[:,:-1],result[:,-1:]+value],1)
+            result=result.scatter_add(1,keys,delta)
+        if return_latent:
+            parts = [h,mixed]
+            if latent_choice is not None:
+                # Labels select an auxiliary readout only after all policy scores
+                # and the value have been computed. Switches get no move vector.
+                selected=(local*(keys==latent_choice[:,None]).unsqueeze(-1)).sum(1)
+                parts.append(selected)
+            latent = torch.cat(parts,dim=1)
+            if return_opponents:
+                return result,latent,torch.cat((z[:,1],t[:,1,:,1:3]),2)
+            return result,latent
         return (result,weights) if return_skill_weights else result
 
     @torch.no_grad()
     def write(self,path,sample):
         with path.open("xb") as f:
-            magic = 0x5a455237 if self.skill_attention else 0x5a455236 if self.attention else 0x5a455235 if self.allies else 0x5a455234 if self.matchups else 0x5a455233
+            magic = 0x5a455238 if self.action_head is not None else 0x5a455237 if self.skill_attention else 0x5a455236 if self.attention else 0x5a455235 if self.allies else 0x5a455234 if self.matchups else 0x5a455233
+            if self.hybrid is not None:
+                magic=0x5a455239 if self.hybrid.width==16 else 0x5a45523a
             header = [magic,self.width,len(self.ids),*self.ids,self.output.in_features,len(self.trunk)]
             attention = (self.attn_q.weight,self.attn_k.weight,self.attn_v.weight,self.same_side_bias) if self.attention else ()
             skill_attention = (self.skill_q.weight,self.skill_k.weight,self.skill_v.weight) if self.skill_attention else ()
@@ -255,6 +370,8 @@ class TeamNet(nn.Module):
             for t in [*self.trunk.parameters(),*self.output.parameters(),self.tables(),self.gain,
                       *self.pet.parameters(),*self.mix.parameters(),*self.head.parameters(),
                       *(self.query.parameters() if self.matchups else []),*attention,*skill_attention,
+                      *(self.action_head.parameters() if self.action_head is not None else []),
+                      *(self.hybrid.parameters() if self.hybrid is not None else []),
                       sample[:,:self.width+192],self(sample)]:
                 t.cpu().numpy().astype("<f4").tofile(f)
         decode(path.read_bytes())

@@ -24,7 +24,7 @@ internal sealed class AdviceConsole : IDisposable
 
 	internal AdviceConsole(Action unavailable)
 	{
-		Write("默认仅推荐  ·  执行推荐点一次  ·  AI联动打一局  ·  AI挂机连续匹配\n关闭控制台不会停止联动或挂机。");
+		Write("默认仅推荐  ·  执行推荐点一次  ·  AI联动跨局保持  ·  AI挂机连续匹配\n关闭控制台不会停止联动或挂机。");
 		_ = Task.Run(() => PumpAsync(unavailable));
 	}
 

@@ -120,7 +120,8 @@ internal static partial class SkillMechanicsChecks
         victim.Buffs.Add(new BuffInfo(10,1,0));
         victim.GetOrCreateGuard(3069).SetDuration(4);
         var late=curse.Fork().Play(551,3070);
-        check(late.Rival.Hp[0]==479 && late.Rival.Shield==120,"先手萌生枝净化诅咒，后手结束无扣血");
+        check(late.Rival.Hp[0]==479+105 && late.Rival.Shield==120,
+            $"先手萌生枝净化诅咒，草系额外回复芬芳96×1.1，后手结束无扣血 {late}");
         var stay=Sim(dummy,flower with {Skills=[551]});
         stay.State.RivalActive!.Buffs.Add(new BuffInfo(10,1,0));
         stay.State.RivalActive.GetOrCreateGuard(3069).SetDuration(4);

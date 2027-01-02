@@ -65,7 +65,7 @@ internal sealed class AiAssistantPanel : UserControl
 			HandleCreated += (_, _) => _setStatus(warning);
 
 		AddButton("执行推荐", 291, 126, "仅执行当前建议一次", execute);
-		_link = AddButton("AI联动", 429, 126, "自动操作一局", link);
+		_link = AddButton("AI联动", 429, 126, "跨局自动操作，手动匹配", link);
 		_match = AddButton("AI挂机", 567, 126, "自动连续匹配", match);
 		AddButton("灿灿号对弈", 734, 202, "打开本地人机对战窗口", duel).Top=39;
 		AddButton("训练当前背包", 734, 202, "按本期系别规则训练六只宠物", () => TrainBag?.Invoke()).Top=81;

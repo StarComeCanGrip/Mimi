@@ -11,14 +11,189 @@ internal sealed partial class BattleSimulation
             FieldLength, Chain, Shifts, SwordType, SwordUses, SwordReward, HealCut, Parry,
             ResonanceReduction, SwordCastCount, RiverReward;
         internal uint Protect, Defense, BlindThrough, TideThrough, PriorityThrough, ImmuneRound,
-            ChainFrom, ChainThrough, GuardStart, RewardRound, HealCutThrough, FeatherRound, RiverRound;
-        internal bool FieldCleared, NextHit, PerfectParry, CriticalBoost, ExtraCost, HighToneTarget,
-            FeatherDisabled, ResonanceSong;
+            ChainFrom, ChainThrough, GuardStart, HealCutThrough, FeatherRound, RiverRound;
+        internal bool FieldCleared, NextHit, CriticalBoost, ExtraCost, HighToneTarget,
+            FeatherDisabled, ResonanceSong, SwordEffective;
     }
 
     private uint JanNormalRound => State.Round + 1;
+
+    // Rebuild timers and pending follow-ups from completed turns. The snapshot
+    // already includes all PP, HP, shields, statuses and stage changes.
+    private void RestoreJanNormalEvent(SimEvent e, SimEvent? history)
+    {
+        if (e.Move == 0 ||
+            BattleState.Find(Team(e.Mine),e.Actor) is not {} p) return;
+        ref var s = ref Fx(p).JanNormal;
+        if (e.Move>0 && !e.Missed && (e.TargetDamageHits>0 || e.TargetLoss>0 || e.DirectHit>0) &&
+            BattleState.Find(Team(!e.Mine),e.Target) is {Id:3333} defender && Talent(defender,111) &&
+            catalog.Skill((uint)e.Move) is {DamageType:1 or 2} attack)
+        {
+            var species=catalog.Spirit(defender.Id);
+            int primary=JanNormalDefendingType(defender);
+            int relation=BattleMatchup.Relation(attack.Property,primary!=0?primary:species?.Element,
+                species?.Features.Length>1?species.Features[1]:null,e.FieldBefore,false);
+            if(relation!=0)RecordSwordReward(ref Fx(defender).JanNormal,relation,e.Round);
+        }
+        // 只认这一段固伤的击杀，不能把同回合其他招的击杀归给乘物游心。
+        if(e.Move==3135 && !e.Missed && (e.Facts&SimEvent.HitFacts.Knockout)!=0)
+            s.CriticalBoost=true;
+        if(e.Follow)return;
+        if (e.Move < 0)
+        {
+            if (BattleState.Find(Team(e.Mine), -e.Move) is {Id:3333} incoming && Talent(incoming,111) &&
+                BattleState.Find(Team(!e.Mine),e.Target) is {} target)
+            {
+                ref var sword=ref Fx(incoming).JanNormal;
+                int type=JanNormalFirstType(catalog,target);
+                sword.SwordType=AttrChart.IsGod(type)?0:type;
+                sword.Shifts++;
+            }
+            if(p.Id==3333)s=new(){Shifts=s.Shifts,SwordCastCount=s.SwordCastCount};
+            s.BlindThrough=0;
+            if (p.Id is 2474 or 3114 or 3233) s = new(){CriticalBoost=s.CriticalBoost};
+            else
+            {
+                s.HighToneTarget = false;
+                s.ExtraCost = false;
+            }
+            if (BattleState.Find(Team(!e.Mine), e.Target) is {} foe)
+            {
+                Fx(foe).JanNormal.ExtraCost = false;
+                Fx(foe).JanNormal.BlindThrough=0;
+            }
+            return;
+        }
+        if (e.Round == 0) return;
+        if(p.Id==3333)
+        {
+            if(Attack(e.Move))s.SwordReward=0;
+            if(e.Move==3731 && !e.Missed)s.RiverRound=0;
+            if(e.Move==3730)
+            {
+                s.GuardStart=e.Round;
+                s.Protect=e.Round+5;
+                s.FieldCleared=e.FieldBefore is not (0 or 100 or 21);
+                s.FieldLength=Math.Max(0,e.OpeningFieldLeft-1);
+            }
+            if(e.Move==3732)
+            {
+                if(s.SwordUses++==0 && Talent(p,111))
+                {
+                    s.Chain=3732;
+                    s.ChainFrom=e.Round;
+                    s.ChainThrough=e.Round+3;
+                }
+                s.SwordCastCount++;
+            }
+            if(e.Move==3731 && !e.Missed && BattleState.Find(Team(!e.Mine),e.Target) is {} victim &&
+                victim.ExtraPp && s.SwordType!=JanNormalFirstType(catalog,victim))
+            {
+                Fx(victim).JanNormal.ExtraCost=true;
+                Fx(victim).Extra=0;
+            }
+            return;
+        }
+        if (p.Id == 2474)
+        {
+            if (e.Move == 1861) s.Protect=e.Round+4;
+            if (e.Move == 1862)
+            {
+                s.Defense=e.Round+3;
+                if(s.Defense>State.Round) LockTeamStages(!e.Mine,(int)(s.Defense-State.Round));
+            }
+            return;
+        }
+        if (p.Id is not (3114 or 3233)) return;
+        if (catalog.Skill((uint)e.Move) is not {} move) return;
+        // A substitution is not an opposing cast. Never infer equal priority
+        // from the lack of a recorded reply.
+        CombatSkill? reply = null;
+        bool first = true;
+        bool observedReply = false;
+        for (var action=history; action!=null && action.Round>=e.Round; action=action.Previous)
+        {
+            if (action == e) first = false;
+            if (action.Round!=e.Round || action.Mine==e.Mine || action.Follow || action.Control!=0) continue;
+            observedReply = true;
+            if (action.Move < 0) break;
+            if (action.Move == 0) continue;
+            reply = catalog.Skill((uint)action.Move);
+            break;
+        }
+        if (p.Id==3114)
+        {
+            // 击倒回合记录里的防控余量可能没有刷新，按最近一次施放恢复免负面窗口。
+            if(e.Move==3133)s.Protect=e.Round+3;
+            // 乘物游心的首段未中也会排入余下两段。
+            if (e.Move==3135)
+            {
+                s.Chain=3135;
+                s.ChainFrom=e.Round;
+                s.ChainThrough=e.Round+2;
+            }
+            if (Talent(p,54))
+            {
+                s.Parry=reply==null ? 0 : 1+Math.Abs(move.Speed-reply.Speed);
+            }
+            return;
+        }
+        if (e.Move==3423)
+        {
+            s.Protect=e.Round+2;
+            if(e.OpeningFieldLeft>1)s.FieldLength=e.OpeningFieldLeft-1;
+            if (reply!=null && BattleState.Find(Team(!e.Mine),e.Target) is {} blinded)
+            {
+                Fx(blinded).JanNormal.Blinded=(int)reply.Id;
+                Fx(blinded).JanNormal.BlindThrough=e.Round+2;
+            }
+        }
+        if (e.Move==3424) s.TideThrough=e.Round+TideTurns;
+        // 3425 reads the tone from BEFORE this action. A repeated active cast
+        // replaces the older continuation and never counts as two attacks.
+        if (e.Move==3425)
+        {
+            s.Chain=0;
+            s.ChainThrough=0;
+            if (BattleState.Find(Team(!e.Mine), e.Target) is {} target)
+            {
+                ref var other = ref Fx(target).JanNormal;
+                if (s.Tone==1) other.HighToneTarget=true;
+                if (s.ResonanceSong) other.ExtraCost=true;
+            }
+            if (s.Tone==2)
+            {
+                s.Chain=3425;
+                s.ChainFrom=e.Round;
+                s.ChainThrough=e.Round+1;
+            }
+        }
+        if (!observedReply) return;
+        if (s.Protect==e.Round)
+        {
+            s.PriorityThrough=e.Round+3;
+            s.Priority=first ? -1 : 1;
+        }
+        if (s.TideThrough<e.Round) return;
+        s.Tone=first ? 1 : 2;
+        if (reply!=null && move.Speed==reply.Speed) s.ResonanceSong=true;
+    }
+
+    private void FinishRestoreJanNormal()
+    {
+        foreach (var p in State.MySpirits.Concat(State.RivalSpirits))
+        {
+            ref var f = ref Fx(p);
+            // The snapshot's generic ExtraPp flag also represents the song.
+            if (p.ExtraPp && f.JanNormal.ExtraCost && f.Extra == 1) f.Extra = 0;
+        }
+    }
+
     private bool JanNormalField => Field is not (0 or 21 or 100);
-    private static bool JanNormalRule(int id) => id is 1394 or 1736 or 1850 or 3375
+    // 1 月 1 日第 28 回合刷新，至第 33 回合仍触发低音和魔攻提升。
+    // 当前按施放即时效果及随后五回合处理，后续有分段记录再核对。
+    private const uint TideTurns=5;
+    private static bool JanNormalRule(int id) => id is 1266 or 1321 or 1394 or 1402 or 1736 or 1849 or 1850 or 1851 or 3375
         or >=1638 and <=1640 or >=1861 and <=1864
         or >=2416 and <=2418 or >=2919 and <=2921 or >=3132 and <=3135 or >=3423 and <=3425
         or >=3730 and <=3732;
@@ -26,14 +201,19 @@ internal sealed partial class BattleSimulation
     private bool JanNormalStatusImmune(SpiritState p, byte status)
     {
         ref var a = ref Fx(p).JanNormal;
-        return a.ImmuneRound == JanNormalRound ||
-            BuffNames.IsControl(status) && (p.Id is 2374 or 2762 || p.Id == 3114 && a.Protect >= JanNormalRound);
+        return a.ImmuneRound == JanNormalRound || p.Id==3114 && a.Protect>=JanNormalRound ||
+            (BuffNames.IsControl(status) || status==11) && (p.Id is 2374 or 2762 || p.Id == 3114 && Has(p,3132));
     }
+
+    private bool JanNormalKeepsDebuffImmunity(SpiritState p) =>
+        p.Id == 3233 && Fx(p).JanNormal.TideThrough > JanNormalRound ||
+        p.Id == 3114 && Fx(p).JanNormal.Protect >= JanNormalRound;
 
     private HitRule JanNormalAccuracy(SpiritState p, SpiritState t, CombatSkill m, int enemy, bool first, HitRule rule)
     {
         ref var a = ref Fx(p).JanNormal;
-        if (a.PerfectParry && (Attack((int)m.Id) || m.Id == 3135)) return HitRule.Guaranteed;
+        if (m.Id==3135) return a.Parry==1 ? HitRule.Guaranteed : HitRule.Normal;
+        if (a.Parry==1 && Attack((int)m.Id)) return HitRule.Guaranteed;
         return m.Id switch
         {
             1639 when JanNormalForm(p, 1638) == 1 => HitRule.Guaranteed,
@@ -47,10 +227,10 @@ internal sealed partial class BattleSimulation
         };
     }
 
-    private bool JanNormalForceMiss(SpiritState p, int id) =>
-        Fx(p).JanNormal.BlindThrough >= JanNormalRound && Fx(p).JanNormal.Blinded == id ||
+    private bool JanNormalForceMiss(SpiritState p, int id, HitRule rule) =>
+        rule != HitRule.Guaranteed && Fx(p).JanNormal.BlindThrough >= JanNormalRound && Fx(p).JanNormal.Blinded == id ||
         !line.RecordedAccuracy && (id == 1639 && JanNormalForm(p, 1638) == 2 || id == 1640 && JanNormalForm(p, 1638) == 1) &&
-        !ArenaRoll(p, 80);
+        !ArenaRoll(p, 80,RollKind.Form);
 
     private static bool JanNormalPpProtected(SpiritState p, int id) => id == 2920;
     private int JanNormalCost(SpiritState p) => Fx(p).JanNormal.ExtraCost ? 1 : 0;
@@ -74,7 +254,7 @@ internal sealed partial class BattleSimulation
     private int JanNormalMitigate(SpiritState t, SpiritState p, int amount, bool power, int relation, int element)
     {
         ref var a = ref Fx(t).JanNormal;
-        if (t.Id == 2474 && a.Protect >= JanNormalRound && power && element == 7) amount /= 4;
+        if (t.Id == 2474 && (a.Protect >= JanNormalRound || Has(t,1861)) && power && element == 7) amount /= 4;
         if (t.Id == 2762 && a.Protect >= JanNormalRound && power && element == 7) amount = amount * 7 / 10;
         if (t.Id == 3044)
         {
@@ -100,17 +280,29 @@ internal sealed partial class BattleSimulation
         {
             int reflected = amount * (a.Parry == 3 ? 30 : 40) / 100;
             amount -= reflected;
-            Damage(p, reflected);
+            Damage(p, reflected, shieldParry:t.AbsorbingShield>=amount);
         }
-        if (t.Id == 3333 && a.SwordType != 0 && power && relation != 0)
+        if (t.Id == 3333 && Talent(t,111) && power && amount>0 && relation != 0)
         {
-            a.SwordReward = Math.Sign(relation);
-            a.RiverRound = JanNormalRound;
-            a.RiverReward = Math.Sign(relation);
+            RecordSwordReward(ref a,relation,JanNormalRound);
+            // 01-02 09:35 R26 火云265、墨菲斯267，只有火云回复200。
             if (relation > 0)
-                foreach (var ally in Team(t == Mine)) if (ally != t) Heal(ally, Math.Min(200, amount));
+            {
+                SpiritState? lowest=null;
+                foreach(var ally in Team(t==Mine))
+                    if(ally!=t && !ally.Died && (lowest==null || ally.Hp<lowest.Hp))lowest=ally;
+                if(lowest!=null)Heal(lowest,Math.Min(200,amount));
+            }
         }
         return Math.Max(1, amount);
+    }
+
+    private static void RecordSwordReward(ref JanNormalState sword,int relation,uint round)
+    {
+        // 抵抗与克制各自保留至下一次主动威力招，断江另外记录最近一次关系。
+        sword.SwordReward|=relation>0?1:2;
+        sword.RiverRound=round;
+        sword.RiverReward=Math.Sign(relation);
     }
 
     private int JanNormalDefendingType(SpiritState p) => Fx(p).JanNormal.SwordType;
@@ -118,11 +310,18 @@ internal sealed partial class BattleSimulation
     private int JanNormalPowerStat(SpiritState p, int stat) =>
         p.Id == 3233 && stat == 0 && Fx(p).JanNormal.TideThrough >= JanNormalRound ? 2 : stat;
 
+    private bool JanNormalCrystalGuard(SpiritState p) =>
+        Fx(p).JanNormal.Protect >= JanNormalRound || Has(p, 3423);
+
     private void JanNormalPower(SpiritState p, SpiritState t, CombatSkill m, ref int atk, ref int def,
         ref int guard, ref int bonus, ref double rate)
     {
         ref var a = ref Fx(p).JanNormal;
-        if (p.Id == 3233 && a.Protect >= JanNormalRound && JanNormalPowerStat(p, m.DamageType == 1 ? 0 : 2) == 2)
+        // 天机洞破在主动技能结算后覆盖原标记。B 只放大本次威力段。
+        if (p.Id==3114 && a.Parry==2 && Fx(p).LastActive==m.Id && Fx(p).LastActiveRound==JanNormalRound)
+            rate*=1.35;
+        if (p.Id == 3233 && Fx(p).LastActive==m.Id && Fx(p).LastActiveRound==JanNormalRound &&
+            JanNormalCrystalGuard(p) && JanNormalPowerStat(p, m.DamageType == 1 ? 0 : 2) == 2)
             guard = Math.Min(0, guard);
         if (p.Id == 3044)
         {
@@ -131,11 +330,10 @@ internal sealed partial class BattleSimulation
                 bonus += Math.Max(0, JanNormalEquipCombat(p, 10) - JanNormalEquipCombat(t, 9));
         }
         if (t.Id == 2474 && Fx(t).JanNormal.Defense >= JanNormalRound) def = def * 13 / 10;
-        if (a.CriticalBoost && Fx(p).Critical) rate *= 5.0 / 3;
     }
 
     private int JanNormalPowerRelation(SpiritState p, SpiritState t, CombatSkill move, int relation, int property, int field) =>
-        Fx(p).JanNormal.RewardRound == JanNormalRound ? Math.Max(relation, 1) :
+        Fx(p).JanNormal.SwordEffective ? Math.Max(relation, 1) :
         t.Id == 2762 && Fx(t).JanNormal.Protect >= JanNormalRound ? 0 : relation;
 
     private static int JanNormalFirstType(CombatCatalog catalog, SpiritState p) =>
@@ -146,6 +344,7 @@ internal sealed partial class BattleSimulation
         ref var state = ref Fx(old).JanNormal;
         state = new JanNormalState { FeatherDisabled = state.FeatherDisabled, Shifts = state.Shifts,
             CriticalBoost = state.CriticalBoost, Sprites = state.Sprites, SwordCastCount = state.SwordCastCount };
+        Fx(foe).JanNormal.BlindThrough=0;
         if (Fx(foe).JanNormal.ExtraCost)
         {
             ref var f = ref Fx(foe);
@@ -196,6 +395,7 @@ internal sealed partial class BattleSimulation
         if (p.Died) return;
         ref var a = ref Fx(p).JanNormal;
         bool power = Attack((int)m.Id);
+        if (p.Id == 3114) a.Parry=0;
         if (p.Id == 3114 && Talent(p, 54) && enemy > 0 && catalog.Skill((uint)enemy) is { } other)
         {
             int gap = Math.Abs(m.Speed - other.Speed);
@@ -204,18 +404,16 @@ internal sealed partial class BattleSimulation
             {
                 if (m.Id != 3133 && gap < 2) Slot(p, 3133, 2 - gap);
                 Heal(p, 3 - gap);
-                if (gap == 0)
-                {
-                    a.PerfectParry = true;
-                    Fx(p).Dodge = true;
-                }
+                if (gap == 0) Fx(p).Dodge = true;
                 if (first) a.Defense = JanNormalRound;
             }
         }
         if (p.Id == 3233)
         {
-            if (a.Protect >= JanNormalRound && power && !miss) Damage(t, Math.Min(150, Fx(t).LastPower / 2));
-            if (a.TideThrough >= JanNormalRound) JanNormalResonance(p, t, m, enemy, first, miss);
+            if (JanNormalCrystalGuard(p) && power && !miss) Damage(t, Math.Min(150, Fx(t).LastPower / 2));
+            // 15:08 R30–32 的30点回血在堇晶出招内结算，满血溢出不能补回对方后手伤害。
+            if(a.Protect>=JanNormalRound) Heal(p,Math.Min(100,15*a.FieldLength));
+            if (a.TideThrough >= JanNormalRound) JanNormalResonance(p, t, m, enemy, first);
         }
         if (p.Id == 3333)
         {
@@ -235,10 +433,29 @@ internal sealed partial class BattleSimulation
         }
     }
 
-    private void JanNormalResonance(SpiritState p, SpiritState t, CombatSkill m, int enemy, bool first, bool miss)
+    private void JanNormalResonance(SpiritState p, SpiritState t, CombatSkill m, int enemy, bool first)
     {
         ref var a = ref Fx(p).JanNormal;
         var other = enemy > 0 ? catalog.Skill((uint)enemy) : null;
+        // 实际行动顺序决定高低音。共鸣曲只比较面板先手值，
+        // 不计入改速、速度能力值或同速抽签，且不替代高低音。
+        if (first)
+        {
+            a.Tone = 1;
+            a.ImmuneRound = JanNormalRound;
+            // 只在音域共鸣本次触发高音时显示这一回合的免疫。后续音色
+            // 由 ImmuneRound 单独管理，不净化已有异常，也不续期砚断曲终。
+            if (m.Id==3424) p.GetOrCreateGuard(3424).SetDuration(1);
+            a.ResonanceReduction = Math.Min(80, 45 + 5 * Math.Abs(m.Speed - (other?.Speed ?? 0)));
+            Heal(p, 10);
+        }
+        else
+        {
+            a.Tone = 2;
+            new MoveEffects(this, p, t, m, false).Control(1,deepSleep:true);
+            if (p.StageLockTurns == 0) Up(p, 2);
+            Heal(p, 30);
+        }
         if (other != null && m.Speed == other.Speed)
         {
             a.ResonanceSong = true;
@@ -246,37 +463,28 @@ internal sealed partial class BattleSimulation
             OtherPp(p, 0, 1);
             Heal(p, 20);
         }
-        else if (first)
-        {
-            a.Tone = 1;
-            a.ImmuneRound = JanNormalRound;
-            a.ResonanceReduction = Math.Min(80, 45 * Math.Abs(m.Speed - (other?.Speed ?? 0)));
-            Heal(p, 10);
-        }
-        else
-        {
-            a.Tone = 2;
-            new MoveEffects(this, p, t, m, false).Control(1);
-            if (p.StageLockTurns == 0) Up(p, 2);
-            Heal(p, 30);
-        }
     }
 
     private void JanNormalTick(SpiritState p, SpiritState t)
     {
         if (p.Died) return;
         ref var a = ref Fx(p).JanNormal;
-        if (p.Id == 3114 && a.Protect >= JanNormalRound && Items(p) == 0 && JanNormalField && Field != 20)
+        if(p.Id==3114 && a.Protect>0 && a.Protect<JanNormalRound && !Has(p,3133))
+        {
+            p.ImmuneDebuff=false;
+            p.ImmuneStatus=Has(p,3132)?SuoRules.Controls:(ushort)0;
+            a.Protect=0;
+        }
+        if (p.Id == 3114 && Has(p,3132) && Items(p) == 0 && JanNormalField && Field != 20)
         {
             SetField(0, 0);
             if (p.StageLockTurns == 0) Up(p, 6);
         }
         if (p.Id == 3233 && a.Protect >= JanNormalRound)
         {
-            Heal(p, Math.Min(100, 15 * a.FieldLength));
             if (a.Protect == JanNormalRound && !t.Died)
             {
-                if (!RejectStatus(t, 1)) Stop(t, 1);
+                if (!RejectStatus(t, 1,true)) Stop(t, 1,true);
                 a.PriorityThrough = JanNormalRound + 3;
                 a.Priority = Fx(p).Lucifer.ActedFirst ? -1 : 1;
             }
@@ -289,16 +497,54 @@ internal sealed partial class BattleSimulation
         ref var a = ref Fx(p).JanNormal;
         if (a.ChainFrom >= JanNormalRound || a.ChainThrough < JanNormalRound || p.Died || t.Died) return;
         var m = catalog.Skill((uint)a.Chain)!;
+        bool blade=ConsumeBlade(p,a.Chain);
         var c = new MoveEffects(this, p, t, m, false);
         switch (a.Chain)
         {
             case 2417: c.Fixed(50 * (1 + p.Buffs.Select(b => b.Id).Distinct().Count() + Positive(p))); break;
-            case 3135: JanNormalHealingSword(p, t, c); break;
-            case 3425: c.Hit(); break;
+            case 3135:
+                // 带出段以本次的标记与闪避独立判定，不沿用主动招的命中结果。
+                bool missed=false;
+                if(line.FollowRolls!=null)
+                    foreach(var roll in line.FollowRolls)
+                        if(roll.Turn==turn && roll.Mine==(p==Mine) && roll.Skill==3135)
+                        {missed=roll.Miss;break;}
+                var rule=JanNormalAccuracy(p,t,m,enemy,first,HitRule.Normal);
+                bool dodge=JanStoneDodge(t) || WillWuDodge(t) || Fx(t).Dodge || Fx(t).WindDodge || Fx(t).HuntDodge;
+                if(JanNormalForceMiss(p,3135,rule) || !BattleAccuracy.Lands(rule,false,blade || dodge,missed))
+                {
+                    log?.Add("乘物游心续段未中");
+                    break;
+                }
+                JanNormalHealingSword(p,t,c);
+                break;
+            case 3425:
+                if(blade && !first)break;
+                bool saved=Fx(p).Critical, critical=false;
+                if (line.FollowRolls!=null)
+                    foreach (var roll in line.FollowRolls)
+                        if (roll.Turn==turn && roll.Mine==(p==Mine) && roll.Skill==3425)
+                        {
+                            if (roll.Miss)
+                            {
+                                log?.Add("溢彩晶鸣续段未中");
+                                return;
+                            }
+                            critical=roll.Critical && !WuSuppressChanceCritical();
+                            break;
+                        }
+                log?.Add("溢彩晶鸣续段");
+                Fx(p).Critical=critical;
+                c.Hit();
+                Fx(p).Critical=saved;
+                break;
             case 3732:
                 if (first)
                 {
                     a.ImmuneRound = JanNormalRound;
+                    p.GetOrCreateGuard(3732).SetDuration(1);
+                    p.FieldStatusKnown=true;
+                    p.ImmuneStatus=32768;
                     t.Stages[1] = Math.Max(-6, t.Stages[1] - 1);
                 }
                 JanNormalCourtesySword(p, t, c, false);
@@ -309,9 +555,12 @@ internal sealed partial class BattleSimulation
     private void JanNormalHealingSword(SpiritState p, SpiritState t, MoveEffects c)
     {
         ref var a = ref Fx(p).JanNormal;
-        int baseDamage = Math.Min(200, (int)(Boosted(p, 0) / 10));
-        int hit = c.Fixed(baseDamage * (a.Parry == 1 ? 4 : a.Parry == 2 ? 3 : 2) / 2);
-        if (a.Parry is >= 1 and <= 3) Heal(p, hit * 3 / 4);
+        // 标记 A/B/C 分别为 2.5/2/1.5 倍。先乘倍率再取整与封顶。
+        int factor=a.Parry switch {1=>5,2=>4,3=>3,_=>2};
+        int raw=(int)(Boosted(p,0)*factor/20);
+        c.Fixed(Math.Min(200,raw));
+        // 15:30 R19 墨菲斯减免70后受48，星河回复88，取减免前的118。
+        if (a.Parry is >= 1 and <= 3) Heal(p, Math.Min(200,raw * 3 / 4));
         if (t.Died) a.CriticalBoost = true;
     }
 
@@ -340,24 +589,14 @@ internal sealed partial class BattleSimulation
         var c = new MoveEffects(this, p, t, m, miss);
         int n, hit;
         bool field = JanNormalField;
-        if (a.PerfectParry && (Attack(id) || id == 3135))
-        {
-            a.PerfectParry = false;
-            Fx(p).Critical = true;
-            a.Defense = JanNormalRound;
-        }
-        if (a.SwordReward != 0 && Attack(id))
-        {
-            if (a.SwordReward < 0) Slot(t, prior, -2);
-            else
-            {
-                a.RewardRound = JanNormalRound;
-                c.HealTeam(50);
-            }
-            a.SwordReward = 0;
-        }
         switch (id)
         {
+            case 1266:
+                hit = c.Hit();
+                if (hit > 0 && Fx(p).Critical && p.StageLockTurns == 0 &&
+                    !(ladder && (HarvestFixed(p) || HarvestFixed(t))))
+                    Up(p, 7, 2);
+                break;
             case 1394:
                 if (!miss)
                 {
@@ -402,6 +641,44 @@ internal sealed partial class BattleSimulation
                 int birdHit = PowerRoll(p, t, m);
                 for (int i = 0; i < 3 && !t.Died && !p.Died; i++) ApplyPower(p, t, m, birdHit);
                 break;
+            case 1321:
+                if(!first && enemy>0 && (!miss || Fx(p).Previous==id))
+                {
+                    if(!miss)Slot(t,enemy,-2);
+                    if(PpOf(t,enemy)>0)Fx(t).RepeatMove=enemy;
+                    else if(!miss){c.Hit();c.Fixed(200);break;}
+                }
+                c.Hit();
+                break;
+            case 1402:
+                int ailments=p.Buffs.Select(x=>x.Id).Distinct().Count();
+                int negatives=p.Stages.Count(x=>x<0);
+                Heal(p,max*(1+ailments)/4);
+                Up(p,6,2*(1+negatives));
+                Cleanse(p);
+                break;
+            case 1849:
+                c.Protect(3,true);
+                Heal(p,max/2);
+                break;
+            case 1851:
+                // 论坛详解按扣费后的 PP 判定，等价于正常消耗 1 PP 时简述中的出招前奇偶。
+                if(PpOf(p,id)%2==0)
+                {
+                    if(!c.Control())Up(p,2,2);
+                }
+                else
+                {
+                    for(int i=0;i<7;i++)if(t.Stages[i]>0)
+                    {
+                        if(p.StageLockTurns==0)Up(p,i,t.Stages[i]);
+                        t.Stages[i]=0;
+                    }
+                    Fx(p).Critical=true;
+                    if(!miss)Slot(p,id,2);
+                }
+                c.Hit();
+                break;
             case 1850:
                 if (miss) break;
                 if (t.Hp < 200) c.Fixed(999);
@@ -416,12 +693,16 @@ internal sealed partial class BattleSimulation
                 break;
             case 1862:
                 Heal(p, max * 3 / 10);
-                a.Defense = JanNormalRound + 2;
-                foreach (var ally in Team(p == Mine)) Cleanse(ally);
+                // 2027-01-01 14:52 R4 后手开启，R5–7 三次先手电浆雨均只扣 1。
+                a.Defense = JanNormalRound + 3;
+                // 图鉴描述全队驱散异常，论坛另称可净化全队负面。R4、R7 场下蜥蜴侠
+                // 速度均保留 -2，暂按仅自身清负面，待场下队友重新上场的样本复核。
+                Cleanse(p);
+                foreach (var ally in Team(p == Mine)) if(ally!=p && !ally.Died) ClearAbnormal(ally);
                 if (!miss)
                 {
                     Clear(t);
-                    foreach (var foe in Team(p != Mine)) foe.StageLockTurns = Math.Max(foe.StageLockTurns, (byte)3);
+                    LockTeamStages(p != Mine);
                 }
                 if (!Fx(p).EnemyHit) c.HealTeam(max / 5);
                 break;
@@ -512,7 +793,7 @@ internal sealed partial class BattleSimulation
                 Cleanse(p);
                 Heal(p, max * (40 + 15 * abnormalItems) / 100);
                 Summon(20, 6);
-                a.Protect = JanNormalRound + 3;
+                p.GetOrCreateGuard(3132).SetDuration(4);
                 if (p.StageLockTurns == 0) Up(p, 6, 2 * (1 + negativeItems));
                 break;
             case 3133:
@@ -528,10 +809,14 @@ internal sealed partial class BattleSimulation
                     }
                     else if (p.Hp < t.Hp)
                     {
-                        absorbed = c.Fixed(Math.Min(200, t.Hp / 5));
+                        absorbed = Math.Min(200, t.Hp / 5);
+                        c.Fixed(absorbed);
                         Heal(p, absorbed);
                     }
-                    hit = c.Hit(Math.Min(220, (120 + recoil) * (charged ? 75 : 100) / 100) - m.PowerValue);
+                    // 动合无形的追加与波及以同一次威力掷值为基数。目标减伤逐段结算，
+                    // 不把械龙减过的数再减一次或传给未受机甲保护的后排。
+                    hit = PowerRoll(p,t,m,Math.Min(220, (120 + recoil) * (charged ? 75 : 100) / 100) - m.PowerValue);
+                    ApplyPower(p,t,m,hit);
                     if (charged)
                     {
                         c.Fixed(hit);
@@ -544,8 +829,11 @@ internal sealed partial class BattleSimulation
                         else c.HealTeam(absorbed);
                     }
                 }
+                // 13:00 R4 击倒后快照保留旧余量，R6–7 仍免负面。独立维护实际免疫期。
                 if (!p.Died)
                 {
+                    a.Protect=JanNormalRound+3;
+                    if(t.Died){p.ImmuneDebuff=true;p.ImmuneStatus=32768;break;}
                     for (int i = 0; i < 7; i++) if (p.Stages[i] < 0) p.Stages[i] = -p.Stages[i];
                     c.Protect(4, true);
                 }
@@ -578,13 +866,16 @@ internal sealed partial class BattleSimulation
                 c.Hit(Math.Min(80, 10 * (Positive(p) + Negative(p))));
                 break;
             case 3423:
-                a.FieldLength = FieldTime;
+                // 15:08 R28 清掉剩两回合的雷暴。R29、31 无场再开仍各回复30。
+                if(field)a.FieldLength = FieldTime;
                 if (field) SetField(0, 0);
                 c.Protect(3);
+                if (a.TideThrough >= JanNormalRound) p.ImmuneDebuff = true;
                 Heal(p, max / 2);
                 a.Protect = JanNormalRound + 2;
                 a.Priority = first ? -1 : 1;
-                if (!miss && enemy > 0)
+                // 砚断曲终可显示未命中，但所有附效仍然生效。
+                if (enemy > 0)
                 {
                     b.Blinded = enemy;
                     b.BlindThrough = JanNormalRound + 2;
@@ -595,25 +886,32 @@ internal sealed partial class BattleSimulation
                 if (field && FieldTime <= 8)
                 {
                     SetField(Field, FieldTime + 3);
-                    Slot(t, prior, -3);
+                    Slot(t, Fx(t).LastActiveRound == JanNormalRound ? Fx(t).LastActive : prior, -3);
                 }
                 else Heal(p, 100);
                 p.ImmuneDebuff = true;
-                a.TideThrough = JanNormalRound + 4;
+                a.TideThrough = JanNormalRound + TideTurns;
                 c.Hit();
                 break;
             case 3425:
-                if (miss) break;
+                // 仅威力段看命中。先读取出招前的音色，音域共鸣在本次结算后才换标记。
                 c.Control(13);
-                if (Fx(p).EnemyHit && JanNormalDrain(t) > 0) c.Refund();
-                if (a.Tone == 1) b.HighToneTarget = true;
-                c.Hit();
-                if (a.Tone == 2)
+                if (Fx(p).Hurt)
+                {
+                    JanNormalDrain(t);
+                    c.Refund();
+                }
+                if (a.Tone == 1)
+                {
+                    b.HighToneTarget = true;
+                    c.Fixed(p.Hp / 5);
+                }
+                else if (a.Tone == 2)
                 {
                     Shield(p, 100, ShieldMode.Stack);
                     JanNormalChain(p, id, 1);
                 }
-                if (a.ResonanceSong && !t.Died)
+                if (a.ResonanceSong && !t.Died && !p.Died)
                 {
                     int average = (p.Hp + t.Hp) / 2;
                     if (p.Hp > average) Damage(p, p.Hp - average, self: true);
@@ -623,6 +921,7 @@ internal sealed partial class BattleSimulation
                     b.ExtraCost = true;
                     t.ExtraPp = true;
                 }
+                c.Hit();
                 break;
             case 3730:
                 a.FieldLength = FieldTime;

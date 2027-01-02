@@ -69,7 +69,7 @@ var cases = new (string Name, Action<Battle> Run)[]
         battle.Expect("FrostPact", 12);
         battle.ExpectPp(0, 7);
     }),
-    ("re-entry spends pact unless ice frost is present", battle =>
+    ("re-entry spends pact and ice frost refunds half", battle =>
     {
         battle.Start();
         battle.Switch(1, 2);
@@ -79,9 +79,11 @@ var cases = new (string Name, Action<Battle> Run)[]
         battle.Start();
         battle.Play(1, Battle.Jade);
         battle.Play(2, Battle.Jade);
+        battle.SetPact(10);
         battle.Switch(1, 2);
         battle.Switch(2, 1);
-        battle.Expect("FrostPact", 1);
+        battle.Expect("FrostDragonEntryTier", 10);
+        battle.Expect("FrostPact", 5);
         battle.Expect("FrostDragonIceFrost", false);
         battle.Expect("FrostDragonRecordedPower", 0);
         battle.Switch(1, 2);

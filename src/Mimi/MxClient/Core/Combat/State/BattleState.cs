@@ -109,6 +109,7 @@ public sealed class BattleState
 	internal RivalHistory RivalHistory { get; set; }
     internal ClawEffects Claws { get; set; }
     private SimEvent? history;
+    internal RivalPanelEvidence? RivalEvidence {get;set;}
     internal SimEvent? SimHistory
     {
         get => history;
@@ -287,6 +288,7 @@ public sealed class BattleState
 			LastRivalSkillId = LastRivalSkillId,
 			RivalHistory = RivalHistory,
             SimHistory = SimHistory,
+            RivalEvidence = RivalEvidence,
             Claws = Claws,
 			LastMineSkill = LastMineSkill,
 			RivalTurnAction = RivalTurnAction,

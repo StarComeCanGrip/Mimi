@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MxClient.Core.Behavior;
+using MxClient.Core.Replay;
 
 namespace MxClient.Core.Combat;
 
@@ -19,7 +20,30 @@ internal sealed record ExperienceBoard(int Weather, int WeatherLeft, bool MyBud,
 internal sealed record ExperienceAction(string Side, int Index, string Kind, byte Type, uint? Skill = null,
 	int? SwitchTo = null, bool Miss = false, bool Critical = false, ExperienceDecision? Decision = null, int DirectHit = 0, bool? TookPriorDamage = null, bool DeerRestored = false, int ObservedWhite = 0, SimEvent.HitFacts Facts = 0, ClawTrigger? Claw = null, int TargetLoss = 0,
     int PrisonHeal = 0, int PrisonPercent = 0, SimEvent.CastReceipt? Receipt = null,
-    StarSettlement? Star = null);
+    StarSettlement? Star = null, int? TargetDamageHits = null, int? ActorDamageHits = null,
+    HpVar[]? TargetHpChanges = null, HpVar[]? ActorHpChanges = null,
+    byte? CriticalFlag = null, ExperienceContinuation? Continuation = null,
+    SimEvent.DragonSoulReceipt? TargetDragonSoul = null, SimEvent.DragonSoulReceipt? ActorDragonSoul = null,
+    bool SelfTarget = false)
+{
+    // Replay diagnostics only. Preserve the order and grouping reported by the
+    // game, including healing, recoil and zero-HP hits. Do not store player IDs.
+    internal static HpVar[]? HpChanges(AttackResInfo cast, uint owner, int slot)
+    {
+        if (owner == 0 || slot is < 1 or > 6) return null;
+        List<HpVar>? changes = null;
+        foreach (var hit in cast.AttackAffects)
+            if (!hit.IsPp && hit.Id == owner && hit.Index == slot &&
+                hit.HpVar is {} hp && (hp.HpV != 0 || hp.HitTimes > 0))
+                (changes ??= []).Add(hp);
+        return changes?.ToArray();
+    }
+}
+
+// Order counts attack blocks in this report. Phase is the phase of the
+// skill chain, when known. A single block can contain several HP changes
+// and only supplies one critical indicator for the whole cast.
+internal sealed record ExperienceContinuation(int Order, int? Phase, int TargetSlot, bool Hurt, bool? Critical);
 
 // Keep the ordered target HP entries for replay diagnostics only. One reported
 // change may cover several hits. It is never a sample for offensive stat fitting.
@@ -47,11 +71,35 @@ internal sealed record StarSettlement(int TargetSlot, int MagicDelta, int Resist
 internal sealed record ExperienceStep(uint Round, ExperienceBoard Before, ExperienceAction[] Actions, ExperienceBoard After);
 
 internal sealed record BattleExperience(int Version, DateTime EndedUtc, byte Mode, byte ResultCode,
-	string Outcome, string? Winner, ExperienceStep[] Steps, UnresolvedChoice[]? UnresolvedChoices = null);
+	string Outcome, string? Winner, ExperienceStep[] Steps, UnresolvedChoice[]? UnresolvedChoices = null)
+{
+    public RecordedPanels? Panels {get;init;}
+}
 
 internal sealed class BattleExperienceSession
 {
 	private readonly List<ExperienceStep> _steps = [];
+    private RecordedPanels? _panels;
+    internal void RecordPanels(RecordedPanels panels) => _panels=panels;
+
+    internal static ExperienceBoard FillPanels(ExperienceBoard board,RecordedPanels panels)
+    {
+        var mine=board.Mine.Select(p=>{
+            if(p.Panel is {Attack:>0,Defense:>0,MagicAttack:>0,MagicDefense:>0} && p.PanelSpeed>0)return p;
+            var saved=panels.Mine.FirstOrDefault(q=>q.Index==p.Index && q.Id==p.Species &&
+                q.MaxHp==p.MaxHp && q.Level==p.Level &&
+                q.Skills.Where(id=>id!=0).SequenceEqual(p.Moves().Select(m=>m.Id)));
+            if(saved==null)return p;
+            var panel=saved.Panel is not {} fallback?p.Panel:new BattlePanelStats(
+                p.Panel?.Attack??fallback.Attack,p.Panel?.Defense??fallback.Defense,
+                p.Panel?.MagicAttack??fallback.MagicAttack,p.Panel?.MagicDefense??fallback.MagicDefense);
+            return p with {Panel=panel,PanelSpeed=p.PanelSpeed??saved.PanelSpeed};
+        }).ToArray();
+        return board with {Mine=mine};
+    }
+
+    private ExperienceStep[] RecordedSteps()=>_panels is not {} panels ? _steps.ToArray() :
+        _steps.Select(s=>s with { Before=FillPanels(s.Before,panels),After=FillPanels(s.After,panels) }).ToArray();
 	internal ExperienceDecisions Decisions { get; } = new();
 
 	internal void Submit(DecisionKey key, DecisionSource source, DisplayedChoice? choice)
@@ -141,7 +189,8 @@ internal sealed class BattleExperienceSession
         return board with {Mine=mine};
     }
 
-	internal void Settled(ExperienceBoard? before, BattleState state, FightResult result, ContinuationMechanics continuations)
+	internal void Settled(ExperienceBoard? before, BattleState state, FightResult result, ContinuationMechanics continuations,
+        IReadOnlyDictionary<int,int?>? continuationPhases = null)
 	{
 		if (_closed || before == null) return;
 		try
@@ -164,8 +213,15 @@ internal sealed class BattleExperienceSession
 					continue;
 				}
 				uint? skill = attack.SkillType is 1 or 5 && attack.SkillId is > 0 and <= ushort.MaxValue ? attack.SkillId : null;
+                int? phase=skill.HasValue ? continuations.ConfirmedPhase(result.Round,attack,order) : null;
+                bool continuation=phase.HasValue;
+                if(skill.HasValue && continuationPhases!=null && continuationPhases.TryGetValue(order,out var projectedPhase))
+                {
+                    continuation=true;
+                    phase??=projectedPhase;
+                }
 				string kind = skill == null ? "Other" : attack.SkillType == 5 ? "Effect" :
-					continuations.IsConfirmedContinuation(attack, order) ? "Continuation" : "Skill";
+					continuation ? "Continuation" : "Skill";
                 ClawTrigger? claw=null;
                 if(skill==3279 && !attack.IsMiss && kind=="Skill")
                 {
@@ -179,7 +235,7 @@ internal sealed class BattleExperienceSession
                 uint opponent = side=="Mine" ? state.RivalUin : state.MyUin;
                 int targetSlot = attack.DefenseIndex is >=1 and <=6 ? attack.DefenseIndex :
                     side=="Mine" ? state.RivalActiveIndex : state.MyActiveIndex;
-                var facts=SimEvent.Inspect(attack,side=="Mine"?state.RivalActive:state.MyActive,opponent);
+                var facts=SimEvent.Inspect(attack,BattleState.Find(side=="Mine"?state.RivalSpirits:state.MySpirits,targetSlot),opponent);
                 if(skill==3913 && !attack.IsMiss && kind=="Skill")
                 {
                     var party=side=="Mine"?before.Mine:before.Rival;
@@ -199,6 +255,19 @@ internal sealed class BattleExperienceSession
                     PrisonHeal:kind=="Skill"?VeilRules.GuardReceipt(attack):0,
                     PrisonPercent:skill==3817 && kind=="Skill"?attack.MyDetreat:0,
                     TargetLoss:SimEvent.TargetHpLoss(attack,opponent,targetSlot),
+                    TargetDamageHits:SimEvent.DamageHits(attack,opponent,targetSlot),
+                    ActorDamageHits:SimEvent.DamageHits(attack,attack.OffenseId,attack.OffenseIndex),
+                    TargetHpChanges:ExperienceAction.HpChanges(attack,opponent,targetSlot),
+                    ActorHpChanges:ExperienceAction.HpChanges(attack,attack.OffenseId,attack.OffenseIndex),
+                    SelfTarget:attack.OffenseId!=0 && attack.OffenseId==attack.DefenseId &&
+                        attack.OffenseIndex==attack.DefenseIndex,
+                    TargetDragonSoul:SimEvent.ReadDragonSoul(attack,opponent,targetSlot,
+                        BattleState.Find(side=="Mine"?state.RivalSpirits:state.MySpirits,targetSlot),false,kind!="Skill"),
+                    ActorDragonSoul:SimEvent.ReadDragonSoul(attack,attack.OffenseId,attack.OffenseIndex,
+                        BattleState.Find(side=="Mine"?state.MySpirits:state.RivalSpirits,attack.OffenseIndex),true,kind!="Skill"),
+                    CriticalFlag:attack.CriticalFlag,
+                    Continuation:continuation ? new(order,phase,targetSlot,attack.IsHurt,
+                        attack.CriticalFlag switch { 1=>true, 0=>false, _=>null }) : null,
                     Star:skill==3655 ? StarSettlement.Capture(attack,opponent,targetSlot) : null,
                     ObservedWhite:kind=="Skill"?SimEvent.WhiteFromHeal(attack,
                         BattleState.Find(side=="Mine"?state.MySpirits:state.RivalSpirits,attack.OffenseIndex)):0,
@@ -217,7 +286,7 @@ internal sealed class BattleExperienceSession
 
     // A truncated replay can still be audited. Keep it out of completed-game training.
     internal BattleExperience? AuditSnapshot(byte mode) => !_closed && _steps.Count>0
-        ? new(1,DateTime.UnixEpoch,mode,0,"Incomplete",null,_steps.ToArray(),Decisions.Unresolved()) : null;
+        ? new(1,DateTime.UnixEpoch,mode,0,"Incomplete",null,RecordedSteps(),Decisions.Unresolved()){Panels=_panels} : null;
 
 	internal BattleExperience? Finish(byte mode, byte result)
 	{
@@ -225,7 +294,7 @@ internal sealed class BattleExperienceSession
 		_closed = true;
 		string outcome = result switch { 2 => "Win", 1 => "Loss", 3 => "Escape", _ => "Unknown" };
 		string? winner = result switch { 2 => "Mine", 1 => "Rival", _ => null };
-		return new(1, DateTime.UtcNow, mode, result, outcome, winner, _steps.ToArray(), Decisions.Unresolved());
+		return new(1, DateTime.UtcNow, mode, result, outcome, winner, RecordedSteps(), Decisions.Unresolved()){Panels=_panels};
 	}
 
 	private void Fail(Exception error)

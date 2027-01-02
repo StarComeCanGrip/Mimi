@@ -7,21 +7,25 @@ internal sealed partial class BattleSimulation
 {
     private struct JanStoneState
     {
-        internal int MistUses, Conducts, ArrowPp, SlowTurn, FastTurn, HealTurn;
+        internal int Conducts, ArrowPp, SlowTurn, FastTurn;
+        internal uint RitualHeal, StoneCover;
         internal int ReflectTurn, ArmorHitTurn, HuntTarget, DefendTurn, EntryTurn, HunterDamage, DamageTurn;
         internal int JadeThrough, JadeTargets, ShotShield, InkBonus, InkFixed;
         internal int HealCutTurn, HealCut;
         internal int ArmorWear, SpeedHitTurn, Executions;
         internal int LockStarted, LockPrevious, FurnaceUseTurn;
         internal bool MistDodge, HuntUnlocked, JadeMagic, FurnaceFirst;
-        internal bool FurnaceBonus, EntranceGuard, NextBind, ArmorDeath, Execute, TeamLock;
+        internal bool FurnaceBonus, EntranceGuard, NextBind, ArmorDeath, Execute, TeamLock, HunterSlow;
     }
 
-    private static bool JanStoneRule(int id) => id is >=2343 and <=2346
+    private static bool JanStoneRule(int id) => id is 195 or >=2343 and <=2346 or >=2452 and <=2454
         or 3143 or >=3216 and <=3218 or >=3259 and <=3261 or 3297 or >=3363 and <=3365
-        or >=3647 and <=3649 or 3745;
+        or >=3647 and <=3649 or 3745 or 1568 or 1684 or 1725 or >=2602 and <=2604;
 
-    private static bool JanStoneRepeat(int id) => id is 3143 or 3218 or 3648;
+    private static bool JanStoneRepeat(int id) => id is 195 or 2453 or 3143 or 3218 or 3648;
+
+    private int MissingMistPp(SpiritState p) => Carries(p,2345)
+        ? Math.Max(0,(catalog.Skill(2345)?.PpMax??0)-PpOf(p,2345)) : 0;
 
     private static bool JanStoneParity(SpiritState p, SpiritState t) => (p.Index & 1) == (t.Index & 1);
     private int JanStoneJadeAllies(SpiritState p) => Team(p==Mine).Count(q=>q!=p &&
@@ -36,7 +40,7 @@ internal sealed partial class BattleSimulation
     }
 
     private bool JanStoneGuaranteed(SpiritState p,SpiritState t,int id) =>
-        id is 2343 or 2345 or 2346 or 3261 or 3364 or 3647 or 3648 or 3745 ||
+        id is 1525 or 2343 or 2345 or 2346 or 2604 or 3261 or 3364 or 3647 or 3648 or 3745 ||
         id==2344 && Fx(p).JanStone.FurnaceBonus ||
         id==3649 && Field==18 ||
         id==3217 && ((Fx(p).JanStone.JadeTargets & (1<<t.Index))==0 || Fx(p).JanStone.JadeThrough>0);
@@ -85,14 +89,29 @@ internal sealed partial class BattleSimulation
         if(s.FurnaceUseTurn==turn && p.Id==2579)amount=Math.Max(1,amount-30);
         if(!power)
         {
+            if(Has(p,2602))
+            {
+                int count=Team(p==Mine).Count(q=>!q.Died && (Element(q,9) || Element(q,13)));
+                amount=Math.Max(1,amount*(100-15*(1+count))/100);
+            }
             if(s.ReflectTurn==turn && Fx(p).RepeatId==3648 && t!=p)
             {
-                Damage(t,amount,self:true);
+                // 09:55 R9 双坚硬皮肤，反弹前先减半，回到出招方后再减半，实扣40、22。
+                if(!Fx(t).Ladder.Visit.Follow)
+                {
+                    if(Talent(p,52))
+                    {
+                        amount=Math.Max(1,amount/2);
+                        HunterReceived(p,0,0);
+                    }
+                    Damage(t,amount,self:true);
+                }
                 return 0;
             }
             return Math.Max(1,amount);
         }
         if(Talent(p,65))amount=amount*(JanStoneParity(p,t)?120:80)/100;
+        if(s.StoneCover==State.Round+1)amount=amount*7/10;
         if(Has(p,3216))amount=amount*(100-10*JanStoneJadeAllies(p))/100;
         if(Has(p,3647))amount=amount*75/100;
         if(s.DefendTurn==turn)amount=amount*10/11;
@@ -121,8 +140,10 @@ internal sealed partial class BattleSimulation
     }
 
     private bool JanStoneImmune(SpiritState p,byte status) =>
+        Carries(p,2602) && !BuffNames.IsControl(status) ||
         status==13 && p.SkillIds.Contains((ushort)3363) ||
-        Fx(p).JanStone.EntranceGuard ||
+        Fx(p).JanStone.EntranceGuard || p.Id==2579 && status==3 ||
+        p.Id is 2331 or 2390 && status is 5 or 6 || p.Id==2745 && status==9 ||
         Has(p,2345) && status is 1 or 4 or 8 ||
         Has(p,3216) && (BuffNames.IsControl(status) || status==10);
 
@@ -158,9 +179,10 @@ internal sealed partial class BattleSimulation
             }
             s.TeamLock=false;
         }
-        s.ShotShield=s.EntryTurn=0;
+        s.EntryTurn=0;
         s.EntranceGuard=s.MistDodge=s.FurnaceFirst=false;
-        s.Conducts=s.HealTurn=s.InkBonus=s.InkFixed=0;
+        s.Conducts=s.InkBonus=s.InkFixed=0;
+        s.RitualHeal=s.StoneCover=0;
         s.JadeThrough=s.JadeTargets=s.HuntTarget=s.ReflectTurn=s.FastTurn=s.SlowTurn=0;
     }
 
@@ -171,10 +193,9 @@ internal sealed partial class BattleSimulation
         if(hunter==null)return;
         ref var s=ref Fx(hunter).JanStone;
         s.HuntUnlocked=true;
-        if(!Has(hunter,3647)){s.ShotShield=0;return;}
         if(!Talent(hunter,52))
         {
-            hunter.ImmuneDebuff=true;
+            if(Has(hunter,3647))hunter.ImmuneDebuff=true;
             s.ShotShield=Math.Min(144,Math.Max(cast.DirectHit,cast.TargetLoss)+cast.HuntShieldLoss);
             return;
         }
@@ -195,17 +216,22 @@ internal sealed partial class BattleSimulation
         if(s.EntryTurn==turn)s.ShotShield=s.HunterDamage;
         if(s.SpeedHitTurn==turn)return;
         s.SpeedHitTurn=turn;
+        s.HunterSlow=true;
+    }
+
+    private void ApplyHunterSlow(SpiritState p)
+    {
+        ref var s=ref Fx(p).JanStone;
+        if(!s.HunterSlow)return;
+        s.HunterSlow=false;
         if(p.StageLockTurns==0)Up(p,4,-1);
     }
 
-    // 防控按自然回合计时，读数随防控结束清空，永久破盾资格单独保留。
-    private void EndHunterGuard(SpiritState p)
+    private void EndHunterGuard(SpiritState p,SpiritState t)
     {
         ref var s=ref Fx(p).JanStone;
         var guard=p.Guards.FirstOrDefault(g=>g.SkillId==3647 && g.Active);
-        if(guard==null){s.ShotShield=0;return;}
-        if(guard.Turns<=0 || --guard.Turns>0)return;
-        s.ShotShield=0;
+        if(guard==null || guard.Turns<=0 || s.EntryTurn==turn || t.Died || --guard.Turns>0)return;
         if(!p.Guards.Any(g=>g.Active))
         {
             p.FieldStatusKnown=p.ImmuneDebuff=false;
@@ -216,12 +242,11 @@ internal sealed partial class BattleSimulation
     private void JanStoneFinishMove(SpiritState p,SpiritState t,CombatSkill m,bool miss)
     {
         ref var s=ref Fx(p).JanStone;
-        if(Talent(p,21))
+        if(t.Id==3299)ApplyHunterSlow(t);
+        if(p.Id==3299)
         {
-            int stages=Items(p);
-            Array.Clear(p.Stages);
-            if(stages>0)OtherPp(t,0,-stages);
-            if(m.Id is >=2343 and <=2346)s.EntranceGuard=false;
+            ApplyHunterSlow(p);
+            EndHunterGuard(p,t);
         }
         if(m.DamageType is not (1 or 2))return;
         if(!miss)
@@ -246,14 +271,8 @@ internal sealed partial class BattleSimulation
             return;
         }
         ref var s=ref Fx(p).JanStone;
-        if(p.Id==3299)EndHunterGuard(p);
-        if(s.HealTurn==turn)Heal(p,p.MaxHp*35/100);
-        if(Has(p,3259) && Negative(p)>0)
-        {
-            int bad=Negative(p);
-            for(int i=0;i<p.Stages.Length;i++)if(p.Stages[i]<0)p.Stages[i]=0;
-            Up(p,0,bad);
-        }
+        s.MistDodge=false;
+        if(p.Id==3299)ApplyHunterSlow(p);
     }
 
     private void JanStoneMark(SpiritState t,int marks) =>
@@ -280,11 +299,128 @@ internal sealed partial class BattleSimulation
         int n,hit,bonus;
         switch(id)
         {
+            case 1568:
+                c.Protect(5,true);
+                Heal(p,p.MaxHp*3/5);
+                Up(p,4,-2);
+                Up(p,0,2);
+                break;
+            case 1684:
+                SetField(0,0);
+                c.Protect(4,true);
+                Heal(p,p.MaxHp/2);
+                foreach(var ally in Team(mine))
+                    if(ally!=p && !ally.Died){Cleanse(ally);Heal(ally,p.MaxHp*15/100);}
+                int clover=Sample(mine,10,11);
+                if(clover<4)c.Refund();
+                else if(clover<7){if(first)Slot(t,enemy,-4);}
+                else if(clover<9)OtherPp(p,0,1);
+                else {Heal(p,p.MaxHp);OtherPp(p,0,255);}
+                break;
+            case 1725:
+                if(miss)break;
+                if(!t.ImmuneDebuff && t.StageLockTurns==0)Up(t,1,-1);
+                if(!RejectStatus(t,7))Fx(t).Confused=1;
+                Weaken(t,3,50);
+                hit=c.Hit();
+                if(Field==18)Bench(!mine,hit*3/10);
+                break;
+            case 2602:
+                c.Protect(6,true);
+                if(p.Stages[2]>0 && p.Stages[0]<=0)
+                {
+                    int transfer=Math.Min(3,p.Stages[2]);
+                    p.Stages[2]-=transfer;
+                    p.Stages[0]+=transfer;
+                }
+                if(Element(t,9) || Element(t,13))Heal(p,p.MaxHp*3/5);
+                else Shield(p,Math.Min(p.MaxHp,f.Panel.Resist*7/10),ShieldMode.Replace);
+                break;
+            case 2603:
+                if(miss)break;
+                if(!c.Control() && !CallField(p,18,5))c.Delete();
+                bool ahead=p.Pps.Sum(x=>(int)x)>t.Pps.Sum(x=>(int)x);
+                if((ahead || !t.ImmuneDebuff) && t.StageLockTurns==0){Up(t,1,-1);Up(t,3,-1);}
+                if(!ahead)c.Refund();
+                int most=Enumerable.Range(0,4).MaxBy(x=>p.KnownPpAt(x)??0);
+                if(ahead)Change(p,most,-2);
+                else if(2*p.Pps.Sum(x=>(int)x)<p.SkillIds.Sum(x=>catalog.Skill(x)?.PpMax??0))Change(p,most,1);
+                break;
+            case 2604:
+                bonus=0;
+                if(f.Hurt)
+                {
+                    bonus=Math.Min(100,(p.MaxHp-p.Hp)/4);
+                    c.Delete();
+                }
+                else
+                {
+                    if(p.Stages[0]<3)Up(p,0);
+                    if(p.Stages[2]<3)Up(p,2);
+                    Guard(p,m.Id,3,false);
+                }
+                hit=c.Hit(bonus);
+                Bench(!mine,hit*3/10);
+                if(p.Shield>0)f.BlockHealing=Fx(t).BlockHealing=true;
+                else c.Fixed(Math.Max(0,40+(f.Panel.Resist-Fx(t).Panel.Magic)*2/5));
+                break;
+            case 195:
+                if(!follow)
+                {
+                    f.Ladder.Visit.SandLeft=miss?0:4;
+                    CallField(p,18,6);
+                }
+                if(miss)break;
+                if(!Element(t,9) && !Element(t,13) && !Element(t,17))
+                {
+                    double roll=SkillRoll is int draw195 ? (mine?draw195%400:draw195/400)/399d : line.Roll;
+                    c.Fixed((int)(p.MaxHp*(.15+.10*roll)));
+                }
+                break;
+            case 2452:
+                c.Protect(7,true);
+                Heal(p,p.MaxHp/2);
+                s.RitualHeal=0;
+                if(!CallField(p,16,7))
+                {
+                    s.MistDodge=first;
+                    s.RitualHeal=State.Round+2;
+                }
+                break;
+            case 2453:
+                if(!follow)
+                {
+                    c.Repeat(2);
+                    if(!c.Control(2))
+                        Slot(t,Fx(t).LastActive,-Math.Min(6,2+p.Stages.Count(x=>x<0)+Positive(t)));
+                    else if(Fx(t).Paralyzed && !t.Buffs.Any(x=>x.Id==2))
+                        t.Buffs.Add(new BuffInfo(2,1,0));
+                }
+                bool paralyzed=follow && (Fx(t).Paralyzed || t.Buffs.Any(x=>x.Id==2));
+                c.Hit();
+                if(paralyzed)
+                {
+                    var guardian=mine?State.MyGuardianStats:State.RivalGuardianStats;
+                    int resist=f.Panel.Resist-(BattleGear.From(p)?.Resist??0)-(guardian?.MagicDefend??0);
+                    c.Fixed(Math.Max(0,resist/5));
+                }
+                break;
+            case 2454:
+                if(miss)break;
+                // 本地技能库与图鉴均为魔法 120、先手 9、强化魔攻，旧论坛面板不同。
+                Up(p,2);
+                if(first)s.StoneCover=State.Round+1;
+                hit=c.Hit();
+                c.HealTeam(hit*3/10);
+                if(p.SkillIds.Any(x=>x!=id && PpOf(p,x)>0))
+                    foreach(var skill in p.SkillIds)
+                        if(skill!=0 && skill!=id)Slot(p,skill,PpOf(p,skill)==0?2:1);
+                break;
             case 2343:
                 ClearAbnormal(p);
                 Guard(p,m.Id,5,false);
                 Heal(p,p.MaxHp*35/100);
-                Shield(p,150+15*s.MistUses,ShieldMode.Replace);
+                Shield(p,150+15*MissingMistPp(p),ShieldMode.Replace);
                 f.CloudShield=2;
                 s.MistDodge=f.Previous!=2345;
                 break;
@@ -299,9 +435,14 @@ internal sealed partial class BattleSimulation
                 }
                 if(n<2 && !t.ImmuneDebuff && t.StageLockTurns==0 && t.Stages[3]>-6)
                 {Up(t,3,-1);n++;}
-                if(n<2 && TotalPp(t)>0){c.Delete();n++;}
-                if(n<2)c.Fixed((t.MaxHp-t.Hp)/5);
-                c.Hit(5*s.MistUses);
+                if(n<2)
+                {
+                    int ppBefore=TotalPp(t);
+                    c.Delete();
+                    if(TotalPp(t)<ppBefore)n++;
+                }
+                if(n<2)c.Fixed(State.CombatType==2?100:(t.MaxHp-t.Hp)/5);
+                c.Hit(5*MissingMistPp(p));
                 if(first)s.DefendTurn=turn;
                 else s.FurnaceFirst=true;
                 s.FurnaceBonus=!first;
@@ -311,8 +452,7 @@ internal sealed partial class BattleSimulation
                 ClearAbnormal(p);
                 p.GetOrCreateGuard(m.Id).SetDuration(2);
                 s.MistDodge=cleaned;
-                s.MistUses++;
-                s.HealTurn=turn+1;
+                f.MistHeal=true;
                 int last=Fx(t).LastActive;
                 int gap=(catalog.Skill((uint)Math.Max(0,last))?.Speed??8)-8;
                 if(gap>0)
@@ -336,8 +476,11 @@ internal sealed partial class BattleSimulation
                 bool sun=AdviceField.CanSummon(Field,1,catalog) && Fx(p).Ladder.Shorter<6;
                 bool reset=Clear(t,force:!sun,both:true);
                 if(sun && !reset && n>0)c.Delete(n);
+                bool summoned=sun && CallField(p,1,6);
                 c.Hit(bonus);
-                if(sun && CallField(p,1,6))Slot(t,Fx(t).LastActive,-2);
+                // 12月28日和1月2日的免负水晶均为群删3，最近槽没有再少2。
+                // 无可重置项仍能触发最近槽删2，不能改成必须清强成功。
+                if(summoned && (reset || n==0))Slot(t,Fx(t).LastActive,-2);
                 break;
             case 3143:
                 if(miss)break;
@@ -399,7 +542,8 @@ internal sealed partial class BattleSimulation
                 c.Hit();
                 break;
             case 3259:
-                c.Protect(6,true,18);
+                // 2027-01-01 14:09 R2: Ruby took -1 defence after the guard. No bench splash.
+                c.Protect(6,false,18);
                 Heal(p,p.MaxHp*6/10);
                 break;
             case 3260:
@@ -550,6 +694,11 @@ internal sealed partial class BattleSimulation
                 s.EntryTurn=turn;
                 s.HuntUnlocked=true;
                 s.ShotShield=Talent(p,52)?(s.DamageTurn==turn?s.HunterDamage:0):Math.Min(hit,144);
+                if(Talent(p,52) && s.ShotShield>0 && s.SpeedHitTurn!=turn)
+                {
+                    s.SpeedHitTurn=turn;
+                    s.HunterSlow=true;
+                }
                 break;
             case 3648:
                 if(!follow)
@@ -584,13 +733,21 @@ internal sealed partial class BattleSimulation
                 if(miss)break;
                 c.Refund();
                 Up(p,0);
-                n=(int)(Boosted(p,0)*.18)+10+Sample(mine,16,id);
+                bool reflected=Fx(t).JanStone.ReflectTurn==turn && Fx(t).RepeatId==3648;
+                // Each side has a separate uniform 0..399 draw in the arena.
+                int shot=SkillRoll is int draw ? (mine?draw:draw/400)%16 : Sample(mine,16,id);
+                n=(int)(Boosted(p,0)*.18)+10+shot;
                 if(!Talent(p,52) && Has(p,3647) && Field==18)n=n*6/5;
-                Heal(p,c.Fixed(n)*Math.Min(60,30+10*Negative(p))/100);
-                if(s.ShotShield>0)
+                int targetShield=t.Shield;
+                hit=c.Fixed(n);
+                hit=Math.Max(0,hit-Math.Max(0,targetShield-t.Shield));
+                Heal(p,hit*Math.Min(60,30+10*Negative(p))/100);
+                if(!follow && Carries(p,3647))
                 {
-                    c.Fixed(s.ShotShield);
-                    Shield(p,s.ShotShield,ShieldMode.Replace);
+                    n=Math.Max(80,s.ShotShield);
+                    // A lethal opening hit can leave no target for the additional hit.
+                    int converted=t.Died?(Talent(t,52)?n/2:n):c.Fixed(n);
+                    if(!reflected)Shield(p,converted,ShieldMode.Replace);
                 }
                 // 只读抗性，不能触发游灵、导弹等受到异常时才结算的被动。
                 bool fear=AdviceControl.Immune(t,8,Field) || JadeImmune(t,8) || WuStatusImmune(t,8) ||
@@ -604,9 +761,11 @@ internal sealed partial class BattleSimulation
                         Up(t,0,-negatives);
                         Up(t,2,-negatives);
                     }
+                    CleanNegative(p);
                     if(fear)f.Dodge=true;
                 }
-                int speed=catalog.Skill((uint)Math.Max(0,enemy))?.Speed??8;
+                if(enemy<=0)break;
+                int speed=catalog.Skill((uint)enemy)?.Speed??8;
                 if(speed>=9)Slot(t,enemy,speed>=11?-2:-1);
                 else{Up(p,0);Fx(t).JanStone.HealCutTurn=turn;Fx(t).JanStone.HealCut=80;}
                 break;

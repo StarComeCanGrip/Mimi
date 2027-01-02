@@ -28,7 +28,11 @@ public static partial class CombatRound
             var priorField=model.State.WeatherId;
             var priorExpiry=model.State.WeatherEndRound;
             // Sacrifice and Pandora need the team before the skill spends bench HP.
-            if(result.Blocks.Any(block=>block.Value is AttackResInfo {SkillId:3279 or 3913 or 2690 or 3647}))
+            bool fitPanel=!partialReport && cat!=null && model.State.MyActive?.OwnStats!=null &&
+                model.State.RivalActive is {Died:false} && result.Round>(model.State.RivalEvidence?.Round??0);
+            if(fitPanel || model.State.MyActive?.TalentId==76 || model.State.RivalActive?.TalentId==76 ||
+                model.State.MyActive?.Id is 3362 or 3407 || model.State.RivalActive?.Id is 3362 or 3407 ||
+                result.Blocks.Any(block=>block.Value is AttackResInfo {SkillId:3279 or 3913 or 2690 or 3647 or 3114 or 3648 or 2639 or 1369}))
                 skillOpening=model.State.Copy();
             if(result.Blocks.Any(block=>block.Value is AttackResInfo {SkillType:1,SkillId:3008 or 3817 or 3818 or 3819}))
                 veilOpening=new(model.State);
@@ -42,6 +46,8 @@ public static partial class CombatRound
             int field=model.State.Weather.ActiveId;
             int summoned=field is 1 or 23 && (priorField!=field || priorExpiry!=model.State.WeatherEndRound)?field:0;
 			if (!escaped) RecordSimulationEvents(mySlot, rivalSlot, opening,summoned);
+            if(!escaped && fitPanel && skillOpening!=null)
+                model.State.RivalEvidence=BattleSimulation.LearnRivalPanel(cat!,skillOpening,model.State.SimHistory,result.Round);
 			if (escaped)
 				broadcast.zf2gDRIFr24();
 			else
@@ -101,6 +107,7 @@ public static partial class CombatRound
 		// Classify continuations before ApplyRound consumes the action tracker.
 		// Record them only after CombatModel has resolved each replacement.
 		private readonly Dictionary<int, bool> simulationCasts = new();
+		internal Dictionary<int,int?>? ContinuationPhases { get; private set; }
 
         private BattleState? skillOpening;
         private VeilOpening? veilOpening;
@@ -146,6 +153,13 @@ public static partial class CombatRound
                 bool restored=SimEvent.DeerRecovery(attack,BattleState.Find(own?model.RivalSpirits:model.MySpirits,target),
                     own?model.RivalUin:model.MyUin,BattleState.Find(own?model.MySpirits:model.RivalSpirits,attack.OffenseIndex));
                 var facts=SimEvent.Inspect(attack,BattleState.Find(own?model.RivalSpirits:model.MySpirits,target),own?model.RivalUin:model.MyUin);
+                // 宣叙凝华降疗时潘多拉复活不一定回满，续段也可能在同一回合扣血。
+                if(skillOpening!=null && BattleState.Find(own?skillOpening.RivalSpirits:skillOpening.MySpirits,target)
+                    is {Id:3407} panda && System.Array.IndexOf(panda.SkillIds,(ushort)3910)>=0 &&
+                    ExperienceAction.HpChanges(attack,own?model.RivalUin:model.MyUin,target)?.Any(h=>h.HpV>0)==true &&
+                    (own?skillOpening.RivalSpirits:skillOpening.MySpirits).Any(q=>q.Index!=target && !q.Died && q.PandoraShadow &&
+                        BattleState.Find(own?model.RivalSpirits:model.MySpirits,q.Index)?.Died==true))
+                    facts|=SimEvent.HitFacts.Rebirth;
                 int targetLoss=SimEvent.TargetHpLoss(attack,own?model.RivalUin:model.MyUin,target);
                 if(!simulationCasts.TryGetValue(i+1,out bool follow))
                 {
@@ -174,8 +188,82 @@ public static partial class CombatRound
                     bool side=incoming?own:!own;
                     huntShieldLoss=Math.Max(0,ShieldAt(skillOpening,side,slot)-ShieldAt(model.State,side,slot));
                 }
+                bool raisedOffense=false,hitReserve=false;
+                if(BattleState.Find(own?model.RivalSpirits:model.MySpirits,target)?.Id==3400)
+                    foreach(var hit in attack.AttackAffects)
+                    {
+                        if(hit.IsPp)continue;
+                        if(hit.Id==attack.OffenseId && hit.Index==attack.OffenseIndex &&
+                            (hit.ProVars.Pa>0 || hit.ProVars.Ma>0))raisedOffense=true;
+                        if(hit.Id==(own?model.RivalUin:model.MyUin) && hit.Index!=target &&
+                            hit.HpVar is {HpV:<0})hitReserve=true;
+                    }
+                int? bladeBench=null,arrowPp=null;
+                int skipped=0;
+                if(skillOpening!=null && !attack.IsMiss)
+                {
+                    var defending=own?skillOpening.RivalSpirits:skillOpening.MySpirits;
+                    if(attack.SkillId==2639 && !follow)
+                    {
+                        // 同一攻击中对手后排的变化发生在铦钢刃记录之后。
+                        int delta=attack.AttackAffects.Where(h=>!h.IsPp && h.Id==(own?model.RivalUin:model.MyUin) &&
+                            h.Index!=target && h.HpVar!=null).Sum(h=>h.HpVar.HpV);
+                        if(delta!=0)bladeBench=(own?model.RivalSpirits:model.MySpirits)
+                            .Where(q=>q.Index!=target).Sum(q=>(int)q.Hp)-delta;
+                    }
+                    if(attack.SkillId==3648)
+                    {
+                        bool later=attacks.Take(i).Any(q=>q.SkillType==1 && q.OffenseId!=attack.OffenseId);
+                        var team=later?model.State:skillOpening;
+                        var archer=BattleState.Find(own?team.MySpirits:team.RivalSpirits,attack.OffenseIndex);
+                        if(archer!=null)arrowPp=Enumerable.Range(0,4).Sum(k=>(int)(archer.KnownPpAt(k)??0))-(later?0:1);
+                    }
+                    if(attack.SkillId==1369 && BattleState.Find(defending,target) is {Id:2862} waiting &&
+                        BattleState.Find(own?model.RivalSpirits:model.MySpirits,target) is {} after)
+                    {
+                        var spent=Enumerable.Range(0,4).Where(k=>after.KnownPpAt(k)<waiting.KnownPpAt(k)).ToArray();
+                        if(spent.Length==1)skipped=waiting.SkillIds[spent[0]];
+                    }
+                }
                 SimEvent.Append(model.State, own, attack.OffenseIndex, (int)attack.SkillId, attack.IsMiss, target,
-					follow, result.Round, counter: counter, reading: opening, guardImpact: impact,
+                    panelHit:!follow && attack.SkillId is 3812 or 3813 or 3814 or 3913 or 3914 or 3642 or 3633
+                        ? SimEvent.PowerSegment(attack.SkillId,ExperienceAction.HpChanges(attack,own?model.RivalUin:model.MyUin,target)):0,
+                    arrowPp:arrowPp,bladeBench:bladeBench,skippedChoice:skipped,
+                    qiRecovery:attack.SkillId==3268 && !follow ? ExperienceAction.HpChanges(attack,
+                        attack.OffenseId,attack.OffenseIndex)?.FirstOrDefault(h=>h.HpV>0):null,
+                    plasmaHeal:attack.SkillId==2638 && !follow &&
+                        ExperienceAction.HpChanges(attack,attack.OffenseId,attack.OffenseIndex) is [{HpV:>0} heal]?heal.HpV:null,
+                    medeaFarewellHeal:!follow && attack.SkillId==2647 ? attack.AttackAffects
+                        .Where(h=>!h.IsPp && h.Id==attack.OffenseId && h.Index==attack.OffenseIndex)
+                        .Select(h=>h.HpVar).FirstOrDefault(h=>h.HpV>=100)?.HpV : null,
+                    medeaFarewellPp:!follow && attack.SkillId==2647 &&
+                        BattleState.Find(own?model.MySpirits:model.RivalSpirits,attack.OffenseIndex) is {} medea &&
+                        System.Array.IndexOf(medea.SkillIds,(ushort)2647) is >=0 and var farewell ? medea.KnownPpAt(farewell):null,
+                    raisedOffense:raisedOffense,hitReserve:hitReserve,
+                    lionFallenMask:attack.IsMiss?0:BattleSimulation.LionLossMask(skillOpening,model.State,
+                        own,attack.SkillId,attack.OffenseIndex,target),
+                    nightPowerHpLeft:!follow && !attack.IsMiss && attack.IsHurt &&
+                        BattleState.Find(own?model.MySpirits:model.RivalSpirits,attack.OffenseIndex)?.Id==2980
+                        ? NightKingMechanics.ThresholdHp(attack.SkillId,
+                            ExperienceAction.HpChanges(attack,own?model.RivalUin:model.MyUin,target)) : null,
+                    salemTargetCharmed:!follow && attack.SkillId is 3813 or 3814 && skillOpening!=null
+                        ? BattleState.Find(own?skillOpening.RivalSpirits:skillOpening.MySpirits,target)?.Charmed : null,
+                    salemActorCharmed:skillOpening!=null &&
+                        BattleState.Find(own?skillOpening.RivalSpirits:skillOpening.MySpirits,target)?.Id==3362
+                        ? BattleState.Find(own?skillOpening.MySpirits:skillOpening.RivalSpirits,attack.OffenseIndex)?.Charmed : null,
+                    axePpBefore:attack.SkillId==3114 && skillOpening!=null &&
+                        BattleState.Find(own?skillOpening.MySpirits:skillOpening.RivalSpirits,attack.OffenseIndex) is {} wolf &&
+                        System.Array.IndexOf(wolf.SkillIds,(ushort)3113) is >=0 and var axeSlot ? wolf.KnownPpAt(axeSlot):null,
+                    follow:follow,passiveEffect:attack.SkillType!=1,round:result.Round,counter:counter,reading:opening,guardImpact:impact,
+                    targetDamageHits:SimEvent.DamageHits(attack,own?model.RivalUin:model.MyUin,target),
+                    machineTargetChanges:targetLoss>0 &&
+                        BattleState.Find(own?model.RivalSpirits:model.MySpirits,target)?.TalentId==31
+                            ?ExperienceAction.HpChanges(attack,own?model.RivalUin:model.MyUin,target):null,
+                    actorDamageHits:SimEvent.DamageHits(attack,attack.OffenseId,attack.OffenseIndex),
+                    targetDragonSoul:SimEvent.ReadDragonSoul(attack,own?model.RivalUin:model.MyUin,target,
+                        BattleState.Find(own?model.RivalSpirits:model.MySpirits,target),false,follow),
+                    actorDragonSoul:SimEvent.ReadDragonSoul(attack,attack.OffenseId,attack.OffenseIndex,
+                        BattleState.Find(own?model.MySpirits:model.RivalSpirits,attack.OffenseIndex),true,follow),
 					deerRestored:restored,facts:facts,refreshedField:summoned,targetLoss:targetLoss,huntShieldLoss:huntShieldLoss,
                     receipt:follow?null:SimEvent.ReadReceipt(attack,own?model.RivalUin:model.MyUin,target,
                         attack.SkillId==3903?attacks.Take(i):null,
@@ -233,6 +321,11 @@ public static partial class CombatRound
 			foreach (var attack in result.Blocks.Select(block => block.Value).OfType<AttackResInfo>())
 			{
 				order++;
+				// Capture before the action tracker is consumed. A different
+				// acknowledged move alone does not establish a continuation.
+				if (rules.Experience != null && attack.SkillType == 1 &&
+                    (IsContinuation(attack, order) || IsImplicitFollowup(attack, order)))
+					(ContinuationPhases ??= [])[order] = null;
 				if (attack.SkillType is not (1 or 2) || attack.OffenseId != model.MyUin && attack.OffenseId != model.RivalUin) continue;
 				if (attack.SkillType == 1 && model.MyUin != 0 && attack.OffenseId == model.MyUin &&
 					!IsFollowupOrDifferentAction(attack, order))
@@ -244,7 +337,9 @@ public static partial class CombatRound
 				if (attack.SkillType == 1 && attack.SkillId is > 0 and <= ushort.MaxValue)
 				{
 					bool follow = IsFollowupOrDifferentAction(attack, order);
-					if (!follow || attack.SkillId is 614 or 3667 or 3411 or 2314 or 1547 or 2829 or 2830 or 1330) simulationCasts[order] = follow;
+					if (!follow || IsContinuation(attack,order) || IsImplicitFollowup(attack,order) ||
+                        attack.SkillId is 614 or 3667 or 3411 or 2314 or 1547 or 2829 or 2830 or 1330)
+                        simulationCasts[order] = follow;
 				}
 				var team = attack.OffenseId == model.MyUin ? model.State.MySpirits : model.State.RivalSpirits;
 				if (attack.SkillType == 2)

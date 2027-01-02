@@ -41,7 +41,7 @@ internal static class AdviceField
             1952 or 3817 or 3907 or 3908 => 13,
             2590 or 2344 => 18,
             2591 or 3070 => 16,
-            1732 or 3069 => 8,
+            1732 or 2646 or 3069 => 8,
             3208 or 3466 => 13,
             3991 or 2207 or 3463 => 6,
             3997 => 3,
@@ -110,8 +110,8 @@ internal static class AdviceField
         field == 11 && damageType is 1 or 2 && target?.Features.Contains(7) == true ? 0.75 :
         field == 14 && damageType == 2 && target?.Features.Contains(12) == true ? 0.5 :
         field == 18 && damageType == 1 && target?.Features.Contains(13) == true ? 0.5 :
-        field == 16 && damageType is 1 or 2 && target != null &&
-            (target.Features.Contains(5) || target.Features.Contains(20)) ? 0.5 : 1;
+        field == 16 && damageType is 1 or 2 && target?.Features.Contains(20) == true ? 0.7 :
+        field == 16 && damageType is 1 or 2 && target?.Features.Contains(5) == true ? 0.5 : 1;
 
     internal static string Describe(BattleState state, CombatCatalog? catalog)
     {
@@ -122,7 +122,7 @@ internal static class AdviceField
         if (field == 9) return "沃土环境，土系所受威力伤害降低20%，草、水、冰系速度能力值降低30%";
         if (field == 11) return "化境环境，武系受到威力伤害减25%，非必中技能命中率100%，仍受必闪影响";
         if (field == 24) return "乐园环境，萌系回复倍率固定125%，其他系100%，萌系威力伤害不受抵抗";
-        if (field == 16) return "芬芳环境，草系和神草系受到威力伤害减50%，不减固伤。只可由环境覆盖";
+        if (field == 16) return "芬芳环境，草系受到威力伤害降低50%，主动行动回复15%最大精力。神草系减伤30%，主动行动回复10%最大精力。均不减固伤";
         if (field == 18) return "陨石天气，石系受到物理威力伤害减50%，不减魔法或固伤；只可由天气覆盖";
         if (field is 0 or 100) return "无场地，天气或环境均可召唤";
         return BloodRules.IsEnvironment(field, catalog)

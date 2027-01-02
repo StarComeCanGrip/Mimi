@@ -14,6 +14,77 @@ namespace MxClient.UI;
 
 public sealed partial class GameForm
 {
+	private bool _choosingReplayBattle;
+
+	private async Task<ReplayRecording.Battle?> ChooseReplayBattleAsync(string file)
+	{
+		if (_choosingReplayBattle || !IsSelectedReplayCurrent(file))
+			return null;
+
+		_choosingReplayBattle = true;
+		try
+		{
+			var battles = await Task.Run(() => ReplayRecording.ReadBattles(file));
+			if (IsDisposed || Disposing || !IsSelectedReplayCurrent(file))
+				return null;
+			if (battles.Count == 0)
+			{
+				_recordingPanel?.SetStatus("这份录像没有可选的对局。");
+				return null;
+			}
+			if (battles.Count == 1)
+				return battles[0];
+
+			using var picker = new ReplayBattleSelectionForm(battles);
+			return picker.ShowDialog(this) == DialogResult.OK && !IsDisposed && !Disposing && IsSelectedReplayCurrent(file)
+				? picker.SelectedBattle : null;
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			if (!IsDisposed && !Disposing && IsSelectedReplayCurrent(file))
+				_recordingPanel?.SetStatus("读取录像失败：" + ex.Message);
+			return null;
+		}
+		finally
+		{
+			_choosingReplayBattle = false;
+		}
+	}
+
+	private async Task ExportReplayDataAsync(string file)
+	{
+		var battle = await ChooseReplayBattleAsync(file);
+		if (battle == null)
+			return;
+		using var dialog = new SaveFileDialog
+		{
+			Title = "导出对局回放",
+			Filter = "奶龙对局录制 (*.jsonl)|*.jsonl",
+			FileName = ReplayExportName(battle) + ".jsonl",
+			DefaultExt = "jsonl",
+			RestoreDirectory = true,
+			ClientGuid = new Guid("ce5e4004-f13d-4c44-a264-42fc39ee975e")
+		};
+		if (dialog.ShowDialog(this) != DialogResult.OK || !IsSelectedReplayCurrent(file))
+			return;
+		if (!ReplayAccountStorage.IsExportOutsideRoot(dialog.FileName, ".jsonl", z61Ur9m9Gh()))
+		{
+			SetStatus("回放助手：请在录屏文件夹以外的位置保存 JSONL 回放。");
+			return;
+		}
+		try
+		{
+			ReplayRecording.ExportBattle(battle, dialog.FileName);
+			SetStatus("回放助手：已导出到 " + dialog.FileName);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			SetStatus("回放助手：导出失败（" + ex.Message + "）");
+		}
+	}
+
+	private static string ReplayExportName(ReplayRecording.Battle battle) =>
+		Path.GetFileNameWithoutExtension(battle.Path) + (battle.Number > 1 ? $"-第{battle.Number}场" : "");
 
 	private async Task RefreshReplayListAsync(BattleRecordingPanel panel)
 	{
@@ -95,9 +166,9 @@ public sealed partial class GameForm
 		removal.Paths = selectedFile == null ? _replayFilePaths : new[] { selectedFile };
 		if (removal.Paths.Length == 0)
 			return;
-		string selection = selectedFile == null ? $"全部 {removal.Paths.Length} 份" : "选中的 1 份";
+		string selection = selectedFile == null ? $"全部 {removal.Paths.Length} 份录像文件" : "选中的录像文件（含文件内所有对局）";
 		if (ChoiceDialogForm.aPBFsgHXZV(this, rN8ZeMInl1(),
-			$"确定删除「{accountLabel}」的{selection}本机游戏回放？删除后无法恢复。",
+			$"确定删除「{accountLabel}」的{selection}？删除后无法恢复。",
 			ClientBrand.Name + " · 回放助手", MessageBoxButtons.YesNo) != DialogResult.Yes)
 			return;
 		if (!removal.IsCurrent() || (selectedFile != null && !IsSelectedReplayCurrent(selectedFile)))
